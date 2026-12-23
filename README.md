@@ -1,2 +1,3 @@
-# gexi-hub.github.io
-Unified research portal for gexi: quantum information, AME states, QMOA existence, combinatorial mathematics, proofs and open archives.
+# gexi — Research portal
+
+Public navigation hub for quantum information and combinatorial mathematics: https://gexi-hub.github.io/ . The four independent research repositories and three interactive research websites retain their own source files, scope, and citations. This repository contains the portal only, not a new research release or DOI.

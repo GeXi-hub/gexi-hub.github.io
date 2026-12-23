@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://gexi-hub.github.io/sitemap.xml
+Sitemap: https://gexi-hub.github.io/ame-constructions-and-bounds-public/sitemap.xml
+Sitemap: https://gexi-hub.github.io/QMOA-existence/sitemap.xml
+Sitemap: https://gexi-hub.github.io/QMOA-existence-survey/sitemap.xml
