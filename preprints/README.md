@@ -11,4 +11,4 @@ This directory is an English-language personal preprint catalogue. The site is p
 5. Add the manuscript page to the root `sitemap.xml`, dated with the actual last update. Validate the PDF and source links, desktop/mobile layout, metadata, version history, and citation. Keep archive licenses and third-party attributions intact.
 6. Add Hexagon, arXiv, Zenodo DOI or journal references only when they exist and their version matches. Never present a platform submission as accepted or a DOI that has not been assigned. Confirm all appropriate coauthors and distribution rights before publication.
 
-As of 29 December 2026, the catalogue contains five public preprint records. This document is a maintenance guide, not a paper or an academic publication.
+As of 29 December 2026, the catalogue contains six public preprint records. This document is a maintenance guide, not a paper or an academic publication.
