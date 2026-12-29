@@ -1,0 +1,950 @@
+% !TeX program = pdflatex
+% UTF-8; independent file, no external figure or bibliography.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,geometry,float}
+\usepackage{graphicx}
+\usepackage[hidelinks,unicode]{hyperref}
+\newcommand{\latinnamefont}{\normalfont}
+\geometry{left=26mm,right=26mm,top=24mm,bottom=24mm}
+\linespread{1.12}
+\setlength{\parindent}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\renewcommand{\tablename}{Table}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SRG}{\operatorname{SRG}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\sgnset}{\{-1,1\}}
+\newcommand{\tern}{\{-1,0,1\}}
+\hypersetup{pdftitle={A Complete Classification of Regular Graphs and Related Symmetric Designs in a Fixed Two-Graph on 144 Vertices},pdfauthor={Xi Ge and Zihong Tian}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A Complete Classification of Regular Graphs and Related Symmetric Designs in a Fixed Two-Graph on 144 Vertices\par}\medskip{\large Xi Ge and Zihong Tian\par}\smallskip 29 December 2026
+\end{center}
+\begin{abstract}
+The connections between regular two-graphs, Hadamard matrices and symmetric block designs provide important tools for constructing strongly regular graphs and classifying combinatorial structures up to isomorphism. We study a symmetric Hadamard matrix $S$ of order 144 determined by a Latin square of order six and a fixed Hadamard matrix of order 36. Using rooted descendants, four-row correlation frequencies, support constraints and exact finite-field enumeration, we determine the switching automorphism group of $S$ and its ordinary signed row-column automorphism group. Its switching class contains exactly $435636$ non-isomorphic $\SRG(144,66,30,30)$ graphs and $936$ non-isomorphic $\SRG(144,78,42,42)$ graphs. Further, the corresponding symmetric $2$-$(144,66,30)$ and $2$-$(144,78,42)$ designs in its ordinary Hadamard equivalence class each have exactly $24207696$ isomorphism classes. Each parameter set has $476136$ self-dual designs, all admitting polarities; the full automorphism groups preserving points and blocks separately are all isomorphic to $C_2\times C_2$. We also determine the independence numbers of the regular graphs, give lower bounds on the number of Hadamard diagonalizable graphs, and obtain non-isomorphic graphs and designs of higher orders by tensor products. The classifications are restricted to the specified switching class and ordinary Hadamard equivalence class. Independent verification programs accompany the exact finite enumerations.\par
+\noindent\textbf{Keywords:} regular two-graphs; Seidel switching; Hadamard matrices; strongly regular graphs; symmetric designs; isomorphism classification.
+\end{abstract}
+
+\section{Introduction}
+Strongly regular graphs are an important class of finite graphs in algebraic combinatorics. Their adjacencies are constrained by regularity and the number of common neighbours of two vertices and can thus be described through matrix equations, which connect them with symmetric block designs, equiangular lines, mutually orthogonal Latin squares and Hadamard matrices. For a specified parameter set, existence, isomorphism classification and the equivalence relations between different combinatorial structures are related but distinct problems. Existence requires a single graph satisfying the parameters, whereas classification requires determining all inequivalent graphs. Given a nonempty switching class, one can instead determine all its regular representatives and the isomorphism relations among them. This does not require a prior global classification; it starts with a specified structure and examines its regular graphs while preserving triple sign products. Since Seidel switching preserves the spectrum of the associated sign matrix, many graphs can arise from one switching class, but switching equivalence does not imply graph isomorphism. Distinct regularizing vectors can even yield strongly regular graphs of different degrees within one class. Regular two-graphs therefore provide both a construction tool and a natural setting for controlling isomorphic duplicates and comparing graphs. When the sign matrix has just two eigenvalues of the same absolute value, the adjacency matrices of the regular graphs satisfy a particularly simple square identity: the common-neighbour count does not depend on adjacency. The adjacency matrix itself can then be interpreted as the incidence matrix of a symmetric design. However, graph isomorphism requires the same permutation on both rows and columns, while design isomorphism permits independent permutations of points and blocks. Numerous non-isomorphic graphs need not yield equally many non-isomorphic designs. Allowing independent permutations and sign changes of rows and columns of a Hadamard matrix gives its ordinary Hadamard equivalence class, whose regular matrices correspond to symmetric designs but need not represent simple graphs. The left and right sign vectors can differ, permitting further designs and requiring new constraints and isomorphism criteria for an exhaustive classification. Likewise, switching preserves the Hadamard eigenbasis of a sign matrix, but need not give an eigenbasis containing the all-one vector, so Hadamard diagonalizability of every regular representative does not follow automatically. Rigorous criteria and counts at these distinct levels are essential to advance from individual existence constructions to complete classifications.
+
+For combinatorial constructions of strongly regular graphs, J. M. Goethals and J. J. Seidel \cite{goethals1970} used combinatorial designs and Hadamard matrices to obtain several classes of strongly regular graphs. W. D. Wallis \cite{wallis1971} used affine resolvable designs in constructions with partitions into large independent sets. J. J. Seidel's survey \cite{seidel1976} systematically described the relation between two-graphs and sign matrices. M. Hall, Jr. \cite{hall1976} constructed symmetric $2$-$(144,66,30)$ designs using two coset actions of the Mathieu group $M_{12}$ on 144 points, and D. E. Taylor \cite{taylor1977} studied regular two-graphs and their spectral structure. J. Cooper, J. Milas and W. D. Wallis \cite{cooper1978} studied Hadamard equivalence, using information about row products to distinguish matrices. In particular, F. C. Bussemaker, R. A. Mathon and J. J. Seidel \cite{bussemaker1981} showed that the isomorphism classification of regular graphs within a fixed two-graph reduces to the orbit classification of sign eigenvectors under its signed automorphism group; they applied this method in computing tables of two-graphs. This classical principle reduces the need for individual graph isomorphism tests. F. C. Bussemaker, W. H. Haemers, J. J. Seidel and E. Spence \cite{bussemaker1989} showed that non-isomorphic strongly regular graphs can correspond to isomorphic symmetric designs, exhibiting examples on 16 points. E. Spence \cite{spence1995} studied regular two-graphs on 36 vertices, obtaining 180 pairwise inequivalent Hadamard matrices and 108131 pairwise non-isomorphic Hadamard designs from related two-graphs. W. H. Haemers and V. D. Tonchev \cite{haemers1996} studied clique partitions attaining spectral bounds and the enumeration of non-isomorphic regular graphs in regular two-graphs, providing background for the comparison of extremal independent sets within a switching class. B. D. McKay and E. Spence \cite{mckay2001} established that the regular two-graphs on 36 vertices have exactly 227 isomorphism classes and increased the number known on 38 vertices. Spence's database \cite{spencedata} likewise lists the groups and associated strongly regular graph counts by switching class. Counting regular graphs by switching class is therefore not a new problem; the difficulty is ensuring completeness and exact isomorphism discrimination for a larger specific two-graph. At order 144 both parameter sets $(144,66,30,30)$ and $(144,78,42,42)$ already occur in Brouwer's table \cite{brouwertable}, so their ordinary existence is not claimed as new here. F. Kamali, H. Kharaghani and G. B. Khosrovshahi \cite{kamali2003} studied Bush-type Hadamard matrices of orders 64 and 144 and associated symmetric designs; their specified order-144 construction reported 390 designs with trivial automorphism group and two with automorphism group of order two. D. Crnkovi\'c and D. Held \cite{crnkovicheld2003} investigated Menon designs and strongly regular graphs admitting $U(3,3)$ as an automorphism group, including order-144 instances and related higher-order constructions. C. Bracken, G. McGuire and H. N. Ward \cite{bracken2006} used mutually orthogonal Latin squares and Hadamard matrices to study quasi-symmetric designs. Graphs constructed from orthogonal arrays are related to two-graphs of the same order. Such constructions show that identical parameters can arise from different combinatorial structures, so comparing switching classes requires concrete structural comparisons. D. Crnkovi\'c \cite{crnkovic2007} studied constructions of symmetric $2$-$(144,66,30)$ designs. W. H. Haemers \cite{haemers2008} studied constructions of strongly regular graphs with maximal energy using regular symmetric Hadamard matrices of square order. P. Ó Cath\'ain and R. M. Stafford \cite{ocathain2010} gave a necessary condition concerning the transitivity of the row-permutation projection of the signed automorphism group of cocyclic Hadamard matrices. M. Klin and C. Pech \cite{klin2011} constructed antipodal distance-regular covers using Godsil--Hensel matrices, whose real-sign case gives related square-order sign matrices. D. L. Tian and S. L. Zhou \cite{tianzhou2015} studied symmetric designs with sporadic simple groups acting flag-transitively. A. Abiad and W. H. Haemers \cite{abiad2016} studied switched symplectic graphs and their binary ranks, illustrating constructions of strongly regular graphs using switching. M. Fickus, J. Jasper, D. G. Mixon, J. D. Peterson and C. E. Watson \cite{fickus2018} examined equiangular tight frames with centroidal symmetry and their connections with strongly regular graphs, including constructions with parameters $(144,78,42,42)$. A. Abiad, S. Butler and W. H. Haemers \cite{abiad2019} subsequently investigated binary ranks of graphs derived from graphical Hadamard matrices and switching, demonstrating how switching and matrix invariants construct and distinguish strongly regular graphs. H. Kharaghani and S. Suda \cite{kharaghani2019} introduced balancedly splittable Hadamard matrices and related them to strongly regular graphs, permitting the study of graphs diagonalized by specified Hadamard matrices through row splitting. T. Vu\v{c}i\v{c}i\'c \cite{vucicic2019} studied Cayley strongly regular graphs of order 144 and degree 66 and related symmetric designs, reporting 1364 non-isomorphic symmetric designs, 43 non-isomorphic Cayley strongly regular graphs of degree 66, and 78 non-isomorphic Cayley strongly regular graphs of degree 65. Complements of the latter have degree 78; these graph counts differ from design class counts. M. Fickus, J. Jasper, D. G. Mixon and J. D. Peterson \cite{fickus2021} studied Hadamard equiangular tight frames, including flat tight frames associated with regular two-graphs on 144 points. D. Crnkovi\'c, N. Mostarac and A. Svob \cite{crnkovic2021} studied strongly regular graphs from permutation representations of Mathieu groups, including related vertex-transitive graphs of order 144. P. Sol\'e, W. Cheng, S. Guilley and O. Rioul \cite{sole2021} studied bent sequences over general Hadamard matrices and their duals. A. E. Brouwer and H. Van Maldeghem's monograph \cite{brouwerbook} systematically treats strongly regular graph theory and combinatorial constructions. J. Breen, S. Butler, M. Fuentes, B. Lidick\'y, M. Phillips, A. W. N. Riasanovsky, S.-Y. Song, R. R. Villagr\'an, C. Wiseman and X. Zhang \cite{breen2022} classified Hadamard diagonalizable graphs of order at most 36. F. Ihringer \cite{ihringer2022} used Godsil--McKay and Wang--Qiu--Hu switching for constructing small strongly regular graphs; obtaining many graphs does not automatically classify a fixed Seidel switching class. M. Shi, Y. Li, W. Cheng, D. Crnkovi\'c, D. Krotov and P. Sol\'e \cite{shi2023} used linear algebra, exhaustive enumeration and Gr\"obner bases to study self-dual Hadamard bent sequences and strong automorphism groups and discussed their relation to polarities; their order-144 computation involved four known Bush-type matrices. The condition that applying the matrix to a sign vector and dividing by the square root of the order again yields a sign vector is precisely the sign-vector condition for a Hadamard bent sequence, and is directly related to regular matrices in the ordinary Hadamard equivalence class. Counts of sequences, sign eigenvectors and non-isomorphic designs are nevertheless distinct. J. Jedwab, S. Li and S. Simon \cite{jedwab2023} further studied parameter restrictions and constructions for balancedly splittable Hadamard matrices, their associated strongly regular graphs and open questions. S. H. Alavi and A. Daneshkhah \cite{alavi2024} investigated flag-transitive symmetric designs with sporadic simple groups. A. L. Gavrilyuk and V. V. Kabanov \cite{gavrilyuk2024} discussed constructions from divisible design graphs and Hoffman cocliques, concerning the parameter set $(143,72,36,36)$ on 143 vertices. A. C. Brady \cite{brady2025} studied Cayley graphs via partial difference sets. D. Tian, Z. Zhang and Y. Wang \cite{tian2025} studied flag-transitive designs of the Mathieu group $M_{12}$. S. Barrera Acevedo, P. Ó Cath\'ain, H. Dietrich and R. Egan \cite{barrera2025} studied centralizer algebras of monomial representations and applications to Hadamard matrix constructions, discussing Hall's construction of order 144. V. Zaitsev \cite{zaitsev2026} discussed regularizing vectors for Hadamard matrices. This literature provides extensive constructions, group actions and equivalence criteria. Yet existence of graphs or designs with a given parameter set does not determine the number of regular graph representatives in a specified switching class, much less the design isomorphism relations among all regular matrices in the corresponding ordinary Hadamard equivalence class. Classification within one fixed two-graph forms only part of the global classification. Both parameter sets considered here have known constructions; the regular graphs of degrees 66 and 78 are not complements of one another, but correspond to the two eigenspaces of the same shifted Seidel matrix. The associated designs, in contrast, correspond via complementation. Methods for classifying regular two-graphs primarily treat conjugation by a single sign vector, whereas ordinary Hadamard equivalence requires two independent vectors. Can the block structure of the fixed matrix of order 144, its full automorphism groups and its sign-vector support constraints be used to classify exhaustively both the regular graphs and the symmetric designs under these two equivalence relations, and to determine their automorphism groups, self-duality and extremal spectral structure?
+
+We fix a symmetric sign matrix $S$ of order 144 defined by a Latin square of order six and a Hadamard matrix of order 36, with an exact definition and complete row encoding below and in the appendix. First, total four-clique counts in rooted descendants and the counts through individual vertices restrict switching automorphisms to 72 specified pairs. The four-block structure then determines the possible exchanges, giving a permutation automorphism group of order four and a signed switching automorphism group of order eight. Using the orbit principle for sign eigenvectors, Latin-square line sums and ternary Hadamard transforms to exclude mixed supports, we determine that the two degrees give $435636$ and $936$ isomorphism classes, respectively. Graphs of degree 66 have independence number 12 or 9, those of degree 78 have independence number 8 or 7, and the class counts for each independence number and the distributions of independent sets attaining the spectral bound are determined. Second, distinguishing ordinary Hadamard equivalence with independent row and column permutations from switching equivalence, we use four-row correlation frequencies to determine independently the 16 elements of the ordinary signed row-column automorphism group. Classification of designs corresponding to regular matrices proceeds under this group. The key is to show that any left-right regularizing pair of sign vectors has entirely equal or entirely opposite patterns on paired coordinates. Modulo-two support constraints from the order-36 block's line-sum identities leave only two mixed support patterns under complete enumeration of the modulo-three kernel, and explicit linear combination certificates over the field of three elements exclude both. The two disjoint types of design are thus determined by independent ordered pairs chosen from 4920 and 36 normalized representatives, respectively. This yields precisely $4920^2+36^2=24207696$ non-isomorphic designs for each parameter set, determines their automorphism groups preserving points and blocks separately, and gives $476136$ self-dual designs in each set, all with polarities. Complementation gives a bijection between the two design parameter sets, unlike the corresponding graph parameters. We also determine the number of Hadamard bent sequences of the fixed $S$ to be $96830784$, and prove that all non-isomorphic regular graphs in the original switching class give pairwise non-isomorphic designs. Design comparisons previously performed on a specified graph collection are consequently unified through the ordinary Hadamard group action. Table~\ref{tab:main} lists the principal counts. Local orthogonal transformations of a fixed Hadamard eigenbasis of order 144 give lower bounds on the number of Hadamard diagonalizable graphs for both parameter sets. Tensor products with the order-four Hadamard matrix and triple-row correlation invariants produce at least 107 non-vertex-transitive, Hadamard diagonalizable and pairwise non-isomorphic strongly regular graphs for each of two parameter sets of order $144\cdot4^m$, where $m$ is a positive integer; the corresponding designs are pairwise non-isomorphic too. Historical comparisons use switching invariants to exclude vertex-transitive graphs and symmetric Bush-type constructions, and ordinary Hadamard equivalence invariants to exclude five historical order-144 instances for which complete matrices were available. Our contribution does not concern ordinary existence for these two parameters or the invention of the sign-vector or orbit methods. Sections 3 and 4 of our earlier manuscript \cite{prior} provided the fixed matrix of order 144, existence for two balanced splitting parameters and 77 pairwise non-isomorphic, non-vertex-transitive, Hadamard diagonalizable $\SRG(144,66,30,30)$ graphs; its appendix also compared the relevant orthogonal array graphs and specified Wallis constructions. These are starting points, not new claims. The present contribution is complete classification within specified classes and the accompanying structural results. Independent elimination, distinct enumeration methods and direct certificates cross-check all exact enumerations; the necessary source programs, fixed inputs and counting logs accompany the supplementary material. Historical non-vertex-transitive constructions without available complete matrices remain to be checked. Thus the exact within-class counts are not global classifications for these parameters, nor do we claim historical novelty for every individual object.
+\begin{table}[H]
+\centering
+\caption{Principal classification counts for the fixed matrix of order 144}\label{tab:main}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Object & First parameters & Second parameters & Result\\
+\midrule
+Strongly regular graph classes & $435636$ & $936$ & Theorem \ref{thm:class}\\
+Symmetric design classes & $24207696$ & $24207696$ & Theorem \ref{thm:complete-design}\\
+Self-dual design classes & $476136$ & $476136$ & Theorem \ref{thm:design-selfdual}\\
+Hadamard diagonalizable (lower bound) & $19237$ & $536$ & Theorem \ref{thm:hd}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize The first graph and design parameter sets are $(144,66,30,30)$ and $2$-$(144,66,30)$, respectively; the second are $(144,78,42,42)$ and $2$-$(144,78,42)$. Graph classification is restricted to the fixed switching class and design classification to the fixed ordinary Hadamard equivalence class.
+\end{table}
+
+
+Section 2 gives definitions and preliminary results. Section 3 determines the fixed matrix and its switching automorphism group. Sections 4 and 5 classify the regular graphs and their independence numbers. Section 6 discusses Hadamard diagonalizability, Section 7 classifies symmetric designs within the ordinary Hadamard equivalence class, Section 8 gives extensions to higher orders, Section 9 compares existing constructions, and Section 10 summarizes the findings and their scope. Fixed inputs and exact computational verification appear in the appendices.
+
+\section{Notation and preliminaries}
+Write $I_n,J_n$ for the identity and all-one matrices of order $n$, respectively, and $\one_n$ for the all-one column vector of length $n$; subscripts are omitted when the order is clear. The cyclic group of order two is denoted $C_2$. Write $\supp(u)=\{i:u_i\ne0\}$ and $\wt(u)=|\supp(u)|$. Matrix and vector indices begin at one, whereas programs may use zero-based indices. A real Hadamard matrix of order $n$ is a $\sgnset$ matrix $H$ satisfying $H H\T=nI$. A simple graph is Hadamard diagonalizable if a real Hadamard matrix $H$ and diagonal matrix $\Lambda$ exist such that its adjacency matrix $A$ satisfies $H A H\T=n\Lambda$.
+
+A signed permutation matrix has exactly one nonzero entry in each row and column, equal to $1$ or $-1$. Two Hadamard matrices are ordinarily equivalent if one is obtained from the other by independent row and column permutations and sign changes. A symmetric $2$-$(v,k,\lambda)$ design is a block design with $v$ points and $v$ blocks, each block containing $k$ points and each pair of distinct points occurring in precisely $\lambda$ blocks. Incidence matrix rows represent blocks and columns represent points; two designs are isomorphic exactly when their incidence matrices are related by independent row and column permutations. The design automorphism group consists of incidence-preserving bijections preserving the point and block sets separately, excluding dualities interchanging those sets. Transposition gives the dual design. A design is self-dual if isomorphic to its dual; an incidence-preserving bijection interchanging points and blocks and squaring to the identity is a polarity.
+
+A strongly regular graph $\SRG(v,k,\lambda,\mu)$ is a $k$-regular simple graph on $v$ vertices with $0<k<v-1$, in which adjacent and nonadjacent vertices have $\lambda$ and $\mu$ common neighbours respectively. Its adjacency matrix satisfies
+\[
+ A\one=k\one,\qquad A^2=(k-\mu)I+(\lambda-\mu)A+\mu J.
+\]
+The usual Seidel matrix is $J-I-2A$. We use the diagonally shifted sign matrix $S=J-2A$, with $S_{ii}=1$ and remaining entries $\pm1$. For any $d\in\sgnset^v$, put $D=\diag(d)$ and $A_d=(J-DSD)/2$. This reverses edges and nonedges between the vertex sets with $d_i=1$ and $d_i=-1$, the operation known as Seidel switching. On a fixed vertex set all $A_d$ constitute the switching class of $S$; equivalence of switching classes also allows vertex relabelling. For distinct vertices $i,j,k$, the product $S_{ij}S_{jk}S_{ki}$ is switching invariant. The triples on which the product is $-1$ form the associated two-graph, which determines the switching class. When the standard Seidel matrix has two distinct eigenvalues, the two-graph is regular \cite{seidel1976,taylor1977}.
+
+\begin{lemma}\label{lem:regular}
+Let $S$ be a symmetric sign matrix of order $v$, with $S_{ii}=1$ and $S^2=vI$. Then $A_d$ is regular if and only if $Sd=s d$, where $s\in\{\sqrt v,-\sqrt v\}$. If $0<k=(v-s)/2<v-1$, then $A_d$ is a strongly regular graph
+\[
+\SRG\left(v,\frac{v-s}{2},\frac{v-2s}{4},\frac{v-2s}{4}\right).
+\]
+\end{lemma}
+\begin{proof}
+By $D\one=d$ and $D^2=I$, $A_d\one=k\one$ is equivalent to $Sd=(v-2k)d$, and $S^2=vI$ yields the eigenvalue $s=v-2k=\pm\sqrt v$. Put $R=DSD$. Since $R\one=s\one$ and $R\T=R$, we have $RJ=JR=sJ$, and hence
+\[
+ A_d^2=\frac{1}{4}(J-R)^2=\frac v4 I+\frac{v-2s}{4}J.
+\]
+All off-diagonal entries are $(v-2s)/4$, proving the assertion.
+\end{proof}
+
+Define $G(S)$ as the group of permutations preserving the switching class on the fixed vertex set; that is, a permutation $p$ belongs to $G(S)$ exactly when there exists $e\in\sgnset^v$ such that
+\begin{equation}\label{eq:signed}
+ S_{p(i),p(j)}=e_i e_j S_{ij}\qquad (1\le i,j\le v).
+\end{equation}
+Signed permutations $(p,e)$ satisfying \eqref{eq:signed} form the group $\widetilde G(S)$, acting on sign vectors by $d'_{p(i)}=e_i d_i$. Since all entries of $S$ are nonzero, given $p$ the sign vector $e$ is unique up to a global sign. The map $\widetilde G(S)\to G(S)$ is a surjective homomorphism with kernel $\{I,-I\}$.
+
+\begin{lemma}[Orbit principle of \cite{bussemaker1981}]\label{lem:orbit}
+Suppose $S$ satisfies the conditions of Lemma \ref{lem:regular}, and let $\mathcal D_s=\{d\in\sgnset^v:Sd=sd\}$. Isomorphism classes of graphs of degree $(v-s)/2$ in the switching class correspond bijectively to orbits of $\widetilde G(S)$ on $\mathcal D_s$. For each $d\in\mathcal D_s$, the image in $G(S)$ of its stabilizer is isomorphic to $\Aut(A_d)$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:signed} and the group action give $A_{d'}(p(i),p(j))=A_d(i,j)$. Conversely, suppose $p$ is an isomorphism from $A_d$ to $A_f$. Then
+\[
+ f_{p(i)}f_{p(j)} S_{p(i),p(j)}=d_i d_j S_{ij}.
+\]
+Taking $e_i=f_{p(i)}d_i$ gives \eqref{eq:signed}, and this signed permutation sends $d$ to $f$. Moreover, $A_d=A_f$ if and only if $d=\pm f$, because all $S_{ij}$ are nonzero. The stabilizer projects onto $\Aut(A_d)$ and the nonidentity kernel element $-I$ fixes no sign vector, so the stabilizer and its projection are isomorphic.
+\end{proof}
+
+\section{The fixed regular two-graph and its automorphism group}
+Define a Latin square $L$ of order six, using indices $i,j\in\{0,1,\ldots,5\}$ in this paragraph:
+\[
+ L(i,j)=
+ \begin{cases}
+ j,&i=5,\\
+ i,&j=5,\ i\ne5,\\
+ 5,&i=j<5,\\
+ 2i-j\pmod{5},&i,j<5,\ i\ne j.
+ \end{cases}
+\]
+The formula gives a permutation of 0 through 5 in every row and column (for fixed $i<5$, $j\mapsto 2i-j$ is bijective modulo five; for fixed $j<5$, use the invertibility of two modulo five). Number the 36 cells by $1+6i+j$. Let $C$ be the $18\times36$ zero-one matrix whose first six rows are the incidence vectors of the six rows of the square, next six those of the columns, and last six those of the symbol classes. Define
+\begin{equation}\label{eq:B}
+ B=6I_{36}+J_{36}-2C\T C.
+\end{equation}
+Let $K$ be the fixed sign matrix of order 36 in Appendix Table~\ref{tab:K} and put
+\begin{equation}\label{eq:S}
+ S=\begin{pmatrix}
+ B&K&B&-K\\
+ K\T&B&-K\T&B\\
+ B&-K&B&K\\
+ -K\T&B&K\T&B
+ \end{pmatrix}.
+\end{equation}
+\begin{lemma}\label{lem:fixed}
+The matrix $S$ defined by \eqref{eq:S} is a symmetric sign matrix of order 144 with unit diagonal and $S^2=144I$. The standard Seidel matrix $S-I$ has eigenvalues $11$ (multiplicity 78) and $-13$ (multiplicity 66).
+\end{lemma}
+\begin{proof}
+Distinct cells share at most one row, column or symbol, so $B$ is a symmetric sign matrix and $B_{ii}=1$. The three diagonal blocks of $CC\T$ are $6I_6$ and the off-diagonal blocks are $J_6$. Put $Q=C\T C$. Since each column contains three ones and each row six ones, we obtain
+\[
+ Q^2=6Q+6J,\qquad QJ=JQ=18J.
+\]
+Substitution into \eqref{eq:B} gives $B^2=36I$. Decoding the 36 rows in the appendix, exact inner products are 36 on each row and zero for all 630 distinct row pairs, so $KK\T=36I$. Block multiplication in \eqref{eq:S} gives $S^2=144I$. From $\operatorname{tr}S=144$ and the eigenvalues $\pm12$, the multiplicities are 78 and 66.
+\end{proof}
+
+\begin{theorem}\label{thm:group}
+The full automorphism group of the fixed regular two-graph defined by \eqref{eq:S} is
+\[
+ G(S)=\langle a,b\rangle\cong C_2\times C_2,
+ \quad a=\prod_{i=1}^{36}(i\;i+72),\quad
+ b=\prod_{i=37}^{72}(i\;i+72).
+\]
+The vertex orbits of $G(S)$ are exactly $\{i,i+72\}$ ($1\le i\le72$), and the signed permutation group satisfies $\widetilde G(S)\cong C_2^3$.
+\end{theorem}
+\begin{proof}
+For each root $r\in\{1,\ldots,144\}$, put $D_r=\diag(S_{r1},\ldots,S_{r,144})$ and let $G_r$ be the graph with adjacency matrix $(J-D_r S D_r)/2$. The vertex $r$ is isolated in this graph. Let $c_r$ be the total number of four-cliques in $G_r$ and $c_r(i)$ the number of four-cliques in $G_r$ containing vertex $i$. Define the marker of vertex $i$ by
+\[
+ \left(c_i,\;\{!!\{(c_r,c_r(i)):1\le r\le144\}\!\!\}\right),
+\]
+where double braces denote a multiset. By \eqref{eq:signed}, every $p\in G(S)$ induces an isomorphism of $G_r$ to $G_{p(r)}$ carrying $r$ to $p(r)$, so the marker is invariant under $p$.
+
+The marker is obtained by exact integer computation. For each edge $\{u,v\}$ of $G_r$, count the edges in the common neighbourhood, denoted $h_r(u,v)$; this equals the number of four-cliques containing the edge. Hence
+\[
+ c_r(i)=\frac13\sum_{j:\,ij\in E(G_r)}h_r(i,j),
+ \qquad c_r=\frac14\sum_i c_r(i).
+\]
+Computing these markers for all 144 roots partitions the vertices into precisely 72 classes, each $\{i,i+72\}$, $1\le i\le72$. The complete computation is in \texttt{pair\_orbit\_audit.cpp} in the appendix, using a graph in the same switching class; the independent program \texttt{group.cpp} computes rooted graphs directly from $S$ and exhausts marker-preserving isomorphisms, yielding the same four permutations below.
+
+Every $p\in G(S)$ therefore acts on each pair $\{i,i+72\}$ either trivially or by swapping; denote its swap bit $b_i\in\{0,1\}$. Let $i,j$ be distinct vertices in the first or second 36-element block and let $k$ be in the other block. By \eqref{eq:S}, same-block signs are invariant under swaps within the pairs, while cross-block signs are multiplied by $(-1)^{b_i+b_k}$ and $(-1)^{b_j+b_k}$, respectively. Thus the triple product is multiplied by $(-1)^{b_i+b_j}$. Two-graph automorphisms preserve triple products, so $b_i=b_j$. All swap bits within each block agree, and hence $|G(S)|\le4$.
+
+Conversely, put $q=(\one_{36},-\one_{36},\one_{36},-\one_{36})$. Equation \eqref{eq:S} directly shows that $a,b$ both satisfy \eqref{eq:signed}, each with $e=q$. They are commuting, distinct involutions, generating a group of order four, precisely $G(S)$. Their signed lifts $\widetilde a,\widetilde b$ are commuting involutions; adjoining the independent central element $-I$ gives an elementary abelian two-group of order eight. The vertex orbits follow from these generators.
+\end{proof}
+
+\section{Complete classification of regular graphs}
+Let $\varepsilon\in\{1,-1\}$. Write $d\in\sgnset^{144}$ in four blocks of length 36 as
+\begin{equation}\label{eq:decomp}
+ d=(w_1+x,w_2+y,w_1-x,w_2-y)\T,
+\end{equation}
+where $w_1,w_2,x,y\in\tern^{36}$, each block denoting the appropriate coordinate segment of the column vector. At every coordinate, each of $(w_1,x)$ and $(w_2,y)$ has exactly one nonzero component, equal to $\pm1$. The representation is unique, and every quadruple satisfying the constraint yields a sign vector. By \eqref{eq:S} and $KK\T=36I$,
+\begin{equation}\label{eq:equiv}
+ Sd=12\varepsilon d\iff
+ \begin{cases}
+ Bw_1=6\varepsilon w_1,\\
+ Bw_2=6\varepsilon w_2,\\
+ y=\varepsilon K\T x/6.
+ \end{cases}
+\end{equation}
+Since $K\T/6$ is orthogonal, $\wt(x)=\wt(y)$. Write
+\[
+ W_\varepsilon=\{w\in\tern^{36}:Bw=6\varepsilon w\},\quad
+ F_\varepsilon= W_\varepsilon\cap\sgnset^{36}.
+\]
+
+\begin{lemma}\label{lem:w}
+For the matrix $B$ in \eqref{eq:B}, $|F_1|=1320$ and $|F_{-1}|=60$. The set $W_{-1}$ contains exactly 9647 vectors with 4620 distinct supports.
+\end{lemma}
+\begin{proof}
+First, $Bw=6w$ holds if and only if all 18 components of $Cw$ coincide. Let $M=\one\T w$. By \eqref{eq:B}, $Bw=6w$ is equivalent to $2C\T Cw=Jw$, giving $2\|Cw\|^2=M^2$. The sum of each of the three six-component groups of $Cw$ is $M$, so Cauchy--Schwarz gives $\|Cw\|^2\ge 3M^2/6$; equality holds precisely when all 18 components equal $M/6$. Conversely this condition yields $2C\T Cw=M\one=Jw$, establishing the equivalence.
+
+When $w$ is a full sign vector, the number of positive entries in every row, column and symbol class of the Latin square equals some integer $h\in\{0,\ldots,6\}$. Enumerate all $h$-subsets of each of the six rows, retaining cases in which every column and every symbol class contains $h$ positive entries. This gives the counts in Table~\ref{tab:h}.
+\begin{table}[H]
+\centering
+\caption{Sign vector counts with $h$ positive entries per line}\label{tab:h}
+\begin{tabular}{@{}c*{7}{r}@{}}
+\toprule
+$h$&0&1&2&3&4&5&6\\
+\midrule
+Count&1&24&315&640&315&24&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+The sum is 1320. Each vector corresponds to a unique choice of six row subsets, so the enumeration is exhaustive without duplication.
+
+On the other hand, $B^2=36I$ and $\operatorname{tr}B=36$ imply that the $6,-6$ eigenspaces of $B$ have dimensions 21 and 15, respectively. Rational row reduction of $B+6I$ gives 15 free coordinates whose assignments uniquely determine the other 21 pivot coordinates. Express each pivot coordinate as a linear combination of free coordinates with integral numerator and positive integral denominator. Exhaust all $3^{15}=14348907$ assignments, retaining precisely those for which every numerator equals zero or plus or minus its denominator. This gives 9647 ternary vectors, with 4620 distinct supports, of which exactly 60 vectors have full support. The free assignments are exhaustive and pivot coordinates are checked individually, giving exact counts. The reduction and enumeration are described in the appendix; enumeration of full sign vectors using the 21 free coordinates of $B-6I$ independently gives the same total as Table~\ref{tab:h}.
+\end{proof}
+
+\begin{lemma}\label{lem:z}
+Suppose $d$ satisfies \eqref{eq:decomp} and \eqref{eq:equiv}. If $x\ne0$, then $w_1=w_2=0$ and $x,y\in\sgnset^{36}$. For each $\varepsilon$, there are exactly 72 possibilities for $x$, including global sign.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:equiv}, every coordinate of $K\T x$ is in $0,\pm6$. Since each entry of $K$ is $\pm1$, $\wt(x)$ is even and
+\begin{equation}\label{eq:mod3}
+ K\T x\equiv0\pmod 3.
+\end{equation}
+Row reduction of $K\T$ over $\F_3$ gives rank 18, so the kernel contains $3^{18}=387420489$ elements. Ternary vectors correspond coordinatewise bijectively to $\F_3^{36}$ ($-1$ corresponds to 2), so all ternary solutions to \eqref{eq:mod3} are uniquely generated by the 18 kernel coefficients. For nonzero $x$, retaining only representatives whose first nonzero entry equals $1$ gives 193710244 candidates, exactly one from each pair $\{x,-x\}$.
+
+For $\varepsilon=1$, the line-sum condition in Lemma \ref{lem:w} implies that if $U$ is the support of $w_1$, the parity of $|U\cap \ell|$ agrees on all 18 lines of the Latin square, since the sum of the entries of $w_1$ on each line is constant. Every line has length six, so the support of $x$ must satisfy the same parity condition. We use this only as a necessary condition, not as sufficient for a ternary eigenvector. For $\varepsilon=-1$, Lemma \ref{lem:w} implies that $\{1,\ldots,36\}\setminus\supp(x)$ must belong to the complete list of 4620 supports. Since $y=\varepsilon K\T x/6$, the support of $y$ similarly must satisfy the corresponding condition.
+
+Enumerate exhaustively, without duplication, using the 18-dimensional kernel basis. First test even weight and the left support conditions; then test every entry of $K\T x$ for membership in $\{0,6,-6\}$ using integer inner products; finally test the right support conditions. Table~\ref{tab:enum} gives the counts at each step. Candidates passing the two support conditions can overlap; the 358 feasible transforms are counted among those passing at least one left support test.
+\begin{table}[H]
+\centering
+\caption{Kernel enumeration and support tests for nonzero $x$}\label{tab:enum}
+\begin{tabular}{@{}p{10cm}r@{}}
+\toprule
+Test & Count\\
+\midrule
+All elements of the $\F_3$ kernel (including zero)&387420489\\
+Nonzero candidates with first nonzero entry $1$&193710244\\
+Even weight, positive-eigenvalue left support test&6601\\
+Even weight, negative-eigenvalue left support test&446\\
+At least one left test, all entries of $K\T x$ in $0,\pm6$&358\\
+Positive-eigenvalue left and right tests&36\\
+Negative-eigenvalue left and right tests&36\\
+\bottomrule
+\end{tabular}
+\end{table}
+In all 36 final candidates for each eigenvalue, $x,y$ have full support on the 36 coordinates. Thus every nonzero solution satisfying all constraints must have $w_1=w_2=0$. Conversely, the final 36 candidates in each case indeed give solutions of \eqref{eq:equiv}, since $x,y$ are full sign vectors and $w_1=w_2=0$ automatically satisfy their eigenvector equations, requiring no further support test. Restoring global signs gives 72. Forward and reverse pivot finite-field reduction and distinct kernel enumeration implementations cross-check the table; restriction of the kernel's nonzero coordinates in turn according to supports of ternary eigenvectors gives the same result (see appendix).
+\end{proof}
+
+\begin{theorem}\label{thm:class}
+The switching class in \eqref{eq:S} contains exactly $435636$ non-isomorphic strongly regular graphs $\SRG(144,66,30,30)$ and exactly $936$ non-isomorphic $\SRG(144,78,42,42)$ graphs. The total is $436572$ regular graph isomorphism classes. For each parameter set just 36 classes have graph automorphism group $C_2^2$; all remaining graphs have automorphism group $C_2$.
+\end{theorem}
+\begin{proof}
+Lemma \ref{lem:regular} establishes that only these two parameter sets occur. By \eqref{eq:equiv} and Lemma \ref{lem:z}, sign eigenvectors for each eigenvalue fall into the following disjoint cases.
+
+Case 1. $x=y=0$. Here $w_1,w_2$ are chosen independently from $F_\varepsilon$, giving $|F_\varepsilon|^2$ sign vectors.
+
+Case 2. $w_1=w_2=0$. By Lemma \ref{lem:z}, there are exactly 72 sign vectors.
+
+By Theorem \ref{thm:group}, the signed group is generated by $\widetilde a,\widetilde b,-I$. Put $z=(x,y)$. The three generators act on $(w_1,w_2,z)$ respectively as
+\[
+ (w_1,-w_2,-z),\qquad(w_1,-w_2,z),\qquad(-w_1,-w_2,-z).
+\]
+The full action therefore consists of independent changes of sign in the three components. Orbits in Case 1 have size four and stabilizers of order two; Case 2 has orbits of size two with stabilizer $C_2^2$. Since the two cases do not mix under the group action, Lemma \ref{lem:orbit} gives the following numbers of regular graph classes:
+\[
+ \begin{aligned}
+ \varepsilon=1:&\quad1320^2/4+72/2=435636;\\
+ \varepsilon=-1:&\quad60^2/4+72/2=936.
+ \end{aligned}
+\]
+The two parameter sets have different degrees and cannot be isomorphic. The stabilizer statement in Lemma \ref{lem:orbit} determines their automorphism groups. On a fixed labelled vertex set $d$ and $-d$ yield the same graph and there are no other duplicates, giving the labelled counts in Table~\ref{tab:classification}.
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Classification counts and graph automorphism groups by type}\label{tab:classification}
+\small
+\begin{tabular}{@{}clrrc@{}}
+\toprule
+Degree & Sign vector type & Labelled graphs & Isomorphism classes & Automorphism group\\
+\midrule
+66 & $x=y=0$ & 871200 & 435600 & $C_2$\\
+66 & $w_1=w_2=0$ & 36 & 36 & $C_2^2$\\
+78 & $x=y=0$ & 1800 & 900 & $C_2$\\
+78 & $w_1=w_2=0$ & 36 & 36 & $C_2^2$\\
+\midrule
+Total &&873072&436572&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}\label{cor:trans}
+All regular graphs in the switching class defined by \eqref{eq:S} are non-vertex-transitive.
+\end{corollary}
+\begin{proof}
+By Theorem \ref{thm:group} and Lemma \ref{lem:orbit}, the automorphism group of any representative embeds in $G(S)$ of order four, so cannot act transitively on 144 vertices.
+\end{proof}
+
+\section{Independence numbers and independent sets attaining the Hoffman bound}
+Write $\alpha(G)$ for the independence number and $\chi(G)$ for the chromatic number of a graph $G$. For distinct vertices $i,j,k$, the product $S_{ij}S_{jk}S_{ki}$ is switching invariant. A vertex subset of size at least three is called positive (respectively, negative) if the product equals $1$ (respectively, $-1$) for every triple of distinct vertices in the subset. This condition is on triples but does not require the subset to have size three. Every positive subset can become an independent set after appropriate switching, although it need not be independent in a regular representative; negative subsets similarly correspond to cliques.
+
+\begin{lemma}\label{lem:sets12}
+The switching class determined by \eqref{eq:S} contains exactly 88 positive subsets of size 12 and no negative subset of size 12. The maximum number of pairwise disjoint sets among these 88 positive subsets is eight.
+\end{lemma}
+\begin{proof}
+Fix a root $r$, switch $S$ so that row $r$ consists entirely of ones and delete row and column $r$, writing $T_r$ for the resulting matrix. By $S^2=144I$, $T_r\one=-\one$ and $T_r^2=144I-J$. Thus $A_r=(J-T_r)/2$ is the adjacency matrix of $\SRG(143,72,36,36)$. Independent sets of size 11 in the rooted descendant correspond bijectively to positive 12-subsets containing $r$, and 11-cliques to negative 12-subsets containing $r$. In fact, the normalized off-diagonal entries are $S_{ri}S_{ij}S_{jr}$, and their being all one or all $-1$ is precisely the corresponding triple-product condition.
+
+In each of the 144 rooted descendants enumerate 11-cliques both in the graph and in its complement. Suppose a recursive call has selected $t$ vertices and its candidate set is $P$, all of whose vertices are adjacent to the selected vertices. If $t+|P|<11$, return immediately. Greedily properly colour $P$, order the vertices by colour classes in the sequence $u_1,\ldots,u_m$, and let $c_i$ denote the colour of $u_i$, so $c_1\le\cdots\le c_m$. Branch in reverse order of $i=m,m-1,\ldots,1$: when processing $u_i$, the remaining candidates at this level form exactly the prefix $P_i=\{u_1,\ldots,u_i\}$, which can be coloured in at most $c_i$ colours. If $t+c_i<11$, no clique continuing from this prefix can reach size 11, so the search at this level can terminate. Otherwise select $u_i$ and recurse with $P_i\cap N(u_i)$ as the candidate set, outputting when size 11 is reached. Then remove $u_i$ from this level's candidate set and process the smaller $i$. Each sought clique has a unique maximum index among its additional vertices at this level and continues in exactly that branch. Recursion is therefore exhaustive without duplication. Exact integer enumeration gives 1056 rooted independent 11-sets and zero rooted 11-cliques. Each 12-subset permits twelve root choices, hence there are 88 positive and no negative 12-subsets.
+
+Further, enumerate all $\binom{36}{6}=1947792$ six-element subsets of the 36 coordinates of $B$, checking the triple products relative to the first point. Exactly 44 are positive six-subsets, forming the family $\mathcal Q$. By \eqref{eq:S}, for $U\in\mathcal Q$, both $U\cup(U+72)$ and $(U+36)\cup(U+108)$ are positive 12-subsets, yielding 88 distinct subsets. By the above count these constitute the complete list. Here $U+c=\{i+c:i\in U\}$ and $U\subseteq\{1,\ldots,36\}$.
+
+For any $\mathcal V\subseteq\mathcal Q$, let $p(\mathcal V)$ denote the maximum number of pairwise disjoint members. Using
+\[
+ p(\varnothing)=0,\quad p(\mathcal V)=\max\{p(\mathcal V\setminus\{U\}),1+p(\{V\in\mathcal V:V\cap U=\varnothing\})\}
+\]
+($U\in\mathcal V$) recursively gives $p(\mathcal Q)=4$. The recursion exhausts the cases of selecting or omitting $U$. The two replicated families lie in disjoint sets of 72 coordinates, so the maximum is $2p(\mathcal Q)=8$. The program and complete output accompany the appendix.
+\end{proof}
+
+\begin{theorem}\label{thm:alpha}
+The independence number distribution of all regular graphs in the switching class of \eqref{eq:S} appears in Table~\ref{tab:alpha}. For degree 66, the number of independent sets attaining the Hoffman upper bound of 12 and their maximum disjoint packing size are given by the ordered-pair convolution of Table~\ref{tab:joint}.
+\end{theorem}
+\begin{table}[H]
+\centering
+\caption{Complete classification by independence number}\label{tab:alpha}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Degree & Sign vector type & Isomorphism classes & $\alpha(G)$ & Lower bound on $\chi(G)$\\
+\midrule
+66 & $x=y=0$ & 435600 & 12 & 13\\
+66 & $w_1=w_2=0$ & 36 & 9 & 16\\
+78 & $x=y=0$ & 900 & 8 & 18\\
+78 & $w_1=w_2=0$ & 36 & 7 & 21\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+By Lemma \ref{lem:regular}, the adjacency eigenvalues on the complement of the all-one vector are $\pm6$. The Hoffman bound for degree 66 gives $\alpha(G)\le144\cdot6/(66+6)=12$ (alternatively this follows directly by decomposing the indicator of an independent set into the all-one vector and its orthogonal complement). By Theorem \ref{thm:class}, when $x=y=0$ and $\varepsilon=1$, each class corresponds to precisely one normalized ordered pair $(w_1,w_2)$, where $w_i\in F_1$ and the first coordinate is one.
+
+For such a 36-dimensional vector $w$, define
+\[
+ \mathcal Q(w)=\{U\in\mathcal Q:w_iw_j=B_{ij}\text{ for all }i,j\in U\},\quad
+ h(w)=|\mathcal Q(w)|,\quad p(w)=p(\mathcal Q(w)).
+\]
+where $p(\mathcal Q(w))$ uses the recursion of Lemma \ref{lem:sets12}. For any $U\in\mathcal Q$, condition $w_iw_j=B_{ij}$ is equivalent to fixing the first point $r$ of $U$ and checking $w_rw_i=B_{ri}$ ($i\in U$), since all triple products equal one. Generate the 660 vectors $w$ with first coordinate one using the six-row subset enumeration of Lemma \ref{lem:w} and test all 44 sets $U$, giving Table~\ref{tab:joint}. Each $w$ occurs exactly once.
+\begin{table}[H]
+\centering
+\caption{Independent-set statistics for 660 normalized positive eigenvectors}\label{tab:joint}
+\begin{tabular}{@{}rrr|rrr@{}}
+\toprule
+$h(w)$ & $p(w)$ & Count & $h(w)$ & $p(w)$ & Count\\
+\midrule
+2&1&120&6&4&60\\
+2&2&60&7&3&40\\
+4&1&40&8&4&75\\
+4&3&120&11&4&24\\
+4&4&120&24&4&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+By Lemma \ref{lem:sets12} characterizing positive 12-subsets, $A_d$ has precisely $h(w_1)+h(w_2)$ independent sets of size 12 and maximum disjoint packing size $p(w_1)+p(w_2)$. All $h$ in Table~\ref{tab:joint} are positive, so all 435600 graphs of this type have independence number 12. Define
+\[
+ P(X,Y)=120X^2Y+60X^2Y^2+40X^4Y+120X^4Y^3
+ +120X^4Y^4
+\]
+\[
+ \hspace{8mm}+60X^6Y^4+40X^7Y^3+75X^8Y^4+24X^{11}Y^4+X^{24}Y^4.
+\]
+Then the coefficient of $X^aY^b$ in $P(X,Y)^2+36$ counts degree-66 graph classes having $a$ independent 12-sets and maximum disjoint packing size $b$. The constant term 36 comes from the antisymmetric type: here $d_{i+72}=-d_i$ and $S_{i,i+72}=1$, so every positive 12-subset contains an edge.
+
+The three remaining cases have 972 graph representatives. For the symmetric type with $\varepsilon=-1$, enumerate the 15 free sign coordinates by rational elimination of $B+6I$, retain 30 vectors with first coordinate one, and form all 900 ordered pairs. For the positive and negative antisymmetric types, the accompanying $H$ has 36 rows of each type satisfying $d_{i+72}=-d_i$ and $Sd=12\varepsilon d$; orthogonality makes these distinct up to global sign, and by Lemma \ref{lem:z} they exhaust each type. Generate $A_d$ individually and search its complement for cliques of the target size. In the 36, 900 and 36 graphs respectively, obtain witnesses for cliques of sizes 9, 8 and 7 and establish nonexistence at sizes 10, 9 and 8. A second program does not use a colouring bound: it branches on a minimum-degree vertex $u$ in the candidate set, selecting $u$ or omitting $u$. If $u$ has degree in the candidate set less than the number of vertices still required minus one, the branch selecting $u$ is unnecessary. This is a necessary condition for existence of the clique, so the independent search is exhaustive. Both algorithms agree for every graph. The programs, each independent-set certificate and count tables accompany the paper.
+
+Finally, $\chi(G)\ge\lceil144/\alpha(G)\rceil$ gives the lower bounds in the last three rows. If a degree-66 graph with independence number 12 admits a 12-colouring, it necessarily has 12 disjoint independent sets of size 12, contrary to Lemma \ref{lem:sets12}. Thus $\chi(G)\ge13$.
+\end{proof}
+
+\begin{corollary}\label{cor:bush}
+This switching class contains no symmetric Bush-type Hadamard matrix.
+\end{corollary}
+\begin{proof}
+A symmetric Bush-type Hadamard matrix of order 144 has twelve diagonal blocks $J_{12}$. If it is switching equivalent to $S$, pulling the twelve vertex blocks back to $S$ gives twelve disjoint positive 12-subsets, contradicting Lemma \ref{lem:sets12}. This assertion concerns simultaneous row-column permutation and switching of symmetric sign matrices, not arbitrary ordinary Hadamard equivalence that may break symmetry.
+\end{proof}
+
+\section{Lower bounds on the number of Hadamard diagonalizable graphs}
+To study Hadamard diagonalizability, use the fixed Hadamard matrix $H$ of order 144 (file \texttt{H144.txt}). It originates in the earlier manuscript \cite{prior}; all entries, orthogonality and the eigenvector relation below are rechecked here. Let $X$ consist of the first 66 rows of $H$. Then
+\begin{equation}\label{eq:H}
+ S=(72I-X\T X)/6 .
+\end{equation}
+By row orthogonality, the first 66 rows of $H$ lie in the $-12$ eigenspace of $S$, and the remaining 78 in the $12$ eigenspace. The matrix $S$ here agrees entrywise with the independently defined matrix in \eqref{eq:S}. Thus the switching class does not depend on the proof of the prior general construction.
+
+If $d$ is the transpose of a row of $H$, the rows of $HD$ remain eigenvectors of $DSD$; one row is $\one\T$ and all others are orthogonal to $\one\T$. Hence $HD$ simultaneously diagonalizes $DSD$ and $J$, and therefore $A_d$. However, $Sd=\pm12d$ alone does not ensure that $HD$ has such an all-one row. We cannot infer Hadamard diagonalizability of every graph in Theorem \ref{thm:class}.
+
+\begin{theorem}\label{thm:hd}
+The switching class of \eqref{eq:S} contains at least $19237$ isomorphism classes of Hadamard diagonalizable $\SRG(144,66,30,30)$ graphs and at least $536$ isomorphism classes of Hadamard diagonalizable $\SRG(144,78,42,42)$ graphs.
+\end{theorem}
+\begin{proof}
+Put
+\[
+ V_s=\{(u,v,u,v)\T:u,v\in\mathbb R^{36}\},\qquad
+ V_a=\{(x,y,-x,-y)\T:x,y\in\mathbb R^{36}\}.
+\]
+These two 72-dimensional subspaces are orthogonal and $\mathbb R^{144}=V_s\oplus V_a$. By \eqref{eq:S}, in the associated paired coordinates of dimension 36, the restriction of $S$ to $V_s$ corresponds to $2B\oplus2B$, with the $12,-12$ eigenspaces of dimensions 42 and 30, respectively. The restriction to $V_a$ corresponds to $2\begin{pmatrix}0&K\\ K\T&0\end{pmatrix}$. The latter has square $144I_{72}$ and trace zero, so the $12,-12$ eigenspaces both have dimension 36. Let $P_1,P_2$ be permutation matrices of order 36 preserving $B$, i.e. $P_iBP_i\T=B$. In $V_s$ apply $P_1,P_2$ separately to $u,v$, also permitting exchange of the two 36-dimensional components, and act identically in $V_a$. The resulting real orthogonal transformation $U$ satisfies $US=SU$; it need not be a permutation or signed permutation of order 144.
+
+By the two cases of Theorem \ref{thm:class}, each transposed row of $H$ lies entirely in $V_s$ or $V_a$. The transformation $U$ permutes the components of the first type and leaves the second unchanged. The resulting 144 vectors remain pairwise orthogonal sign eigenvectors of $S$, hence form another Hadamard eigenbasis. Using any of its rows as a switching vector gives a Hadamard diagonalizable regular graph by the argument above.
+
+We now count a lower bound on the classes obtainable in this way. For \eqref{eq:B}, the supplement gives 240 distinct permutations preserving $B$, with $B_{p(i),p(j)}=B_{ij}$ checked entrywise for each. No assumption that they constitute the full automorphism group of $B$ is needed. For each row $(u,v,u,v)$ of $H$ in $V_s$, find the images of $u,v$ under the 240 permutations, allowing exchange of components; normalize each component up to global sign and deduplicate all ordered pairs. By the group action in Theorem \ref{thm:class}, equality of such ordered pairs is equivalent to graph isomorphism. Exchanging components is a way of generating candidates, not an additional equivalence in the classification. The counts appear in Table~\ref{tab:hd}. Since the rows of $H$ form a complete orthogonal eigenbasis and each lies in $V_s$ or $V_a$, those lying in $V_a$ constitute an orthogonal eigenbasis for $V_a$. The dimensions above give exactly 36 antisymmetric rows per eigenvalue. Orthogonality excludes row pairs differing only by global sign, so these represent exactly 36 antisymmetric orbits (also the total in Theorem \ref{thm:class}). The two types are disjoint, giving the asserted lower bounds.
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Lower bounds for Hadamard diagonalizable graph classes}\label{tab:hd}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Degree & Normalized symmetric ordered pairs & Antisymmetric type & Lower bound\\
+\midrule
+66&19201&36&19237\\
+78&500&36&536\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the specified 77 degree-66 representatives, associated designs can also be distinguished by triple-row intersection frequencies of their adjacency matrices. Let $m_j$ count unordered triples of distinct blocks with intersection size $j$; $m_j$ is a design isomorphism invariant. The enumeration and both independent computations accompany the verification package. Section 7 classifies all regular graphs and the more general pairs of sign vectors, so the 77 designs are not stated as a separate theorem.
+
+\section{Symmetric designs in the fixed Hadamard equivalence class}
+
+Graph isomorphism simultaneously permutes the rows and columns of the adjacency matrix. Symmetric design isomorphism permits independent row and column permutations, so the within-switching-class graph classification does not suffice. We consider regular Hadamard matrices in the ordinary Hadamard equivalence class of $S$ from \eqref{eq:S}, and their associated symmetric designs. Ordinary equivalence allows independent row and column permutations and sign changes, i.e. $R=M S N\T$, with signed permutation matrices $M,N$.
+
+For sign vectors $d,v$ of dimension $144$, put $D_d=\diag(d)$ and define
+\begin{equation}\label{eq:design-r}
+ R(d,v)=D_dSD_v,\qquad A(d,v)=\frac{J-R(d,v)}2 .
+\end{equation}
+If $Sv=12\varepsilon d$, where $\varepsilon\in\sgnset$, then $S^2=144I$ gives $Sd=12\varepsilon v$, and all row and column sums of $R(d,v)$ equal $12\varepsilon$. Thus $A(d,v)$ is a $0$--$1$ matrix satisfying
+\[
+ A(d,v)A(d,v)\T=36I+(36-6\varepsilon)J,
+ \qquad A(d,v)\one=A(d,v)\T\one=(72-6\varepsilon)\one .
+\]
+Similarly $R(d,v)\T R(d,v)=144I$ gives $A(d,v)\T A(d,v)=36I+(36-6\varepsilon)J$. Interpreting rows as blocks and columns as points, $A(d,v)$ gives a symmetric $2$-$(144,72-6\varepsilon,36-6\varepsilon)$ design. Conversely, a regular matrix $R$ ordinarily equivalent to $S$ has row and column sums $\pm12$. Absorbing independent permutations into point and block relabelling gives the displayed form. For given $\varepsilon$, it therefore suffices to classify sign-vector pairs satisfying $Sv=12\varepsilon d$ modulo design isomorphism.
+
+\begin{theorem}\label{thm:ordinary-group}
+Let $p,q$ be permutations of the 144 coordinates and $e,f$ sign vectors of length 144. Write coordinates as $(a,i,t)$, where $a\in\{1,2\}$, $1\leq i\leq36$, $t\in\{0,1\}$, corresponding to the original index $36(a-1)+i+72t$. The identity
+ \begin{equation}\label{eq:monomial}
+ S_{p(x),q(y)}=e_x f_y S_{xy}
+ \quad(1\leq x,y\leq144)
+ \end{equation}
+holds if and only if there exist $r_1,r_2,c_1,c_2\in\F_2$ and $g_1,g_2\in\sgnset$ such that
+ \begin{equation}\label{eq:ordinary-group}
+ \begin{aligned}
+ p(a,i,t)&=(a,i,t+r_a),& q(a,i,t)&=(a,i,t+c_a),\\
+ e_{(a,i,t)}&=g_a,& f_{(a,i,t)}&=g_a,\\
+ r_1+c_2&=r_2+c_1,&g_1g_2&=(-1)^{r_1+c_2}.
+ \end{aligned}
+ \end{equation}
+Addition of flip bits is over $\F_2$. Hence the ordinary signed row-column automorphism group of $S$ has precisely 16 elements. Acting on all real matrices $144\times144$ by the same signed row-column permutations, its kernel consists of the identity and simultaneous global row and column sign reversal. The faithful action therefore has order eight.
+\end{theorem}
+\begin{proof}
+The use of generalized inner products of four rows to distinguish Hadamard equivalence appears in \cite{cooper1978}. Here the exact correlation frequencies distinguish coordinates. For every unordered row pair $\{i,j\}$, define
+ \[
+ h_{ij}(s)=\#\left\{\{k,l\}:1\leq k<l\leq144,\ 
+ \left|\sum_{b=1}^{144} S_{ib}S_{jb}S_{kb}S_{lb}\right|=2s\right\},
+ \qquad 0\leq s\leq72 .
+ \]
+The two unordered row pairs may intersect. Equation \eqref{eq:monomial} preserves the absolute value, since each column sign appears four times and the row-sign product is removed by the absolute value. Hence $p$ maps $h_{ij}$ to $h_{p(i),p(j)}$ and preserves the marker of each row
+ \[
+ \big\{\!\big\{(h_{ij}(0),\ldots,h_{ij}(72)):j\ne i\big\}\!\big\},
+ \]
+where double braces denote a multiset.
+
+Computing the integer frequency vectors for all $\binom{144}{2}=10296$ unordered row pairs yields 2556 distinct vectors. The 144 row markers partition into exactly 72 classes, each precisely $\{i,i+72\}$ ($1\leq i\leq72$). Two programs independently verify this step. The first takes entrywise products of the two row vectors from each pair, represented by binary sign masks. The absolute generalized inner product of two pairs is $|144-2m|$, where $m$ is the Hamming weight of the exclusive-or of the two masks. Accumulating counts over all unordered row pairs yields the markers. The second algorithm merges row products up to global sign, obtaining 5113 masks, 5112 of multiplicity two and one of multiplicity 72, and accumulates frequencies weighted by multiplicity. Both algorithms compare complete integer frequency vectors and multisets rather than approximations and produce identical row partitions. Since $S$ is symmetric, the column markers yield the same partition.
+
+Consequently $p,q$ can only flip within each specified pair. Write the flip bits as $r_{ai},c_{ai}$, respectively. When the first component of both coordinates is $a$, the relevant block of $S$ is always $B$, and flipping changes neither the row index $i$, column index $j$, nor matrix entry. Since $B$ has no zero entries, $e_xf_y=1$ for all rows and columns in that part, so $e_x,f_y$ equal the same fixed sign $g_a$. When the first components are one and two respectively, by \eqref{eq:S} the corresponding matrix entries are multiplied by $(-1)^{r_{1i}+c_{2j}}$ and $(-1)^{r_{2i}+c_{1j}}$, respectively, after flipping. As $K,K\T$ has no zero entries, for every $i,j$ we have
+ \[
+ (-1)^{r_{1i}+c_{2j}}=g_1g_2
+ =(-1)^{r_{2i}+c_{1j}}.
+ \]
+This forces $r_{ai}$ and $c_{ai}$ to be constant within each part, with respective values $r_a$ and $c_a$, giving the final two constraints in \eqref{eq:ordinary-group}. Conversely, every parameter choice in \eqref{eq:ordinary-group} satisfies the identities in each block, giving a solution to \eqref{eq:monomial}. Choosing $r_1,r_2,c_1$ and $g_1$ freely uniquely determines $c_2,g_2$, giving $2^4=16$ solutions. If a signed row-column permutation acts identically on all $144\times144$ real matrices, considering each matrix unit with a single nonzero entry shows that $p,q$ are both identities and $e_xf_y=1$ for all $x,y$. Thus $e,f$ both take the constant value $1$ or both $-1$. Conversely, both transformations act identically on all matrices, so the faithful action has order eight.
+\end{proof}
+
+By \eqref{eq:design-r}, the designs $A(d,v)$ and $A(d',v')$ are isomorphic if and only if permutations and signs satisfying Theorem \ref{thm:ordinary-group} exist such that
+\begin{equation}\label{eq:design-isom}
+ d'_{p(a,i,t)}=g_a d_{(a,i,t)},\qquad
+ v'_{q(a,i,t)}=g_a v_{(a,i,t)} .
+\end{equation}
+This gives a necessary and sufficient isomorphism criterion without pairwise testing of all incidence matrices.
+
+\begin{lemma}\label{lem:allsupport}
+If $Sv=12\varepsilon d$ and $v,d\in\sgnset^{144}$, then $v,d$ both lie in the paired-equal subspace of \eqref{eq:S},
+ \[
+ V_s=\{(u_1,u_2,u_1,u_2)\T:u_1,u_2\in\mathbb R^{36}\},
+ \]
+or both in the paired-opposite subspace
+ \[
+ V_a=\{(u_1,u_2,-u_1,-u_2)\T:u_1,u_2\in\mathbb R^{36}\}.
+ \]
+\end{lemma}
+\begin{proof}
+It suffices to take $\varepsilon=1$, since the other case is obtained by reversing the global sign of $d$. Using the unique decomposition in \eqref{eq:decomp}, write
+ \[
+ \begin{aligned}
+ v&=(w_1+x,w_2+y,w_1-x,w_2-y)\T,\\
+ d&=(z_1+s,z_2+t,z_1-s,z_2-t)\T ,
+ \end{aligned}
+ \]
+Each component is a ternary vector of length 36, and corresponding summands have complementary supports. By \eqref{eq:S}, $Sv=12d$ is equivalent to
+ \begin{equation}\label{eq:all-four-blocks}
+ Bw_1=6z_1,\quad Bw_2=6z_2,\quad Ky=6s,\quad K\T x=6t .
+ \end{equation}
+Since $B^2=36I$ and $K\T K=KK\T=36I$, the corresponding ternary vectors on the two sides of each equality have the same squared norm and hence support size. Together with support complementarity, $x,y,s,t$ have equal weight, denoted $m$.
+
+Put $A=\supp(x)$, $D_0=\supp(t)$, $E=\supp(s)$, $U=\supp(y)$, and define the relation on the 36 coordinates
+ \[
+ \mathcal N=\left\{(A,D_0):\begin{array}{l}
+ \exists x\in\tern^{36},\quad \supp(x)=A,\\
+ K\T x/6\in\tern^{36},\quad \supp(K\T x)=D_0
+ \end{array}\right\}.
+ \]
+As $Ky=6s$ is equivalent to $K\T s=6y$, $(A,D_0),(E,U)\in\mathcal N$.
+
+To exclude $0<m<36$, use \eqref{eq:B} to derive necessary conditions relating the two support pairs. Suppose $Bw=6z$ and $w,z$ are ternary vectors. Since every entry of $B$ is $\pm1$, the even entries of $Bw$ force $\wt(w)$ and $\one\T w$ to be even. Write $W,Z$ for the binary support indicators of $w,z$. From
+ \[
+ 6(z-w)=(\one\T w)\one-2C\T Cw
+ \]
+dividing both sides by two gives, over $\F_2$, $Z=W+C\T CW+\eta\one$, where $\eta\equiv(\one\T w)/2\pmod2$. Also $C\T C\one=18\one\equiv0\pmod2$. Applying this relation to $Bw_1=6z_1$ and $Bz_2=6w_2$ separately, and using support complementarity, gives
+ \begin{equation}\label{eq:parity-support}
+ E=F(A)+\eta_1\one,\qquad
+ U=F(D_0)+\eta_2\one,\qquad F(V)=(I+C\T C)V,
+ \end{equation}
+where $\eta_1,\eta_2\in\F_2$ and all sets are interpreted as their binary support indicators. For each $(A,D_0)\in\mathcal N$, at most four $(E,U)$ need be tested; the necessary condition is not presumed sufficient.
+
+We now determine the relation $\mathcal N$ exhaustively. A ternary transform requires $K\T x\equiv0\pmod3$ and $\wt(x)$ even. By Lemma \ref{lem:z}, the rank of $K\T$ over $\F_3$ is 18. Thus the $3^{18}=387420489$ assignments of kernel basis coefficients generate all ternary vectors uniquely. Retaining for each nonzero vector only the representative whose first nonzero entry is one gives 193710244 normalized nonzero vectors, including 98685072 of even weight. For each even-weight vector compute the integer vector $K\T x$. Its entries are divisible by three and even, so $K\T x/6$ belongs to $\tern^{36}$ if and only if every entry has absolute value at most six. Record both supports and deduplicate the ordered support pairs, yielding Table~\ref{tab:full-support-pairs}.
+ \begin{table}[H]
+ \centering
+ \caption{Support pairs of ternary transforms for fixed $K$}\label{tab:full-support-pairs}
+ \begin{tabular}{crr}
+ \toprule
+ Weight $m$ & Normalized vectors & Distinct support pairs\\
+ \midrule
+ 0&1&1\\
+ 12&18072&18072\\
+ 18&3692760&3692760\\
+ 24&1965132&1957968\\
+ 30&396&216\\
+ 36&36&1\\
+ \midrule
+ Total&5676397&5669018\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+
+Forward-pivot ternary recursion and reverse-pivot split enumeration independently compute this table; the resulting 5669018 distinct support pairs and their multiplicities agree entrywise. Generate four candidates for the second support pair from each first pair by \eqref{eq:parity-support}, retaining only pairs with equal support sizes whose second pair actually belongs to $\mathcal N$. Both implementations yield exactly two candidates in Table~\ref{tab:mixed-support-pairs} when $0<m<36$. For reproducibility, the support encoding $\sum_{j\in V}2^{j-1}$ corresponds to coordinates 1 through 36 in the paper; program indices are 0 through 35, so the least significant bit is coordinate 1.
+ \begin{table}[H]
+ \centering
+ \caption{Nonempty proper support candidates passing \eqref{eq:parity-support}}\label{tab:mixed-support-pairs}
+ \small
+ \begin{tabular}{ccrr}
+ \toprule
+ $m$ & Support relation & Encoding of $A=E$ & Encoding of $D_0=U$\\
+ \midrule
+ 18&$A=E,\ D_0=U$&17783131247&15884522829\\
+ 18&$A=E,\ D_0=U$&65737578242&30610272735\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+
+Both candidates are excluded by short linear combination certificates. Take $W=\{1,\ldots,36\}\setminus A$, giving $\supp(w_1)=W$ and $Bw_1=6z_1$. For the first candidate, from $B$ subtract the sum of rows $1,3,4,9,13$ from the sum of rows $2,6,14,19,25$; restricting to $W$ and reducing modulo three gives a vector equal to one at coordinate 10 and zero elsewhere. Since coordinate 10 belongs to $W$, $Bw_1\equiv0\pmod3$ implies $(w_1)_{10}\equiv0\pmod3$, contradicting $(w_1)_{10}=\pm1$. For the second, subtract the sum of rows $3,4,9,13,14,19$ from the sum of rows $1,2,5,6,21,25$; restriction to the corresponding $W$ modulo three yields a unit vector at coordinate 7, which belongs to $W$, contradicting $(w_1)_7=\pm1$. All row and coordinate numbers are one-based. The certificates are directly checked using \eqref{eq:B}. Independent exhaustive sign enumeration on the four different complementary 18-element supports also yields no feasible vector. Thus no solution with $0<m<36$ exists.
+
+When $m=0$, $x=y=s=t=0$ and $d,v\in V_s$; when $m=36$, $w_1=w_2=z_1=z_2=0$ and $d,v\in V_a$. The two cases constitute the asserted exhaustive classification.
+\end{proof}
+
+\begin{lemma}\label{lem:bireg}
+ Let
+ \[
+ \mathcal P=\{(v,u)\in\sgnset^{36}\times\sgnset^{36}:Bv=6u\}.
+ \]
+ Then $|\mathcal P|=9840$; up to simultaneous global sign $(v,u)\mapsto(-v,-u)$, there are exactly 4920 normalized representatives.
+\end{lemma}
+\begin{proof}
+ Put $p=(v+u)/2$ and $q=(v-u)/2$. By $B^2=36I$, the conditions $Bv=6u$ and $u,v$ are both sign vectors if and only if
+ \[
+ Bp=6p,\qquad Bq=-6q,\qquad
+ p,q\in\tern^{36},\qquad \supp(p)\sqcup\supp(q)=\{1,\ldots,36\}.
+ \]
+The correspondence is inverted uniquely by $v=p+q$ and $u=p-q$. By Lemma \ref{lem:w}, all ternary vectors in the negative eigenspace arise from the $3^{15}$ free assignments. For each negative vector $q$, fix its complementary support $W=\supp(p)$. By Lemma \ref{lem:w}, $p$ lies in the positive eigenspace if and only if all 18 entries of $Cp$ coincide. Iterate over possible integer common line sums $-6,-5,\ldots,6$, and enumerate, on the six rows of $W$, all sign assignments attaining the specified line sum. Prune when the unassigned nonzero entries of a column or symbol line cannot bring its sum to the target. Each feasible vector has a unique common line sum, so enumeration over target values introduces no duplicates. Counts by $\wt(q)$ are given in Table~\ref{tab:bi-sign-counts}. This enumerates precisely all $p,q$ satisfying the necessary and sufficient conditions, with each sign pair in a unique branch.
+ \begin{table}[H]
+ \centering
+ \caption{Counts of 36-dimensional sign pairs satisfying $Bv=6u$}\label{tab:bi-sign-counts}
+ \begin{tabular}{c*{6}{r}r}
+ \toprule
+ $\wt(q)$ & 0&12&16&24&28&36&Total\\
+ \midrule
+ Sign pairs&1320&1740&5400&960&360&60&9840\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+
+ As an independent check, direct elimination of $B$ over $\F_3$ gives rank 14. Any sign vector $v$ satisfying $Bv=6u$ must satisfy $Bv\equiv0\pmod3$, so its 22 free coordinates take values $1$ or $-1$. Exhaust the $2^{22}$ assignments (or normalize global sign first and restore it at the end), back-substitute uniquely into the 14 pivot coordinates, and retain cases in which all pivots are nonzero and the entries of the integer vector $Bv$ equal $\pm6$. This approach does not use the positive and negative eigenspace counts and gives 9840 pairs, agreeing with Table~\ref{tab:bi-sign-counts}. Global sign has no fixed point, so normalizing the first entry of $v$ to one gives 4920 representatives.
+\end{proof}
+
+\begin{theorem}\label{thm:complete-design}
+ All regular Hadamard matrices in the fixed ordinary Hadamard equivalence class of \eqref{eq:S} correspond to exactly $24207696$ non-isomorphic symmetric $2$-$(144,66,30)$ designs and equally many symmetric $2$-$(144,78,42)$ designs. Every design has full automorphism group, preserving the point and block sets separately, isomorphic to $C_2\times C_2$. Dualities interchanging points and blocks are not included.
+\end{theorem}
+\begin{proof}
+By Lemma \ref{lem:allsupport}, there are two cases.
+
+Case 1: $v,d\in V_s$. In this case all solutions are precisely
+ \[
+ v=(v_1,v_2,v_1,v_2)\T,\qquad
+ d=\varepsilon(u_1,u_2,u_1,u_2)\T,
+ \qquad (v_i,u_i)\in\mathcal P\ (i=1,2).
+ \]
+ Theorem \ref{thm:ordinary-group} and \eqref{eq:design-isom} show that two vector pairs give isomorphic designs exactly when $v_i,u_i$ can be simultaneously negated in each 36-dimensional part, independently. The two parts cannot be exchanged. Indeed, the paired-equal components are unaffected by flips of $r_a,c_a$, while the two signs $g_1,g_2$ can be assigned independently: for instance first choose $r_1=r_2=0$, then choose $c_1=c_2$ so that $(-1)^{c_1}=g_1g_2$. Any two normalized ordered sign pairs $(v_i,u_i)$ therefore uniquely determine a design class, giving precisely $4920^2=24206400$ classes. For an automorphism of the design itself we must have $g_1=g_2=1$, hence $c_1=r_2,c_2=r_1$. The four permutation pairs are determined by two independent flip bits and form $C_2\times C_2$.
+
+Case 2: $v,d\in V_a$. Put
+ \[
+ T(x)=\frac{K\T x}{6},\qquad
+ \mathcal X=\{x\in\sgnset^{36}:T(x)\in\sgnset^{36},\ x_1=1\}.
+ \]
+Table~\ref{tab:full-support-pairs} gives $|\mathcal X|=36$. By $KT(x)=6x$ and \eqref{eq:all-four-blocks}, all solutions of this type are precisely
+ \[
+ v=(x,T(z),-x,-T(z))\T,\qquad
+ d=\varepsilon(z,T(x),-z,-T(x))\T,qquad x,z\in\mathcal X\cup(-\mathcal X).
+ \]
+ Here $x,z$ can be selected independently. Substitution of \eqref{eq:design-isom} into this equation shows that the first-part column flips and signs multiply $x$ by $g_1(-1)^{c_1}$, and the second-part row flips and signs multiply $T(x)$ by $g_2(-1)^{r_2}$; the two signs agree by \eqref{eq:ordinary-group}. Likewise $z$ and $T(z)$ are both multiplied by $g_1(-1)^{r_1}=g_2(-1)^{c_2}$. These two common signs may independently take arbitrary values: set $g_1=1$, choose $c_1,r_1$ separately to obtain the desired signs, select $r_2$ arbitrarily, and determine $c_2,g_2$ by the final two constraints. Thus each class corresponds uniquely to a normalized ordered pair $(x,z)\in\mathcal X^2$, giving $36^2=1296$ classes. An automorphism requires $g_a(-1)^{r_a}=g_a(-1)^{c_a}=1$, i.e. $r_a=c_a$ and $g_a=(-1)^{r_a}$. The two flip bits are arbitrary, so the full automorphism group remains $C_2\times C_2$.
+
+The two cases do not mix under \eqref{eq:design-isom}. By the existence and uniqueness of each normalized representative and completeness in Lemma \ref{lem:allsupport}, the desired count for each $\varepsilon$ is exactly
+ \[
+ 4920^2+36^2=24207696.
+ \]
+\end{proof}
+
+\begin{theorem}\label{thm:design-selfdual}
+For each parameter set in Theorem \ref{thm:complete-design}, there are exactly $476136$ non-isomorphic self-dual designs, and every self-dual design admits a polarity. The remaining $23731560$ classes are not self-dual. Consequently, if a design is identified with its dual, the number of equivalence classes for each parameter set is $12341916$.
+\end{theorem}
+\begin{proof}
+By the definition in Section 2, the dual of $A(d,v)$ is $A(v,d)$. In proving self-duality we also verify that the bijection interchanging points and blocks squares to the identity.
+
+For the first case of Theorem \ref{thm:complete-design}, by \eqref{eq:design-isom} and transposition, self-duality holds exactly when the two sign vectors in each part differ at most by global sign, i.e. $u_i=\pm v_i$ ($i=1,2$). Indeed, an isomorphism acts on paired-equal coordinates only by a common sign and cannot exchange distinct normalized sign vectors. By Lemma \ref{lem:w}, the positive and negative sign eigenvector counts of $B$ up to global sign are 660 and 30 respectively. Thus the number of self-dual classes of this type is exactly $(660+30)^2=476100$. Let $\delta_a\in\sgnset$ be the signs in the two parts satisfying $d=\delta_a v$. Take $g_a=\delta_a$ and choose $r_a=c_a$ to satisfy $(-1)^{r_1+r_2}=\delta_1\delta_2$; then \eqref{eq:ordinary-group} holds and interchanging $d,v$ satisfies \eqref{eq:design-isom}. The resulting interchange of points and blocks squares to the identity ($p=q$, and $p^2$ is the identity), hence gives a polarity in every such design.
+
+For the second case, transposition followed by global sign normalization swaps the two components of the ordered pair $(x,z)$. Thus self-duality is equivalent to $x=z$, giving 36 classes. Here $d=\varepsilon v$, $R(d,v)=\varepsilon D_v S D_v$ is symmetric, and $A(d,v)$ is likewise symmetric. Interchanging each point with its identically indexed block is an incidence-preserving involution and hence a polarity.
+
+In total the self-dual count is $476100+36=476136$; the remaining classes are not self-dual and pair off into $(24207696-476136)/2=11865780$ pairs. Identifying duals gives $476136+11865780=12341916$ classes.
+\end{proof}
+
+In general adjacency matrices of non-isomorphic strongly regular graphs may define isomorphic symmetric designs \cite{bussemaker1989}. The following corollary shows that this phenomenon does not occur between regular representatives of the same parameter set in our fixed switching class.
+
+\begin{corollary}\label{cor:all-graph-designs}
+The symmetric designs corresponding to the 436572 non-isomorphic strongly regular graphs in Theorem \ref{thm:class} are pairwise non-isomorphic. Combining the designs arising from one graph parameter set with the complements of designs arising from the other gives exactly 436536 design classes for each parameter set.
+\end{corollary}
+\begin{proof}
+Graph-derived designs satisfy $d=v$. In the first case of Theorem \ref{thm:complete-design}, this means $u_i=\varepsilon v_i$; design isomorphism corresponds precisely to independent global sign changes of the two $v_i$, agreeing with graph isomorphism in Theorem \ref{thm:class}. In the second case, if $d=v$, then $z=\varepsilon x$, so the normalized ordered pair is precisely $(x,x)\in\mathcal X^2$. Equality of normalized representatives holds exactly for isomorphic original graphs. Hence design isomorphism does not merge non-isomorphic graphs for either parameter set.
+
+By $J-A(d,v)=A(-d,v)$, complementation transforms $\varepsilon$ into $-\varepsilon$, giving a bijection between the full classifications for the two design parameter sets. In the first case, the condition $d=v$ for a graph-derived design makes row and column signs in each part equal, while complementing a design from the other graph parameters makes them opposite. This ratio is invariant under isomorphism, so no classes overlap. In the second case, graph-derived designs from both parameter sets are given by the same 36 normalized ordered pairs $(x,x)$ and complementation leaves these pairs unchanged; hence precisely 36 classes overlap. The union for each parameter set therefore contains exactly $435636+936-36=436536$ classes.
+\end{proof}
+
+\begin{corollary}\label{cor:constantdiag}
+If $H_0$ is a symmetric Hadamard matrix with constant diagonal ordinarily Hadamard equivalent to $S$, then, after normalizing its diagonal to one by global negation if necessary, it is equivalent to $S$ by simultaneous row-column permutation and switching.
+\end{corollary}
+\begin{proof}
+Assume without loss of generality that the diagonal of $H_0$ has been normalized to one. Write $H_0=M S N\T$, with signed permutation matrices $M,N$, and put $U=M\T N$. Symmetry gives
+ \[
+ SU\T=US,\qquad USU=S .
+ \]
+Thus $(U,U\T)$ forms an ordinary signed row-column automorphism pair of $S$ (namely $US(U\T)\T=S$). By Theorem \ref{thm:ordinary-group}, the permutation part of $U$ can only uniformly flip paired coordinates in each 72-element part, and signs are constant within each part with value $g_a$. Hence $U\T=U^{-1}=U$, satisfying $g_1g_2=(-1)^{r_1+r_2}$. Now $H_0=M(SU)M\T$. Since entries between paired coordinates in \eqref{eq:S} equal one, the diagonal entries of $SU$ in the corresponding parts equal $g_a$. Simultaneous signed row-column permutation only reorders diagonal entries, so $g_1=g_2=1$. Consequently $r_1=r_2$; that is, $U$ is either the identity or the permutation matrix $P$ interchanging all 72 coordinate pairs simultaneously. Put $Q=\diag(\one_{36},-\one_{36},\one_{36},-\one_{36})$; \eqref{eq:S} gives $SP=QSQ$. In either case $H_0$ and $S$ are equivalent by simultaneous signed permutation, and hence belong to the same switching class.
+\end{proof}
+
+Corollary \ref{cor:constantdiag} applies to symmetric Hadamard matrices with constant diagonal. In particular, constant-diagonal symmetric constructions excluded by switching invariants in Section 9 are thereby excluded from ordinary Hadamard equivalence as well; no conclusion follows for other Hadamard matrices lacking constant-diagonal symmetric representations.
+
+\begin{corollary}\label{cor:bent}
+Under the definition of Hadamard bent sequences in \cite{sole2021,shi2023}, there are exactly $96830784$ Hadamard bent sequences associated with $S$, including $1742472$ self-dual bent sequences satisfying $Sv=12v$ and 3672 sign eigenvectors satisfying $Sv=-12v$.
+\end{corollary}
+\begin{proof}
+Theorem 1 and Definition 7 of \cite{sole2021} define a bent sequence for a general Hadamard matrix as a sign vector whose inner product with each Hadamard row has absolute value equal to the square root of the order, and its dual as the normalized Hadamard transform; \cite{shi2023} studies self-duality under these definitions. Our matrix $S$ is symmetric of order 144, so the condition on a column vector $v$ is precisely that $Sv/12$ is again a sign vector. For such $v$, put $d=Sv/12$, yielding a sign-vector pair with $\varepsilon=1$ in Theorem \ref{thm:complete-design}. From the two exhaustive cases in that proof the number of original sign vectors is exactly $9840^2+72^2=96830784$, counting global sign and without quotienting by design isomorphism. Lemmas \ref{lem:w} and \ref{lem:z} give the sign vector counts $1320^2+72=1742472$ for $Sv=12v$ and $60^2+72=3672$ for $Sv=-12v$, respectively.
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{Complete symmetric design classification within the fixed ordinary Hadamard equivalence class}\label{tab:complete-design}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ Isomorphism class type & $2$-$(144,66,30)$ & $2$-$(144,78,42)$\\
+\midrule
+ All & 24207696 & 24207696\\
+ Self-dual (with polarity)&476136&476136\\
+ Not self-dual&23731560&23731560\\
+ Classes identifying duals&12341916&12341916\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:complete-design} counts designs corresponding to regular Hadamard matrices ordinarily equivalent to fixed $S$, not all symmetric designs with these parameters. Historical constructions in other ordinary equivalence classes are not included. The two distinct parameter sets give a combined total of 48415392 design classes.
+
+\section{Hadamard diagonalizable strongly regular graphs of higher orders}
+Let $\mathcal R$ be the set of sign matrices of the 143 regular representatives of degree 78 or 66 obtained from the first 66 rows, row 67 and rows 69 through 144 of $H$, where $R=J-2A$. For any $R$ in this set, define the ordered triple-row correlation frequencies
+\[
+ \begin{aligned}
+ T_R(i,j,k)&=\sum_{\ell=1}^{144}R_{i\ell} R_{j\ell} R_{k\ell},\\
+ M_R(t)&=\#\{(i,j,k):|T_R(i,j,k)|=t\},\\
+ L_R(i,t)&=\#\{(j,k):|T_R(i,j,k)|=t\}.
+ \end{aligned}
+\]
+The indices may repeat. The quantity $M_R$ is invariant under independent row and column permutations; under graph isomorphism, $L_R(i,\cdot)$ varies by vertex permutation. If two vertices have different local frequencies, the graph is not vertex-transitive.
+
+\begin{lemma}\label{lem:triples}
+The $M_R$ for the 77 degree-66 graphs in $\mathcal R$ are pairwise distinct, as are the $M_R$ for the 66 degree-78 graphs. Together there are 107 distinct $M_R$. Every graph has at least two distinct values of $L_R(i,\cdot)$.
+\end{lemma}
+\begin{proof}
+Using binary masks $A_i$ for the adjacency rows, compute
+\[
+ T_R(i,j,k)=144-2|A_i\triangle A_j\triangle A_k|,
+\]
+where $\triangle$ denotes symmetric difference. When all three indices differ, each unordered triple contributes six times to global frequencies and twice to the local frequencies of each of its three vertices. If at least two indices coincide, the entrywise product of the three rows equals the remaining row, with absolute row sum 12. There are $144(3\cdot144-2)$ such ordered triples and $3\cdot144-2$ for each fixed first index. The exhaustive computation gives 77, 66 and 107 distinct global frequency profiles for degree 66, degree 78 and their union, respectively; the local frequencies are nonconstant in each graph. The complete tables and program appear in the appendix, including individual checks of the graph parameters and Hadamard diagonalization relations of all 143 graphs.
+\end{proof}
+
+\begin{theorem}\label{thm:extension}
+Let $m\ge1$, $N=144\cdot4^m$, $r=12\cdot2^m$. For every $\delta\in\{1,-1\}$, the strongly regular graph parameters
+\[
+ \SRG\left(N,\frac{N-\delta r}{2},
+ \frac{N-2\delta r}{4},\frac{N-2\delta r}{4}\right)
+\]
+admit at least 107 pairwise non-isomorphic, non-vertex-transitive and Hadamard diagonalizable graphs. Their 107 associated symmetric designs are pairwise non-isomorphic as well.
+\end{theorem}
+\begin{proof}
+Let $P$ be the adjacency matrix of two disjoint edges $(1,2),(3,4)$ on four vertices, and take
+\[
+ C_+=J_4-2P,\qquad C_-=2I_4-J_4.
+\]
+Both are symmetric sign matrices with diagonal one, square $4I$, row sums two and $-2$, and are simultaneously diagonalized by the standard order-four Walsh matrix $J_4$, whose eigenbasis contains an all-one row. For every triple of row indices, with or without repetition, the absolute triple-row correlation is two: for repeated indices the entrywise product is a remaining row; for distinct indices the number of negatives in each column is one and three, respectively, in the two matrices, so the entrywise product of all four rows is constantly $-\one\T$ and that of three rows is the negative of the remaining row.
+
+Using Lemma \ref{lem:triples}, select 107 matrices $R\in\mathcal R$ with pairwise distinct $M_R$. For each $R$ put
+\[
+ R'= R\otimes C_{\sigma_1}\otimes\cdots\otimes C_{\sigma_m},
+ \qquad\sigma_j\in\{+,-\}.
+\]
+Since $m\ge1$, each $R$ may independently be assigned a factor row sum of either sign so that $R'$ has the prescribed row sum $\delta r$. The matrix $R'$ is symmetric with unit diagonal and $R'^2=NI$. A tensor Hadamard eigenbasis containing an all-one row simultaneously diagonalizes $R'$ and $J$, hence $A'=(J-R')/2$ is Hadamard diagonalizable. Lemma \ref{lem:regular} gives the asserted strongly regular parameters.
+
+Extend the correlation sum definition to order $N$. Factoring entrywise triple-product sums of the tensor product and using the absolute correlation two of each order-four factor gives
+\[
+ M_{R'}(2^m t)=4^{3m}M_R(t),\qquad
+ L_{R'}((i,a_1,\ldots,a_m),2^m t)=4^{2m}L_R(i,t),
+\]
+The frequencies vanish at values not multiples of $2^m$. Thus the 107 global profiles remain distinct and all local profiles nonconstant, producing 107 pairwise non-isomorphic non-vertex-transitive graphs. Since $M_{R'}$ is also invariant under independent row and column permutations and $A'$ is the associated symmetric design incidence matrix, the 107 designs are pairwise non-isomorphic too.
+\end{proof}
+
+This proof uses the known Hadamard tensor product method \cite{abiad2019}; the contribution is preservation of 107 isomorphism distinctions and non-vertex-transitivity for both parameter sets. Theorem 2 of \cite{crnkovicheld2003} with its parameter $k=m+1$ gives Menon designs of these orders, and complementation gives the other design parameters. Its Theorem 7 for even $m$ also provides lower-degree strongly regular graphs of the same order. Neither ordinary existence for the higher-order parameters nor tensor products themselves are claimed as new construction principles.
+
+\section{Comparison with existing constructions}
+We first compare the switching class defined by \eqref{eq:S}, rather than just strongly regular graph parameters. The modulo-three rank criterion in our earlier manuscript \cite{prior} excluded the switching class of $OA(12,6)$ graphs and showed that its 77 representatives do not belong to the specified Wallis construction. Here structural invariants of the full switching class restate and extend those comparisons without reclaiming the prior exclusions. Next we compare ordinary Hadamard equivalence and design isomorphism. If a construction produces a graph with a property absent from this switching class, neither the graph nor its whole switching class belongs to ours.
+
+\begin{theorem}\label{thm:rank}
+The adjacency matrices of the 144 rooted descendants of \eqref{eq:S} all have rank 56 over $\F_2$. The matrix $S$ is not ordinarily Hadamard equivalent to a tensor product of two nontrivial real Hadamard matrices, nor to the construction in Theorem 10 of \cite{klin2011} for $n=12$.
+\end{theorem}
+\begin{proof}
+Generate $T_r$ as in Lemma \ref{lem:sets12} and perform row elimination by exclusive-or on $(J-T_r)/2$ over $\F_2$, using the highest nonzero bit of each row as pivot. All 144 eliminations have 56 pivots. The encoding of $K$ in the appendix reconstructs every input.
+
+For any sign matrix $M$, let its binary sign matrix be $E=(J-M)/2$ and normalize the first row and column to zero by
+\[
+ E'_{ij}=E_{ij}+E_{i1}+E_{1j}+E_{11}\quad(\text{over }\F_2)
+\]
+The rank of $E'$ is invariant under independent row and column permutations and sign changes. Sign changes cancel in the four-term sum; changing the reference row and column amounts to a basis change. Concretely, let $e_i$ denote the standard unit vectors. The vectors $\{e_i+e_r:i\ne r\}$ form a basis of the binary even-weight subspace. Removing the zero row $r$ and column $c$ yields the matrix of the bilinear form in these two even-weight bases. Hence rank does not depend on the choice of $r,c$. For symmetric unit-diagonal $S$, using the same reference row and column produces the rooted descendant adjacency matrix with an isolated root, and hence rank 56.
+
+If $M=M_1\otimes M_2$, the normalized binary sign matrix is
+\[
+ E'_1\otimes J+J\otimes E'_2.
+\]
+and has rank at most $\operatorname{rank}E'_1+\operatorname{rank}E'_2$. Nontrivial Hadamard factor orders of 144 are restricted to the following three pairs (up to exchange):
+\[ (2,72),\quad (4,36),\quad (12,12). \]
+Since $E'_i$ has zero first row and column, its rank is at most the order minus one. For the factor of order 72, each normalized nonzero row has weight 36 and two distinct nonzero rows have 18 common ones. Thus its binary row space is self-orthogonal and of rank at most 36. The three rank upper bounds are therefore 37, 38 and 22, all smaller than 56.
+
+For Theorem 10 of \cite{klin2011}, the entries of the order-$144$ matrix in the real-sign case are $h_{kj}h_{il}^{-1}$ (row index $(i,j)$, column index $(k,l)$). The binary sign matrices of the two factors, after row and column rearrangement, form two Kronecker product terms. Normalizing the first row and column to zero gives rank at most eleven for each, since $h$ has order 12 and zero first row and column after normalization. Their sum has rank at most 22, so cannot be equivalent to $S$.
+\end{proof}
+
+The following additional invariants compare several historical constructions.
+\begin{enumerate}
+\item \textbf{Bush type and affine designs.} Reference \cite{kamali2003,shi2023} explicitly discusses Bush-type matrices of order 144. Corollary \ref{cor:bush} excludes all symmetric Bush-type switching classes, not only the matrices listed there. The $AR(2,3)$ and $2$-$(12,2,1)$ construction in Theorem 1 of W. D. Wallis \cite{wallis1971} has twelve disjoint independent sets of size 12 and is excluded by Lemma \ref{lem:sets12}. The $2$-$(12,2,1)$ Steiner equiangular tight frame construction in Corollary 4.3 of \cite{fickus2018} corresponds to parameters $(144,78,42,42)$; the twelve vectors associated with each design point form a regular simplex, with groups for different points disjoint. Inner products within each group are negative and the paper defines adjacency by positive inner products, giving twelve disjoint independent sets of size 12. This too is outside our switching class. These arguments do not concern novelty of ordinary parameter existence.
+\item \textbf{Orthogonal arrays and Steiner systems.} The $OA(12,6)$ graph contains a 12-clique by fixing an array coordinate value; Lemma \ref{lem:sets12} establishes no negative 12-subset, excluding it. The complement of the $OA(12,7)$ graph has at least seven rooted independent 11-sets at each root: the seven distinct same-coordinate-value sets of size 12 containing the root are independent in the complement. Our enumeration has 24 roots with only four such sets; thus the classes cannot be switching equivalent. For constructions via correlations of orthogonal arrays and quasi-symmetric designs, see \cite{bracken2006,fickus2021}. The block intersection graph of the Steiner system $S(2,6,66)$ has 143 vertices, with each point in thirteen blocks forming a clique. It cannot be a rooted descendant of our class, excluding switching classes obtained by adjoining a root to such a block graph.
+\item \textbf{Specified Paley constructions of Goethals--Seidel.} For distinct rows $u,v$ of $S$, identify their entrywise product $u\circ v$ with its negative and count the occurrences of each product class among unordered row pairs. Denote by $m_j$ the number of product classes occurring exactly $j$ times. Independent row and column permutations and sign changes preserve these frequencies. Exact computation gives the nonzero frequencies of $S$ as $m_2=5112,m_{72}=1$. The Paley specializations over fields of orders 11 and 13 in Theorem 4.3 of \cite{goethals1970} (four sign choices, negated globally if necessary to give diagonal one) all satisfy $m_1=10296$, differing from $S$. This excludes only the four recomputed specializations, not all inputs of that theorem.
+\item \textbf{Divisible design graph construction.} Reference \cite{gavrilyuk2024} constructs strongly regular graphs from divisible design graphs and Hoffman independent sets. For rooted descendant parameters $(143,72,36,36)$, the divisible design graph parameters in its specified Construction 1 are
+\[ (132,66,30,33;11,12). \]
+The construction requires an independent set of size 11; the adjacency patterns of the other 132 vertices on it form eleven classes of size twelve, with intersection size three for distinct six-element patterns. The latter condition follows from using a symmetric design incidence matrix to connect the external graph and the independent set. Checking all 1056 rooted independent sets enumerated in Lemma \ref{lem:sets12} finds none satisfying these pattern conditions. Hence no rooted descendant here arises from this specified construction. The lack of a Hoffman independent set in the known examples reported by that paper is not a proof of nonexistence for all graphs with the parameters.
+\end{enumerate}
+
+Ordinary Hadamard equivalence invariants and symmetric design automorphism groups extend the comparison. Ordinary Hadamard equivalence, Seidel switching equivalence and design isomorphism are distinct. Ordinary Hadamard inequivalence suffices to exclude switching equivalence (signed permutation congruence of sign matrices), but is not necessary.
+
+\paragraph{Public Hadamard matrices of order 144.}
+The definition of Hadamard bent sequences of \cite{sole2021} and the investigation of self-dual sequences by Shi et al. \cite{shi2023} are directly related to the sign eigenvectors and group actions in Lemmas \ref{lem:regular} and \ref{lem:orbit}; these basic methods are not new here. Definition 4.2 of Zaitsev \cite{zaitsev2026} contains a related regularizing vector condition. Appendix A.5 of \cite{shi2023} discusses four publicly available order-144 representatives related to Bush-type constructions (traced to \cite{pavcevic1996,crnkovic2007}, data in \cite{shidata2023}); Table 2 reports self-dual sequence counts of 20, 924 and 1052 among these matrices. These are not counts of regular graph classes. Rather than re-enumerating such sequences, we verified Hadamard orthogonality and invariants on the public matrices and \texttt{had.144.tpal.txt} from Sloane's database \cite{sloane144}. Results are in Table~\ref{tab:historical144}, where rank is the binary rank after zeroing the first row and column in Theorem \ref{thm:rank}, and $m_j$ denotes the row-pair product frequencies above.
+
+\begin{table}[H]
+\centering\small
+\caption{Invariant comparison of publicly available order-144 Hadamard matrices}\label{tab:historical144}
+\begin{tabular}{@{}lrl@{}}
+\hline
+Matrix & Binary rank & Nonzero row-pair product frequencies \\
+\hline
+Our $S$ & 56 & $m_2=5112,\ m_{72}=1$ \\
+Reference \cite{shidata2023}, matrix 1 & 60 & $m_1=10296$ \\
+Reference \cite{shidata2023}, matrix 2 & 60 & $m_1=9438,\ m_2=390,\ m_6=13$ \\
+Reference \cite{shidata2023}, matrix 3 & 61 & $m_1=10296$ \\
+Reference \cite{shidata2023}, matrix 4 & 60 & $m_1=10296$ \\
+Reference \cite{sloane144}, tpal matrix & 36 & $m_2=5112,\ m_{72}=1$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The rank invariant excludes ordinary Hadamard equivalence of all five public matrices to $S$. This also shows row-pair product frequencies alone are not complete invariants: the last row has the same frequencies as $S$, but a different rank. This comparison concerns only public matrices actually obtained and recomputed, not all constructions in \cite{pavcevic1996,crnkovic2007} or all relevant data in Sloane's database.
+
+\paragraph{Rank-one blocks and cocyclic constructions.}
+Suppose a sign matrix of order 144 is partitioned into twelve row and twelve column blocks, each $12\times12$ block being a rank-one sign matrix. Each block is expressible as $u_{ij}v_{ij}^{\mathsf T}$. The binary sign matrix has representation $X+Y$, where $X$ has identical columns within each column block, and $Y$ has identical rows within each row block, so $\operatorname{rank}_{\mathbb F_2}(X+Y)\le24$. Zeroing the first row and column cannot increase this rank. Thus the rank-one block construction used by Kamali et al. \cite{kamali2003} and the relevant input order of Theorem 2 of Haemers \cite{haemers2008} cannot be ordinarily Hadamard equivalent to $S$. For cocyclic Hadamard matrices, Lemma 6 of \cite{ocathain2010} gives a regular subgroup in the row-permutation projection of the automorphism group; the row projection of our full ordinary signed row-column automorphism group is nontransitive. Consequently our matrix is not ordinarily Hadamard equivalent to any cocyclic Hadamard matrix. This exclusion does not extend to all constructions using group theory or group actions. Section 7 of \cite{barrera2025} also discusses Hall's order-144 matrix via the centralizer algebra of monomial representations, related to our classification via the full group action on a fixed matrix, but not an exhaustive enumeration for an arbitrary fixed switching class.
+
+\paragraph{Symmetric designs with the same parameters.}
+Hall \cite{hall1976} used two coset actions of the Mathieu group $M_{12}$ on 144 points to construct designs with the same parameters. The construction of \cite{kamali2003} reported 390 designs with trivial automorphism group and two with automorphism groups of order two. Theorems 2 and 7 of \cite{crnkovicheld2003} for parameter $k=1$ provide 144-point designs and strongly regular graphs admitting $U(3,3)$ as an automorphism group, of order greater than four. Section 4 of \cite{vucicic2019} reports 1364 non-isomorphic designs from Hadamard difference sets in groups of order 144, all admitting a regular point action, so their automorphism groups have order at least 144. Tian and Zhou \cite{tianzhou2015} and Tian et al. \cite{tian2025} classify two designs with the same parameters having $M_{12}$ or $M_{12}{:}2$ acting flag-transitively and point-primitively; Table 1 of Alavi and Daneshkhah \cite{alavi2024} further lists three $2$-$(144,66,30)$ designs with flag-transitive Mathieu group actions (one point-imprimitive and the two point-primitive designs mentioned above). Our complete automorphism group calculation for designs (group order four preserving points and blocks separately, with nontransitive point action) excludes these explicitly reported designs and their complements from the ordinary Hadamard equivalence class of \eqref{eq:S}. It does not exclude other non-point-transitive designs whose automorphism groups have the same order. Reference \cite{brouwer2016survey} surveys many constructions of regular symmetric Hadamard matrices with constant diagonal, providing an index for further historical review rather than evidence that all such constructions have been excluded.
+
+In summary, existing concepts, constructions and sign-vector methods provide the historical context. Our counts concern the fixed classes defined by \eqref{eq:S}; the exclusions above have individually verifiable scopes. Current evidence does not imply a classification of all strongly regular graphs or symmetric designs with these parameters, or all Hadamard switching classes of order 144, nor historical novelty of every representative.
+
+\section{Conclusion and scope of literature coverage}
+For a fixed symmetric Hadamard matrix of order 144, we establish complete classifications under two distinct equivalence relations. Under Seidel switching, all 436572 non-isomorphic regular graphs and their independence numbers are determined. In the ordinary Hadamard equivalence class, all 48415392 non-isomorphic symmetric designs, their automorphism groups and self-duality are determined. These counts cannot be substituted for each other. Independent left and right sign vectors arise in ordinary equivalence; modulo-two support constraints and modulo-three elimination certificates jointly exclude mixed patterns, so ordered representatives give an exact isomorphism parameterization rather than merely a lower bound. Corollary \ref{cor:constantdiag} also establishes that constant-diagonal symmetric Hadamard matrices in this ordinary class, after normalization, belong to a single switching class. The approach reduces a potentially vast pairwise isomorphism computation to full group actions, finite-field support constraints, and counting a finite set of representatives.
+
+Both strongly regular graph parameter sets and both symmetric design parameter sets have classical constructions. Switching and ordinary Hadamard equivalence invariants exclude the explicit historical constructions of Section 9, and the design automorphism group excludes the specified point-transitive designs, among others. We have not exhausted all ordinary Hadamard equivalence classes of order 144 or all historical non-point-transitive designs. Within the literature and matrix data consulted and obtained through 29 December 2026, the complete classifications in the fixed classes of \eqref{eq:S} have not been found; this does not mean every representative appears here for the first time. Inclusion in databases such as House of Graphs \cite{hog2023} cannot substitute for exhaustive historical isomorphism comparison. Determining Hadamard diagonalizability of every graph in this switching class, and extending the complete classification method to other ordinary Hadamard equivalence classes, remain research directions.
+
+\paragraph{Data and code availability.}
+The verification materials contain the fixed matrix, normalized representatives, historical matrix encodings, exact C++ and Python source programs, replay instructions, count tables, complete logs and SHA-256 manifests. The data and programs generate the desired graphs and designs from normalized representatives without storing tens of millions of incidence matrices. The included generator outputs and verifies a specified design incidence matrix according to its parameters, sign type and two representative indices. All enumerations and checks use exact finite arithmetic, not random optimization or floating-point tests. The earlier graph classification proof and 77-example archive are available at \url{https://doi.org/10.5281/zenodo.25742219}; that fixed archive does not contain the full current design classification or the complete graph6 list.
+
+
+\appendix
+\section{Exact definition of the fixed matrix}
+\label{app:matrix}
+Table~\ref{tab:K} gives all 36 rows of $K$. Decode each nine-digit hexadecimal string into 36 bits from left to right, retaining leading zeros; replace zero by $1$ and one by $-1$ in column order 1 through 36. Thus \eqref{eq:S} is defined without requiring a Hadamard matrix of order 144. The fixed $H$ is supplied as a separate text file, with $144$ space-separated $\pm1$ entries per row. Its SHA-256 is
+\begin{center}
+\small\texttt{aa7b9903d8327c31db87a98eeaefb9a89e9ea5dbbebeb6f4e7002b01be78064e}.
+\end{center}
+\begin{table}[H]
+\centering
+\caption{Hexadecimal row encodings of the order-36 matrix $K$}\label{tab:K}
+\begin{tabular}{@{}rlrlrl@{}}
+\toprule
+Row&Encoding&Row&Encoding&Row&Encoding\\
+\midrule
+1 & \texttt{E81965230} & 13 & \texttt{F9AEB73E5} & 25 & \texttt{AC188BACF} \\
+2 & \texttt{740CB2918} & 14 & \texttt{FCD75B9F2} & 26 & \texttt{D60C45D67} \\
+3 & \texttt{BA067948C} & 15 & \texttt{7E6BADCF9} & 27 & \texttt{6B0602EB3} \\
+4 & \texttt{5D033CA46} & 16 & \texttt{BF35D6E7C} & 28 & \texttt{B58301759} \\
+5 & \texttt{AE81BE523} & 17 & \texttt{5F9AEB73E} & 29 & \texttt{DAC180BAC} \\
+6 & \texttt{D740DF291} & 18 & \texttt{2FCD75B9F} & 30 & \texttt{ED60E05D6} \\
+7 & \texttt{6BA04F948} & 19 & \texttt{06252B3F4} & 31 & \texttt{76B0702EB} \\
+8 & \texttt{35D027CA4} & 20 & \texttt{8312B59FA} & 32 & \texttt{3B5818175} \\
+9 & \texttt{9AE833E52} & 21 & \texttt{C1897ACFD} & 33 & \texttt{9DAC0C0BA} \\
+10 & \texttt{CD7439F29} & 22 & \texttt{60C49D67E} & 34 & \texttt{CED62605D} \\
+11 & \texttt{E6BA1CF94} & 23 & \texttt{B0626EB3F} & 35 & \texttt{E76B1302E} \\
+12 & \texttt{F35D2E7CA} & 24 & \texttt{58311759F} & 36 & \texttt{F3B5A9817} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent verification of finite computations}
+To document reproducibility, we list the verification files and completeness arguments for the principal computations. Paths of the original graph classification certificates are relative to \path{v3/v2/} in the verification archive, and those of the original design classification certificates to \path{v3/r4/}. Independent audit programs and fixed inputs are in \path{review_v3/}. Inputs, outputs, dependencies and replay commands are given in the archive's root instructions and actual replay logs.
+
+\paragraph{Automorphism group.}
+\path{research77/group/pair_orbit_audit.cpp} generates each rooted descendant from the first graph in \path{graphs77.g6}, counting edges in common neighbourhoods of its edges. It verifies 72 marker pairs and 10080 triple sign relations, and checks all four candidate permutations. \path{group.cpp} reconstructs $S$ from $H$ and exhausts potential isomorphisms by four-clique root markers, joint equitable refinement and individualization, checking adjacency at each leaf. Each branch exhausts the possible images within the relevant colour class, so no feasible permutation is missed. The root 30 (zero-based index) permits exactly two target roots, each with two isomorphisms, giving the same full permutation group. Additional checks directly verify the generators and matrix.
+
+\paragraph{Complete classification.}
+\path{research77/group/count_pair_symmetric.py} enumerates full sign assignments to the free coordinates of rational eliminations of $B\mp6I$; \path{regular/symmetric_enum.cpp} independently verifies the positive eigenspace count by Latin-square line sums. The negative eigenspace support list is computed independently by \path{group/ternary_enum.cpp} and \path{designs/verify_minus_independent.cpp}; the latter uses reverse pivot elimination and all $3^{15}$ assignments to the 15 free coordinates. The resulting support lists agree. \path{regular/z_enum.cpp} and \path{designs/verify_z_independent.cpp} use forward and reverse finite-field elimination to obtain kernel bases, and distinct enumeration strategies to exhaust $3^{18}$ coefficient combinations; see Table~\ref{tab:enum}. The principal algorithm consists of the following exact steps:
+\begin{enumerate}
+\item Row-reduce $K\T$ modulo three and find 18 kernel basis vectors $u_1,\ldots,u_{18}$.
+\item For every $a\in\F_3^{18}$, convert each coordinate of $\sum_j a_j u_j$ to $0,1,-1$; put $x=0$ into the zero case or omit candidates with first nonzero coordinate $-1$.
+\item Discard odd $\wt(x)$; otherwise check the left complementary support using the 18-line parity test for positive eigenvalues and the complete support list for negative eigenvalues.
+\item For candidates passing at least one left test, compute the integer vector $h=K\T x$. Discard if any coordinate is not in $\{0,6,-6\}$. Otherwise set $y=\varepsilon h/6$ and check the corresponding right complementary support.
+\item Save $x$ and both complementary supports for candidates passing the left and right tests; verify that both classes have 36 final candidates and both complementary supports are empty.
+\end{enumerate}
+The final step turns the necessary positive-eigenspace screening conditions into a sufficient verification, since $w_1,w_2$ must both vanish for surviving vectors. Another program, \path{group/negative_crosscheck.cpp}, starts from the full support list for ternary vectors $w$, restricts the modulo-three kernel to coordinate assignments of the complementary supports in turn, and checks all valid ternary pairs and counts directly. \path{group/ternary_enum.cpp} generates the complete positive and negative eigenspace support lists; the 21 and 15 free coordinates are pruned using bounds on the absolute sum of remaining coefficients and divisibility by rational denominators, which cannot eliminate a feasible assignment. The cross-checks support Theorem \ref{thm:class}.
+
+\paragraph{Independence numbers and historical construction comparisons.}
+In \texttt{v2\_checks/}, \path{rank_audit.py} reconstructs $S$ from the appendix encoding and checks parameters and binary ranks for all roots. \path{root_sets_audit.cpp} outputs all 1056 rooted positive sets and checks negative sets and the divisible design graph pattern condition. \path{hoffman_audit.py} independently generates and checks 88 positive 12-subsets from six-subsets of the 36 coordinates, enumerates normalized positive and negative sign eigenvectors, and produces two statistics tables and the remaining 972 representatives. \path{alpha_audit.cpp} uses clique search with a greedy colouring bound and outputs independent-set certificates. \allowbreak\path{alpha_independent.cpp} independently verifies the independence number of each representative via minimum-degree branching.
+
+\path{gs_compare.py} reconstructs the four specified Paley specialization sign matrices and checks their row-pair product frequencies.
+
+\path{rerun_v2.sh} replays the principal independent verifications from the original matrix. Earlier exploratory programs and historical outputs are separately retained in the archive. All program indices are zero-based.
+
+\paragraph{Hadamard diagonalizability and designs.}
+\path{regular/hd_lower_bound.py} directly verifies that 240 permutations preserve $B$ and produces normalized symmetric ordered pairs; \path{check_basis.py} independently obtains the same lower bound using first-coordinate normalization and tuple computations. \path{designs/verify_designs.py} and \path{designs/verify_designs_independent.cpp} compute triple-block intersection tables for the 77 designs from graph6 and $H$, respectively. \path{extension/verify_extension.cpp} individually verifies 143 graphs and their Hadamard eigenbases, computing ordered triple-row correlation frequencies; \path{abs_triples.csv} contains the complete data. Source programs and original and replayed integer computation logs accompany the archive.
+
+
+{\emergencystretch=3em
+\paragraph{Ordinary Hadamard automorphism group and complete symmetric design classification.}
+The directory \path{v3/r4/} in the verification archive contains complete certificates for this section, with subdirectory \path{r3/} containing earlier group and 36-dimensional sign-pair checks. \path{r3/pair_signatures.cpp} and \path{r3/verify_profiles.py} independently verify the 72 marker pairs and all 16 signed automorphism pairs required in Theorem \ref{thm:ordinary-group}, using direct exhaustive four-row correlation frequencies over all unordered row pairs and compressed multiplicity enumeration of row products, respectively.
+
+Relation $\mathcal N$ of Lemma \ref{lem:allsupport} is enumerated from a forward-elimination kernel basis by \path{enumerate_k.cpp}; \path{verify_k.cpp} directly reconstructs a reverse-elimination kernel basis from the original order-144 matrix and checks all 5669018 support relations, including empty support, and their multiplicities using split enumeration. The full support table is regenerated from fixed input rather than stored in the archive, with its SHA-256 checked. \path{match.cpp} and \path{match_parity.cpp} independently check all four choices in \eqref{eq:parity-support}, \path{exclusion_cert.py} verifies the explicit modulo-three certificates excluding the two candidates, and \path{count_b.cpp} exhausts sign assignments on the four candidate complementary supports. Programs use zero-based coordinates corresponding to the one-based indices of the paper.
+
+The two line-sum and eigenspace computations of Lemma \ref{lem:bireg} appear in \path{r3/check_bi_sign.cpp} and \path{r3/export_bi_sign.cpp}; \path{r3/bi_sign_reps.csv} contains the 4920 normalized sign pairs. \path{count.cpp} does not presume 9840, but back-substitutes from the modulo-three kernel of $B$ and free sign coordinates, checks integer matrix products and totals the original regularizing sign vectors, obtaining $96825600+5184=96830784$. The sign action and representative proof in Theorem \ref{thm:complete-design} give precisely 24207696 isomorphism classes per parameter set. Theorem \ref{thm:design-selfdual} and Corollaries \ref{cor:all-graph-designs} through \ref{cor:bent} then follow directly from these counts and group actions without individually storing or deduplicating the designs.
+
+\path{history/audit_cheng144.py} checks Hadamard orthogonality, doubly normalized binary rank and row-pair product multiplicities of five historical public matrices; \path{history/README.md} identifies the original sources.
+
+\paragraph{Independent checks and representative generation.}
+\path{review_v3/direct_group.cpp} directly reconstructs $S$ from $K$ of the appendix and the Latin square, and independently verifies 72 vertex marker pairs through exhaustive rooted four-clique enumeration. \path{review_v3/audit_fixed.py} reparses the matrices and verifies the two mixed-support exclusion certificates, the sixteen group elements and 4920 normalized sign pairs; \path{review_v3/fullsign.cpp} independently counts using reverse modulo-three elimination. \path{review_v3/audit_triples_rank.cpp} directly enumerates ordered triples with repeated indices allowed, obtains 107 distinct global profiles and verifies binary ranks of the 144 rooted descendants by low-bit pivot elimination. \path{generator/generate_design.py} directly generates a specified incidence matrix from normalized ordered pairs in the proof of Theorem \ref{thm:complete-design}, checking the row and column sums and intersections of every two rows and every two columns.
+
+\paragraph{Verification scope and versions.}
+The V3 verification package is retained intact in \path{v3/}, without alteration of historical certificates or hashes. In particular, the count 24206436 in \path{v3/r4/r3/export_bi_sign.log} is a lower bound from the R3 stage that included only the 36 diagonal antisymmetric representatives. R4 excluded mixed supports and included all $36^2$ normalized antisymmetric ordered pairs, yielding the exact count 24207696 per parameter set here. Historical research logs are not the final complete count claimed in this paper.
+
+\path{rerun_v4.sh} in the archive root runs the principal V3 verification paths, independent audit programs and representative generator self-tests in sequence; the replay record is included. The environment requires Python 3 with NumPy, g++/libstdc++ with C++17 support and an x86 processor supporting POPCNT. Compile with assertions enabled (do not use \texttt{-DNDEBUG}). All checks use exact integer, rational or finite-field arithmetic. Orbit parameterization proves isomorphism distinction of the normalized representatives; it does not require running pairwise isomorphism software on tens of millions of incidence matrices.
+
+
+}
+\begin{thebibliography}{99}
+\small
+\raggedright
+\bibitem{goethals1970} J. M. Goethals, J. J. Seidel. Strongly regular graphs derived from combinatorial designs. Canad. J. Math., 22 (1970): 597--614. \href{https://doi.org/10.4153/CJM-1970-067-9}{doi:10.4153/CJM-1970-067-9}.
+\bibitem{wallis1971} W. D. Wallis. Construction of strongly regular graphs using affine designs. Bull. Austral. Math. Soc., 4 (1971): 41--49. \href{https://doi.org/10.1017/S0004972700046244}{doi:10.1017/S0004972700046244}.
+\bibitem{seidel1976} J. J. Seidel. A survey of two-graphs. In: Atti Convegno Internazionale Teorie Combinatorie, Tomo I, 1976: 481--511.
+\bibitem{hall1976} M. Hall, Jr. Group properties of Hadamard matrices. J. Austral. Math. Soc. Ser. A, 21 (1976): 247--256. \href{https://doi.org/10.1017/S1446788700017845}{doi:10.1017/S1446788700017845}.
+\bibitem{taylor1977} D. E. Taylor. Regular 2-graphs. Proc. London Math. Soc., 35 (1977): 257--274. \href{https://doi.org/10.1112/plms/s3-35.2.257}{doi:10.1112/plms/s3-35.2.257}.
+\bibitem{cooper1978} J. Cooper, J. Milas, W. D. Wallis. Hadamard equivalence. In: Combinatorial Mathematics, Lecture Notes in Mathematics, 686 (1978): 126--135. \href{https://doi.org/10.1007/BFb0062525}{doi:10.1007/BFb0062525}.
+\bibitem{bussemaker1981} F. C. Bussemaker, R. A. Mathon, J. J. Seidel. Tables of two-graphs. In: Combinatorics and Graph Theory, Lecture Notes in Mathematics, 885 (1981): 70--112. \href{https://doi.org/10.1007/BFb0092256}{doi:10.1007/BFb0092256}.
+\bibitem{bussemaker1989} F. C. Bussemaker, W. H. Haemers, J. J. Seidel, E. Spence. On $(v,k,\lambda)$ graphs and designs with trivial automorphism group. J. Combin. Theory Ser. A, 50 (1989): 33--46. \href{https://doi.org/10.1016/0097-3165(89)90004-6}{doi:10.1016/0097-3165(89)90004-6}.
+\bibitem{spence1995} E. Spence. Regular two-graphs on 36 vertices. Linear Algebra Appl., 226--228 (1995): 459--497. \href{https://doi.org/10.1016/0024-3795(95)00158-N}{doi:10.1016/0024-3795(95)00158-N}.
+\bibitem{haemers1996} W. H. Haemers, V. D. Tonchev. Spreads in strongly regular graphs. Des. Codes Cryptogr., 8 (1996): 145--157. \href{https://doi.org/10.1007/BF00130574}{doi:10.1007/BF00130574}.
+\bibitem{pavcevic1996} M.-O. {\latinnamefont Pavčević}. Symmetric designs of Menon series admitting an action of Frobenius groups. Glasnik Mat., 31 (1996): 209--224.
+\bibitem{mckay2001} B. D. McKay, E. Spence. Classification of regular two-graphs on 36 and 38 vertices. Australas. J. Combin., 24 (2001): 293--300.
+\bibitem{kamali2003} F. Kamali, H. Kharaghani, G. B. Khosrovshahi. Some Bush-type Hadamard matrices. J. Statist. Plann. Inference, 113 (2003): 375--384. \href{https://doi.org/10.1016/S0378-3758(01)00318-4}{doi:10.1016/S0378-3758(01)00318-4}.
+\bibitem{crnkovicheld2003} D. {\latinnamefont Crnković}, D. Held. Some Menon designs having $U(3,3)$ as an automorphism group. Illinois J. Math., 47 (2003): 129--139. \href{https://doi.org/10.1215/ijm/1258488143}{doi:10.1215/ijm/1258488143}.
+\bibitem{bracken2006} C. Bracken, G. McGuire, H. N. Ward. New quasi-symmetric designs constructed using mutually orthogonal Latin squares and Hadamard matrices. Des. Codes Cryptogr., 41 (2006): 195--198. \href{https://doi.org/10.1007/s10623-006-9009-6}{doi:10.1007/s10623-006-9009-6}.
+\bibitem{crnkovic2007} D. {\latinnamefont Crnković}. A construction of some symmetric (144,66,30) designs. J. Appl. Algebra Discrete Struct., 5 (2007): 33--39.
+\bibitem{haemers2008} W. H. Haemers. Strongly regular graphs with maximal energy. Linear Algebra Appl., 429 (2008): 2719--2723. \href{https://doi.org/10.1016/j.laa.2008.03.024}{doi:10.1016/j.laa.2008.03.024}.
+\bibitem{ocathain2010} P. {\latinnamefont Ó Catháin}, R. M. Stafford. On twin prime power Hadamard matrices. Cryptogr. Commun., 2 (2010): 261--269. \href{https://doi.org/10.1007/s12095-010-0030-2}{doi:10.1007/s12095-010-0030-2}.
+\bibitem{klin2011} M. Klin, C. Pech. A new construction of antipodal distance regular covers of complete graphs through the use of Godsil--Hensel matrices. Ars Math. Contemp., 4 (2011): 205--243. \href{https://doi.org/10.26493/1855-3974.191.16b}{doi:10.26493/1855-3974.191.16b}.
+\bibitem{tianzhou2015} D. L. Tian, S. L. Zhou. Flag-transitive $2$-$(v,k,\lambda)$ symmetric designs with sporadic socle. J. Combin. Designs, 23 (2015): 140--150. \href{https://doi.org/10.1002/jcd.21385}{doi:10.1002/jcd.21385}.
+\bibitem{abiad2016} A. Abiad, W. H. Haemers. Switched symplectic graphs and their 2-ranks. Des. Codes Cryptogr., 81 (2016): 35--41. \href{https://doi.org/10.1007/s10623-015-0127-x}{doi:10.1007/s10623-015-0127-x}.
+\bibitem{brouwer2016survey} A. E. Brouwer. Regular symmetric Hadamard matrices with constant diagonal. Preprint, 2016. \url{https://aeb.win.tue.nl/preprints/rshcd.pdf}.
+\bibitem{fickus2018} M. Fickus, J. Jasper, D. G. Mixon, J. D. Peterson, C. E. Watson. Equiangular tight frames with centroidal symmetry. Appl. Comput. Harmon. Anal., 44 (2018): 476--496. \href{https://doi.org/10.1016/j.acha.2016.06.004}{doi:10.1016/j.acha.2016.06.004}.
+\bibitem{kharaghani2019} H. Kharaghani, S. Suda. Balancedly splittable Hadamard matrices. Discrete Math., 342 (2019): 546--561. \href{https://doi.org/10.1016/j.disc.2018.10.021}{doi:10.1016/j.disc.2018.10.021}.
+\bibitem{abiad2019} A. Abiad, S. Butler, W. H. Haemers. Graph switching, 2-ranks, and graphical Hadamard matrices. Discrete Math., 342 (2019): 2850--2855. \href{https://doi.org/10.1016/j.disc.2018.11.022}{doi:10.1016/j.disc.2018.11.022}.
+\bibitem{vucicic2019} T. {\latinnamefont Vučičić}. Hadamard difference sets and related combinatorial objects in groups of order 144. Rad Hrvat. Akad. Znan. Umjet. Mat. Znan., 23 (538) (2019): 13--29. \href{https://doi.org/10.21857/ypn4oc88w9}{doi:10.21857/ypn4oc88w9}.
+\bibitem{fickus2021} M. Fickus, J. Jasper, D. G. Mixon, J. D. Peterson. Hadamard equiangular tight frames. Appl. Comput. Harmon. Anal., 50 (2021): 281--302. \href{https://doi.org/10.1016/j.acha.2019.08.003}{doi:10.1016/j.acha.2019.08.003}.
+\bibitem{crnkovic2021} D. {\latinnamefont Crnković}, N. Mostarac, A. Svob. Distance-regular graphs obtained from the Mathieu groups. arXiv:2101.02790, 2021. \href{https://arxiv.org/abs/2101.02790}{arXiv:2101.02790}.
+\bibitem{sole2021} P. {\latinnamefont Solé}, W. Cheng, S. Guilley, O. Rioul. Bent sequences over Hadamard codes for physically unclonable functions. Proc. IEEE Int. Symp. Inf. Theory (ISIT), 2021: 801--806. \href{https://doi.org/10.1109/ISIT45174.2021.9517752}{doi:10.1109/ISIT45174.2021.9517752}.
+\bibitem{brouwerbook} A. E. Brouwer, H. Van Maldeghem. Strongly Regular Graphs. Cambridge University Press, 2022.
+\bibitem{breen2022} J. Breen, S. Butler, M. Fuentes, B. {\latinnamefont Lidický}, M. Phillips, A. W. N. Riasanovsky, S.-Y. Song, R. R. {\latinnamefont Villagrán}, C. Wiseman, X. Zhang. Hadamard diagonalizable graphs of order at most 36. Electron. J. Combin., 29 (2022): \#P2.16. \href{https://doi.org/10.37236/9725}{doi:10.37236/9725}.
+\bibitem{ihringer2022} F. Ihringer. Switching for small strongly regular graphs. Australas. J. Combin., 84 (2022): 28--48.
+\bibitem{shi2023} M. Shi, Y. Li, W. Cheng, D. {\latinnamefont Crnković}, D. Krotov, P. {\latinnamefont Solé}. Self-dual Hadamard bent sequences. J. Syst. Sci. Complex., 36 (2023): 894--908. \href{https://doi.org/10.1007/s11424-023-2276-8}{doi:10.1007/s11424-023-2276-8}.
+\bibitem{jedwab2023} J. Jedwab, S. Li, S. Simon. Constructions and restrictions for balanced splittable Hadamard matrices. Electron. J. Combin., 30 (2023): \#P1.37. \href{https://doi.org/10.37236/11586}{doi:10.37236/11586}.
+\bibitem{hog2023} K. Coolsaet, S. D'hondt, J. Goedgebeur. House of Graphs 2.0: A database of interesting graphs and more. Discrete Appl. Math., 325 (2023): 97--107. \href{https://doi.org/10.1016/j.dam.2022.10.013}{doi:10.1016/j.dam.2022.10.013}.
+\bibitem{alavi2024} S. H. Alavi, A. Daneshkhah. Sporadic simple groups as flag-transitive automorphism groups of symmetric designs. J. Combin. Designs, 32 (2024): 127--168. \href{https://doi.org/10.1002/jcd.21928}{doi:10.1002/jcd.21928}.
+\bibitem{gavrilyuk2024} A. L. Gavrilyuk, V. V. Kabanov. Strongly regular graphs decomposable into a divisible design graph and a Hoffman coclique. Des. Codes Cryptogr., 92 (2024): 1379--1391. \href{https://doi.org/10.1007/s10623-023-01348-9}{doi:10.1007/s10623-023-01348-9}.
+\bibitem{brady2025} A. C. Brady. New strongly regular graphs found via local search for partial difference sets. Electron. J. Combin., 32 (2025): \#P1.24. \href{https://doi.org/10.37236/13296}{doi:10.37236/13296}.
+\bibitem{tian2025} D. Tian, Z. Zhang, Y. Wang. Flag-transitive 2-designs and Mathieu group $M_{12}$. J. Math., 2025 (2025): Article ID 2866118. \href{https://doi.org/10.1155/jom/2866118}{doi:10.1155/jom/2866118}.
+\bibitem{barrera2025} S. Barrera Acevedo, P. {\latinnamefont Ó Catháin}, H. Dietrich, R. Egan. Centraliser algebras of monomial representations and applications in combinatorics. Algebr. Comb., 8 (2025): 687--710. \href{https://doi.org/10.5802/alco.426}{doi:10.5802/alco.426}.
+\bibitem{zaitsev2026} V. Zaitsev. Unbiased and skew-regular Hadamard matrices. M.Sc. thesis, University of Lethbridge, 2026. \url{https://opus.uleth.ca/items/60f4c437-5e8f-4529-812b-33ab1a9cabd6}.
+\bibitem{prior} Existence and constructions of balancedly splittable Hadamard matrices. Separate unpublished manuscript, V10, 2026, Sections 3 and 4 and Appendix C. Public construction record: \url{https://github.com/GeXi-hub/butson-hadamard-existence-survey/blob/main/BSHM144_EXISTENCE.md}.
+\bibitem{shidata2023} Qomo-CHENG. Hadamard\_bent: computational data of \cite{shi2023}. \url{https://github.com/Qomo-CHENG/Hadamard_bent}. File compared: \texttt{Hadamard\_matrices/H\_n144\_eigen12\_Bush\_N4.txt}; accessed 29 December 2026.
+\bibitem{sloane144} N. J. A. Sloane. A Library of Hadamard Matrices. \url{https://neilsloane.com/hadamard/}; data file \url{https://neilsloane.com/hadamard/had.144.tpal.txt}; accessed 29 December 2026.
+\bibitem{spencedata} E. Spence. Regular two-graphs. \url{https://www.maths.gla.ac.uk/~es/twograph/reg2Graph.php}. Accessed 29 December 2026.
+\bibitem{brouwertable} A. E. Brouwer. Strongly regular graphs: parameters of strongly regular graphs on 101--150 vertices. \url{https://aeb.win.tue.nl/graphs/srg/srgtab101-150.html}. Accessed 29 December 2026.
+\end{thebibliography}
+\end{document}
