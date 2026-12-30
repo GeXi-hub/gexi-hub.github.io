@@ -3,6 +3,10 @@
 Public navigation hub for quantum information and combinatorial mathematics: https://gexi-hub.github.io/ . The ten research repositories and five dedicated project websites retain their own source files, scope, and citations. This repository contains the portal only, not a new research release or DOI.
 
 
+## Unified research results index
+
+[Search the public register](https://gexi-hub.github.io/results-index.html). The 30 December snapshot indexes 792 evidence records (not independent discoveries) across five directions, with source, proof, verification, coverage and exact-version DOI fields wherever available. [CSV](results-index.csv) · [JSON](results-index.json) · [Scope and maintenance](RESULTS_INDEX_METHOD.md). Literature catalogues and millions of individual instances remain linked in their original sources.
+
 ## Preprint catalogue
 
 [Research Preprints](https://gexi-hub.github.io/preprints/) is the personal, versioned catalogue of approved public manuscripts; as of 30 December 2026 it contains six released English manuscripts. The portal and preprint section share this deployment.
