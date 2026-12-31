@@ -1,4 +1,4 @@
-# Unified research results index — 30 December 2026
+# Unified research results index — 31 December 2026
 
 The [interactive research index](https://gexi-hub.github.io/results-index.html) is a **navigation and provenance register**, not a global novelty count, a new mathematical proof, or a replacement for the primary repositories. Each row has a type and a scope. The JSON and CSV are published as snapshots of the same index. Sources remain authoritative; do not copy private material into this public register.
 
@@ -31,3 +31,9 @@ When a source registry adds or revises a result, update the existing row by stab
 - [quantum-combinatorial-results](https://github.com/GeXi-hub/quantum-combinatorial-results/tree/5e2888adcaf624d7e2e414d60f02dad6fff4f2ab) · `5e2888adcaf6`
 - [quantum-subspace-results](https://github.com/GeXi-hub/quantum-subspace-results/tree/b6a5ac25788db69d94271d976678c03ca15a2162) · `b6a5ac25788d`
 - [strongly-regular-graph-results](https://github.com/GeXi-hub/strongly-regular-graph-results/tree/12f5392c51fda84cef1727cd3244f0d17aac4399) · `12f5392c51fd`
+
+## 31 December scoped maintenance
+
+- The prior OPEN-QLS-6 evidence row now records the proved large-set obstruction, with separate exact paired-cardinality and structural single-cardinality results and the remaining open 36-cardinality target. The classification proofs and full certificate parts are pinned to the [31 December GitHub increment](https://github.com/GeXi-hub/quantum-combinatorial-results/tree/cdbe6107dd5b8e7aaeca4f86d02134f83cae7c22/liqls-order6-2026-12-31). The older positive-construction DOI is a related archive only.
+- The English v1.1.0 AME curve-rank note is now the displayed fixed archive; the Chinese historical fixed DOI is retained. This is one existing archive row, not an extra discovery.
+- The snapshot is 795 evidence rows.
