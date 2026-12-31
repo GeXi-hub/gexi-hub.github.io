@@ -5,7 +5,7 @@ Public navigation hub for quantum information and combinatorial mathematics: htt
 
 ## Unified research results index
 
-[Search the public register](https://gexi-hub.github.io/results-index.html). The 31 December snapshot indexes 795 evidence records (not independent discoveries) across five directions, with source, proof, verification, coverage and exact-version DOI fields wherever available. [CSV](results-index.csv) · [JSON](results-index.json) · [Scope and maintenance](RESULTS_INDEX_METHOD.md). Literature catalogues and millions of individual instances remain linked in their original sources.
+[Search the public register](https://gexi-hub.github.io/results-index.html). The 31 December snapshot indexes 809 evidence records (not independent discoveries) across five directions, with source, proof, verification, coverage and exact-version DOI fields wherever available. [CSV](results-index.csv) · [JSON](results-index.json) · [Scope and maintenance](RESULTS_INDEX_METHOD.md). Literature catalogues and millions of individual instances remain linked in their original sources.
 
 ## Preprint catalogue
 
@@ -23,3 +23,7 @@ Public navigation hub for quantum information and combinatorial mathematics: htt
 - [Existence of Balanced Splittable Hadamard Matrices](https://gexi-hub.github.io/preprints/xg-2026-007/).
 - [Existence of Large Sets of Idempotent Quantum Latin Squares and Cardinalities of Idempotent Quantum Latin Squares of Order Six](https://gexi-hub.github.io/preprints/xg-2026-008/).
 - [Xi Ge Research Archive community](https://zenodo.org/communities/xige-research/).
+
+## 31 December AME increment
+
+- [Odd-party AME existence, fixed V1.1.0 archive](https://doi.org/10.5281/zenodo.25837584): two general families, twelve concrete candidate points, two rank bounds improved to exact one. Existing manuscript catalogue remains eight.

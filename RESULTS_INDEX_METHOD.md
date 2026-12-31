@@ -36,4 +36,6 @@ When a source registry adds or revises a result, update the existing row by stab
 
 - The prior OPEN-QLS-6 evidence row now records the proved large-set obstruction, with separate exact paired-cardinality and structural single-cardinality results and the remaining open 36-cardinality target. The classification proofs and full certificate parts are pinned to the [31 December GitHub increment](https://github.com/GeXi-hub/quantum-combinatorial-results/tree/cdbe6107dd5b8e7aaeca4f86d02134f83cae7c22/liqls-order6-2026-12-31). The older positive-construction DOI is a related archive only.
 - The English v1.1.0 AME curve-rank note is now the displayed fixed archive; the Chinese historical fixed DOI is retained. This is one existing archive row, not an extra discovery.
-- The snapshot is 795 evidence rows.
+- The snapshot is 809 evidence rows.
+
+- Later 31 December increment: added 12 concrete AME records and two odd-party families; updated two earlier rank rows to exact rank one without changing their stable IDs. New evidence pinned to [a7824dc](https://github.com/GeXi-hub/ame-constructions-and-bounds-public/tree/a7824dc7758dec758730c61d9e7c201b02ee64c2), fixed [V1.1.0](https://doi.org/10.5281/zenodo.25837584). Earlier evidence and DOI preserved.
