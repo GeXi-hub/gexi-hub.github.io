@@ -5,7 +5,7 @@ Public navigation hub for quantum information and combinatorial mathematics: htt
 
 ## Unified research results index
 
-[Search the public register](https://gexi-hub.github.io/results-index.html). The 31 December snapshot indexes 809 evidence records (not independent discoveries) across five directions, with source, proof, verification, coverage and exact-version DOI fields wherever available. [CSV](results-index.csv) · [JSON](results-index.json) · [Scope and maintenance](RESULTS_INDEX_METHOD.md). Literature catalogues and millions of individual instances remain linked in their original sources.
+[Search the public register](https://gexi-hub.github.io/results-index.html). The 1 January snapshot indexes 862 evidence records (not independent discoveries) across five directions, with source, proof, verification, coverage and exact-version DOI fields wherever available. [CSV](results-index.csv) · [JSON](results-index.json) · [Scope and maintenance](RESULTS_INDEX_METHOD.md). Literature catalogues and millions of individual instances remain linked in their original sources.
 
 ## Preprint catalogue
 
@@ -27,3 +27,9 @@ Public navigation hub for quantum information and combinatorial mathematics: htt
 ## 31 December AME increment
 
 - [Odd-party AME existence, fixed V1.1.0 archive](https://doi.org/10.5281/zenodo.25837584): two general families, twelve concrete candidate points, two rank bounds improved to exact one. Existing manuscript catalogue remains eight.
+
+
+## 1 January 2027 research increment
+
+- [AME V1.1.1](https://doi.org/10.5281/zenodo.25858663): new rank-bound construction and five nested-code families, 16 concrete examples (12 coupling instances, four tensor deductions) and 22 indexed rank records including one improved in place; all prior files retained.
+- [Hadamard V0.1.6](https://doi.org/10.5281/zenodo.25858629): five ordinary BH base exclusions and four grouped proof records, plus the complete order-400 BSHM witness. Both fixed versions, exact proof links, and earlier archives are preserved.

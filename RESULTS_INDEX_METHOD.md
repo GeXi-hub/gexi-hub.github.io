@@ -1,4 +1,4 @@
-# Unified research results index — 31 December 2026
+# Unified research results index — 1 January 2027
 
 The [interactive research index](https://gexi-hub.github.io/results-index.html) is a **navigation and provenance register**, not a global novelty count, a new mathematical proof, or a replacement for the primary repositories. Each row has a type and a scope. The JSON and CSV are published as snapshots of the same index. Sources remain authoritative; do not copy private material into this public register.
 
@@ -39,3 +39,8 @@ When a source registry adds or revises a result, update the existing row by stab
 - The snapshot is 809 evidence rows.
 
 - Later 31 December increment: added 12 concrete AME records and two odd-party families; updated two earlier rank rows to exact rank one without changing their stable IDs. New evidence pinned to [a7824dc](https://github.com/GeXi-hub/ame-constructions-and-bounds-public/tree/a7824dc7758dec758730c61d9e7c201b02ee64c2), fixed [V1.1.0](https://doi.org/10.5281/zenodo.25837584). Earlier evidence and DOI preserved.
+
+
+## 1 January 2027 scoped update
+
+- Previous 809 evidence rows retained; one previous rank record improved in place (stable ID), and 53 rows added. Current 862 evidence rows in five subjects; no independent-discovery count. The AME records are pinned to [ceda6c8](https://github.com/GeXi-hub/ame-constructions-and-bounds-public/tree/ceda6c8bc8b27f5dd7e293a6a99711eb5f28687e) and [V1.1.1](https://doi.org/10.5281/zenodo.25858663). Hadamard new records pinned to [556b29f](https://github.com/GeXi-hub/butson-hadamard-existence-survey/tree/556b29f15db33c48263a89269f7f702dee9b2261) and [V0.1.6](https://doi.org/10.5281/zenodo.25858629). Five ordinary BH point rows are instances, BSHM-017 covers both complementary splits in one group, and four AME tensor examples are deductions. Earlier fixed DOI references and source commits are retained.
