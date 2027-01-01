@@ -1,0 +1,1446 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,geometry,float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}\setmainfont{Latin Modern Roman}\setmonofont{Latin Modern Mono}
+\geometry{left=26mm,right=26mm,top=23mm,bottom=23mm}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\renewcommand{\proofname}{Proof}
+\newcommand{\BSHM}{\operatorname{BSHM}}
+\newcommand{\BH}{\operatorname{BH}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OD}{\operatorname{OD}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\hypersetup{pdftitle={On the existence of balanced splittable Hadamard matrices},pdfauthor={Xi Ge; Zihong Tian}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries On the existence of balanced splittable Hadamard matrices}\par
+\vspace{0.6em} Xi Ge and Zihong Tian\par
+\end{center}
+\vspace{0.5em}
+
+\begin{abstract}
+\emergencystretch=3em
+The existence of balanced splittable Hadamard matrices is closely related to real flat equiangular tight frames and mutually unbiased Hadamard matrices. Using realification of quaternary matrices and signed perfect matchings, we construct $\BSHM(144,66,6,-6)$ and $\BSHM(400,190,10,-10)$, together with their complementary splits, settling the first two open instances of the primitive existence problem posed by Jedwab, Li and Simon. We construct unbiased real Hadamard pairs of orders 100, 196 and 324 and unbiased quaternary pairs of orders 50, 98 and 162, attaining known upper bounds. Hadamard multiplication, row deletion, three-row splits and an explicit construction of order 88 settle 20 of the 21 open parameter sets in their Tables 5 and 6. Further infinite families follow from orthogonal design recursions involving mixed factors. For primitive parameters $u>2$, $u\equiv2\pmod4$, we rule out nontrivial Kronecker products and certain unequal-order block products as constructions for the target splits. We establish equivalent conditions for the seven-row split of order 72 and, under a specified order-three symmetry, reduce it to 15 unresolved finite phase problems.
+
+\noindent\textbf{Keywords:} Hadamard matrix; balanced splittable Hadamard matrix; orthogonal design; unbiased Hadamard matrix; existence
+\end{abstract}
+
+\section{Introduction}
+Real Hadamard matrices are fundamental objects in combinatorial design and coding theory. Kharaghani and Suda\cite{KS} introduced balanced splittable Hadamard matrices (BSHMs): an $n\times n$ real Hadamard matrix admits a balanced split with parameters $(n,\ell,a,b)$ if a submatrix $X$ formed by $\ell$ of its rows has all inner products between distinct columns in $\{a,b\}$. This property is connected to real flat equiangular tight frames, Hadamard diagonalizable strongly regular graphs and mutually unbiased Hadamard matrices\cite{KS,Fickus,JLS}. In particular, if $a=-b\ne0$, the normalized columns of $X$ form a real flat equiangular tight frame; taking the trace of the square of $X\tr X$ and using $XX\tr=nI_\ell$ gives $(n-1)a^2=\ell(n-\ell)$. For $n=4u^2$ and $a=u$, the complementary row counts are $2u^2-u$ and $2u^2+u$. Existence of a real flat equiangular tight frame alone does not guarantee completion to a real Hadamard matrix. Another important class has $a=\ell$ and $b=0$ or $-1$, for which repeated column types give a useful structural approach.
+
+Classical constructions of real matrices, finite-phase matrices, complementary sequences and orthogonal designs are due to Paley\cite{Paley}, Golay\cite{Golay}, Butson\cite{Butson}, Goethals and Seidel\cite{GS67}, and Seberry\cite{Seberry87}. Boykin, Sitharam, Tarifi and Wocjan\cite{Boykin} established upper bounds for real mutually unbiased bases. Orrick\cite{Orrick} studied closed quadruples and switching operations. Best and Kharaghani\cite{Best}, and Holzmann, Kharaghani and Orrick\cite{HKO}, obtained restrictions and small-order constructions for unbiased matrices. Kharaghani and Suda\cite{KS} constructed $\BSHM(4u^2,2u^2-u,u,-u)$ whenever a real Hadamard matrix of order $u$ exists, as well as imprimitive splits from skew-type Hadamard matrices. Fickus, Jasper, Mixon and Peterson\cite{Fickus} constructed real flat equiangular tight frames of 144 vectors in dimensions 66 and 78; completion to a full real matrix is a separate issue. Kharaghani, Pender and Suda\cite{KPS} gave orthogonal design recursions with a fixed factor. Breen, Butler, Fuentes, Lidick\'y, Phillips, Riasanovsky, Song, Villagr\'an, Wiseman and Zhang\cite{Breen} characterized Hadamard diagonalizable graphs of order congruent to 4 modulo 8. Jedwab, Li and Simon\cite{JLS} investigated parameter restrictions and constructions systematically. Their Problem (iii) asks for $\BSHM(4u^2,2u^2-u,u,-u)$ when $u>2$ and $u\equiv2\pmod4$; the first four open cases in Table 2 are $u=6,10,14,18$. Tables 5 and 6 contain nine and twelve further open parameter sets, respectively. Kharaghani and Suda\cite{KSplane}, and Kharaghani, Suda and Shamsundar Khobragade\cite{KSK23}, subsequently investigated matrices related to projective planes and multiple splits of partial Hadamard matrices, which require structures different from the single real matrix splits considered here.
+
+We construct a 66-row split of order 144 via a Latin square of order six and realification, and a 190-row split of order 400 via signed perfect matchings, together with the complementary splits and unbiased pairs in six orders. For imprimitive parameters, Hadamard multiplication and the corresponding row deletion settle 15 parameter sets, three-row splits settle four, and a bidirectional seven-row split of order 88 settles one. Thus 20 of the 21 open parameter sets in Tables 5 and 6 of\cite{JLS} are determined. Further infinite families are obtained by combining orthogonal design recursions with different factors. We also show that nontrivial Kronecker products and certain unequal-order block products cannot realize the target primitive splits, and establish equivalent conditions and a partial phase reduction for the seven-row split of order 72. Table\ref{tab:overview} summarizes the main results, where $\HH(t)$ denotes the existence of a real Hadamard matrix of order $t$, $a,b,c$ are nonnegative integers, and $j,r,s$ are positive integers. Known results and their immediate consequences are not counted as independent constructions.
+
+\begin{table}[H]
+\centering
+\caption{Main results and their status}\label{tab:overview}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}}
+\toprule
+Parameters or orders & Conclusion & Source\\\midrule
+$\BSHM(144,66,6,-6)$, $\BSHM(144,78,6,-6)$ & Construction; complement & Thm.\ref{thm:main}\\
+$\BSHM(400,190,10,-10)$, $\BSHM(400,210,10,-10)$ & Construction; complement & Thm.\ref{thm:400}\\
+Real orders 100, 196, 324; quaternary orders 50, 98, 162 & Upper bounds attained & Thm.\ref{pair}\\
+$\BSHM(8rs,4s,4s,0)$, $\BSHM(8rs,4s-1,4s-1,-1)$ & Exists if $\HH(4r),\HH(4s)$ & Thm.\ref{even}\\
+$\BSHM(56\cdot3^a7^b,7,7,-1)$ & Exists; includes known cases & Thm.\ref{tower}\\
+$\BSHM(240\cdot3^a7^b15^c,15,15,-1)$ & Exists; includes known cases & Thm.\ref{tower}\\
+$\BSHM(56(2^j+1)3^a7^b,7,7,-1)$ & Exists & Cor.\ref{golay}\\
+$\BSHM(88,7,7,-1)$ & Explicit construction & Thm.\ref{eighty}\\
+9 and 11 parameter sets in Tables 5 and 6 of\cite{JLS} & Exists; includes direct consequences & Table\ref{tab:jls}\\
+$\BSHM(72,7,7,-1)$ & Open; equivalences and partial reduction & Thms.\ref{thm:72eq},\ref{thm:phase72}\\
+Primitive splits for $u>2$, $u\equiv2\pmod4$ & Open in general; specified constructions excluded & Thm.\ref{thm:product}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Section 2 gives notation and preliminaries, and Section 3 develops construction methods. Sections 4 and 5 establish existence results for primitive parameters (including unbiased matrices) and imprimitive parameters, respectively. Section 6 gives restrictions on primitive constructions, Section 7 treats the seven-row split of order 72, and Section 8 presents conjectures. The appendices contain fixed data, completeness arguments for finite enumerations and an auxiliary proof.
+
+\section{Notation and preliminaries}
+
+Write $I_n$ and $J_n$ for the identity and all-one matrices of order $n$, $\one_n$ for the all-one column vector of length $n$, and $e_j$ for the $j$th standard unit column vector in the relevant space. We omit subscripts when dimensions are clear. Let $\mathbb R,\mathbb C,\mathbb Z$ denote the real field, complex field and integer ring, respectively; $\ii^2=-1$, and $\overline z$ is the conjugate of $z$. For a vector $v$, $\diag(v)$ is the diagonal matrix with entries from $v$. We use $M\tr$ and $M^*$ for the transpose and conjugate transpose of $M$; its column Gram matrix is $M^*M$. Hadamard matrices are not rescaled to unit row length. Write $\HH(t)$ for the existence of a real Hadamard matrix of order $t$, and $\delta_{ij}$ for the Kronecker delta. A Hadamard matrix is normalized if its first row and column are all-one.
+
+\begin{definition}\label{def:bshm}
+A real Hadamard matrix of order $n$ is a matrix $H\in\{1,-1\}^{n\times n}$ with $HH\tr=nI_n$. If some $\ell$ rows ($1\leq\ell<n$) of $H$ form a matrix $X$ whose column Gram matrix $X\tr X$ has all off-diagonal entries in $\{a,b\}$, then $H$ admits a balanced split with respect to $X$ with parameters $(n,\ell,a,b)$; existence is denoted by $\BSHM(n,\ell,a,b)$\cite{KS,JLS}. We adopt the at-most-two-values convention of\cite{JLS}, with $a,b\in\mathbb Z$ and $a\ge b$. A split is nontrivial if $1<\ell<n-1$. Both inner product values occur in the nontrivial splits constructed here. For $a>b$, the adjacency matrix $A$ of the associated graph is defined by $X\tr X=(\ell-b)I_n+(a-b)A+bJ_n$.
+\end{definition}
+
+If $X$ consists of the selected $\ell$ rows of $H$ and $Y$ consists of the remaining rows, then
+\[
+ X\tr X+Y\tr Y=nI_n.
+\]
+The complementary split therefore has parameters $(n,n-\ell,-b,-a)$, a direct consequence of Lemma 4 of\cite{JLS}. In particular, the two complementary splits have the same two inner product values if $a=-b$.
+
+\begin{definition}\label{def:graph}
+Let $A$ be the adjacency matrix of a simple undirected graph and $L=D-A$ its Laplacian, with $D$ the diagonal matrix of vertex degrees. The graph is Hadamard diagonalizable if $H\tr LH/n$ is diagonal for a real Hadamard matrix $H$\cite{Breen}. A $k$-regular graph on $v$ vertices is strongly regular with parameters $(v,k,\lambda,\mu)$ if adjacent pairs have exactly $\lambda$ common neighbors and nonadjacent pairs have exactly $\mu$. It is primitive if both it and its complement are connected, and imprimitive otherwise. For a nontrivial split in Definition\ref{def:bshm}, arbitrary column negations preserve the parameters when $b=-a$, but need not preserve regularity of the graph. One may negate whole columns to make a chosen complementary row all-one; Proposition 25(3) of\cite{JLS} implies that the resulting associated graph is strongly regular. We adopt the primitive and imprimitive classification of Section 3.5 of\cite{JLS} under this normalization. Specifically, $\BSHM(4u^2,2u^2-u,u,-u)$ is primitive for $u>2$, while nontrivial splits with parameters $(8rs,4s,4s,0)$ and $(4rs,4s-1,4s-1,-1)$ are imprimitive.
+\end{definition}
+
+\begin{definition}\label{def:frame}
+Nonzero vectors $v_1,\ldots,v_N\in\mathbb R^d$ form a tight frame if $\sum_i v_iv_i\tr=\gamma I_d$ for some $\gamma>0$. An equal-norm tight frame with constant absolute inner product between distinct vectors is an equiangular tight frame. It is real flat if all coordinates have the same absolute value\cite{Fickus}.
+\end{definition}
+
+\begin{definition}\label{def:unbiased}
+A quaternary Butson-type Hadamard matrix, denoted by $\BH(m,4)$, is a matrix $C\in\{1,-1,\ii,-\ii\}^{m\times m}$ satisfying $CC^*=mI_m$\cite{Butson,Best}. Two real Hadamard matrices $U,V$ of order $m$ are unbiased if every entry of $U\tr V$ has absolute value $\sqrt m$. For quaternary Hadamard matrices $P,Q$, unbiasedness means that every entry of $P^*Q$ has modulus $\sqrt m$. The row convention of\cite{Best} and our column convention are interchanged by taking conjugate transposes of both matrices.
+\end{definition}
+
+
+The Kronecker product $A\otimes B$ is the block matrix with $(i,j)$ block $a_{ij}B$. Write $\F_p$ for the finite field of prime order $p$ and $\mathbb Z_m$ for the residue ring modulo $m$. For odd prime $p$, the quadratic character $\chi$ is zero at 0, one on nonzero squares and $-1$ elsewhere. In a circulant matrix successive rows are right cyclic shifts of the first row. The reversal permutation matrix reverses the order of coordinates.
+
+\begin{definition}
+A regular real Hadamard matrix of order $n$ has a constant row sum of $\sqrt n$ or $-\sqrt n$. A real Hadamard matrix of the form $I+S$ with $S\tr=-S$ is skew-type\cite{KS}.
+\end{definition}
+\begin{definition}
+For a finite set $\Omega$, a Latin square of order $|\Omega|$ on $\Omega\times\Omega$ is a square array in which every row and every column contains each member of $\Omega$ exactly once.
+\end{definition}
+\begin{definition}
+A two-variable orthogonal design $\OD(n;s,t)$ of order $n$ is a square matrix $D$ with entries in $\{0,\pm x,\pm y\}$ satisfying $DD\tr=(sx^2+ty^2)I_n$, where $x,y$ are independent formal variables\cite{SY,KPS}. Here we use designs with $s+t=n$, so there are no zero entries.
+\end{definition}
+Let $t=q+1$ be a positive multiple of 4 and $a$ a positive integer. An $\OD(ta;a,qa)$ is equivalent to complementary-support $\{0,1,-1\}$ matrices $A,B$ of order $ta$ satisfying
+\begin{equation}\label{od}
+ AA\tr=aI,\quad BB\tr=qaI,\quad AB\tr+BA\tr=0.
+\end{equation}
+This follows by comparing coefficients in $(xA+yB)(xA+yB)\tr$.
+\begin{definition}
+For binary sign sequences $(u_0,\ldots,u_{g-1})$ and $(v_0,\ldots,v_{g-1})$ of length $g\ge1$, put $U(z)=\sum_{i=0}^{g-1}u_i z^i,V(z)=\sum_{i=0}^{g-1}v_i z^i$. If
+\[
+ U(z)U(z^{-1})+V(z)V(z^{-1})=2g,
+\]
+the sequences are a binary Golay complementary pair\cite{Golay}.
+\end{definition}
+
+Write $J_{r,s}$ for the all-one matrix of size $r\times s$ ($J_r$ when square), and $\langle\cdot,\cdot\rangle$ for the inner product. A signed permutation matrix has precisely one nonzero entry in each row and column, equal to $\pm1$. Two Hadamard matrices are equivalent if related by row and column permutations and whole-row and whole-column negations; this equivalence preserves balanced split parameters when $a=-b$. The weight of a binary vector is its number of nonzero entries. Hamming distance counts differing coordinates, including for sign vectors. A permutation cycle is an orbit under iteration of that permutation. An automorphism preserves the matrix and the specified structure. Put $\omega=\exp(2\pi\ii/3)$; the cube roots of unity are $1,\omega,\omega^2$. Group rings, Eisenstein integers and other local notation are introduced where needed.
+
+\section{Construction methods}
+\label{sec:methods}
+We develop sufficient conditions for primitive splits using realification and signed perfect matchings, followed by substitutions and recursions for orthogonal designs.
+
+Let $u$ be a positive even integer. To select $2u^2-u$ rows, we realify $(u^2-u)/2$ quaternary rows into $u^2-u$ real orthogonal rows and add $u^2$ rows from an unbiased pair. The former provide the within-block column inner products, the latter the off-block inner products. A doubling arrangement ensures full orthogonality and the required row count. The following lemma uses the realification method of\cite{Best} and establishes a sufficient condition for balanced splitting.
+
+\begin{lemma}\label{lem:construction}
+Let $u\geq2$ be even, $m=u^2$ and $\ell=(m-u)/2$. Suppose there is a $\BH(m,4)$ with an $\ell$-row submatrix $Z$ satisfying
+\begin{equation}\label{eq:Zcondition}
+ Z^*Z\in\mathbb R^{m\times m},\qquad
+ (Z^*Z)_{ij}\in\{u/2,-u/2\}\quad(i\ne j),
+\end{equation}
+and an unbiased pair of real Hadamard matrices of order $m$. Then $\BSHM(4u^2,2u^2-u,u,-u)$ exists.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be such a quaternary matrix. Row permutations preserve $CC^*$ and the selected Gram matrix, so we may put $Z$ in the first $\ell$ rows. Set
+\[
+ (1+\ii)C=M+\ii N,
+ \qquad M,N\in\{1,-1\}^{m\times m}.
+\]
+For the row vectors $m_j,n_j$ of $M,N$ corresponding to row $j$ of $C$, take the two real vectors
+\[
+ (m_j,n_j),\qquad (n_j,-m_j)
+\]
+as rows $2j-1,2j$ of a matrix $A$ with $2m$ columns. Placing odd and even rows in separate blocks gives
+\[
+ A_0=\begin{pmatrix}M&N\\N&-M\end{pmatrix}.
+\]
+Since $CC^*=mI_m$, we have $MM\tr+NN\tr=2mI_m$ and $MN\tr=NM\tr$, so
+$A_0A_0\tr=2mI_{2m}$. Consequently $AA\tr=2mI_{2m}$, and $A$ has entries $\pm1$. Let $P$ consist of its first $2\ell$ rows and $W$ of the rest. Write $(1+\ii)Z=M_1+\ii N_1$. Then
+\[
+ P\tr P=
+ \begin{pmatrix}
+ M_1\tr M_1+N_1\tr N_1 & M_1\tr N_1-N_1\tr M_1\\
+ N_1\tr M_1-M_1\tr N_1 & M_1\tr M_1+N_1\tr N_1
+ \end{pmatrix}
+ =\begin{pmatrix}G&0\\0&G\end{pmatrix},
+ \quad G=2Z^*Z,
+\]
+where the last equality follows from\eqref{eq:Zcondition}. The diagonal entries of $G$ are $m-u$, and its off-diagonal entries are $u$ or $-u$.
+
+Let $U,V$ be unbiased real Hadamard matrices of order $m$ and put
+\[
+ B=\begin{pmatrix}U&V\\U&-V\end{pmatrix},
+ \quad R=(U,V),\quad T=(U,-V).
+\]
+Since $UU\tr=VV\tr=mI_m$, we have $BB\tr=2mI_{2m}$. Set $L=U\tr V$. Then
+\[
+ R\tr R=\begin{pmatrix}mI_m&L\\L\tr&mI_m\end{pmatrix},
+ \qquad L_{ij}\in\{u,-u\}.
+\]
+Define
+\begin{equation}\label{eq:H}
+ H=\begin{pmatrix}P&P\\ R&-R\\W&W\\T&-T\end{pmatrix}.
+\end{equation}
+The rows of $P,W$ form $A$, and those of $R,T$ form $B$. Thus $H$ is a row permutation of $\begin{pmatrix}A&A\\B&-B\end{pmatrix}$. Multiplication by its transpose gives diagonal blocks $2AA\tr$ and $2BB\tr$ and off-diagonal block $AB\tr-AB\tr=0$. Hence $HH\tr=4mI_{4m}$, and $H$ is a real Hadamard matrix of order $4m$. Set
+\[
+ X=\begin{pmatrix}P&P\\R&-R\end{pmatrix},\qquad
+ D=P\tr P,\quad E=R\tr R.
+\]
+Then $X$ has $2\ell+m=2m-u$ rows, and
+\begin{equation}\label{eq:Xgram}
+ X\tr X=\begin{pmatrix}D+E&D-E\\D-E&D+E\end{pmatrix},
+ \quad
+ D\pm E=\begin{pmatrix}G\pm mI_m&\pm L\\\pm L\tr&G\pm mI_m\end{pmatrix}.
+\end{equation}
+The diagonal entries of $G+mI_m$ are $2m-u$, with off-diagonal entries $\pm u$; the diagonal entries of $G-mI_m$ are $-u$, with off-diagonal entries $\pm u$. Since all entries of $L$ are $\pm u$, the diagonal entries of $D+E$ are $2m-u$, with off-diagonal entries $\pm u$, and all entries of $D-E$ are $\pm u$. Thus all off-diagonal entries of $X\tr X$ are $\pm u$, giving the desired split.
+\end{proof}
+
+Another construction uses the edge space of a complete graph. Let $K_n$ be the complete graph on $n$ vertices and $K_{v,v}$ the complete bipartite graph with parts of size $v$. A perfect matching consists of pairwise disjoint edges covering every vertex. Give each matching edge a sign $\pm1$ and represent the matching by a vector indexed by all edges, with zero at unused edges. We call this a signed perfect matching. The inner product of two such vectors is the number of common edges with equal signs minus the number with opposite signs.
+
+\begin{lemma}\label{lem:matching}
+Let $n=2u$ and $d=\binom n2$, and suppose a real Hadamard matrix of order $n$ exists. If $K_n$ admits $d$ pairwise orthogonal signed perfect matchings, a single real Hadamard matrix of order $n^2$ admits complementary splits with parameters $(n^2,d,u,-u)$ and $(n^2,n^2-d,u,-u)$.
+\end{lemma}
+\begin{proof}
+Take a real Hadamard matrix $H$ of order $n$, and form the square matrix $W$ with the matching vectors as rows. Each row has $u$ nonzero entries, so $WW\tr=W\tr W=uI_d$. Let $E_{ij}$ denote the matrix unit of order $n$, and for $\varepsilon\in\{-1,1\}$ set
+\[
+ P_\varepsilon(w)=\sum_{i<j}w_{\{i,j\}}(E_{ij}+\varepsilon E_{ji}).
+\]
+Since each vertex belongs to exactly one matching edge, $P_\varepsilon(w)$ is a signed permutation matrix. Flatten the following matrices row by row to vectors of length $n^2$ and stack them in the indicated order:
+\[
+ P_{-1}(w)H,\qquad P_1(w)H,\qquad \diag(h)H ,
+\]
+where $w$ runs over the rows of $W$ and $h$ over the rows of $H$. All entries are $\pm1$. Right multiplication by $H$ scales the Frobenius inner product (the sum of entrywise products) by $n$. Before multiplication, the skew-symmetric, zero-diagonal symmetric, and diagonal spaces are pairwise orthogonal. For the same $\varepsilon$, the inner product of two matrices is $2\langle w,w'\rangle$; for diagonal matrices it is $\langle h,h'\rangle$. Hence the resulting $2d+n=n^2$ rows form a real Hadamard matrix.
+
+Let $X$ consist of the first $d$ rows, with columns indexed by $(i,a)$. From $W\tr W=uI_d$,
+\begin{align}
+(X\tr X)_{(i,a),(i,b)}&=u\sum_{k\ne i}H_{ka}H_{kb}=u(n\delta_{ab}-H_{ia}H_{ib}),\label{eq:matchgram1}\\
+(X\tr X)_{(i,a),(j,b)}&=-uH_{ja}H_{ib}\quad(i\ne j).\label{eq:matchgram2}
+\end{align}
+In the second identity only the common edge $\{i,j\}$ contributes, with opposite signs in its two orientations. Thus every off-diagonal entry is $\pm u$. The remaining rows have Gram matrix $n^2I-X\tr X$, proving the claim.
+\end{proof}
+
+We next construct matchings on a complete bipartite graph, giving part of the condition in Lemma\ref{lem:matching} for general orders.
+
+\begin{theorem}\label{thm:golaymatch}
+Suppose there is a binary Golay complementary pair of length $g$, and let $p=2g+1$. Then $K_{2p,2p}$ admits $4p^2$ pairwise orthogonal signed perfect matchings. Equivalently, there exist $4p^2$ real signed permutation matrices of order $2p$ that are pairwise orthogonal in the Frobenius inner product.
+\end{theorem}
+\begin{proof}
+Write the sequences as $(x_t)_{t=0}^{g-1},(y_t)_{t=0}^{g-1}$. In the commutative group ring $\mathbb Z[\mathbb Z_p^2]$, write $T_{a,b}$ for the formal basis element indexed by $(a,b)$, with $T_{a,b}T_{c,d}=T_{a+c,b+d}$ and coordinates modulo $p$. The involution $*$ maps $T_{a,b}$ to $T_{-a,-b}$ and extends linearly; on group ring matrices it also transposes. Set
+\[
+ Z=T_{1,1},\quad X=\sum_{t=0}^{g-1}x_t Z^t,\quad Y=\sum_{t=0}^{g-1}y_t Z^t,\quad \widetilde F=Z^{g-1}F^*.
+\]
+Complementarity gives $XX^*+YY^*=2g$. Define
+\[
+ D=\begin{pmatrix}X&Y\\-\widetilde Y&\widetilde X\end{pmatrix},\qquad
+ Q=\begin{pmatrix}D&I_2\\I_2&-D^*\end{pmatrix}.
+\]
+Then $DD^*=D^*D=2gI_2$ and $QQ^*=pI_4$. Label the columns of $Q$ by $00,01,10,11$ and multiply column $\alpha\beta$ by $T_{g\beta,g\alpha}$. Denote the resulting rows by $q_0,q_1,q_2,q_3$. Take
+\[
+ q_0\pm T_{g,g}q_3,\qquad q_1\pm T_{2g,g}q_2.
+\]
+The four resulting rows form a matrix $R$ satisfying $RR^*=2pI_4$. Interpret a term $\pm T_{a,b}$ in column $\alpha\beta$ as a signed edge from $(\alpha,a)$ on the left to $(\beta,b)$ on the right. Both vertex parts are indexed by $\{0,1\}\times\mathbb Z_p$. Define integer intervals $L=[0,g-1]$, $U=[g+1,2g]$, and $V=[0,2g-1]$. The second coordinates used on each layer by the four summands are as follows:
+\[
+\begin{array}{c|cccc}
+ &\text{left 0}&\text{left 1}&\text{right 0}&\text{right 1}\\\hline
+q_0&V&\{0\}&L\cup\{g\}&L\\
+T_{g,g}q_3&\{2g\}&[1,2g]&U&\{g\}\cup U\\
+q_1&V&\{g\}&L&L\cup\{g\}\\
+T_{2g,g}q_2&\{2g\}&L\cup U&\{g\}\cup U&U
+\end{array}
+\]
+Each coordinate within each set occurs exactly once, and each pair of summands covers complementary sets on each layer. Thus the rows of $R$ are perfect matchings. Multiply separately by all $T_{a,b}$. The inner product of two translated vectors is the coefficient of the corresponding group ring inner product at the translation difference. The identity $RR^*=2pI_4$ proves pairwise orthogonality of the $4p^2$ matchings.
+\end{proof}
+
+Starting with $(1),(1)$ and repeatedly replacing $x,y$ by concatenations $(x,y),(x,-y)$ preserves vanishing sums of nonzero-shift autocorrelations. Thus Theorem\ref{thm:golaymatch} applies to $g=2^j$, $j\ge0$. For $g=2$, $(1,1),(1,-1)$ give 100 matchings on $K_{10,10}$; for $g=4$, $(1,1,1,-1),(1,1,-1,1)$ give 324 on $K_{18,18}$. To use Lemma\ref{lem:matching} for $u=18$, one still needs 306 pairwise orthogonal perfect matchings supported on the edges of two disjoint copies of $K_{18}$. Only the bipartite component has been constructed.
+
+\begin{lemma}\label{sub}
+Let $t=q+1$ be a positive multiple of 4 and $a$ a positive integer. If $\HH(t)$ holds and an $\OD(ta;a,qa)$ exists, then $\BSHM(taq,q,q,-1)$ exists.
+\end{lemma}
+\begin{proof}
+The matrix substitution for orthogonal designs is described in\cite{Seberry87,SY}; we additionally verify balanced splitting. Delete the first row and column from a normalized real Hadamard matrix of order $t$, then negate the resulting matrix $M$. We have $M\one=M\tr\one=\one$ and $MM\tr=M\tr M=tI_q-J_q$. Set
+\[
+ H=A\otimes J_q+B\otimes M .
+\]
+The order of $H$ is $taq$, and complementary supports of $A,B$ ensure sign entries everywhere. The row and column sums of $M$ give $J_qM\tr=MJ_q=J_q$; the sum of mixed terms is $(AB\tr+BA\tr)\otimes J_q=0$. Using $J_qJ_q\tr=qJ_q$ and\eqref{od},
+\[
+ HH\tr=aI_{ta}\otimes qJ_q+qaI_{ta}\otimes(tI_q-J_q)=taqI_{taq}.
+\]
+Negate entire block columns so that each block in the first block row is $-J_q$ or $M$. These negations act on full columns of $H$ and preserve $HH\tr$; select the first block row after this operation. From $AA\tr=aI$ and $BB\tr=qaI$, there are $a$ blocks of the first kind and $qa$ of the second. The column types in the selected $q$ rows are $-\one$ and the $q$ columns of $M$, each repeated $qa$ times. The identities $M\tr M=tI_q-J_q$ and $M\tr\one=\one$ give inner product $-1$ between distinct types, and the same type has inner product $q$.
+\end{proof}
+
+\begin{lemma}\label{rec}
+Let $t=q+1$ be a positive multiple of 4 and $a$ a positive integer, and suppose the design $\OD(ta;a,qa)$ in\eqref{od} exists.
+\begin{enumerate}
+\item If a skew-type Hadamard matrix of order $t$ exists, there is an $\OD(tqa;qa,q^2a)$.
+\item There exists an $\OD(2ta;a,(2t-1)a)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part 1, take a skew-type Hadamard matrix $I_t+S$, with $S\tr=-S$\cite{KS,KPS}. Simultaneous corresponding row and column negations allow us to assume
+\[
+ S=\begin{pmatrix}0&\one\tr\\-\one&Q\end{pmatrix}.
+\]
+Then $Q\tr=-Q$, $QJ_q=J_qQ=0$, and $QQ\tr=qI_q-J_q$. Fixed-factor recursions are known\cite{KPS,KBS26}; Lemma 3.14 of Zaitsev\cite{Zaitsev26} uses the substitutions $yJ_q$ and $xI_q+yQ$ for the two variables (after relabeling). We give the substitution for arbitrary input designs for use in the mixed-factor recursion. Put
+\[
+ A'=B\otimes I_q,\qquad B'=A\otimes J_q+B\otimes Q .
+\]
+If $A$ is nonzero at a position, the corresponding blocks in $A',B'$ are zero and $\pm J_q$; if $B$ is nonzero, they are $\pm I_q,\pm Q$. The zero diagonal and sign off-diagonal entries of $Q$ give complementary supports. Since $J_qQ\tr=QJ_q=0$, mixed terms in $B'{B'}\tr$ vanish. By\eqref{od},
+\[
+ A'{A'}\tr=qaI,\quad
+ B'{B'}\tr=aI\otimes qJ_q+qaI\otimes(qI_q-J_q)=q^2aI,
+\]
+and $A'{B'}\tr+B'{A'}\tr=(BA\tr+AB\tr)\otimes J_q+BB\tr\otimes(Q\tr+Q)=0$.
+
+For part 2, take
+\[
+ R=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ K=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ A'=A\otimes I_2,\quad B'=A\otimes R+B\otimes K .
+\]
+At nonzero positions of $A$, the blocks in $A',B'$ are signed copies of $I_2,R$; at nonzero positions of $B$, they are zero and signed copies of $K$. Hence supports are complementary. Since $RK\tr=KR\tr$, the mixed term in $B'{B'}\tr$ is $(AB\tr+BA\tr)\otimes RK\tr=0$. Using $K=K\tr$ and $R=-R\tr$ gives
+\[
+ \begin{aligned}
+ A'{A'}\tr&=aI,\qquad B'{B'}\tr=(a+2qa)I,\\
+ A'{B'}\tr+B'{A'}\tr&=AA\tr\otimes(R\tr+R)+(AB\tr+BA\tr)\otimes K=0 .
+ \end{aligned}
+\]
+Since $1+2q=2t-1$, the result follows.
+\end{proof}
+
+\section{Existence for primitive parameters}\label{sec:primitive}
+\subsection{Construction of order 144}
+
+For $u=6$ in Lemma\ref{lem:construction}, we require a quaternary matrix $C$ of order 36 with 15 rows satisfying the real Gram matrix condition. Five rows arise from each of the row, column and symbol coordinates of a Latin square of order six. Distinct cells agree in at most one coordinate, controlling the desired inner products. The remaining 21 rows complete the quaternary Hadamard matrix. We prove these properties separately.
+
+Let $\Omega=\F_5\cup\{\infty\}$, where $\F_5=\{0,1,2,3,4\}$. Define the array $L$ of order six on $\Omega$ by
+\begin{equation}\label{eq:latin}
+ L(r,c)=
+ \begin{cases}
+ c,&r=\infty,\\
+ r,&c=\infty,\ r\ne\infty,\\
+ \infty,&r=c\in\F_5,\\
+ 2r-c,&r,c\in\F_5,\ r\ne c.
+ \end{cases}
+\end{equation}
+All finite arithmetic is in $\F_5$. For a fixed finite row $r$, as $c$ varies over $\F_5\setminus\{r\}$, $2r-c$ takes each value in that set once; the two other cells are $\infty,r$. For a fixed finite column $c$, $r\mapsto2r-c$ is likewise a bijection on $\F_5\setminus\{c\}$, and the two other cells are $\infty,c$. Both the infinite row and column contain every element of $\Omega$. Hence $L$ is Latin.
+
+Index the 36 columns by $\mathcal P=\Omega\times\Omega$ in lexicographic order on $0,1,2,3,4,\infty$. Define three functions
+\[
+ f_1(r,c)=r,\qquad f_2(r,c)=c,\qquad f_3(r,c)=L(r,c).
+\]
+Since $L$ is Latin, every ordered pair of values of distinct $f_j,f_k$ occurs once in $\mathcal P$. For $t\in\F_5$, define $\tau_t:\Omega\to\Omega$ by
+$\tau_t(x)=x+t$ ($x\in\F_5$), $\tau_t(\infty)=\infty$. By\eqref{eq:latin},
+\[
+ L(\tau_t(r),\tau_t(c))=\tau_t(L(r,c)).
+\]
+
+\begin{lemma}\label{lem:complex}
+There exists a $\BH(36,4)$ whose first 15 rows form a matrix $Z$ satisfying
+\begin{equation}\label{eq:gramZ}
+ (Z^*Z)_{p,q}=6\sum_{j=1}^3\delta_{f_j(p),f_j(q)}-3,
+ \qquad p,q\in\mathcal P.
+\end{equation}
+where $\delta$ is the Kronecker delta.
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be the quadratic character of $\F_5$, so $\chi(0)=0$, $\chi(1)=\chi(4)=1$, and $\chi(2)=\chi(3)=-1$. For $t\in\F_5$, define
+\[
+ z_t(x)=
+ \begin{cases}
+ 1,&x=\infty,\\
+ -1,&x=t,\\
+ -\ii\chi(x-t),&x\in\F_5\setminus\{t\}.
+ \end{cases}
+\]
+Each $z_t$ has sum zero over $\Omega$ and squared norm 6. For $s\ne t$, the contributions at $x=s,t$ to the inner product sum cancel since $\chi(-1)=1$. Using
+\[
+ \sum_{x\in\F_5}\chi(x-s)\chi(x-t)=-1
+\]
+we obtain $\sum_{x\in\Omega}z_s(x)\overline{z_t(x)}=0$. Substituting $x=s+(t-s)y$ reduces the character sum above to
+\[
+ \sum_{y\in\F_5}\chi(y)\chi(y-1)=0+0-1+1-1=-1.
+\]
+Thus the all-one row and the five $z_t$ form a $\BH(6,4)$. Deleting the all-one row gives
+\begin{equation}\label{eq:localgram}
+ \sum_{t\in\F_5}\overline{z_t(x)}z_t(y)=6\delta_{x,y}-1.
+\end{equation}
+
+For $j\in\{1,2,3\}$ and $t\in\F_5$, take the row vectors
+\[
+ z_{j,t}=\bigl(z_t(f_j(p))\bigr)_{p\in\mathcal P}.
+\]
+Stack these 15 vectors in increasing $j$, then increasing $t$, to form $Z$. Each value of $f_j$ occurs six times on $\mathcal P$, so distinct rows for the same $j$ are orthogonal and have squared norm 36. For $j\ne k$, the inner product of $z_{j,s}$ and $z_{k,t}$ is $(\sum_{x\in\Omega}z_s(x))(\sum_{y\in\Omega}\overline{z_t(y)})=0$. Consequently $ZZ^*=36I_{15}$ and $Z\one=0$. Summing\eqref{eq:localgram} over $j=1,2,3$ gives\eqref{eq:gramZ}.
+
+To complete $Z$, add the all-one row and 20 mutually orthogonal rows, each summing to zero on every set $f_j^{-1}(x)$. Using translations of the Latin square, take the five translates of each of four vectors. It suffices to specify four exponent matrices and verify counts on each inverse image and the translation correlations. Table\ref{tab:exps} gives four integer matrices $E_a$ ($a=1,2,3,4$) of size $6\times6$, with both indices ordered $0,1,2,3,4,\infty$. Each six-digit string is a row of the corresponding matrix. Set
+\[
+ q_{a,t}(r,c)=\ii^{E_a(\tau_t(r),\tau_t(c))},
+ \quad a\in\{1,2,3,4\},\ t\in\F_5.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Exponents of the quaternary matrices}\label{tab:exps}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{ccccc}
+\toprule
+Row & $E_1$ & $E_2$ & $E_3$ & $E_4$\\\midrule
+0 & 123130 & 213103 & 102203 & 320021\\
+1 & 301123 & 031312 & 311023 & 212003\\
+2 & 002312 & 110323 & 233101 & 103231\\
+3 & 123310 & 233101 & 220301 & 020202\\
+4 & 231301 & 321130 & 000222 & 231013\\
+$\infty$ & 310132 & 002321 & 022020 & 002220\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $a,j,x$, let $n_k(a,j,x)$ count the elements of $\{p\in\mathcal P:f_j(p)=x\}$ satisfying $E_a(p)=k$, for $k\in\{0,1,2,3\}$. Direct counting in Table\ref{tab:exps} gives
+\begin{equation}\label{eq:margin}
+ n_0(a,j,x)=n_2(a,j,x),\quad n_1(a,j,x)=n_3(a,j,x)=3-n_0(a,j,x).
+\end{equation}
+The complete counts of $n_0$ are in Table\ref{tab:margin}, whose six-digit strings correspond to $x=0,1,2,3,4,\infty$.
+
+Equation\eqref{eq:margin} can be checked directly from the six-digit exponent strings. For instance, for $a=1,j=1,x=0$, the string is $123130$, with counts $1,2,1,2$ for exponents 0, 1, 2, 3. The appendix gives the zero-exponent counts and correlation data for the other inverse images. Thus $q_{a,0}$ sums to zero on each $f_j^{-1}(x)$. From $f_j(\tau_t(r),\tau_t(c))=\tau_t(f_j(r,c))$, so does $q_{a,t}$. Since $z_{j,s}$ is constant with value $z_s(x)$ on $f_j^{-1}(x)$, summing over these sets proves orthogonality of $q_{a,t}$ to the rows of $Z$ and the all-one row.
+
+To check orthogonality among the 20 rows $q_{a,t}$, calculate
+\begin{equation}\label{eq:corr}
+ c_{ab}(t)=\sum_{(r,c)\in\mathcal P}\ii^{E_a(r,c)-E_b(\tau_t(r),\tau_t(c))}.
+\end{equation}
+Let $d_k(a,b,t)$ count terms in\eqref{eq:corr} whose exponent difference is $k$ modulo 4. Then
+\[
+ c_{ab}(t)=(d_0-d_2)+\ii(d_1-d_3).
+\]
+The quadruples $(d_0,d_1,d_2,d_3)$ in Table\ref{tab:corr} follow by direct counting from Table\ref{tab:exps}.
+
+Table\ref{tab:corr} gives $c_{ab}(t)=36$ for $a=b,t=0$ and zero otherwise. Also $c_{ba}(-t)=\overline{c_{ab}(t)}$. For any $q_{a,s},q_{b,t}$, substitute $(r^{\prime},c^{\prime})=(\tau_s(r),\tau_s(c))$ to obtain inner product $c_{ab}(t-s)$. Thus distinct rows are orthogonal and each has squared norm 36. Finite counting is used only for completion;\eqref{eq:gramZ} follows directly from the combinatorial properties of the Latin square.
+
+Append the all-one row and the 20 rows $q_{a,t}$ to $Z$, obtaining the matrix of order 36
+\begin{equation}\label{eq:C}
+ C=\begin{pmatrix}Z\\\one\tr\\(q_{a,t})_{1\leq a\leq4,\,0\leq t\leq4}\end{pmatrix},
+\end{equation}
+where the last 20 rows are in increasing $a$ and then increasing $t$. The calculation proves $CC^*=36I_{36}$, and all entries are fourth roots of unity.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Both $\BSHM(144,66,6,-6)$ and $\BSHM(144,78,6,-6)$ exist.
+\end{theorem}
+
+\begin{proof}
+In Lemma\ref{lem:complex}, for $p=q$ the right side of\eqref{eq:gramZ} is 15. For $p\ne q$, at most one of the three equalities $f_j(p)=f_j(q)$ holds by the Latin property. Thus $Z^*Z$ is real, with off-diagonal entries $3$ or $-3$. Best and Kharaghani\cite{Best} established existence of unbiased real Hadamard matrices of order 36. Taking $u=6$ gives $m=36$, $\ell=15$; the realified $P$ has 30 rows and $R$ in Lemma\ref{lem:construction} has 36 rows. Thus $X$ has $30+36=66$ rows and 144 columns, and $H$ has order 144. By the lemma, all off-diagonal entries of $X\tr X$ belong to $\{6,-6\}$, giving the desired split.
+
+The complementary split in Section 2 yields $\BSHM(144,78,6,-6)$.
+\end{proof}
+
+To reproduce the complete matrix of order 144, fix the unbiased pair used in Theorem\ref{thm:main}. For an 18-bit binary integer $h$, convert the bits from most to least significant to a row vector via $1\mapsto1$, $0\mapsto-1$. This is the first row of $N(h)$; each subsequent row is obtained from the preceding row $(x_1,\ldots,x_{18})$ by $(-x_{18},x_1,\ldots,x_{17})$. Take
+\[
+ h_1=\texttt{2488E},\quad h_2=\texttt{3E0A5},\quad
+ h_3=\texttt{10ACF},\quad h_4=\texttt{2CA7C},
+\]
+where the four numbers are hexadecimal and leading zeros are retained in the binary expansion. Set
+\begin{equation}\label{eq:UV}
+ U=\begin{pmatrix}
+ N(h_1)&N(h_2)\\N(h_2)\tr&-N(h_1)\tr
+ \end{pmatrix},\qquad
+ V=\begin{pmatrix}
+ N(h_3)&N(h_4)\\N(h_4)\tr&-N(h_3)\tr
+ \end{pmatrix}.
+\end{equation}
+We verify unbiasedness by polynomial arithmetic. Let $Q$ be the matrix of order 18 with nonzero entries $Q_{i,i+1}=1$ ($1\leq i\leq17$) and $Q_{18,1}=-1$. Then $Q^{18}=-I_{18}$ and $Q\tr=Q^{-1}$. In the ring $\mathbb Z[x]/(x^{18}+1)$, let $p_i(x)$ have coefficients in increasing degree given by the first row of $N(h_i)$, and put $\overline p_i(x)=p_i(x^{-1})$ with $x^{-1}=-x^{17}$. By definition $N(h_i)=p_i(Q)$. These matrices and their transposes therefore commute.
+
+Substituting the coefficients from the four hexadecimal numbers and reducing modulo $x^{18}+1$ gives
+\[
+ p_1\overline p_1+p_2\overline p_2
+ =p_3\overline p_3+p_4\overline p_4=36.
+\]
+Further, put
+\[
+ e=\overline p_1p_3+p_2\overline p_4,\qquad
+ f=\overline p_1p_4-p_2\overline p_3.
+\]
+The coefficients of $e/6$ and $f/6$ in degrees $0,1,\ldots,17$ are respectively (with $+$ and $-$ denoting $1$ and $-1$)
+\[
+\begin{array}{c|l}
+e/6 & \texttt{+++-+------++--+-+}\\
+f/6 & \texttt{+--+-+--+---++----}
+\end{array}
+\]
+The preceding identities and commutativity of the blocks give $UU\tr=VV\tr=36I_{36}$. Moreover,
+\[
+ U\tr V=\begin{pmatrix}e(Q)&f(Q)\\-f(Q)\tr&e(Q)\tr\end{pmatrix}.
+\]
+Since the nonzero positions of $Q^0,Q^1,\ldots,Q^{17}$ are disjoint and cover all $18\times18$ positions, every entry of $e(Q),f(Q)$ is $\pm6$. Hence $U,V$ are unbiased. Substituting\eqref{eq:C} and\eqref{eq:UV} into\eqref{eq:H} reproduces the complete matrix of order 144.
+
+\subsection{Construction of order 400}\label{sec:400}
+We apply Lemma\ref{lem:matching}, specifying a real Hadamard matrix of order 20 and 190 signed perfect matchings on the complete graph.
+\begin{theorem}\label{thm:400}
+Both $\BSHM(400,190,10,-10)$ and $\BSHM(400,210,10,-10)$ exist.
+\end{theorem}
+\begin{proof}
+In Lemma\ref{lem:matching}, take $n=20$, $u=10$, $d=190$. Use the Paley construction\cite{Paley} with rows and columns indexed by $\infty,0,\ldots,18$, the first row and column all-one, and other entries given by
+\[
+ H_{ij}=\chi(i-j)-\delta_{ij}\quad (i,j\in\F_{19}),
+\]
+where $\chi$ is the quadratic character with $\chi(0)=0$. This gives a real Hadamard matrix of order 20.
+
+Partition the 20 vertices into $A=\{A_0,\ldots,A_9\}$ and $B=\{B_0,\ldots,B_9\}$, in this order corresponding to rows of $H$. There are two types of matchings.
+
+The first type consists of matchings internal to $A$ and $B$. In Table\ref{tab:matchinside}, successive pairs of digits encode edges, first the five edges in $A$ and then the five in $B$; the two sign strings each give one matching. Simultaneously replace $j<9$ by $j+t\pmod9$ in both parts, fixing index 9 and retaining edge signs. Taking $t\in\mathbb Z_9$ gives $5\cdot2\cdot9=90$ matchings.
+\begin{table}[H]
+\centering\small
+\caption{Matching data within the two parts}\label{tab:matchinside}
+\begin{tabular}{llll}\toprule
+$A$ & $B$ & First signs & Second signs\\\midrule
+\texttt{0912374568}&\texttt{0913264578}&\texttt{+-++++++++}&\texttt{+++++----+}\\
+\texttt{0913274568}&\texttt{0215394678}&\texttt{+-+-++--+-}&\texttt{+-++--+++-}\\
+\texttt{0913274856}&\texttt{0513264978}&\texttt{++-+-+-+--}&\texttt{++--+++-+-}\\
+\texttt{0914253768}&\texttt{0614253978}&\texttt{+++--+-+-+}&\texttt{+-----+--+}\\
+\texttt{0917283645}&\texttt{0517283946}&\texttt{+-+---+++-}&\texttt{++-+----+-}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second type consists of matchings between $A$ and $B$. The digit strings in Table\ref{tab:matchcross} encode permutations $\pi(0),\ldots,\pi(9)$; the $j$th sign is assigned to edge $\{A_j,B_{\pi(j)}\}$. Put $\rho_a(j)=5\lfloor j/5\rfloor+((j+a)\bmod5)$, and replace the endpoints by $A_{\rho_a(j)},B_{\rho_b(\pi(j))}$ for every $(a,b)\in\mathbb Z_5^2$. This gives $2\cdot2\cdot25=100$ matchings.
+\begin{table}[H]
+\centering\small
+\caption{Matching data between the two parts}\label{tab:matchcross}
+\begin{tabular}{lll}\toprule
+$\pi$&First signs&Second signs\\\midrule
+\texttt{0156723489}&\texttt{++++-+-+++}&\texttt{++-+--++--}\\
+\texttt{0146758923}&\texttt{+-+++--+--}&\texttt{+--++-+-++}\\
+\bottomrule
+\end{tabular}
+\end{table}
+The two types have disjoint edge sets. Expanding the translations shows that each matching covers every vertex exactly once. Exact counting over all $\binom{190}{2}=17955$ unordered matching pairs gives
+\[
+\begin{array}{c|rrrrr}
+\text{Common edges}&0&2&4&6&10\\\hline
+\text{Unordered pairs}&15156&1708&896&100&95\\
+\text{Equal signs}&0&1&2&3&5\\
+\text{Opposite signs}&0&1&2&3&5
+\end{array}
+\]
+Thus distinct matching vectors are orthogonal. Appendix\ref{app:400} describes the direct verification. Lemma\ref{lem:matching} gives the desired splits in the first 190 and last 210 rows. Expanding the full matrix of order 400 as in the lemma and recomputing its Gram matrices checks all 79800 distinct row pairs and every unordered column pair for both splits.
+\end{proof}
+
+Theorem\ref{thm:400} settles the case $u=10$ in Table 2 and Problem (iii) of\cite{JLS}.
+
+\subsection{Unbiased Hadamard matrices}
+The sufficient condition of Lemma\ref{lem:construction} requires an unbiased real pair of order $u^2$ and a quaternary matrix satisfying\eqref{eq:Zcondition}. We construct the required unbiased pairs for $u=10,14,18$.
+
+\begin{theorem}\label{pair}
+For $q=5,7,9$, both the maximum number of mutually unbiased real Hadamard matrices of order $4q^2$ and the maximum number of mutually unbiased quaternary Hadamard matrices of order $2q^2$ are two.
+\end{theorem}
+\begin{proof}
+Both upper bounds are known. By Theorem 3 of\cite{Best}, since $q^2$ is odd, there are at most two mutually unbiased quaternary matrices of order $2q^2$. For real matrices of order $4q^2$, divide the columns by $2q$ to obtain orthonormal bases which are unbiased to one another and the standard basis. By Proposition 3.1 of\cite{Boykin}, there are at most three such bases including the standard basis, so at most two mutually unbiased real matrices. It suffices to construct pairs.
+ 
+We take four symmetric sign functions on a finite abelian group of order $q^2$, using their translation matrices as commuting blocks. A four-block array controls both orthogonality and cross products. Verification of matrices of order $4q^2$ thus reduces to integer convolution identities. For $q=5,7,9$, use $(p,d)=(5,2),(7,2),(3,4)$ respectively. Encode vectors of $G=\F_p^d$ by $d$ digits in base $p$ in increasing integer order. List the nonzero vectors satisfying $z<-z$ as $z_0,z_1,\ldots$ in this order. Each $z_j$ represents a pair $\{z,-z\}$, for $j=0,\ldots,(q^2-3)/2$. For a positive integer $a$, put
+\[
+ f_a(0)=1,\qquad f_a(\pm z_j)=(-1)^{\lfloor a/2^j\rfloor},\qquad
+ F_a=(f_a(y-x))_{x,y\in G},\qquad F_{-a}=-F_a.
+\]
+Define
+\[
+ L(A,B,C,D)=\begin{pmatrix}
+ A&-B&-C&-D\\ B&A&-D&C\\ C&D&A&-B\\ D&-C&B&A
+ \end{pmatrix}.
+\]
+Each quadruple $(a,b,c,d')$ in the table represents $L(F_a,F_b,F_c,F_{d'})$.
+\begin{table}[H]\centering\small\caption{Integer parameters for the unbiased pairs}\label{tab:unbiased}
+\begin{tabular}{ccrrrr}\toprule
+$q$&Matrix&$a$&$b$&$c$&$d'$\\\midrule
+5&$U$&157&451&1063&2694\\
+ &$V$&3176&1872&1442&$-357$\\
+7&$U$&13647610&16204985&15050579&4006639\\
+ &$V$&4151495&14196182&10944322&$-12502444$\\
+9&$U$&761377754277&499871440394&418193398224&393102062720\\
+ &$V$&608390443524&797129869613&969241139416&$-182183271438$\\\bottomrule
+\end{tabular}
+\end{table}
+For each of the three pairs in the table, write $U=L(A,B,C,D)$ and $V=L(A',B',C',D')$. Since $f_a(z)=f_a(-z)$, each $F_a$ is symmetric. For functions $f,g:G\to\mathbb Z$, define
+\[
+ (f*g)(z)=\sum_{t\in G} f(t)g(z-t).
+\]
+Since $F_fF_g=F_{f*g}$, the blocks commute pairwise. Expanding $L(A,B,C,D)\tr L(A,B,C,D)$ gives zero off-diagonal blocks and equal diagonal blocks $A^2+B^2+C^2+D^2$. Similarly,
+\[
+\begin{aligned}
+ U\tr V&=L(E,F_1,G_1,H_1),\\
+ E&=AA'+BB'+CC'+DD',\\
+ F_1&=-BA'+AB'+DC'-CD',\\
+ G_1&=-CA'-DB'+AC'+BD',\\
+ H_1&=-DA'+CB'-BC'+AD'.
+\end{aligned}
+\]
+The convolution coefficients verify orthogonality and cross products. Put $W=L(F_a,F_b,F_c,F_{d\prime})$ with the quadruples below:
+\[
+\begin{array}{c|rrrr}
+q & a & b & c & d'\\\hline
+5 &1101&468&-1730&-3236\\
+7 &-5815228&-6814481&752239&13354301\\
+9 &737829756112&709418601129&-997030780038&-108362331392
+\end{array}
+\]
+Using these quadruples and computing the convolutions for every $z\in G$, the functions corresponding to $A^2+B^2+C^2+D^2$ and $A'^2+B'^2+C'^2+D'^2$ both equal $4q^2\delta_{z,0}$. The functions corresponding to the four cross blocks $E,F_1,G_1,H_1$ equal $2q$ times the corresponding functions of $W$. This checks $6q^2$ integer identities for each pair. The attachment also independently checks Hamming distances and full matrix cross products. By the block identities,
+\[
+ U\tr U=V\tr V=4q^2I_{4q^2},\qquad U\tr V=2qW.
+\]
+All entries of $W$ are $\pm1$. Thus $U,V$ are unbiased real Hadamard matrices.
+
+Under the correspondence between $(x,y,z,w)$ and $(x+\ii y,z-\ii w)$, the array $L$ represents the complex-linear transformation
+\[
+ \rho(L)=\begin{pmatrix}A+\ii B&-C-\ii D\\ C-\ii D&A-\ii B\end{pmatrix}.
+\]
+The correspondence is a real-linear bijection preserving the real inner product (the real part of the complex inner product), and $L$ is complex-linear in these coordinates. Thus $\rho$ preserves multiplication and maps real transposes to conjugate transposes. Consequently,
+\[
+ \rho(U)^*\rho(U)=\rho(V)^*\rho(V)=4q^2I_{2q^2},
+ \qquad \rho(U)^*\rho(V)=2q\rho(W).
+\]
+Every entry of $\rho(U),\rho(V)$ is $\pm1\pm\ii$, and division by $1+\ii$ gives entries in $\{1,-1,\ii,-\ii\}$. Hence $P=\rho(U)/(1+\ii)$ and $Q=\rho(V)/(1+\ii)$ are quaternary Hadamard matrices of order $2q^2$, with every entry of $P^*Q=q\rho(W)$ having modulus $q\sqrt2$.
+\end{proof}
+
+\noindent These orders lie within Conjecture 6 in the author manuscript\cite{HKO} and Conjecture 5 in the author manuscript\cite{Best}. Kharaghani, Tayfeh-Rezaie and Zaitsev\cite{KTZ26} obtained unbiased quaternary pairs of orders 10 and 18 and real pairs of order 36, which do not cover the orders here. The existence of skew-regular matrices of order 100 in\cite{KBS26} does not itself imply existence of an unbiased pair. See also the recent studies\cite{HaradaK25,KZ25,Zaitsev26}. Counts exclude the standard basis. The three quaternary pairs and their real forms give the six orders, not six independent constructions. For $u=10,14,18$, the theorem provides the real unbiased pairs in Lemma\ref{lem:construction}, but does not supply its quaternary Gram condition.
+
+\section{Existence for imprimitive parameters}\label{sec:nonprimitive}
+Following Section 6 of\cite{JLS}, we consider imprimitive parameters $(8rs,4s,4s,0)$ and $(4rs,4s-1,4s-1,-1)$. We study constructions with even and odd repetition counts.
+
+\subsection{Even repetition counts}
+\begin{theorem}\label{even}
+Let $r,s\ge1$ be integers and $n=8rs$. The following are equivalent.
+\begin{enumerate}
+\item Both $\HH(4r)$ and $\HH(4s)$ hold.
+\item A real Hadamard matrix $H$ of order $n$ admits a split with parameters $(n,4s,4s,0)$, and its transpose $H\tr$ admits a split with parameters $(n,4r,4r,0)$.
+\end{enumerate}
+In this case $\BSHM(n,4s-1,4s-1,-1)$ and $\BSHM(n,4r-1,4r-1,-1)$ also exist.
+\end{theorem}
+
+\begin{proof}
+Let $C,D$ be real Hadamard matrices of orders $4r,4s$, respectively. Normalize each by whole-row and whole-column negations so that its first row and column are all-one. At this point no split has been selected, so only ordinary Hadamard orthogonality must be preserved. Pair the rows of $C$ as $(x_i,y_i)$ and the columns of $D$ as $(a_j,b_j)$, with $1\le i\le2r$, $1\le j\le2s$. Put
+\[
+ u_i=(x_i+y_i)/2,\qquad v_i=(x_i-y_i)/2,\qquad
+ H_{ij}=a_j u_i+b_j v_i .
+\]
+This is an arrangement of the Agayan--Sarukhanyan multiplication formula; see Lemma 2.4 of\cite{SY}. Here each $H_{ij}$ has size $4s\times4r$. The supports of $u_i,v_i$ are complementary, so $H=(H_{ij})$ is a sign matrix. Expanding the half-sums and half-differences and using row orthogonality of $C$ gives
+\[
+ u_i u_k\tr=v_i v_k\tr=2r\delta_{ik},\qquad u_i v_k\tr=0.
+\]
+Block multiplication yields
+\[
+ \begin{aligned}
+ \sum_{j=1}^{2s}H_{ij}H_{kj}\tr
+ &=2r\delta_{ik}\sum_{j=1}^{2s}(a_ja_j\tr+b_jb_j\tr)\\
+ &=2r\delta_{ik}DD\tr=n\delta_{ik}I_{4s}.
+ \end{aligned}
+\]
+The mixed terms involving $u_iv_k\tr$ or $v_iu_k\tr$ vanish. There are $2r$ block rows and $2s$ block columns, each block of size $4s\times4r$, so $H$ is a real Hadamard matrix of order $n$.
+Select the first block row. Since $x_1=\one\tr$ and $x_1y_1\tr=0$, $y_1$ has $2r$ positive and $2r$ negative entries. At a positive entry of $y_1$, the corresponding entries of $u_1,v_1$ are 1,0; at a negative entry they are 0,1. Thus the columns of $H_{1j}$ are $a_j$ or $b_j$, each repeated $2r$ times. Column orthogonality of $D$ proves the first split. Select the first block column. Since $a_1=\one$ and $a_1\tr b_1=0$, $b_1$ has $2s$ positive and $2s$ negative entries. Each row of $H_{i1}$ is $u_i+v_i=x_i$ or $u_i-v_i=y_i$, each repeated $2s$ times. Hence the transpose has its specified split. Both selected submatrices contain an all-one row, whose deletion changes the distinct-column inner products from $4s,0$ to $4s-1,-1$, or from $4r,0$ to $4r-1,-1$. This gives the last two claims, using the split relation in Proposition 69 and Corollary 70 of\cite{JLS}.
+
+Conversely, by the structure in Proposition 63 of\cite{JLS}, if $X$ is the selected submatrix of a split $(n,t,t,0)$, columns with inner product $t$ coincide and distinct column types are orthogonal. Since $XX\tr=nI_t$, the column space has dimension $t$, so there are exactly $t$ types. Selecting one column of each type gives a real Hadamard matrix of order $t$. Apply this to $H$ and $H\tr$.
+\end{proof}
+
+\noindent The necessity uses both directions of splitting; a split of $H$ alone implies only $\HH(4s)$. The contribution is the bidirectional splitting property of the known Agayan--Sarukhanyan multiplication formula, not the multiplication itself. Theorem 65 of\cite{JLS} gives two sufficient conditions, respectively $\HH(2r),\HH(4s)$ and $\HH(4r),\HH(2s)$. For odd $r,s>1$, Theorem\ref{even} requires only matrices of orders $4r,4s$. In particular, the Hadamard conjecture would remove all exceptions in Corollary 67 of\cite{JLS}. None of the finite examples below depends on that conjecture.
+
+\subsection{Odd repetition counts}
+\paragraph{Three-row splits.}
+Any real Hadamard matrix of order $4r$ ($r>1$) yields $\BSHM(4r,3,3,-1)$ by column negations: choose three rows and negate each column by the product of the three entries so that their product is one. Distinct column types have distance two and identical types distance zero, giving inner products in $\{3,-1\}$. Since the selected rows have rank three and $4r>4$, both values occur. The reverse implication is immediate from the definition. The four three-row cases in Table\ref{tab:jls} are direct applications.
+
+\begin{theorem}\label{tower}
+Suppose a skew-type Hadamard matrix of order $t_0$ exists, with $4\mid t_0$. Let $h,e_0,\ldots,e_h$ be nonnegative integers and put
+\[
+ t_j=2^jt_0,\qquad q_j=t_j-1,\qquad
+ r=q_h\prod_{j=0}^h q_j^{e_j}.
+\]
+Then $\BSHM(t_hr,q_h,q_h,-1)$ exists.
+\end{theorem}
+\begin{proof}
+If $L$ is a skew-type Hadamard matrix of order $t$, then
+$\left(\begin{smallmatrix}L&L\\-L\tr&L\tr\end{smallmatrix}\right)$
+has sum with its transpose equal to $2I$ and pairwise orthogonal rows. Thus skew-type Hadamard matrices of all orders $t_j$ exist. Write the initial matrix as $L=I_{t_0}+S$. For $A=I_{t_0},B=S$, we have $AA\tr=I$, $BB\tr=(t_0-1)I$ and $AB\tr+BA\tr=0$, giving $\OD(t_0;1,q_0)$. Write $a_{-1}=1$ and $a_j=\prod_{i=0}^j q_i^{e_i}$. Suppose step $j$ starts with $\OD(t_ja_{j-1};a_{j-1},q_ja_{j-1})$. Apply Lemma\ref{rec}(1) $e_j$ times to obtain $\OD(t_ja_j;a_j,q_ja_j)$; each application uses the available skew-type matrix of order $t_j$. If $j<h$, Lemma\ref{rec}(2) gives
+\[
+ \OD(t_{j+1}a_j;a_j,q_{j+1}a_j),
+ \qquad q_{j+1}=2t_j-1.
+\]
+This is precisely the input for the next step. Induction to $j=h$ gives
+\[
+ \OD(t_ha_h;a_h,q_ha_h).
+\]
+Taking $t=t_h$ and $a=a_h$ in Lemma\ref{sub} yields $\BSHM(t_ha_hq_h,q_h,q_h,-1)$. Since $r=a_hq_h$, this proves the claim.
+\end{proof}
+
+The case of all $e_j=0$ is given by Theorem 3.8 of\cite{KS} (also Result 8(vi) of\cite{JLS}). If $e_j=0$ for $j<h$, the designs follow from the fixed-factor construction in Theorem 7 of the preprint\cite{KPS} and Lemma\ref{sub}; see also Lemma 3.14 of\cite{Zaitsev26} for fixed-factor recursion. Our extension alternates different factors with doubling, rather than introducing the fixed-factor recursion itself. Taking $t_0=4$ and $h=1,2$ gives respectively
+\[
+ \BSHM(56\cdot3^a7^b,7,7,-1),\qquad
+ \BSHM(240\cdot3^a7^b15^c,15,15,-1),\qquad a,b,c\ge0 .
+\]
+For example, take $h=1$, $e_0=1$, $e_1=0$. The initial design is extended as follows:
+\[
+ \OD(4;1,3)\longrightarrow\OD(12;3,9)
+ \longrightarrow\OD(24;3,21).
+\]
+Using $t=8,q=7,a=3$ in Lemma\ref{sub} gives $\BSHM(168,7,7,-1)$. Similarly $(e_0,e_1)=(0,1),(2,0)$ gives seven-row splits of orders 392 and 504. Taking $h=2$ with $e_0=1,e_1=e_2=0$ gives
+\[
+ \BSHM(720,15,15,-1).
+\] Here $r$ is always odd, and $r>q_h$ whenever any exponent is positive.
+
+For $t=12$, Seberry\cite{Seberry87} recorded existence of $\OD(36;3,33)$. The Paley construction over the field of order 11 gives a skew-type Hadamard matrix of order 12. Taking $t=12,q=11,a=3$ in Lemma\ref{sub} and applying the fixed-factor recursion of Lemma\ref{rec}(1) gives
+\[
+ \BSHM(396\cdot11^e,11,11,-1),\qquad e\ge0 .
+\]
+The initial orthogonal design is known; Appendix\ref{app:od36} gives its fixed data and verification. We use only its existence and the resulting balanced splits.
+
+The following corollary uses Golay complementary sequences to supply initial designs. For circulants $P,Q,R,S$ of the same order and the reversal matrix $F$, consider the Goethals--Seidel array\cite{GS67,SY}
+\[
+ \begin{pmatrix}
+ P&QF&RF&SF\\
+ -QF&P&-S\tr F&R\tr F\\
+ -RF&S\tr F&P&-Q\tr F\\
+ -SF&-R\tr F&Q\tr F&P
+ \end{pmatrix}.
+\]
+\noindent If $PP\tr+QQ\tr+RR\tr+SS\tr$ is a scalar multiple of the identity, then multiplication of the array by its transpose gives the same scalar multiple of the identity. This uses commutativity of circulants and their transposes and $FD=D\tr F$.
+\begin{corollary}\label{golay}
+Let $k\ge3$ and $e_2,\ldots,e_k$ be nonnegative integers. Let $m=g+1$, where $g$ is the positive even length of a binary Golay complementary pair\cite{Golay}. Put
+\[
+ t=2^k,\qquad r=(t-1)m\prod_{j=2}^k(2^j-1)^{e_j}.
+\]
+Then $\BSHM(tr,t-1,t-1,-1)$ exists. In particular, for every $j\ge1$ and $a,b\ge0$, there exists
+\[
+ \BSHM\big(56(2^j+1)3^a7^b,7,7,-1\big).
+\]
+\end{corollary}
+\begin{proof}
+It suffices to give an $\OD(4m;m,3m)$ and replace the initial coefficient 1 in the proof of Theorem\ref{tower} by $m$. The construction of orthogonal designs from Golay pairs via base sequences and T-sequences is given in Section 2 of\cite{Djokovic} and in\cite{SY}. Taking a four-variable design of order four and identifying three variables gives the required type. The case $m=1$ is already covered by Theorem\ref{tower}.
+
+Represent sequences by polynomials in $z$, starting with the constant coefficient, and let $f^*(z)=f(z^{-1})$. Let $U,V$ have $g$ sign coefficients and satisfy $UU^*+VV^*=2g$. Set
+\[
+ f_1=(U+V)/2,\quad f_2=(U-V)/2,\quad f_3=z^g,\quad f_4=0.
+\]
+At each position $0,\ldots,g$, precisely one of the four polynomials has a nonzero coefficient, equal to $\pm1$, and $\sum_i f_i f_i^*=m$. This is the base-to-T-sequence conversion of\cite{Djokovic} in our setting. Take
+\[
+ \begin{pmatrix}p_1\\p_2\\p_3\\p_4\end{pmatrix}
+ =\begin{pmatrix}x&-y&-y&-y\\y&x&-y&y\\y&y&x&-y\\y&-y&y&x\end{pmatrix}
+ \begin{pmatrix}f_1\\f_2\\f_3\\f_4\end{pmatrix}.
+\]
+Since the columns of the matrix on the left of the polynomial vector are pairwise orthogonal with squared norm $x^2+3y^2$, we have
+$\sum_i p_i p_i^*=m(x^2+3y^2)$. Every coefficient of each $p_i$ is $\pm x$ or $\pm y$. Substituting the cyclic shift permutation matrix of order $m$ for $z$ gives four circulants $P,Q,R,S$ satisfying
+\[
+ PP\tr+QQ\tr+RR\tr+SS\tr=m(x^2+3y^2)I_m .
+\]
+Substitute into the Goethals--Seidel array above. Circulants and their transposes commute, and $FD=D\tr F$ for any circulant $D$, with $F$ the reversal permutation matrix of order $m$. Thus multiplication by the transpose cancels the off-diagonal blocks and gives the specified diagonal blocks, proving existence of the design.
+
+Starting at $U=V=1$, repeatedly replace polynomials of length $d$ by $U+z^dV,U-z^dV$. Both length and sum of squared moduli double. Thus $g=2^j$ is available; taking $k=3$ proves the last assertion.
+\end{proof}
+For $a=b=0$ and $j=2,4$, respectively, we obtain $\BSHM(280,7,7,-1)$\allowbreak\ and $\BSHM(952,7,7,-1)$. The repetition counts 35 and 119 are not powers of 7.
+
+\subsection{Construction of order 88}
+Unlike the substitutions above, we group the columns as $88=8\times11$. Delete the all-one row of a normalized Hadamard matrix of order eight and repeat each column 11 times. Complete these seven rows by 11 and then 70 orthogonal rows. Selecting the first column of each of the last seven groups also gives a split with the same parameters in the transpose. We give fixed data and the orthogonality proof below.
+\begin{theorem}\label{eighty}
+There exists a real Hadamard matrix of order 88 such that both it and its transpose admit a balanced split with parameters $(88,7,7,-1)$.
+\end{theorem}
+\begin{proof}
+Index rows and columns starting at 0; standard unit vectors here start with $e_0$. For $m=7,11$, set $c_m(z)=1$ if $z$ is a nonzero square modulo $m$, and $-1$ otherwise. Let $C_m=(c_m(j-i))_{0\le i,j<m}$. Equivalently $c_m(z)=\chi_m(z)-\delta_{z,0}$, with $\chi_m$ the quadratic character on $\F_m$. For $h\ne0$, by the quadratic character sum identity and $\chi_m(-1)=-1$,
+\[
+ \sum_{z\in\F_m}c_m(z)c_m(z+h)
+ =-1-\chi_m(h)-\chi_m(-h)=-1.
+\]
+For $h=0$, the correlation sum is $m$. Also $\sum_z c_m(z)=-1$. Hence
+\[
+ C_m\one=C_m\tr\one=-\one,\qquad C_m C_m\tr=C_m\tr C_m=(m+1)I_m-J_m.
+\]
+Partition the 88 columns into eight groups of 11 columns each. Put $C=C_{11}$, $p=C e_0$, with $e_j$ standard unit vectors. First take the two sets of rows
+\[
+ T=(\one_7,\ C_7)\otimes\one_{11}\tr,\quad
+ W=(S,B,B,B,B,B,B,B),
+\]
+where
+\[
+ S=(J_{11}-2I_{11})\diag(p),\quad B=C(I_{11}-2e_0e_0\tr).
+\]
+Here $\one_k$ is the all-one column vector. Put $T_0=(\one_7,C_7)$. We have $T_0\one_8=0$ and $T_0T_0\tr=8I_7$, so $TT\tr=88I_7$. From $\diag(p)^2=I_{11}$ and $C\one=-\one$,
+\[
+ S\one=B\one=-\one-2p,\quad SS\tr=4I_{11}+7J_{11},\quad
+ BB\tr=12I_{11}-J_{11}.
+\]
+The matrices $S,B$ have equal vectors of row sums. Since each row of $T_0$ sums to zero, $TW\tr=0$. Also $WW\tr=SS\tr+7BB\tr=88I_{11}$, proving orthogonality of the 18 rows.
+
+The remaining 70 rows use ten matrices $D_i$ of size $7\times11$. The five-digit strings in the table are indexed from left to right by $0,1,2,3,4$.
+\begin{table}[H]\centering\caption{Binary data for the construction of order 88}\label{tab:88data}
+\begin{tabular}{c*{7}{c}}\toprule
+$g$&0&1&2&3&4&5&6\\\midrule
+$X_g$&\texttt{01111}&\texttt{10010}&\texttt{11000}&\texttt{00101}&\texttt{00101}&\texttt{11000}&\texttt{10010}\\
+$Y_g$&\texttt{00000}&\texttt{00111}&\texttt{01011}&\texttt{00110}&\texttt{11001}&\texttt{10100}&\texttt{11000}\\\bottomrule
+\end{tabular}
+\end{table}
+Write $i=5a+u$ and $j=5b+v$, where $a,b\in\{0,1\}$ and $u,v\in\ZZ_5$. Put $h=v-u$ and let
+\[
+ d_{ab}(g,h)=
+ \begin{cases}
+ X_g(h),&(a,b)=(0,0),\\
+ Y_g(h),&(a,b)=(0,1),\\
+ 1-Y_{-g}(-h)-\delta_{g0},&(a,b)=(1,0),\\
+ X_{-g}(-h),&(a,b)=(1,1).
+ \end{cases}
+\]
+The first and second arguments are calculated modulo 7 and 5 respectively. Since $Y_0$ is all-zero, all $d_{ab}$ are 0 or 1. Take $D_i(g,0)=c_7(g)$ and $D_i(g,1+j)=1-2d_{ab}(g,h)$, and denote row $g$ by $D_i(g)$.
+The data in Table\ref{tab:88data} give the following finite identities, where $0\le i,j<10$ and $w\in\ZZ_7$:
+\begin{align}
+ D_i\one&=\one,\qquad D_i\tr\one=\one-2e_0-2e_{i+1},\label{marg}\\
+ \sum_{g=0}^6 D_i(g)D_j(g+w)\tr
+ &=88\delta_{ij}\delta_{w0}-12\delta_{ij}+1.\label{corr}
+\end{align}
+Equation\eqref{corr} can also be checked as follows. For each $(i,j)$, sum the inner products of corresponding rows of $D_i,D_j$. For $w=0$, the result is entry $(i,j)$ of $76I_{10}+J_{10}$. Shifting the row indices of the second matrix by $1,\ldots,6$ gives $J_{10}-12I_{10}$ in each case. The accompanying program constructs the matrices from Table\ref{tab:88data} and verifies\eqref{marg} and all 700 sums.
+
+Put $E_i=-(\diag(p)Ce_{i+1})\tr$. For each $i$ and $t\in\ZZ_7$, take the row
+\[
+ U_{i,t}=(E_i,\ D_i(-t),D_i(1-t),\ldots,D_i(6-t)).
+\]
+From $p\tr Ce_{i+1}=-1$, we have $E_i\one=1$. By\eqref{marg}, every $D_i(g)$ sums to one. Thus each of the eight 11-column blocks of $U_{i,t}$ sums to one, and $TU_{i,t}\tr=T_0\one_8=0$. Set $z=Ce_{i+1}$. Then $J_{11}z=-\one_{11}$ and $S E_i\tr=-(J_{11}-2I_{11})z=\one_{11}+2z$. On the other hand, $I_{11}-2e_0e_0\tr$ maps $\one_{11}-2e_0-2e_{i+1}$ to $\one_{11}-2e_{i+1}$, so
+\[
+ WU_{i,t}\tr=SE_i\tr+B(\one-2e_0-2e_{i+1})
+ =(\one+2z)+(-\one-2z)=0 .
+\]
+Also $E_iE_j\tr=e_{i+1}\tr C\tr Ce_{j+1}=12\delta_{ij}-1$. Shifting $g$ and using\eqref{corr} gives
+\[
+\begin{aligned}
+ U_{i,t}U_{j,t'}\tr
+ &=E_iE_j\tr+\sum_{g=0}^{6}D_i(g-t)D_j(g-t')\tr\\
+ &=12\delta_{ij}-1+88\delta_{ij}\delta_{tt'}-12\delta_{ij}+1
+ =88\delta_{ij}\delta_{tt'}.
+\end{aligned}
+\]
+There are 70 rows indexed by $i=0,\ldots,9$, $t\in\mathbb Z_7$. All entries of $D_i$ and $E_i$ are signs. Stacking $T,W,U$ gives a real Hadamard matrix of order 88. Its first seven rows $T$ have the eight column types of $(\one_7,C_7)$, and distinct types have inner product $-1$.
+
+Finally, select the first column of each of the last seven groups, with indices $11,22,\ldots,77$. On these columns row $i$ of $W$ is constantly $-p_i$; negate the entire row by multiplying by $-p_i$. The seven columns now restrict on $W$ to all-one rows, on $T$ to the rows of $C_7$, and on $U$ to each row of $C_7$ repeated ten times. The transpose of the seven selected columns therefore has eight types: the all-one column and the seven transposed rows of $C_7$, each repeated 11 times. Since $C_7C_7\tr=8I_7-J_7$ and $C_7\one_7=-\one_7$, identical types have inner product 7 and different types $-1$. Hence the transpose of the modified matrix has the required seven-row split. The negations preserve orthogonality of the original matrix and do not act on its first seven rows, so its split is preserved simultaneously.
+\end{proof}
+
+The supplementary file \texttt{H88.txt} contains the original stack $T,W,U$. To reproduce both splits, multiply whole row $7+i$ (zero-based, $0\le i<11$) by $-p_i$, then select the first seven rows and columns $11,22,\ldots,77$. Both selections refer to the same modified matrix.
+
+\subsection{Existence for small parameters}
+Tables 5 and 6 of\cite{JLS} list nine and twelve parameter sets, respectively. In each row of the following table, $n$ runs through the stated set, and $a=\ell$. Counts refer only to the original tables; complementary and transposed splits are not counted twice.
+\begin{table}[H]\centering\caption{Existence for parameters in Tables 5 and 6 of\cite{JLS}}\label{tab:jls}
+\begin{tabular}{cccrl}\toprule
+Table&$\ell$&$b$&$n$&Source\\\midrule
+5&12&0&$72,120,168$&Thm.\ref{even}\\
+5&20&0&$120,200,280$&Thm.\ref{even}\\
+5&28&0&$168,280,392$&Thm.\ref{even}\\\midrule
+6&3&$-1$&$20,28,36,44$&Three-row splits\\
+6&7&$-1$&$88$&Thm.\ref{eighty}\\
+6&11&$-1$&$72,120$&Thm.\ref{even}\\
+6&19&$-1$&$120,200$&Thm.\ref{even}\\
+6&27&$-1$&$168,280$&Thm.\ref{even}\\
+\bottomrule
+\end{tabular}
+\end{table}
+Orders 12, 20 and 44 are available by Paley type I for $p=11,19,43$; orders 28 and 36 by Paley type II for $p=13,17$\cite{Paley}. All are known orders.
+
+Table\ref{tab:jls} settles 20 parameter sets in the original tables of\cite{JLS}: nine via multiplication in Theorem\ref{even}, six via the split relation in Proposition 69 of\cite{JLS} applied to those matrices, four from three-row splits of ordinary Hadamard matrices, and one from the construction of order 88 in Theorem\ref{eighty}. These are not 20 independent constructions. The remaining case $\BSHM(72,7,7,-1)$ in Table 6 is unresolved; Section\ref{sec:72} gives equivalent conditions and structural restrictions.
+\section{Restrictions on primitive constructions}\label{sec:restriction}
+Here $u>2$ and $u\equiv2\pmod4$. Set $n=2u=4m$ with odd $m>1$. The target split has order $n^2$ and row count $(n^2-n)/2$. Since its two inner product values are negatives of one another, any row and column permutations or negations preserve existence.
+
+\begin{proposition}\label{prop:sumsquares}
+Let $u$ be a positive integer with $u\equiv2\pmod4$. If the signed perfect matchings in Lemma\ref{lem:matching} exist, then $u$ is a sum of two integer squares. The same necessary condition holds if there are a real Hadamard matrix $H$ of order $n=2u$ and a sign matrix $X$ of size $d\times n^2$, $d=\binom n2$, satisfying\eqref{eq:matchgram1} and\eqref{eq:matchgram2}.
+\end{proposition}
+\begin{proof}
+Index $d=\binom n2$ row positions by $i<j$ and stack the flattened matrices $(E_{ij}-E_{ji})H$ into a $d\times n^2$ matrix $L$. Frobenius orthogonality of matrix units and $HH\tr=nI_n$ imply $LL\tr=2nI_d$. The two column inner product conditions (including equal column positions) give precisely $X\tr X=uL\tr L$. Put $V=XL\tr/(2n)$. Then
+\[
+ V\tr V=\frac{L X\tr X L\tr}{4n^2}
+        =\frac{u(LL\tr)^2}{4n^2}=uI_d.
+\]
+Thus $V$ is a rational square matrix.
+Since $d\equiv2\pmod4$, write $d=4r+2$. By the four-square theorem, choose integers $a,b,c,e$ with $a^2+b^2+c^2+e^2=u$. Take
+\[
+ B=\begin{pmatrix}a&-b&-c&-e\\b&a&-e&c\\c&e&a&-b\\e&-c&b&a\end{pmatrix},
+ \qquad B\tr B=uI_4.
+\]
+Map the first $4r$ columns of $V$ successively to the first $4r$ columns of $\diag(B,\ldots,B,0_2)$. If the current column $v$ differs from the target $w$, left multiply by the rational orthogonal reflection $I-2(v-w)(v-w)\tr/\|v-w\|^2$. Both columns are orthogonal to the previously aligned columns, so these remain unchanged. The last two columns can be nonzero only in their last two coordinates, whence $u$ is a sum of two rational squares. Clearing denominators and using the two-square theorem, every prime congruent to 3 modulo 4 has even exponent in $u$. Hence $u$ is a sum of two integer squares.
+\end{proof}
+In particular, the construction of Lemma\ref{lem:matching} cannot apply at $u=14$. This does not exclude other sign patterns for the column inner products.
+
+\begin{proposition}\label{prop:doubling}
+Let $u$ be positive with $u\equiv2\pmod4$, set $M=u^2$, let $A,B$ be real Hadamard matrices of order $2M$, and put
+\[
+ K=\begin{pmatrix}A&A\\B&-B\end{pmatrix}.
+\]
+The matrix $K$ realizes the target split if and only if (allowing interchange of $A,B$) submatrices $P,R$ can be selected from $A,B$ with $M-u$ and $M$ rows, respectively, so that after the same column permutation, $P\tr P$ is block diagonal with two blocks of order $M$, each with off-diagonal entries $\pm u$, and $R=(U,V)$ with $U,V$ unbiased real Hadamard matrices of order $M$.
+\end{proposition}
+\begin{proof}
+Let the selected row counts be $k,l$. Corresponding left and right columns have inner product $k-l$, so $k+l=2M-u$ and $|k-l|=u$. Interchanging $A,B$ corresponds to swapping block rows and negating the right half of the columns, preserving the target property. Assume $k=M-u,l=M$. Set $D=P\tr P,E=R\tr R$. For $i\ne j$, $D_{ij}\pm E_{ij}\in\{u,-u\}$ implies that exactly one is zero and the other is $\pm u$. Partition the columns of $P$ by parity of their negative entries. Since $M-u\equiv2\pmod4$ and $u\equiv2\pmod4$, $D_{ij}=\pm u$ within a class and zero across classes. Comparing diagonal entries in $D^2=2MD$ shows that each column has $(M-u)(M+u)/u^2=M-1$ nonzero off-diagonal entries. Hence there are two classes of $M$ columns, with $U\tr U=V\tr V=MI_M$ and every entry of $U\tr V$ equal to $\pm u$. The converse follows by computing $D+E,D-E$.
+\end{proof}
+
+We use a matrix form of Theorem 2.2 of\cite{Breen}, already used in our earlier unpublished study of equal-order rank-one blocks and not a new lemma here. Let $b=4r$ for odd $r$, and let $B$ be a real Hadamard matrix of order $b$. If
+$L=B\tr\diag(\lambda)B/b$ is a sign matrix with all diagonal entries one, then for some $s$,
+\begin{equation}\label{eq:samefactor}
+ \lambda=be_s\quad\text{or}\quad \lambda=2\one-be_s .
+\end{equation}
+Indeed, negate columns of $B$ to make a row all-one and apply corresponding row and column negations to $L$. Then $A=(J-L)/2$ is the adjacency matrix of a regular graph diagonalized by the columns of $B\tr$, so the graph is Hadamard diagonalizable. By Theorem 2.2 of\cite{Breen}, it is empty, complete, complete bipartite with equal parts, or the disjoint union of two equal cliques. Substitution in $L=J-2A$ gives $L=vv\tr$ or $L=2I-vv\tr$, for a sign vector $v$ of length $b$. Spectral decomposition gives\eqref{eq:samefactor}.
+
+\begin{lemma}\label{lem:diffactor}
+Let $b=4r$ with $r$ an odd prime or 9, let $B,C$ be real Hadamard matrices of order $b$, and suppose
+\[
+ L=B\tr\diag(s)C/b
+\]
+is a sign matrix. If each $s_i\equiv2\pmod4$, and if for $r=9$ at least one $|s_i|=2$, then precisely one $|s_i|=b-2$, with all others equal to 2.
+\end{lemma}
+\begin{proof}
+Set $x_i=s_i^2$. From the Frobenius norm and integrality of $LL\tr$,
+\begin{equation}\label{eq:LL}
+ \sum_i x_i=b^2,\qquad B\tr\diag(x)B\equiv0\pmod b.
+\end{equation}
+Write $r=\ell^a$ for an odd prime $\ell$. First we show that all $x_i$ are congruent modulo $\ell$. Otherwise choose a nonempty residue class index set $T$ of size at most $2r$ with residue $c$. Euler's theorem and $\varphi(r)\ge a$ (where $\varphi$ is Euler's totient) show that the integer matrix $I-(LL\tr-cI)^{\varphi(r)}$ has eigenvalues congruent to 1 modulo $r$ on $T$ and zero elsewhere. Since $LL\tr=B\tr\diag(x)B/b$, apply the integer matrix polynomial with eigenvectors the columns of $B\tr$ and multiply by $b$. The left side is divisible by $r$; modulo $r$ the right side is $B_T\tr B_T$, with $B_T$ the submatrix of rows in $T$. Thus $B_T\tr B_T\equiv0\pmod r$. Diagonal entries give $|T|=r$ or $2r$. If $|T|=r$, column inner products are odd multiples of $r$ and must be $\pm r$. All columns are proportional, contradicting row rank $r>1$. If $|T|=2r$, column inner products are even multiples of $r$, so columns are orthogonal or proportional. Choosing $2r$ independent columns gives a real Hadamard matrix of order $2r$, impossible since $2r\equiv2\pmod4$ and $r>1$.
+
+For prime $r$, let $z=\min_i|s_i|$. Since $\sum_i s_i^2=b^2$ and all terms are nonzero, $|s_i|<b$. The congruence of squares modulo $r$ gives $s_i\equiv\pm z\pmod r$; with $|s_i|\equiv z\equiv2\pmod4$, the Chinese remainder theorem gives $|s_i|\equiv\pm z\pmod{4r}$. Thus $|s_i|$ is $z$ or $b-z$. The sum of squares gives $z\le\sqrt b<b/2$; because $b=4r$ is nonsquare, not all absolute values are equal, so at least one is $b-z$. Hence $(b-z)^2+(b-1)z^2\le b^2$, or $z\le2$. Thus $z=2$ and\eqref{eq:LL} proves the claim. The auxiliary proof for $r=9$ is in Appendix\ref{app:spectrum}.
+
+\end{proof}
+
+\begin{theorem}\label{thm:product}
+Let $u>2$ with $u\equiv2\pmod4$, and set $n=2u$. The following hold.
+\begin{enumerate}
+\item No Kronecker product of two real Hadamard matrices of orders greater than one, nor an equivalent matrix, realizes $\BSHM(n^2,(n^2-n)/2,n/2,-n/2)$.
+\item Let $a,b$ be positive multiples of 4 with $ab=n^2$. Take real Hadamard matrices $A_h$ ($1\le h\le b$) of order $a$ and $B_i$ ($1\le i\le a$) of order $b$, and put
+\begin{equation}\label{eq:rectprod}
+ K_{(x,h),(i,j)}=(A_h)_{xi}(B_i)_{hj}\qquad (1\le x,i\le a,\ 1\le h,j\le b).
+\end{equation}
+If $a\ne b$ and $b\nmid n$, or if $a\ne b$ and $b/4$ is one or an odd prime, neither $K$ nor any equivalent matrix realizes this split.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First prove part 2. Since $n\equiv4\pmod8$ and $ab=n^2$, both $a,b$ are congruent to 4 modulo 8. Summing the product of any two columns first over $x$ and then over $h$ gives $K\tr K=n^2I$. The target split is equivalent to existence of a diagonal sign matrix $\Delta$ such that $K\tr\Delta K/n$ is a sign matrix with diagonal entries one. Indeed, assign $-1$ to selected rows and 1 to the rest to obtain $K\tr\Delta K=n^2I-2X\tr X$. Conversely, taking traces yields $n\operatorname{tr}\Delta=n^2$, so $(n^2-n)/2$ negative signs occur, and distinct-column inner products are $\pm n/2$. Put
+\[
+ F_h=A_h\tr\diag(\Delta_{(x,h),(x,h)}:1\le x\le a)A_h,quad
+ c_h=(F_h)_{ii},\quad v_h=(F_h)_{ik}.
+\]
+The value $c_h$ is independent of $i$. For $i\ne k$, $v_h-c_h$ sums $-2\Delta_{(x,h),(x,h)}$ over the $a/2$ positions in which the two columns differ. Since $a/2$ is even, $v_h\equiv c_h\pmod4$. The $(i,k)$ block of $K\tr\Delta K/n$ is
+\begin{equation}\label{eq:Lik}
+ L_{ik}=B_i\tr\diag(v)B_k/n.
+\end{equation}
+Set $t=n/b$, so $a=bt^2$. Apply\eqref{eq:samefactor} to the diagonal blocks, noting $L_{ii}=B_i\tr\diag(c/t)B_i/b$, to obtain
+\begin{equation}\label{eq:ccase}
+ c=ne_s\quad\text{or}\quad c=2t\one-ne_s .
+\end{equation}
+
+\emph{Case 1.} $c=ne_s$. Every $v_h$ is divisible by 4. In any block, choose two rows and two columns; the sum of their four corner entries multiplied by $n$ is
+\[
+ \sum_h v_h\big((B_i)_{hj}+(B_i)_{hj'}\big)
+               \big((B_k)_{hl}+(B_k)_{hl'}\big).
+\]
+Both parenthesized factors are even, and $4\mid v_h$, so the sum is divisible by 16. Since $n\equiv4\pmod8$, the original corner sum is divisible by 4 and the product of its four signs is one. Thus every two-by-two minor of the block vanishes, giving rank one. Invertibility of $B_i,B_k$ shows this rank equals the rank of $\diag(v)$. The squared Frobenius norm of the sign block is $b^2$; by\eqref{eq:Lik} it also equals $b^2\sum_h v_h^2/n^2$. Thus precisely one entry of $v$ is nonzero, of absolute value $n$. Put $P_h=F_h/n$, whose entries lie in $\{0,1,-1\}$. Since $F_h^2=a^2I$, we have $P_h^2=t^2I$, and each row has $a^2/n^2=a/b=t^2$ nonzero entries. The positive rational $t$ has integer square, hence is an integer; $n\equiv4\pmod8$ and $4\mid b$ imply that $t$ is odd.
+Take $h\ne s$. Since $F_h-aI=A_h\tr(\diag(\Delta_{(x,h),(x,h)})-I)A_h$, the corner-sum calculation above has even weights and even factors in both parentheses, so each corner sum is divisible by 8. Dividing by $n$ gives even corner sums of $P_h-tI$. By symmetry and its odd diagonal entries, there are $\alpha_i\in\F_2$ with
+\[
+ (P_h-tI)_{ik}\equiv1+\alpha_i+\alpha_k\pmod2.
+\]
+For example, take $\alpha_i$ as the parity of entry $i$ in the first column. The off-diagonal entries of $P_h$ are nonzero precisely within the same class, and its diagonal is zero. Each row in a nonempty class has $t^2$ nonzero entries at other positions in that class. Hence each class has $t^2+1$ members and $bt^2\le2(t^2+1)$. Since $b\ge4$ and $t\ge1$ is an integer, necessarily $b=4,t=1$, contradicting $n>4$.
+
+\emph{Case 2.} $c=2t\one-ne_s$. For $h\ne s$, $c_h=2t$ is even, so $t$ is an integer and $b\mid n$. Write $b=4r$. From $L_{ik}B_k\tr=B_i\tr\diag(v/t)$, each $v_h/t$ is integral. Since $v_h\equiv c_h\pmod4$ and $t$ is odd, $v_h/t\equiv2\pmod4$. For odd prime $r$, Lemma\ref{lem:diffactor} gives $|v_h/t|$ equal to 2 or $b-2$. For $r=1$, the identity $\sum_h(v_h/t)^2=b^2$ gives all absolute values equal to 2.
+Fix $h\ne s$ and let $W=F_h/(2t)$. Then $W$ is a symmetric odd-integer matrix, with diagonal entries one and $W^2=4r^2t^2I$. As in Case 1, corner sums of $F_h-aI$ are divisible by 8, so every corner sum of $T=W-2rtI$ is divisible by 4, and the diagonal is congruent to $-1$ modulo 4. Simultaneously negate corresponding rows and columns of $T$ to make the first row congruent to $-1$ modulo 4. This preserves corner-sum divisibility by 4: each row or column negation changes a corner sum by twice the sum of two odd integers. Applying the condition to a rectangle containing the first row and column shows every entry is congruent to $-1$ modulo 4. Thus off-diagonal entries of the transformed $W$ are $-1$ or $2r-1$.
+If $r=1$, the two permitted absolute values coincide and the normalized off-diagonal entries must all be $-1$. Hence $W=2I-J$, but $W^2=4I+(a-4)J$ is not scalar ($a>4$). For $r>1$, write $W=2I-J+2rQ$, where $Q$ is a symmetric zero-diagonal $(0,1)$-matrix. Comparing diagonal entries of $W^2$ gives row sum $(4r^2t^2-a)/((2r-1)^2-1)=t^2$ for $Q$. Thus $JQ=QJ=t^2J$, and $J^2=aJ=4rt^2J$. Expanding gives
+\[
+ W^2=4I-4J+8rQ+4r^2Q^2 .
+\]
+Off-diagonal entries divided by 4 are congruent to $-1$ modulo $r$, contradicting $W^2=4r^2t^2I$. This proves part 2.
+
+For part 1, if both factor orders are multiples of 4, the Kronecker product is the instance of\eqref{eq:rectprod} with all $A_h$ identical and all $B_i$ identical. Case 1 is already excluded. In Case 2, each $L_{ik}$ is a symmetric sign matrix with constant diagonal. Apply\eqref{eq:samefactor} to $L_{ik}$ or $-L_{ik}$. Since $v_h/t\equiv2\pmod4$, all $|v_h/t|$ are again 2 or $b-2$, so the preceding contradiction holds for every odd $r$.
+
+If a factor has order 2, the matrix is equivalent to $\begin{pmatrix}A&A\\A&-A\end{pmatrix}$. Put $M=u^2$, so $A$ has order $2M$. By Proposition\ref{prop:doubling}, the two selected portions $P,R$ have $M-u,M$ rows, respectively. Set $D=P\tr P,E=R\tr R$. Let $V$ consist of the common rows of $P,R$ in $A$. Orthogonality of $A$ gives $DE=2MV\tr V$. On either group of $M$ columns, write the corresponding submatrices as $D_0,V_0$. Since $D$ is block diagonal and the principal block of $E$ is $MI_M$, we have $D_0=2V_0\tr V_0$. Hence $V_0$ has $(u^2-u)/2$ rows, an odd number, and distinct columns have inner products $\pm u/2$. Negate columns of $V_0$ to make each negative-entry count even. Every pair of columns then has even distance, so its inner product is congruent to the row count modulo 4. Since $u/2$ is odd, only one value $\alpha$ occurs. The column Gram matrix is
+\[
+ ((u^2-u)/2-\alpha)I_M+\alpha J_M.
+\]
+For $u>2$ it has rank at least $M-1$, exceeding the row count of $V_0$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:rect}
+For $u=14,18$, no unequal-order decomposition of the form\eqref{eq:rectprod} in Theorem\ref{thm:product} yields the target split.
+\end{corollary}
+\begin{proof}
+If $b\mid n$, for $n=28$ the options are $b=4,28$; for $n=36$ they are $b=4,12,36$. Excluding the equal-order case $b=n$, all remaining cases satisfy part 2 of Theorem\ref{thm:product}.
+\end{proof}
+The corresponding equal-order restrictions are already included in Theorem 3.1 of our earlier unpublished manuscript \emph{Existence restrictions for balanced splittable Hadamard matrices} (R3; Chinese manuscript). We do not list them again as new results. General doubling constructions allow different factors and are not excluded by part 1 of Theorem\ref{thm:product}.
+
+\section{The seven-row split of order 72}\label{sec:72}
+The unresolved parameter set $\BSHM(72,7,7,-1)$ in Table 6 of\cite{JLS} is imprimitive. We first establish equivalences without a symmetry hypothesis and then give restrictions on the selected rows and their complement.
+
+\begin{theorem}\label{thm:72eq}
+The following are equivalent.
+\begin{enumerate}
+\item There exists a $\BSHM(72,7,7,-1)$.
+\item There is a partition of 72 points into eight groups of nine with two subsets $A,B$ and 63 subsets $C_1,\ldots,C_{63}$, each group meeting $A,B$ in three points each and every $C_i$ in four points, such that
+\[
+ |A\cap B|=6,\quad |A\cap C_i|=|B\cap C_i|=10,\quad
+ |C_i\cap C_j|=14\ (i\ne j).
+\]
+\item There exist eight pairs of sign matrices $X_g,Q_g$ ($1\le g\le8$), of sizes $64\times6$ and $64\times3$ respectively, such that for all $g,h$,
+\begin{align}
+ X_g\tr X_h &=\delta_{gh}(72I_6-8J_6),\notag\\
+ Q_g\tr Q_h &=\delta_{gh}(72I_3-8J_3),\label{eq:72gram}\\
+ X_g\tr Q_h &=(2-8\delta_{gh})J_{6,3}.\notag
+\end{align}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let the first seven rows be selected. Proposition 68 ($r=9,s=2$) of\cite{JLS} gives eight column types each repeated nine times, whose matrix $T$ satisfies $T\tr T=8I_8-J_8$ and $T\one=0$. This column-type structure is known; we derive the complement conditions specific to order 72.
+Partition columns into eight groups by type. Each of the remaining 65 rows is orthogonal to the seven selected rows and therefore has the same sum in all eight groups. Each group sum is a nonzero odd integer, being a sum of nine signs. Independently negate these complementary rows to make their common group sums positive, denoted by $t_i$. For the indicator vector $x$ of any group, $\|Hx\|^2=72\|x\|^2=648$, and the first seven inner products have absolute value nine. Thus
+\[
+ \sum_{i=1}^{65}t_i^2=72\cdot9-7\cdot9^2=81.
+\]
+Subtracting 65 times the minimum square one leaves 16; increasing a positive odd integer from 1 to 3 or 5 increases its square by 8 or 24. Thus precisely two rows have $t_i=3$ and the remaining 63 have $t_i=1$. Call them special and ordinary rows respectively. Let $A,B$ and $C_i$ be their negative supports, of sizes 24,24 and 32. Any two rows have Hamming distance 36, so $|U\triangle V|=|U|+|V|-2|U\cap V|$ gives the intersections of part 2. Conversely, take the Sylvester matrix of order eight (indexed by $x,a\in\F_2^3$, entries $(-1)^{x\cdot a}$), delete its all-one row and repeat each column nine times. Fill the other rows with negative supports given by the subsets. All 72 rows are mutually orthogonal, proving part 1.
+
+Delete one special row of the normalized complement. For each group split the columns of the remaining 64 rows into $X_g,Q_g$ according to the six positive and three negative entries of the deleted row. The seven selected rows contribute 7 to inner products within a group and $-1$ across groups. The deleted special row contributes 1 for equal signs and $-1$ for opposite signs. Subtracting contributions of these eight rows from $72I$ subtracts $8J$ within a group and zero across groups for equal signs; for opposite signs it subtracts $6J$ within a group and adds $2J$ across groups. This gives\eqref{eq:72gram}. Conversely, append a row with six plus and three minus entries in every group and the seven repeated-type rows above. By\eqref{eq:72gram}, the full column Gram matrix is $72I$, and the seven rows give the desired split.
+\end{proof}
+In this section, the normalized complement is the $65\times72$ sign matrix grouped by the eight column types with positive group sums. Write $h_j\in\{\pm1\}^2$ for the special sign pair of column $j$, $y_j$ for its ordinary 63-entry column, and $g(j)$ for its group index. The proof of Theorem\ref{thm:72eq} gives
+\begin{equation}\label{eq:column72}
+ y_j\tr y_k=72\delta_{jk}+1-h_j\tr h_k-8[g(j)=g(k)],\qquad
+ \one\tr y_j=9-3\one\tr h_j .
+\end{equation}
+Here $[P]$ is 1 if $P$ holds and zero otherwise. The second identity follows by taking the inner product of the column with the sum of the columns in its group. If $c$ denotes the number of columns negative on both special rows in a group, then the sign pairs $++,-+,+-,--$ have multiplicities $3+c,3-c,3-c,c$, respectively, and the sum of the eight $c$ values is six.
+
+\subsection{Restrictions on the selected rows}
+Following Orrick\cite{Orrick}, a set of four rows is a closed quadruple if their coordinatewise product is constantly 1 or $-1$. Column negations and signed row and column permutations preserve this property.
+
+\begin{proposition}\label{prop:closed}
+In any real Hadamard matrix of order 72, two distinct seven-row sets qualifying for the target split, allowing separate column negations for each set, must be disjoint. In particular, a matrix whose signed row-column permutation automorphism group acts transitively on row positions cannot realize the target split.
+\end{proposition}
+\begin{proof}
+Two distinct closed quadruples cannot meet in exactly three rows, since the remaining rows would be proportional. Nor can they meet in exactly one row. Normalize their common row to all-one and take two further rows from each quadruple as four sign variables. The product of two variables from the same group is the third row up to sign. Hence every nonempty product within either group equals a noncommon row up to sign. Products involving both groups correspond to inner products of distinct rows and have mean zero; those within one group have mean zero by orthogonality to the all-one row. Thus all 16 sign patterns have equal frequency, contradicting $16\nmid72$.
+By Theorem\ref{thm:72eq}, add an all-one row to the eight selected column types and negate rows so the first column is all-positive. The resulting order-eight Hadamard matrix is equivalent to the Sylvester matrix while preserving its all-one row. Indeed, deleting the first column leaves three positive entries in each of the seven other rows, any two triples meeting in one point, and every point occurring three times. These form a Steiner triple system on seven points: all 21 pairs occur once. Its uniqueness follows by fixing the three triples through one point, which pair the other six points. Each of the four remaining triples chooses one point from each pair; pair coverage determines them up to exchanges within pairs. Thus the seven rows can be indexed by nonzero $a\in\F_2^3$, with column types $(-1)^{a\cdot x}$ for $x\in\F_2^3$. The set contains seven closed quadruples, indexed by $\{a:a\cdot b=1\}$ for nonzero $b$.
+Take any closed quadruple and let $S$ be its intersection with the seven-row set. Because its intersection size with each of the seven closed quadruples above is even, $\sum_{a\in S}a=0$. If $S$ is nonempty and not a quadruple, it must consist of three indices summing to zero. Return to the column signs realizing the seven-row split. The product of these three rows is constant, forcing the fourth row of the closed quadruple to be constant. Orthogonality of this constant row and the seven selected rows to every other complementary row forces all eight group sums of those other rows to be zero, impossible for groups of odd size.
+Therefore any closed quadruple meeting the seven-row set is contained in it. Any two rows in such a set belong to a closed quadruple, so another qualifying seven-row set meeting it must equal it. If row transitivity holds and one seven-row set exists, its images partition all rows, contradicting $7\nmid72$.
+\end{proof}
+
+\begin{proposition}\label{prop:double72}
+Let $s>1$ be odd, let $A,B$ be real Hadamard matrices of order $4s$, and put
+\[
+ D=\begin{pmatrix}A&B\\A&-B\end{pmatrix}.
+\]
+No matrix equivalent to $D$ or $D\tr$ by signed row and column permutations admits a split with parameters $(8s,7,7,-1)$.
+\end{proposition}
+\begin{proof}
+By Proposition 3.1 of Orrick\cite{Orrick}, a real Hadamard matrix of order $4s$ contains no closed quadruple since $s>1$ is odd.
+If the target seven-row set exists, the column-type and multiplicity argument of Theorem\ref{thm:72eq}, replacing 72 by $8s$, gives eight types repeated $s$ times. As in Proposition\ref{prop:closed}, after row and column negations label the seven rows by $a\in\F_2^3\setminus\{0\}$. Undoing column negations, each column restricted to these rows has form $\lambda(-1)^{a\cdot x}$, with $\lambda=\pm1$ depending on the column, each $x$ occurring $s$ times. If the seven rows are already mutually orthogonal on the first $4s$ columns, every nonzero vector is a sum of two distinct nonzero vectors, so all nontrivial characters sum to zero on this half. The eight $x$ values then occur equally often, contradicting $8\nmid4s$.
+For $D$, some two selected rows thus come from the same row of $A$ on the first half. Let their indices sum to $b$. All $x$ in this half satisfy $b\cdot x=c$ for a constant $c$. The three pairs of indices differing by $b$ therefore correspond to proportional rows on this half. Choose one nonzero representative from each of the four cosets of $\langle b\rangle$. These correspond to four distinct rows of $A$, since each paired coset already uses both copies of its row, and the remaining singleton cannot share a row with them. The sum of the four representatives belongs to $\langle b\rangle$, so their entries have constant coordinatewise product on the first half, a contradiction.
+
+For $D\tr$, the selected seven rows cannot all lie in one half, since they would then be mutually orthogonal on the first half of the columns. Multiply corresponding left and right columns on the selected rows: the product is positive on upper-half rows and negative on lower-half rows. By the column-type representation, this is the sign of a nonconstant affine function on the seven nonzero indices. The four indices with the same sign form an affine plane avoiding zero and have sum zero. These rows give a closed quadruple of $A\tr$ or $B\tr$ on the first half, again impossible.
+\end{proof}
+In particular, $s=9$ excludes both common doubling constructions of order 72.
+
+\subsection{Permutations preserving the eight groups}
+Let $G$ be the group of row-column permutation pairs preserving the normalized complement and permuting its eight column groups. Negations are not included. Its rows are mutually orthogonal, and distinct columns have distance 32 or 36 by their Gram matrix, so rows and columns are both distinct. If either permutation is the identity, so is the other; hence both actions are faithful.
+
+\begin{proposition}\label{prop:group72}
+The group order $|G|$ is $2^a$ or $3\cdot2^a$ for $a\ge0$. An element of order three has exactly two 3-cycles on the eight groups.
+\end{proposition}
+\begin{proof}
+Take an element of odd prime order $\ell$. It fixes each special row. In any fixed group, the column classes by special sign pair have sizes $3+c,3-c,3-c,c$, at most six. Hence no prime-length cycle of length at least seven occurs inside a fixed group. If seven groups are cycled, their common $c$ is zero because the sum of all $c$ is six. If $\ell=7$ and there is a seven-group cycle, the remaining group has $c=6$, contradicting $c\le3$. Orders $\ell>7$ are likewise impossible.
+Suppose $\ell=5$ and there are $q$ column 5-cycles. By faithfulness some row moves; the sum of its distances to its first and second images is 72. In a 5-cycle, the shifts by one and two compare all ten unordered pairs, with contribution $k(5-k)\le6$ if there are $k$ negative signs. Thus $q\ge12$. There must be a 5-cycle of groups (contributing nine column cycles) and one 5-cycle in each of the other three groups, giving $q=12$. The subspace constant on each group with total sum zero is spanned by the seven selected rows. Its primitive fifth-root eigenspace has dimension one, so the complement's row permutation has eleven 5-cycles. The remaining eight fixed ordinary rows must have all four negative entries in each of the three fixed groups outside the 5-cycle. Their pairwise distances are multiples of five, contradicting 36.
+
+Suppose $\ell=3$, with $q$ column 3-cycles, $h$ group 3-cycles and $p$ ordinary row 3-cycles. Comparing the eigenspaces for $\omega=\exp(2\pi\ii/3)$ on the two orthogonal subspaces gives $p=q-h$. A moving row has distance 36 from its image and each 3-cycle contributes at most two, so $q\ge18$. Use eigenvectors with coordinates $(1,\omega^2,\omega)$ on each row and column 3-cycle. These have squared norm three and vectors on different orbits are orthogonal. The map induced by the transposed complement gives a $q\times p$ matrix $L$ with $L^*L=72I_p$ and entries in the Eisenstein integers $\mathbb Z[\omega]=\{a+b\omega:a,b\in\mathbb Z\}$ (read each coordinate on the first position of its 3-cycle). For each group 3-cycle choose the starting positions of its nine column 3-cycles in the same group and append their indicator vector to $L$. The resulting $h$ columns are mutually orthogonal and orthogonal to $L$, with squared norm nine. The resulting square matrix has determinant norm $72^p9^h$. Since evenness of $a^2-ab+b^2$ requires both $a,b$ even, the exponent of 2 in any nonzero Eisenstein norm is even. Therefore $p$ is even.
+The two special rows are fixed and $p\le20$, so at least three ordinary rows are fixed. Each fixed group has a fixed column, since otherwise a fixed ordinary row would have a multiple of three negative signs in that group. A group of size nine thus has at least three fixed columns. If $h=0$, then $q\le16$, impossible. If $h=1$, then $q\le19$; evenness of $p=q-1$ and $q\ge18$ give $q=19$. There are nine fixed ordinary rows and five fixed groups with three fixed columns each. Each special row is constant on these three columns, and each fixed ordinary row has one negative sign there. Two of the five fixed groups must have the same special sign pair. If this pair has $k$ negative signs, select one fixed column from each group. By\eqref{eq:column72}, each has $30-3k$ negatives among the ordinary rows, and their ordinary inner product is $-1$. Their common negative count is $14-3k$. Moving rows contribute a multiple of three, so at least two common negatives are among the nine fixed ordinary rows. The nine pairs of fixed columns contribute at least 18 common negatives, but each fixed ordinary row contributes once, a contradiction. Hence $h=2$.
+For any 3-subgroup, a nontrivial kernel on the eight groups would contain an element of order three, contradicting $h=2$. If a subgroup of order nine existed, its orbits on the eight groups would have size one or three, including at least one of size three. The kernel of its action on that orbit contains an element of order three fixing at least three groups, again impossible. Cauchy's and Sylow's theorems give the stated group orders.
+\end{proof}
+
+\begin{proposition}\label{prop:pcount}
+For an element of order three in $G$, the number $p$ of ordinary row 3-cycles is 18 or 20.
+\end{proposition}
+\begin{proof}
+By the proof of Proposition\ref{prop:group72}, $q=p+2\ge18$ and $p\le20$ is even. It suffices to exclude $p=16$. Then all 18 columns of the two fixed groups are fixed, with exactly 15 ordinary rows fixed. On either group, encode the negative positions of the 15 fixed ordinary rows by a $15\times9$ binary matrix of row weight four. By\eqref{eq:column72} modulo 3, the support $B_j$ of column $j$ satisfies
+\[
+ |B_j|\equiv0,\qquad |B_j\cap B_k|\equiv2d_H(h_j,h_k)\pmod3\quad(j\ne k),
+\]
+where $d_H$ is Hamming distance. Each column has one of a different class, ruling out weights 0 and 15. Within each class order by increasing weight, and order equal-class equal-weight columns and all rows in descending lexicographic order (compare 0 and 1 at the first differing coordinate). The lexicographically maximal row-wise matrix under permitted permutations satisfies both latter conditions. Select supports column by column and verify their intersections with earlier columns and feasibility of the required row weights; this enumerates the matrices completely.
+Let $D$ count the unordered row pairs with distance congruent to 1 modulo 3 minus those with distance congruent to 2, among all 105 pairs. Exact enumeration gives the following results (program \texttt{p16.cpp} and independent prefix-multiplicity enumeration \texttt{p16\_hist.cpp} are supplied).
+\[
+\begin{array}{c|rrrr}
+ c&0&1&2&3\\\hline
+ \text{Retained matrices}&3226&274&613&5\\
+ \text{Minimum }D&-3&18&18&24\\
+ \text{Minimum positive }D&6&18&18&24
+\end{array}
+\]
+Every candidate has nonzero $D$; a negative value lies in $[-3,-1]$, while positive values are at least six. Two fixed rows have distance a multiple of three on moving columns and total distance 36. Their distance residues on the two fixed groups must be opposite, so their values of $D$ must be opposite, impossible.
+\end{proof}
+
+\subsection{Eighteen row 3-cycles}
+Assume $p=18$. There are nine fixed ordinary rows and 12 fixed columns. The fixed column counts in the two fixed groups are 3 and 9, or 6 and 6, up to exchange. The other two column 3-cycles lying within fixed groups are called within-group cycles. The remaining 18 column 3-cycles are divided into two halves of nine, according to their group 3-cycle.
+Put the 11 fixed rows first, with the two special rows last among them. Denote their matrices on the 12 fixed columns, the representative columns of the two within-group cycles, and the representative columns of the remaining 18 cycles by $F,B,C$ respectively. Choose one representative per row 3-cycle. Write $A$ for their fixed-column part and $U,M$ for their three-entry sums on the two types of column 3-cycles. Then
+\begin{equation}\label{eq:compressed72}
+\begin{aligned}
+ FF\tr+3BB\tr+3CC\tr&=72I_{11},\\
+ FA\tr+BU\tr+CM\tr&=0,\\
+ 3AA\tr+UU\tr+MM\tr&=72I_{18}.
+\end{aligned}
+\end{equation}
+The last identity follows by summing inner products of a representative row with the three rows of another row orbit. Columns within a within-group 3-cycle have distance 36; those in the other 3-cycles have distance 32. Each row 3-cycle contributes zero or two, so $U$ has entries $\pm1$, and each column of $M$ has two $\pm3$ entries and otherwise $\pm1$. Distances between two rows of the same orbit likewise show each row of $M$ has two $\pm3$ entries.
+First enumerate fixed columns using the conditions of\eqref{eq:column72} modulo 3: each fixed ordinary row has one or four negatives among the fixed columns of each fixed group. Fill the two within-group cycles, and compute the column Gram matrix of $[A,U,\one]$ from\eqref{eq:column72}, testing inner product bounds, distance parity and positive semidefiniteness. Only the case 6 and 6 survives, and the two columns of $U$ have inner product 18, so write $U=[v,v]$, $v\in\{\pm1\}^{18}$. Finally fill $A,U,M,C$ column by column and check\eqref{eq:column72},\eqref{eq:compressed72} and group sums.
+
+Enumerate $[A,v]$ column by column, ordering rows with equal prefixes lexicographically. Enumerate special sign pairs and fixed ordinary row signs for across-group column cycles, recovering row sum vectors $m\in\{\pm1,\pm3\}^{18}$ by elimination modulo 31 and rechecking all integer equalities. Merge by $[A,v]$ and the multisets of columns of $M$ within the two halves, retaining one choice of fixed row data satisfying the trivial eigenspace conditions. Appendix\ref{app:enum72} gives the constraints, pruning and completeness argument.
+\[
+\begin{array}{c|rrrr}
+\text{Fixed-group }c & \text{Retained }[A,v]&\text{Search leaves}&\text{Merged}&\text{Phase problems}\\\hline
+(2,1)&22141&105984&1152&11\\
+(3,3)&2622&92160&192&4
+\end{array}
+\]
+For each retained solution, replace the $\pm3$ entries of $M$ by zero and retain the other entries, then multiply row $i$ by $v_i$ to form $S$. Allowing row permutations, column permutations within halves and interchange of halves leaves 15 matrices $S$, with row encodings in the attachment described in Appendix\ref{app:phase72}. These counts concern reduced encodings under the stated operations, not full Hadamard equivalence classes. See Appendix\ref{app:enum72} for search completeness, pruning and generator verification.
+
+\begin{theorem}\label{thm:phase72}
+There exists a $\BSHM(72,7,7,-1)$ whose normalized complement admits an order-three permutation with 18 ordinary row 3-cycles if and only if at least one of the 15 matrices $S$ above permits choices $Z_{ij}\in S_{ij}\{1,\omega,\omega^2\}$ satisfying
+\begin{equation}\label{eq:phase72}
+ Z^*Z=18I_{18}-2\diag(J_9,J_9).
+\end{equation}
+\end{theorem}
+\begin{proof}
+If a circulant block of order three has row sum $m=\pm3$, it is constant; if $m=\pm1$, two entries of its first row equal $m$ and one equals $-m$. If the latter is at position $e\in\{0,1,2\}$, its coefficient on one nontrivial eigenspace is $-2m\omega^e$ and on the other its conjugate. Dividing by $-2v_i$ on row orbit $i$, the 18 across-group column cycles give $Z$ and the two within-group cycles give $D\in\{1,\omega,\omega^2\}^{18\times2}$. Equal group sums require the sum of the nine columns in each half of $Z$ to vanish. Given\eqref{eq:compressed72}, the remaining completion condition is exactly
+\begin{equation}\label{eq:zdd}
+ ZZ^*+DD^*=18I_{18}.
+\end{equation}
+By\eqref{eq:zdd}, $[Z,D]$ has rank 18 and nullity two. The two indicator vectors of the nine-column halves (with last two entries zero) lie in its kernel and are independent, so span it. The matrix $[Z,D]^*[Z,D]/18$ is the orthogonal projection onto the orthogonal complement of this kernel, with leading principal block $I_{18}-\diag(J_9,J_9)/9$. This gives\eqref{eq:phase72}.
+Conversely, suppose\eqref{eq:phase72} holds. Then each half of nine columns of $Z$ sums to zero. Set $P=18I-ZZ^*$. By\eqref{eq:phase72}, $P$ is positive semidefinite of rank two with $P^2=18P$. Since each row of $S$ has 16 nonzero entries, $P_{ii}=2$. Reducing the last equality of\eqref{eq:compressed72} modulo 3 gives $SS\tr\equiv J\pmod3$, so
+\[
+ P_{ij}\equiv-1\pmod{1-\omega},\qquad |P_{ij}|\le2.
+\]
+Since $\mathbb Z[\omega]/(1-\omega)\cong\F_3$, the Eisenstein norm formula shows these entries lie in $-\{1,\omega,\omega^2\}$ or $2\{1,\omega,\omega^2\}$. In a Gram representation of $P$, an inner product of modulus two corresponds precisely to collinear vectors. If row $i$ has $k$ off-diagonal entries of modulus two, $P^2=18P$ gives $36=4+4k+(17-k)$, so $k=5$. The 18 vectors form three collinearity classes of six. Take one representative from each, and write $\eta$ for the product of the three cyclic inner products. The rank-two Gram determinant of order three is $2+2\operatorname{Re}\eta=0$, whence $\eta=-1$. The Gram matrix of $(1,1),(1,\omega),(1,\omega^2)$ also has this property. Multiplying rows by cube roots of unity matches the first two inner products, with the third determined by their product. The other vectors of each collinearity class differ from its representative by cube-root-of-unity factors. Thus $P=DD^*$ for a matrix $D$ with cube-root-of-unity entries.
+This proves\eqref{eq:zdd}. Fill the circulant blocks using the exponents of these coefficients. Orthogonality on the trivial eigenspace follows from\eqref{eq:compressed72} and on the two other eigenspaces from\eqref{eq:zdd} and its conjugate. The integer data and the zero column sums on each half ensure equal group sums. Appending the seven rows yields the target split.
+\end{proof}
+
+\subsection{Restrictions on other permutations}
+
+\begin{proposition}\label{prop:p20}
+If an element of order three of $G$ has 20 ordinary row 3-cycles, each fixed group contains three fixed columns. Up to row, column and group permutations, the sign matrix of its five fixed rows on the six fixed columns is one of the following two forms (special rows first). Put $e=(1,1,1)$, $f=(-1,1,1)$:
+\[
+ \begin{pmatrix}-e&e\\ e&-e\\ f&f\\f&f\\f&f\end{pmatrix},\qquad
+ \begin{pmatrix}e&-e\\ e&-e\\f&f\\f&f\\f&f\end{pmatrix}.
+\]
+The $c$ values for the two fixed groups and two group 3-cycles are one of $(0,0;0,2)$, $(0,0;1,1)$, $(0,3;0,1)$, or $(3,3;0,0)$, with one value recorded per group 3-cycle.
+\end{proposition}
+\begin{proof}
+Here $q=22$ and exactly six columns are fixed, three in each fixed group. On the three fixed columns in each group, a special row has zero or three negatives and an ordinary fixed row one. By\eqref{eq:column72}, each fixed column has a multiple of three negatives among the three fixed ordinary rows. Thus the ordinary rows have their negative entry at the same position in each group. Taking one fixed column from each group, the fixed ordinary contribution to their inner product is $\pm3$, and the moving-row contribution is divisible by three. Hence the special sign pair inner product is congruent to one modulo three, namely $-2$, giving the stated forms. In a fixed group the common negatives on the special rows number a multiple of three, and each group 3-cycle has constant $c$. The eight $c$ values sum to six, giving the four possibilities.
+\end{proof}
+
+\begin{proposition}\label{prop:involution}
+An involution (element of order two) in $G$ cannot fix exactly five rows.
+\end{proposition}
+\begin{proof}
+Suppose five rows are fixed and 30 row 2-cycles remain. Any column and its image in the 65 rows have distance 0, 32 or 36. Thus the number of row 2-cycles on which the signs differ is 0, 16 or 18. Let $Y'$ denote the normalized complement including the two special rows. Taking the inner product of column $j$ with its group sum and subtracting the contribution 63 of the selected seven rows yields $\sum_i t_iY'_{ij}=9$. Within a row 2-cycle both $t_i$ values are equal and odd; opposite signs contribute zero and equal signs contribute two modulo 4. The number of cycles with opposite signs is even (0, 16 or 18), so the number with equal signs is even. Thus moving rows contribute a multiple of four. The five fixed rows include zero or two special rows, giving total $t_i$ of five or nine. Their weighted sign sum is one modulo four, so the number of negative signs is even and their sign product is always one.
+A five-sign pattern $s$ of product one occurs $(9+\sum_i t_is_i)/2$ times, with the sum over fixed rows. On the group of these 16 patterns, the constant, five single coordinates and ten two-coordinate products give 16 distinct characters: subsets of coordinates give the same character exactly when they are equal or complementary. Character orthogonality gives a basis. The ten two-coordinate sums vanish by row orthogonality, and the single-coordinate sums are $8t_i$; Fourier expansion yields the formula. Since $t_i$ are odd and the negative-entry count is even, $\sum_i t_is_i\equiv1\pmod4$, so every multiplicity is odd. At least 16 columns are fixed, because moving column orbits contribute multiplicities in pairs. If $r$ groups are fixed, adding traces on the seven-row space and its orthogonal complement gives $r-1+5\le12$ fixed columns, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:normalizer}
+Under the hypotheses of Theorem\ref{thm:phase72}, if such a complement exists and $\sigma$ denotes its order-three permutation, the normalizer of $\langle\sigma\rangle$ in $G$ (the elements preserving the subgroup by conjugation) is precisely $\langle\sigma\rangle$.
+\end{proposition}
+\begin{proof}
+An element of the normalizer permutes row 3-cycles and column 3-cycles separately and preserves the circulant block row sums. Since the two columns of $U$ coincide, it induces row and column permutations of $S$ preserving or interchanging its halves. Initially color all rows alike and give the two column halves distinct colors. At each step replace a row color by its prior color and the multiset of pairs of entries and corresponding column colors; refine column colors simultaneously. Direct checking of the 15 matrices $S$ shows that all rows and all columns become distinguishable, and ordering by color after interchanging halves gives a different matrix. Thus every moving row orbit and all 18 across-group column orbits are individually preserved (reproducible by \texttt{reduce.py}).
+The restrictions of the 12 fixed columns to moving rows are distinct, or else their distance would be at most 11. Thus each fixed column and each fixed group is fixed, and the unique within-group cycle in each is retained. The 11 fixed rows have distinct values on across-group column orbits, or else their distance would be at most 18. Hence every fixed row is preserved. If the normalizer element conjugates $\sigma$ to $\sigma^{-1}$, it acts as reflection on every 3-cycle. Taking the fixed point of each reflection as origin, the last two entries of every circulant block's first row coincide, so its nontrivial eigenspace coefficient is real. Since the columns of $U$ coincide, the columns of $D$ in\eqref{eq:zdd} coincide, contradicting the kernel condition. If the element commutes with $\sigma$, it translates every 3-cycle; in each nonconstant block the two shifts are equal. Both within-group column cycles have nonconstant blocks against every row orbit, so all row shifts and these column shifts coincide. Every remaining column orbit has 16 nonconstant blocks and hence the same shift. This proves the claim.
+\end{proof}
+
+\section{Conjectures}
+The next step for primitive splits is to extend realification or matching constructions to further orders. One low-order imprimitive parameter remains unresolved. We retain the following conjectures.
+
+\begin{conjecture}
+There exists a $\BSHM(72,7,7,-1)$.
+\end{conjecture}
+Theorem\ref{thm:72eq} gives necessary and sufficient conditions without additional symmetry. The 15 phase problems of Theorem\ref{thm:phase72} concern only the case of 18 ordinary row 3-cycles. Even infeasibility of all 15 would not exclude 20 row 3-cycles or matrices without such order-three symmetry.
+
+\begin{conjecture}
+For $u\ge14$ and $u\equiv2\pmod4$, there exists a $\BSHM(4u^2,2u^2-u,u,-u)$.
+\end{conjecture}
+This is the remaining part of Problem (iii) of\cite{JLS}, whose first two instances are
+\[
+ \BSHM(784,378,14,-14),\qquad \BSHM(1296,630,18,-18).
+\]
+Theorem\ref{pair} gives unbiased real pairs, but the quaternary matrices satisfying Lemma\ref{lem:construction} are not yet available. Corollary\ref{cor:rect} rules out the stated unequal-order products, and Proposition\ref{prop:sumsquares} rules out the specified Gram form when $u=14$. Neither is a general nonexistence result.
+
+\medskip
+\noindent\textbf{Data and code availability.}\quad
+The attachment \texttt{BSHM\_V18\_Verification.zip} to this PDF contains complete matrices of orders 144, 88 and 400, programs reproducing the unbiased pairs and imprimitive parameters, 15 integer matrices and the complete enumeration code for order 72, checksums and rerun logs. Python 3.10 or later, NumPy and GNU C++17 suffice. Every finite verification uses exact integer arithmetic. The enumeration for sixteen row 3-cycles and the fixed-column enumeration for eighteen row 3-cycles have independent implementations; all 24,763 canonical row representatives and 1,344 merged integer candidates were also independently checked. The full across-group column search still relies on the completeness argument in Appendix\ref{app:enum72} and the original program, rather than a second independent full-space enumeration. The integer candidates for order 72 are not phase solutions.
+
+\appendix
+\section{Counting data for the quaternary matrix}
+Tables\ref{tab:margin} and\ref{tab:corr} give the full counts for inverse images and translation correlations in Lemma\ref{lem:complex}.
+
+\begin{table}[H]
+\centering
+\caption{Counts of exponent zero}\label{tab:margin}
+\setlength{\tabcolsep}{18pt}
+\begin{tabular}{cccc}
+\toprule
+ $a$ & $j=1$ & $j=2$ & $j=3$\\\midrule
+ 1 & 112111 & 121012 & 101212\\
+ 2 & 111112 & 211021 & 122011\\
+ 3 & 211233 & 222231 & 222231\\
+ 4 & 221313 & 222321 & 222321\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Counts of exponent differences modulo 4}\label{tab:corr}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccccc}
+\toprule
+$(a,b)$ & $t=0$ & $t=1$ & $t=2$ & $t=3$ & $t=4$\\\midrule
+(1,1) & (36,0,0,0) & (10,8,10,8) & (10,8,10,8) & (10,8,10,8) & (10,8,10,8)\\
+(1,2) & (6,12,6,12) & (8,10,8,10) & (6,12,6,12) & (10,8,10,8) & (10,8,10,8)\\
+(1,3) & (7,11,7,11) & (7,11,7,11) & (7,11,7,11) & (7,11,7,11) & (7,11,7,11)\\
+(1,4) & (7,11,7,11) & (7,11,7,11) & (7,11,7,11) & (7,11,7,11) & (7,11,7,11)\\
+(2,2) & (36,0,0,0) & (10,8,10,8) & (10,8,10,8) & (10,8,10,8) & (10,8,10,8)\\
+(2,3) & (9,9,9,9) & (7,11,7,11) & (9,9,9,9) & (9,9,9,9) & (9,9,9,9)\\
+(2,4) & (7,11,7,11) & (9,9,9,9) & (9,9,9,9) & (9,9,9,9) & (9,9,9,9)\\
+(3,3) & (36,0,0,0) & (14,4,14,4) & (12,6,12,6) & (12,6,12,6) & (14,4,14,4)\\
+(3,4) & (12,6,12,6) & (12,6,12,6) & (12,6,12,6) & (12,6,12,6) & (14,4,14,4)\\
+(4,4) & (36,0,0,0) & (12,6,12,6) & (14,4,14,4) & (14,4,14,4) & (12,6,12,6)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fixed data for the orthogonal design of order 36}\label{app:od36}
+
+The existence of $\OD(36;3,33)$ was recorded in\cite{Seberry87}. To reproduce the examples of Section\ref{sec:nonprimitive}, we retain the following independently verifiable data. Replace $\pm2$ by $\pm x$ and $\pm1$ by $\pm y$ in the following sequences and take them as the first rows of circulants $P,Q,R,S$, respectively; subsequent rows are right cyclic shifts.
+\[
+ \begin{pmatrix}
+ 1&-1&-1&1&-1&1&-1&-1&1\\
+ 2&-1&1&-1&-1&-1&-1&-1&1\\
+ 2&-1&-1&1&1&1&1&1&1\\
+ 2&-1&-1&1&-1&1&-1&1&1
+ \end{pmatrix}
+\]
+Let $p_1(z),\ldots,p_4(z)$ be the polynomials defined by these rows, in $\mathbb Z[x,y,z]/(z^9-1)$, and let $p_i^*(z)=p_i(z^{-1})$. Calculating the coefficient of $z^h$ in $\sum_i p_i(z)p_i^*(z)$ by cyclic shifts gives $3x^2+33y^2$ if $h=0$, and zero for $1\le h\le8$. Thus $PP\tr+QQ\tr+RR\tr+SS\tr=(3x^2+33y^2)I_9$. Circulants and their transposes commute, and $FD=D\tr F$ for each circulant $D$, so the off-diagonal blocks cancel in the Goethals--Seidel array multiplied by its transpose, while the diagonal blocks equal $(3x^2+33y^2)I_9$. All entries are $\pm x,\pm y$, giving $\OD(36;3,33)$.
+\section{Verification of the construction of order 400}\label{app:400}
+The data and translations in Tables\ref{tab:matchinside} and\ref{tab:matchcross} specify 190 matchings. The attached program \texttt{verify400.py} checks that each covers its 20 vertices exactly once and counts the signed products on common edges for every pair.
+The program gives $WW\tr=10I_{190}$, $HH\tr=20I_{20}$, and $KK\tr=400I_{400}$. In each of the column Gram matrices of the first 190 and last 210 rows, the off-diagonal values $10$ and $-10$ each occur 39900 times, counting unordered column pairs.
+The complete sign matrix is saved as \texttt{H400.txt}. The attachment also contains a search-free verification of the Golay bipartite construction for $g=1,2,4$.
+
+\section{Completeness of the integer enumeration for order 72}\label{app:enum72}
+We specify the mathematical constraints and pruning rules of the finite searches in Section\ref{sec:72}. In the code binary bit one denotes a negative sign, with the least significant bit corresponding to the first coordinate. Lexicographic order compares coordinates rather than the numerical values of the bit encodings.
+
+\paragraph{Sixteen row 3-cycles.}
+Let $B_j$ be the fixed column support in Proposition\ref{prop:pcount}, and $h_j$ its special sign pair. Since the full ordinary column has $30-3d_H(h_j,\one_2)$ negatives, a multiple of three, and moving rows contribute multiples of three, $|B_j|\equiv0\pmod3$. By\eqref{eq:column72} and
+\[
+ y_j\tr y_k=63-2(|B'_j|+|B'_k|)+4|B'_j\cap B'_k|
+\]
+(where $B'_j$ is the negative support among all ordinary rows), reduction modulo 3 gives the intersection formula in the text. Since at least two special sign pair types occur per group, every $B_j$ has weight in $\{3,6,9,12\}$, with total column weight 60. Program \texttt{p16.cpp} selects the nine supports successively, requiring increasing weights within a type and descending lexicographic order for equal-type equal-weight columns and rows with equal prefixes. Fixing weights, the lexicographically maximal row-wise matrix under allowed row and column permutations satisfies both lexicographic conditions: an inversion of rows or of two same-type same-weight columns could be exchanged to increase the row-wise order. Thus no equivalence class is lost. Check intersections with previously selected columns; rows of weight four cannot receive another one, and rows whose remaining slots equal the required number of ones must receive ones. The remaining weight total must be attainable from permitted column weights. These are necessary criteria and every leaf meets all constraints. \texttt{check\_p16.py} checks the counts and ranges of $D$. Independently, \texttt{p16\_hist.cpp} enumerates using row prefix multiplicities: for a prefix of multiplicity $m$, the number of following ones runs from zero to $m$, with the rest zero. Each step checks column weights, intersections and row-weight feasibility; column ordering is checked on the expanded prefixes. Each lexicographically ordered matrix gives a unique sequence of prefix splits. At each leaf, compute $D$ using products of row-type multiplicities. All frequencies agree with the first enumeration.
+
+\paragraph{Fixed columns for eighteen row 3-cycles.}
+The fixed column counts in the two fixed groups are $(n,m)=(3,9)$ or $(6,6)$. Let their common negative counts be $c,d$. Since the other groups lie in two length-three orbits, $c+d\le6$ and $c+d\equiv0\pmod3$. A nonfixed column cycle in a fixed group removes three identical special sign pairs. Enumerate the possible removed triples to obtain the multisets of fixed-column special sign pairs. The negative-entry count $w$ of each of the nine fixed ordinary rows on the fixed columns of each fixed group satisfies $w\in\{1,4\}$ and $0\le4-w\le9-n$ (replace $n$ by $m$ for the second group). As before, the negative count per fixed column is divisible by three; intersections satisfy
+\[
+ 4|B_j\cap B_k|\equiv1-h_j\tr h_k-8[g(j)=g(k)]\pmod3 .
+\]
+Two fixed rows have distance a multiple of three on the 12 fixed columns. Program \texttt{fixed.cpp} checks these conditions column by column, including order within equal row prefixes and within column types; a partial row that can no longer reach weight 1 or 4 is discarded. Same-type columns in different groups are not exchanged, but if the fixed counts agree the groups may be exchanged. No increasing weight rule is imposed here, so ordering all columns of a type retains every equivalence class. The independent program \texttt{fixed\_hist.cpp} enumerates triple removal counts and then uses the prefix-multiplicity method from the sixteen-cycle case. The two implementations yield identical encodings for all 26 cases, with total retained count eight.
+
+Let $X_0$ be the sign matrix of the nine fixed ordinary rows on the 12 fixed columns, and $Z_0$ their matrix on representative columns of the two within-group cycles. Set $B_0=[X_0,Z_0]$. In case $(3,9)$, both within-group cycles occur in the same fixed group, whose three fixed columns have row sum one. Thus the columns of $Z_0$ are negatives of each other and all $2^9$ choices may be enumerated. In case $(6,6)$, column $g$ of $Z_0$ is $(\one_9-X_{0,g}\one_6)/3$, determined uniquely by group sums. For the 14 column-orbit representatives, set
+\[
+ K_{jk}=1-h_j\tr h_k-8[g(j)=g(k)]-(B_0\tr B_0)_{jk},\quad
+ N_j=9-3\one_2\tr h_j-\one_9\tr (B_0)_j .
+\]
+Put $R=[A,U]\tr[A,U]$. For distinct fixed columns, $R_{jk}=K_{jk}/3$; for a fixed column and a within-group orbit, $R_{jk}=K_{jk}$; for two distinct within-group orbits, $R_{jk}=3K_{jk}$. These follow by summing\eqref{eq:column72} over the corresponding orbits and subtracting contributions from fixed ordinary rows. All diagonal entries are 18. Divide the first 12 entries of $N$ by three and leave the last two unchanged, yielding $[A,U]\tr\one_{18}$. Therefore $[A,U,\one]\tr[A,U,\one]$ must equal
+\[
+ \mathcal H=\begin{pmatrix}R&N\\N\tr&18\end{pmatrix}
+\]
+(with $N$ adjusted as above). The inner products have absolute value at most 18, and integrality of intersections of negative supports gives $R_{jk}-N_j-N_k+18\equiv0\pmod4$.
+
+In case $(3,9)$, the leading principal submatrix of order 12 of $\mathcal H$ passing the congruence tests is
+$P=(20I_3-2J_3)\oplus(20I_9-2J_9)$. If $q$ gives the inner products of one of the last two orbit representatives with the first 12 columns, positive semidefiniteness requires $18-q\tr P^{-1}q\ge0$. Multiplying by 140 yields
+\[
+ 2520-7\sum_{i=1}^{12}q_i^2-
+ \left(\sum_{i=1}^3q_i\right)^2-
+ 7\left(\sum_{i=4}^{12}q_i\right)^2 .
+\]
+Program \texttt{base.py} checks every candidate passing the congruences, finding at least one of the two values negative. In case $(6,6)$, $|R_{13,14}|\le18$ leaves just the two data sets in the main text, with $R_{13,14}=18$. Hence $U=[v,v]$. These checks use only integers.
+
+\paragraph{Enumeration of representative rows.}
+The 13 columns of $[A,v]$ are sign vectors of length 18. Column $j$ has $(18-\mathcal H_{j,15})/2$ negatives, and columns $j,k$ have distance $(18-\mathcal H_{jk})/2$. Program \texttt{rows.cpp} traverses all vectors of the required weight in the prescribed column order, rejecting those with incorrect distances to previous columns. Within rows agreeing on all assigned columns, order the next entries lexicographically descending; this normalizes the representative row order. We additionally use the following generators on the fixed columns (indices start at one; disjoint cycles act together), fixing $v$ and the all-one column.
+\[
+\begin{array}{c|l}
+ (c,d)&\text{Permutation generators}\\\hline
+(2,1)&(1\ 2), (5\ 6),(8\ 9),(10\ 11), (3\ 4)(8\ 10)(9\ 11)\\
+(3,3)&(1\ 2),(3\ 4),(5\ 6),(7\ 8),(8\ 9),\\
+& (1\ 3)(2\ 4)(12\ 11),(3\ 5)(4\ 6)(11\ 10)
+\end{array}
+\]
+Direct comparison of the two fixed-group data sets verifies that each generator preserves $\mathcal H$; corresponding permutations of the nine fixed ordinary rows and, if necessary, interchange of the special rows restore $B_0$ and the special sign pairs without changing the special-pair multisets in each half. Program \texttt{audit\_symmetry.py} checks these properties and preservation of the two fixed groups. These permutations, together with representative row reorderings, extend to the full complement and preserve all constraints. The program discards a representative only when an allowed permutation yields a smaller ordered row encoding, so at least the lexicographically minimal encoding in every class is retained.
+
+\paragraph{Across-group column 3-cycles and integer compression.}
+For one across-group column 3-cycle, let $t\in\{\pm1\}^9$ be its fixed ordinary signs, $h$ its special sign pair, and $m\in\{\pm1,\pm3\}^{18}$ its vector of row sums. Write $a_j$ for column $j$ of $A$. For fixed columns $a_j$ and the within-group orbit $v$,\eqref{eq:column72} gives respectively
+\[
+\begin{aligned}
+ a_j\tr m &=1-h_j\tr h-(B_0)_j\tr t &&(1\le j\le12),\\
+ v\tr m &=3(1-h_j\tr h-(B_0)_j\tr t)&&(j=13,14),\\
+ \one\tr m&=9-3\one_2\tr h-\one_9\tr t .
+\end{aligned}
+\]
+There is no same-group term, since the fixed groups and across-group orbits have columns in different groups. Exactly two coordinates of $m$ have absolute value three. For two distinct across-group orbits, take inner products between one column of one orbit and the three columns of the other, and sum to obtain
+\[
+ m\tr m'+3t\tr t'=3(1-h\tr h')-8[\text{same half}].
+\]
+If both orbits are in the same half, precisely one comparison is within a group, yielding $-8$ rather than $-24$. Program \texttt{lift.cpp} traverses allowed special pairs and all $2^9$ choices of $t$. Elimination of the above equations modulo 31 checks twelve independent pivots and enumerates six free coordinates. Since $-3,-1,1,3$ are distinct modulo 31, each integer solution is recovered from its free coordinates. Every candidate is rechecked against all fifteen original integer equations, including the nonpivot equations, so modular solutions introduce no spurious integer solutions. To enumerate the 18 orbits, choose columns with the required special-pair multiplicities in each half, with increasing candidate indices within a type. Prune using the preceding equality and the bound of two constant blocks per row. These are necessary conditions. Since each of the 18 columns has two constant blocks, each row has exactly two. Candidates with the same $[A,v]$ and column multisets of $m$ in each half retain one choice of fixed row data. No assertion is made that an integer candidate necessarily completes to a Hadamard matrix.
+
+Program \texttt{reduce.py} checks the two half-group sums and three integer matrix equalities of\eqref{eq:compressed72} for each retained candidate, all of which pass. A separate program checks every one of the 1,344 merged integer candidates using the Gram matrix of column orbit sums (528 Gram entries and 32 weighted sums per candidate). Thus merging loses no feasible phase problem (which depends only on $v,M$) and introduces no candidate violating the trivial eigenspace conditions. Replace constant blocks of $M$ by zero and multiply each row by $v_i$ to form $S$. Starting with distinct colors for the two halves, refine row and column colors by multisets of neighboring colors and signs. Permutations preserve each round of colors; every candidate ultimately has distinct row and column colors. Their order is determined by the integer data. Repeat after interchanging halves and choose the lexicographically smaller matrix. Direct permutation and entrywise comparison yields 15 representatives; the phase problems remain unsolved.
+
+\section{Integer data for the phase problems of order 18}\label{app:phase72}
+For each index, the 18 decimal integers in reading order encode the 18 rows of a candidate $S$. Row $i$ is encoded as $d_i=\sum_{j=1}^{18}(1+S_{ij})3^{j-1}$, so
+\[
+ S_{ij}=(\lfloor d_i/3^{j-1}\rfloor\bmod3)-1.
+\]
+The first 11 candidates correspond to fixed-group $c$ values $(2,1)$, the last four to $(3,3)$. The phases of the nonzero entries remain undetermined.
+All 15 candidates are retained in the TeX source and the PDF attachment in directory \texttt{verification72}. The encodings are in \texttt{manuscript\_phase\_data.tex} and the integer matrices in \texttt{finalW}; these agree entrywise. Only the first candidate is printed below.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{samepage}
+\par\noindent\textbf{01}\quad \texttt{271051920 357324588 345318318 101996664 376452902 081715734}\par
+\noindent\hspace*{2.1em}\texttt{114264412 245048298 292238790 225907922 082497458 377973942}\par
+\noindent\hspace*{2.1em}\texttt{377833172 291168980 384658982 299589104 290179258 090358790}\par
+\end{samepage}
+\end{minipage}\par
+\iffalse
+
+\begin{samepage}
+\par\noindent\textbf{02}\quad \texttt{171536616 356710392 089411310 127740798 120772806 378928538}\par
+\noindent\hspace*{2.1em}\texttt{283392018 333574140 159388000 075418748 273154538 358407080}\par
+\noindent\hspace*{2.1em}\texttt{384376016 376892268 347579836 030120800 383049632 355479992}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{03}\quad \texttt{269518590 229154508 357324948 105065736 373380642 245051414}\par
+\noindent\hspace*{2.1em}\texttt{287917746 345317878 081712226 295306316 114261864 085566610}\par
+\noindent\hspace*{2.1em}\texttt{377975384 377829984 299589104 087289430 290179754 383123978}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{04}\quad \texttt{384236946 349098312 288555624 001257576 127619784 167889508}\par
+\noindent\hspace*{2.1em}\texttt{218831246 285441170 010976780 376800246 378925622 305702478}\par
+\noindent\hspace*{2.1em}\texttt{354318216 115396982 127171316 328839434 349116932 349648792}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{05}\quad \texttt{384236946 359267886 248141448 004621626 269423610 025153272}\par
+\noindent\hspace*{2.1em}\texttt{299761128 291407514 357202162 216459028 119981420 339638210}\par
+\noindent\hspace*{2.1em}\texttt{358698030 008403990 375964332 003351446 269435912 330516770}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{06}\quad \texttt{315807822 267975360 358547502 003227338 266652002 377987246}\par
+\noindent\hspace*{2.1em}\texttt{116233292 027580182 218595582 254562242 076049142 004506864}\par
+\noindent\hspace*{2.1em}\texttt{031550210 384821790 038630900 358564178 288473534 096603676}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{07}\quad \texttt{312500646 201020294 029886912 128967912 261339720 362979114}\par
+\noindent\hspace*{2.1em}\texttt{373734870 039195178 140247020 113329064 009861156 266448120}\par
+\noindent\hspace*{2.1em}\texttt{382145418 344734324 012811226 128980196 090738624 287450520}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{08}\quad \texttt{259888500 359254766 028888794 009603686 124788540 348224886}\par
+\noindent\hspace*{2.1em}\texttt{097742922 382829868 350578716 334281570 171660048 253621360}\par
+\noindent\hspace*{2.1em}\texttt{113562332 349195880 302463746 287113542 383758932 348092134}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{09}\quad \texttt{258470838 245530620 310952256 300915360 001101574 349635224}\par
+\noindent\hspace*{2.1em}\texttt{218900648 082735854 290591610 018797046 104180168 356242398}\par
+\noindent\hspace*{2.1em}\texttt{124374104 345451208 298019768 300932504 272137150 381060530}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{10}\quad \texttt{258352578 358746788 358236468 161190420 126320694 268349976}\par
+\noindent\hspace*{2.1em}\texttt{330184374 291420888 170951896 111201680 006278814 037218930}\par
+\noindent\hspace*{2.1em}\texttt{377027802 004623134 355494454 358247294 339964530 347400572}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{11}\quad \texttt{263077146 360317648 096733442 377682156 000899070 028735166}\par
+\noindent\hspace*{2.1em}\texttt{347797938 355664688 120772464 342784626 170951766 244409704}\par
+\noindent\hspace*{2.1em}\texttt{101582496 345097608 304589882 287113242 355178140 373465226}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{12}\quad \texttt{384233544 275299776 273868292 096130082 331455078 075338442}\par
+\noindent\hspace*{2.1em}\texttt{350344068 348815672 094227432 118870090 140247390 358697394}\par
+\noindent\hspace*{2.1em}\texttt{258573608 257786288 382812262 271564058 376747520 124947188}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{13}\quad \texttt{384232410 265738050 372730434 273868938 096170580 159300858}\par
+\noindent\hspace*{2.1em}\texttt{331450706 118869360 075413774 377793630 258614270 257826950}\par
+\noindent\hspace*{2.1em}\texttt{290695286 383746282 127709350 357535778 125026244 349333100}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{14}\quad \texttt{269987094 249241212 038636298 089647482 344492070 082428264}\par
+\noindent\hspace*{2.1em}\texttt{374208516 354252990 289051228 291260468 073217864 363505078}\par
+\noindent\hspace*{2.1em}\texttt{372715238 168976928 381266106 357772056 119521482 385871228}\par
+\end{samepage}
+\begin{samepage}
+\par\noindent\textbf{15}\quad \texttt{269987094 249241212 089647480 344492066 168840066 038734260}\par
+\noindent\hspace*{2.1em}\texttt{291260472 073295676 082428264 289051230 354175180 372715242}\par
+\noindent\hspace*{2.1em}\texttt{363405750 381266102 357812342 374306478 385950494 119442212}\par
+\end{samepage}
+
+\fi
+
+Write $Z_{ij}=S_{ij}\omega^{E_{ij}}$, with arbitrary exponents at zero entries. The following necessary condition further restricts the 15 phase problems.
+\begin{proposition}\label{prop:phasebound}
+If $Z$ satisfies\eqref{eq:phase72}, then for every $\alpha,\beta\in\F_3^{18}$, at least 34 of the 288 nonzero positions of $S$ have $E_{ij}\ne\alpha_i+\beta_j$. Moreover, no $\alpha,\beta,x,y\in\F_3^{18}$ satisfy $E_{ij}=\alpha_i+\beta_j+x_i y_j$ at every nonzero position.
+\end{proposition}
+\begin{proof}
+For distinct columns $j,k$, let $g$ be entry $(j,k)$ of the right side of\eqref{eq:phase72}, $r=(S\tr S)_{jk}$ and $h=(r-g)/3$. Partition by exponent difference $E_{ik}-E_{ij}$ equal to 0, 1 or 2 and let $d_0,d_1,d_2$ be the sums of signed products $S_{ij}S_{ik}$ in those classes. Then
+\[
+ d_0+d_1\omega+d_2\omega^2=g,\qquad d_0+d_1+d_2=r.
+\]
+Thus $(d_0,d_1,d_2)=(h+g,h,h)$. If on a common nonzero row of the two columns both $E_{ij}=\alpha_i+\beta_j$ and $E_{ik}=\alpha_i+\beta_k$ hold, the exponent difference is the constant $\beta_k-\beta_j$. Hence the combined number of positions in these columns failing the additive form is at least
+\[
+ w_{jk}=|h|+\min\{|h|,|h+g|\}.
+\]
+Use digits for columns 1 through 9 and A through I for columns 10 through 18. Each table row gives the candidate index, four column labels, nine disjoint column pairs and the sum of their weights $w_{jk}$. Directly checking each pair gives the last column. Since the pairs are disjoint, the total is at least 34.
+\begin{center}\small
+\begin{tabular}{cllr}\toprule
+Index & Four columns & Nine column pairs & Weight sum\\\midrule
+01&\texttt{157G}&\texttt{1E 2G 38 4B 5I 6A 7C 9F DH}&34\\
+02&\texttt{48FH}&\texttt{1E 2D 3G 49 5F 6I 7B 8A CH}&36\\
+03&\texttt{134G}&\texttt{1H 2F 3A 4C 5D 6I 7G 8B 9E}&34\\
+04&\texttt{157A}&\texttt{19 2C 3I 4A 5E 6F 7H 8G BD}&40\\
+05&\texttt{1237}&\texttt{1E 2A 3H 4F 58 6D 7I 9C BG}&36\\
+06&\texttt{148B}&\texttt{1G 2D 3A 4I 5C 6E 7B 8H 9F}&36\\
+07&\texttt{237B}&\texttt{1F 2C 3G 4I 5H 68 7A 9D BE}&36\\
+08&\texttt{238E}&\texttt{1A 2C 3G 4B 57 6E 8H 9D FI}&38\\
+09&\texttt{1578}&\texttt{1H 2G 3I 4C 56 7F 8E 9B AD}&34\\
+10&\texttt{2678}&\texttt{1H 2G 36 4C 5I 7D 8F 9A BE}&36\\
+11&\texttt{27BF}&\texttt{1A 2B 3H 4C 5F 6D 7I 8G 9E}&38\\
+12&\texttt{67AB}&\texttt{19 2H 3C 4E 5D 6A 7F 8I BG}&38\\
+13&\texttt{1245}&\texttt{1D 2C 3I 4E 5B 6A 78 9G FH}&38\\
+14&\texttt{13AD}&\texttt{1H 29 3A 4B 5F 6D 7G 8E CI}&38\\
+15&\texttt{1357}&\texttt{19 2A 3G 4B 5H 6F 7D 8E CI}&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+All pairs among the four columns in the second item of each row have $w_{jk}>0$. If $E_{ij}=\alpha_i+\beta_j+x_i y_j$ held, two of these four columns would have equal $y$ values, making the exponent difference constant at all common nonzero positions, a contradiction.
+\end{proof}
+The attached \texttt{distance.py} recomputes this table. The program \texttt{check\_phase.py} checks\eqref{eq:phase72} for supplied exponents; only if it passes does it complete the other two columns, reconstruct the order-72 matrix and verify full orthogonality and the seven-row split.
+
+\section{Auxiliary spectral restriction for order 36}\label{app:spectrum}
+We complete the proof of Lemma\ref{lem:diffactor} for $r=9$. This case was used in the earlier equal-order restriction and is not counted as a new conclusion here. Retain the notation of the lemma and\eqref{eq:LL}. The hypothesis and square residue congruence give $x_i\equiv4\pmod3$, so $|s_i|\in\{2,10,14,22,26,34\}$. Set $z_i=(x_i-4)/96$. Then
+\[
+ z_i\in\{0,1,2,5,7,12\},\quad \sum_i z_i=12,\quad B\tr\diag(z)B\equiv0\pmod3 .
+\]
+The last congruence follows from integrality of $LL\tr=4I+(8/3)B\tr\diag(z)B$. Set $T=\{i:z_i\not\equiv0\pmod3\}$ and $h=|T|$. If $h>0$, the column space $U$ of $B_T$ over $\F_3$ satisfies $U\subseteq U^\perp$ for the nondegenerate bilinear form $\diag(z_i:i\in T)$. Hence $2\dim U\le h$ and the dimension $k$ of $\ker(B_T\tr)$ is at least $h/2$. Its nonzero vectors have minimum weight $d\ge6$: a combination of at most five rows with coefficients $\pm1$ and all entries divisible by three would have entries all zero if the row count were even, or all $\pm3$ if odd. Neither squared norm equals 36 times the number of rows used, contradicting orthogonality.
+
+Delete the $d$ support coordinates of a minimum-weight kernel vector $w$. The kernel of this projection consists only of multiples of $w$; otherwise combining a second independent vector with $w$ gives a nonzero vector of weight below $d$. Thus the image has dimension $k-1$. For any preimage $v$ outside the projection kernel, exactly one of $v,v+w,v-w$ is zero at each deleted coordinate, so one preimage has at least $\lceil d/3\rceil$ zeros among those positions. Since its weight is at least $d$, the nonzero image has weight at least $\lceil d/3\rceil\ge2$. If $h=d$, the image is zero and $k=1$, contradicting $k\ge h/2\ge3$. Hence $h>d$. Deleting one more coordinate from the image is injective, so $k-1\le h-d-1$ and $k\le h-d$. Thus $h\ge12$, and since $\sum_i z_i=12$, necessarily $h=12$ with each of these $z_i=1$.
+Now $B_T$ has 12 rows and column inner products divisible by 3. Partition columns by the parity of their negative entries. Within a class the inner products are multiples of 4, hence columns are orthogonal or proportional; between classes inner products are $\pm6$. If both classes are nonempty, apply Bessel's inequality to any column $v$ in one class and unit representatives $w_j$ of $m$ orthogonal directions in the other. Then $m\cdot6^2/12\le\|v\|^2=12$, so $m\le4$. Interchanging classes gives total rank at most eight, contradicting real rank 12. Thus only one class occurs, with 12 orthogonal directions. Since $B_TB_T\tr=36I$, each direction is repeated three times. Negate columns so columns of the same direction coincide. Every other row of $B$ must sum to zero on each triple, impossible for three signs. Therefore $h=0$, and precisely one $z_i=12$, the rest zero.
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{Paley} R. E. A. C. Paley, On orthogonal matrices, \emph{J. Math. Phys.}, 12 (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{DOI: 10.1002/sapm1933121311}.
+\bibitem{Golay} M. J. E. Golay, Complementary series, \emph{IRE Trans. Inform. Theory}, 7 (1961), 82--87. \href{https://doi.org/10.1109/TIT.1961.1057620}{DOI: 10.1109/TIT.1961.1057620}.
+\bibitem{Butson} A. T. Butson, Generalized Hadamard matrices, \emph{Proc. Amer. Math. Soc.}, 13 (1962), 894--898. \href{https://doi.org/10.1090/S0002-9939-1962-0142557-0}{DOI: 10.1090/S0002-9939-1962-0142557-0}.
+\bibitem{GS67} J. M. Goethals and J. J. Seidel, Orthogonal matrices with zero diagonal, \emph{Canad. J. Math.}, 19 (1967), 1001--1010. \href{https://doi.org/10.4153/CJM-1967-091-8}{DOI: 10.4153/CJM-1967-091-8}.
+\bibitem{Seberry87} J. Seberry, Constructing Hadamard matrices via orthogonal designs, \emph{Congr. Numer.}, 57 (1987), 299--302. \href{https://documents.uow.edu.au/~jennie/WEBPDF/112_1987.pdf}{Article PDF}.
+\bibitem{SY} J. Seberry and M. Yamada, Hadamard matrices, sequences, and block designs, in J. H. Dinitz and D. R. Stinson (eds.), \emph{Contemporary Design Theory: A Collection of Surveys}, Wiley, 1992. \href{https://documents.uow.edu.au/~jennie/WEBPDF/175_1992.pdf}{Chapter PDF}.
+\bibitem{Boykin} P. O. Boykin, M. Sitharam, M. Tarifi and P. Wocjan, Real mutually unbiased bases, preprint (2005). \href{https://arxiv.org/abs/quant-ph/0502024}{arXiv:quant-ph/0502024}.
+\bibitem{Orrick} W. P. Orrick, Switching operations for Hadamard matrices, \emph{SIAM J. Discrete Math.}, 22 (2008), 31--50. \href{https://doi.org/10.1137/050641727}{DOI: 10.1137/050641727}.
+\bibitem{Best} D. Best and H. Kharaghani, Unbiased complex Hadamard matrices and bases, \emph{Cryptogr. Commun.}, 2 (2010), 199--209. \href{https://doi.org/10.1007/s12095-010-0029-8}{DOI: 10.1007/s12095-010-0029-8}. \href{https://arxiv.org/abs/1209.4315}{arXiv:1209.4315}.
+\bibitem{Djokovic} D. \v{Z}. \DJ{}okovi\'c, Hadamard matrices of small order and Yang conjecture, \emph{J. Combin. Designs}, 18 (2010), 254--259. \href{https://doi.org/10.1002/jcd.20249}{DOI: 10.1002/jcd.20249}. \href{https://arxiv.org/abs/0912.5091}{arXiv:0912.5091}.
+\bibitem{HKO} W. H. Holzmann, H. Kharaghani and W. Orrick, On the real unbiased Hadamard matrices, \emph{Contemp. Math.} 531 (2010), 243--250. \href{https://www.cs.uleth.ca/~hadi/research/real-mub-12-09.pdf}{Author manuscript}.
+\bibitem{KS} H. Kharaghani and S. Suda, Balancedly splittable Hadamard matrices, \emph{Discrete Math.}, 342 (2019), 546--561. \href{https://doi.org/10.1016/j.disc.2018.10.021}{DOI: 10.1016/j.disc.2018.10.021}.
+\bibitem{Fickus} M. Fickus, J. Jasper, D. G. Mixon and J. D. Peterson, Hadamard equiangular tight frames, \emph{Appl. Comput. Harmon. Anal.}, 50 (2021), 281--302. \href{https://doi.org/10.1016/j.acha.2019.08.003}{DOI: 10.1016/j.acha.2019.08.003}.
+\bibitem{KPS} H. Kharaghani, T. Pender and S. Suda, Balancedly splittable orthogonal designs and equiangular tight frames, \emph{Des. Codes Cryptogr.}, 89 (2021), 2033--2050. \href{https://doi.org/10.1007/s10623-021-00897-1}{DOI: 10.1007/s10623-021-00897-1}. \href{https://arxiv.org/abs/2103.04571}{arXiv:2103.04571}.
+\bibitem{Breen} J. Breen, S. Butler, M. Fuentes, B. Lidick\'y, M. Phillips, A. W. N. Riasanovsky, S.-Y. Song, R. R. Villagr\'an, C. Wiseman and X. Zhang, Hadamard diagonalizable graphs of order at most 36, \emph{Electron. J. Combin.}, 29(2) (2022), P2.16. \href{https://doi.org/10.37236/9725}{DOI: 10.37236/9725}.
+\bibitem{JLS} J. Jedwab, S. Li and S. Simon, Constructions and restrictions for balanced splittable Hadamard matrices, \emph{Electron. J. Combin.}, 30(1) (2023), P1.37. \href{https://doi.org/10.37236/11586}{DOI: 10.37236/11586}.
+\bibitem{KSplane} H. Kharaghani and S. Suda, Hadamard matrices related to projective planes, \emph{Electron. J. Combin.}, 30(2) (2023), P2.49. \href{https://doi.org/10.37236/11990}{DOI: 10.37236/11990}.
+\bibitem{KSK23} H. Kharaghani, S. Suda and Y. Shamsundar Khobragade, Embeddable partial Hadamard matrices related to the projective planes, preprint (2023). \href{https://arxiv.org/abs/2312.12035}{arXiv:2312.12035}.
+\bibitem{HaradaK25} M. Harada and H. Kharaghani, Unbiased Hadamard matrices and ternary self-dual codes, \emph{Graphs Combin.}, 41 (2025), 50. \href{https://doi.org/10.1007/s00373-025-02912-x}{DOI: 10.1007/s00373-025-02912-x}. \href{https://www.math.is.tohoku.ac.jp/~mharada/MUH/}{Supplementary data}.
+\bibitem{KZ25} H. Kharaghani and V. Zaitsev, A class of skew-regular quaternary Hadamard matrices, preprint (2025), revised 2026. \href{https://arxiv.org/abs/2510.06489v2}{arXiv:2510.06489v2}.
+\bibitem{KBS26} H. Kharaghani, D. Best, S. Suda, B. Tayfeh-Rezaie and V. Zaitsev, On skew-regular Hadamard matrices, \emph{J. Algebraic Combin.}, 63 (2026), article 12. \href{https://doi.org/10.1007/s10801-025-01497-1}{DOI: 10.1007/s10801-025-01497-1}.
+\bibitem{KTZ26} H. Kharaghani, B. Tayfeh-Rezaie and V. Zaitsev, On regular quaternary Hadamard matrices, \emph{J. Combin. Designs}, 34 (2026), 215--227. \href{https://doi.org/10.1002/jcd.70006}{DOI: 10.1002/jcd.70006}.
+\bibitem{Zaitsev26} V. Zaitsev, \emph{Unbiased and skew-regular Hadamard matrices}, M.Sc. thesis, University of Lethbridge, 2026. \href{https://hdl.handle.net/10133/7304}{Institutional repository}.
+\end{thebibliography}
+\end{document}
