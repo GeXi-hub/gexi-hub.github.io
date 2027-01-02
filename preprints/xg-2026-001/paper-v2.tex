@@ -1,0 +1,1215 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,onecolumn]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,array,geometry,graphicx,float}
+\usepackage{unicode-math}
+\usepackage{titlesec,caption,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=25mm,footskip=12mm}
+\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmonofont{Latin Modern Mono}
+\setmathfont{latinmodern-math.otf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\lefthyphenmin=2\righthyphenmin=3\hyphenpenalty=250
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.20}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\newtheoremstyle{enplain}
+  {9pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
+  {\normalfont}{}{\bfseries}{.}{0.8em}{}
+\theoremstyle{enplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{knownlemma}[theorem]{Lemma}
+\newtheorem{applemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\AME}{\operatorname{AME}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\circmt}{\operatorname{Circ}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\Nrm}{\operatorname{N}}
+\newcommand{\eps}{\varepsilon}
+\hypersetup{pdftitle={Existence and Algebraic Constructions of Absolutely Maximally Entangled States},pdfauthor={Xi Ge, Yajuan Zang, Zihong Tian},pdfsubject={Absolutely maximally entangled states}}
+\renewcommand{\thetable}{\arabic{table}}
+\linespread{1.05}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[2]
+\setlength{\tabcolsep}{8pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{6pt}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{5pt}
+\titleformat{\paragraph}[block]{\normalfont\normalsize}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{3pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}}
+\setcounter{MaxMatrixCols}{70}
+\begin{document}
+\begin{center}
+{\fontsize{19}{25}\selectfont\bfseries Existence and Algebraic Constructions of Absolutely Maximally Entangled States\par}
+\vspace{7pt}
+{\large Xi Ge\qquad Yajuan Zang\qquad Zihong Tian$^{*}$}\par
+\vspace{5pt}
+{\normalsize Hebei Normal University, Shijiazhuang 050024, China}\par
+{\small $^{*}$Corresponding author: \href{mailto:tianzh68@163.com}{tianzh68@163.com}}\par
+\vspace{4pt}{\small January 2, 2027}
+\end{center}
+\begin{quote}\normalsize
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+
+\textbf{Abstract}\quad Absolutely maximally entangled (AME) states are important resources for quantum secret sharing and quantum error correction and are closely related to maximum distance separable (MDS) codes. Write $\AME(N,d)$ for an $N$-partite AME state of local dimension $d$. Using paired polynomial evaluations over finite fields of characteristic two, we construct Hermitian self-dual MDS codes and establish the uniform existence of stabilizer $\AME(N,q)$ states for $q=2^m$ and \allowbreak$2\le N\le2q-2$, including ten parameters $21\le N\le30$ for $q=16$. Further, using values in quadratic algebras over finite fields and the codimensions of ideals, we prove the existence of $\AME(2q+1,q)$ for every prime power $q\ge3$, and of $\AME(2q-1,q)$ for even prime powers $q\ge16$, including $\AME(27,13)$, \allowbreak$\AME(31,16)$ and \allowbreak$\AME(33,16)$; together with the preceding ten parameters this gives twelve constructions in dimension sixteen for $N=21,\ldots,31,33$. For composite dimensions, we construct $\AME(15,24)$ directly using partial-trace criteria for different graph encodings. After improving rank upper bounds for auxiliary uniform mixed states, the coupling construction proves the existence of $\AME(15,60)$, \allowbreak$\AME(15,66)$ and $\AME(15,d)$ for $71\le d\le209$; in conjunction with known results this covers $d\ge71$ with $d\ne210$. The constructive rank upper bound for seventeen-partite twelve-dimensional eight-uniform states decreases from 128 to 60, improving the sufficient existence threshold for seventeen-partite AME states from 1525 to 1291.
+\par\smallskip
+\textbf{Keywords}\quad Absolutely maximally entangled states; Hermitian self-dual codes; uniform mixed states; graph encodings
+\end{quote}
+\vspace{8pt}
+
+\section{Introduction}
+Quantum entanglement is a fundamental resource for quantum secret sharing, teleportation, and error correction. Unlike bipartite pure states, maximal entanglement of a multipartite pure state across one bipartition need not imply maximal entanglement across other bipartitions. Let $N,d\ge2$ be integers denoting the number of parties and the local dimension, respectively. A pure state of $N$ parties is called a $k$-uniform state if its reduced state on any $k$ parties is maximally mixed~\cite{GZ,Shi2021}. By the Schmidt decomposition, $k\le\lfloor N/2\rfloor$, and a pure state attaining this upper bound is called absolutely maximally entangled (AME). Write $[N]=\{1,\ldots,N\}$, $T^c=[N]\setminus T$, and let $I_m$ denote the identity operator of order $m$. More precisely, a unit vector $\ket\Psi\in(\C^d)^{\otimes N}$ is an $\AME(N,d)$ state if and only if every $T\subseteq[N]$, \allowbreak$|T|\le\lfloor N/2\rfloor$ satisfies
+\begin{equation}
+ \tr_{T^c}\pr\Psi=\frac{I_{d^{|T|}}}{d^{|T|}}.
+ \label{eq:ame}
+\end{equation}
+Here $\tr_{T^c}$ denotes the partial trace over the complementary set of parties. AME states are closely related to perfect tensors, multiunitary matrices, and combinatorial designs~\cite{HCRLL,Goyeneche,Raissi,HG}. In particular, a $2k$-partite AME state corresponds to a one-dimensional pure quantum MDS code of distance $k+1$. Existence is restricted by the number of parties and local dimension; for example, qubit AME states exist only for $N=2,3,5,6$~\cite{HGS,Review}. Sufficient conditions in composite dimensions can instead be established using ranks of uniform mixed states.
+
+The main construction tools for AME states include graph states, quantum codes, and combinatorial designs. In 2002, Schlingemann and Werner~\cite{SW} established a graph representation of quantum error-correcting codes. In 2006, Ketkar, Klappenecker, Kumar, and Sarvepalli~\cite{Ketkar} established the relation between nonbinary stabilizer codes and trace-symplectic self-orthogonal additive codes. In 2012, Helwig, Cui, Latorre, Riera, and Lo~\cite{HCRLL} studied applications of AME states to quantum secret sharing; Jin and Xing~\cite{JX} constructed quantum codes using self-orthogonal algebraic-geometric codes. In 2013, Helwig~\cite{Helwig} gave a rank criterion involving adjacency submatrices for AME graph states in prime dimensions. In 2014, Goyeneche and Życzkowski~\cite{GZ} used orthogonal arrays to construct $k$-uniform pure states. In 2015, Goyeneche, Alsina, Latorre, Riera, and Życzkowski~\cite{Goyeneche} established connections among AME states, combinatorial designs, and multiunitary matrices; Grassl and Rötteler~\cite{GR} investigated quantum MDS codes over small finite fields. In 2017, Huber, Gühne, and Siewert~\cite{HGS} proved that seven-qubit AME states do not exist. In 2018, Raissi, Gogolin, Riera, and Acín~\cite{Raissi} used classical MDS codes to construct minimally supported AME states, obtaining the existence range $N\le q+1$ for prime powers $q$; Keevash's~\cite{Keevash} multipartite hypergraph decomposition theorem, in conjunction with orthogonal arrays, gives asymptotic existence for a fixed number of parties. Fang and Fu~\cite{FF18} constructed quantum MDS codes from generalized Reed--Solomon (GRS) codes. In 2019, Kłobus, Burchardt, Kołodziejski, Pandit, Vértesi, Życzkowski, and Laskowski~\cite{Klobus} constructed binary $k$-uniform mixed states using commuting Pauli operators and studied their purity; Fang and Fu~\cite{FF19} derived six further classes of quantum MDS codes using multiplicative cosets. In 2020, Huber and Grassl~\cite{HG} established length bounds for quantum MDS codes. In 2021, Ball~\cite{Ball} investigated quantum MDS constructions from Hermitian self-orthogonal codes; Shi, Li, Chen, and Zhang~\cite{Shi2021} used orthogonal arrays and linear codes to prove the existence of $k$-uniform pure states for prime powers $d\ge4k-2$ with $N\ge2k$, and studied tensor products of uniform states and information masking. In 2022, Sok~\cite{Sok} used unitary matrices to construct Hermitian self-dual codes, and Galindo and Hernando~\cite{GalHern} established conditions for constructing quantum MDS codes from Hermitian self-orthogonal GRS codes. In 2024, Zhang, Pang, Fei, and Zheng~\cite{Zhang2024} used orthogonal partitions of orthogonal arrays to construct $k$-uniform mixed states of arbitrary dimension. In 2025, Wan and Zhu~\cite{WanZhu25} investigated Hermitian hulls of GRS codes, while Zhu and Wan~\cite{WZ} studied self-duality conditions for GRS and twisted GRS codes. In 2026, Cha~\cite{Cha} and Wójcik, Makuta, Bruzda, and Augusiak~\cite{WMBA} investigated nonexistence of particular stabilizer or canonical graph states; Rajchel-Mieldzioć, Bistroń, Rico, Lakshminarayan, and Życzkowski~\cite{Review} reviewed progress on AME states; Wang and Luo~\cite{WL} gave general constructions of self-orthogonal algebraic-geometric codes. Shi, Zhang, Zhao, and Li~\cite{Shi7} proved that $\AME(7,d)$ exists if and only if $d\ge3$. Bevins and Bidav~\cite{BB} used symmetry to construct three Hermitian self-dual MDS codes, yielding five AME parameters. Hontarenko and Życzkowski~\cite{HZ} used bordered circulant matrices in odd characteristic to establish the existence of stabilizer $\AME(N,q)$ states for odd prime powers $q$ when $2\le N\le2q$. Zhao, Ma, Yan, and Sun~\cite{ZMYS} studied Hermitian self-dual twisted GRS codes, while Zhao and Ma~\cite{ZM} classified Hermitian self-dual GRS codes. In composite dimensions, Pandya~\cite{P2,P} used low-rank uniform mixed states and even-party AME states to construct odd-party AME states, obtaining sufficient existence ranges $d\ge211$ for fifteen parties and $d\ge1525$ for seventeen parties. Cheng and Li~\cite{CL} studied self-orthogonal codes and Hermitian hulls, and McGuire~\cite{McG} constructed quantum MDS codes of distance greater than $q+1$. felayerlatos~\cite{fela15} and Pandya~\cite{Pnonexist} proved that $\AME(15,3)$ does not exist. Yu~\cite{Yu} constructed fifteen-party AME states in dimensions 90, 114, and 138. However, the uniform construction in odd characteristic does not apply directly in characteristic two, and its range stops at $2q$ parties; moreover, the length of Hermitian self-dual (extended) GRS codes is limited to $n\le q+1$~\cite{WZ,ZM}. The $3\times8$ tensor-product construction of fifteen-party AME states of dimension 24 is obstructed by the nonexistence of $\AME(15,3)$. Lowering ranks of auxiliary uniform states offers a way to extend the sufficient existence range in composite dimensions.
+
+
+Our main results are listed in Table~\ref{tab:mainresults}. First, in characteristic two, we construct Hermitian self-dual MDS codes $[2h,h,h+1]_{q^2}$ ($1\le h\le q-1$), using the multiplicities of zeros of norm polynomials to control the minimum distance and the Lagrange interpolation identity to establish self-duality. In particular, for $q=16$, five self-dual codes give ten AME parameters in the range $21\le N\le30$, where the 21-party case was recorded earlier. Second, using ideal codimensions in quadratic algebras and extension of coordinates, we extend uniform odd-party existence to $2q+1$, and fill the $2q-1$-party case for even prime powers $q\ge16$. This yields constructions with 31 and 33 parties in dimension sixteen, and 27 parties in dimension thirteen. Together with the previous ten parameters, we obtain twelve constructions in dimension sixteen for $N=21,\ldots,31,33$. For composite dimensions, we directly construct $\AME(15,24)$ using partial-trace conditions for three- and eight-dimensional graph encodings on different party sets, without requiring $\AME(15,3)$ or \allowbreak$\AME(16,8)$ as an input. By lowering rank upper bounds of auxiliary uniform states and applying Pandya's coupling theorem, we determine further sufficient existence ranges for fifteen parties and reduce the sufficient existence threshold for seventeen parties from 1525 to 1291. All these ranges are sufficient existence statements; the thresholds are not claimed to be optimal.
+
+\begin{table}[H]\centering\small
+\caption{Main existence results for AME states}\label{tab:mainresults}
+\begin{tabular}{@{}lll@{}}
+\toprule AME state&Existence range or representative parameters&Result\\\midrule
+$\AME(N,q)$, $q=2^m$, $m\ge1$&$2\le N\le2q-2$&Theorem~\ref{thm:even}\\
+$\AME(N,16)$&$21\le N\le30$ (ten cases)&Theorem~\ref{thm:even}\\
+$\AME(N,16)$&$N=31,33$&Theorem~\ref{th:long}\\
+$\AME(2q+1,q)$, prime power $q\ge3$&e.g. $(27,13),(33,16)$&Theorem~\ref{th:long}\\
+$\AME(2q-1,q)$, $q=2^m\ge16$&e.g. $(31,16)$&Theorem~\ref{th:long}\\
+$\AME(15,24)$&Direct construction&Theorem~\ref{thm:15d24}\\
+$\AME(15,d)$&$d=60,66$; $71\le d\le209$&Theorem~\ref{thm:15}\\
+$\AME(17,d)$&$d=68,76,92,168$, etc. (twenty cases)&Theorem~\ref{thm:17points}\\
+ &$d\ge1291$ (previous threshold 1525)&Theorem~\ref{thm:17}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize These parameters include known constructions as well as the parameters obtained by our uniform construction; comparisons with prior results are given after the corresponding theorems.
+\end{table}
+
+Section~\ref{sec:prelim} introduces notation and preliminaries; Section~\ref{sec:even} provides a uniform construction in local dimension $2^m$; Section~\ref{sec:rankbasic} studies odd-party existence and rank upper bounds for uniform states; Sections~\ref{sec:fifteen} and\ref{sec:seventeen} examine the existence of fifteen- and seventeen-party AME states, respectively. The remaining rank bounds and finite verification materials are consolidated in the archive~\cite{rankarchive}.
+
+\section{Notation and Preliminaries}\label{sec:prelim}
+\subsection{Basic notation and uniform states}
+Let $N,d,k$ denote the number of parties, the local dimension, and the uniformity, respectively, and let $n,s$ denote the length of an auxiliary code and its local dimension. Write $[n]=\{1,\ldots,n\}$, let $T^c$ denote the complement of $T$ relative to the current set of parties, and let $|T|$ be the cardinality of $T$. We use $\C$ for the complex field; when $s$ is a prime power, $\F_s$ denotes the finite field of $s$ elements; $\mathbb Z_d$ is the residue class ring of integers modulo $d$. The symbols $\otimes,\oplus$ denote tensor products and direct sums, respectively; $I_m$ is the identity operator of dimension $m$; $M^t,M^\dagger$ denote transpose and conjugate transpose; $\rk M$ and \allowbreak$\operatorname{row}(M)$ denote rank and row space over the specified field, respectively. The symbols $\lfloor x\rfloor,\lceil x\rceil$ denote floor and ceiling. Unless otherwise specified, indices start at one; with zero-based indexing, $i$ refers to the $i+1$-th party.
+
+Write $\mathbf1_m,\mathbf0_m$ for the all-one and all-zero column vectors of length $m$, respectively; the dimension of an unindexed identity operator is determined by the ambient space.
+
+\begin{definition}[Quantum states and reduced states, \cite{HCRLL}]\label{def:state}
+A quantum state on $(\C^d)^{\otimes N}$ is described by a positive semidefinite, trace-one density operator $\rho$. It is pure if there exists a unit vector $\ket\psi$ such that $\rho=\pr\psi$, and mixed otherwise. For $T\subseteq[N]$, its reduced state on $T$ is defined as
+\[
+\rho_T=\tr_{T^c}\rho .
+\]
+where $\tr_{T^c}$ takes the partial trace over tensor factors corresponding to $T^c$. In a space of dimension $m$, $I_m/m$ is called the maximally mixed state.
+\end{definition}
+
+\begin{definition}[$k$-uniform states, \cite{GZ,Klobus,Shi2021,Zhang2024}]\label{def:uniform}
+Let $1\le k\le N$. If for every $k$-element subset $T\subseteq[N]$ we have
+\begin{equation}\label{eq:uniform_def}
+\tr_{T^c}\rho=\frac{I_{d^k}}{d^k},
+\end{equation}
+then $\rho$ is called a $k$-uniform state. For pure states see Definition 1 of Ref.~\cite{Shi2021}; for mixed states, see Refs.~\cite{Klobus,Zhang2024}.
+\end{definition}
+
+\begin{definition}[Absolutely maximally entangled states, \cite{HCRLL,Goyeneche}]
+Let $N,d\ge2$ be integers. An $N$-partite pure state of local dimension $d$ is called absolutely maximally entangled, denoted by $\AME(N,d)$, if it is $\lfloor N/2\rfloor$-uniform. This is equivalent to Eq.~\eqref{eq:ame}.
+\end{definition}
+
+By iterating the partial trace, verifying Eq.~\eqref{eq:uniform_def} suffices to conclude that every reduction on at most $k$ parties is maximally mixed. For bipartite pure states, the Schmidt decomposition can be expressed as $\ket\psi=\sum_{j=1}^r\sqrt{\lambda_j}\ket{u_j}\otimes\ket{v_j}$, where the two sets of vectors are individually orthonormal, $\lambda_j>0$, and $\sum_j\lambda_j=1$. The reduced states on both sides have rank $r$ and the same nonzero eigenvalues $\lambda_j$~\cite{HCRLL}. An isometry $V$ satisfies $V^\dagger V=I$, so $V\rho V^\dagger$ preserves the nonzero spectrum and rank of $\rho$.
+
+\begin{definition}[Minimum rank notation]\label{def:rank}
+For $N=2k+1$, \allowbreak$d\ge2$, take the minimum rank among all $k$-uniform states (pure or mixed), denoted by
+\[
+r_N(d)=\min\{\rk\rho:\rho\text{ is an }N\text{-partite }d\text{-dimensional }k\text{-uniform state}\}.
+\]
+For fixed $N$, use $R_s$ to denote a proved upper bound for $r_N(s)$; only in dimension factorizations do we set $R_1=1$, corresponding to direct projection of even-party AME states.
+\end{definition}
+Thus $r_N(d)=1$ if and only if $\AME(N,d)$ exists. The upper bound $r_N(s)\le R_s$ is used later in constructions for composite dimensions.
+
+\subsection{Finite fields and classical linear codes}
+Let $s=p^e$, with $p$ prime and $e\ge1$. Write $\F_s^\times=\F_s\setminus\{0\}$. Use $\bar a=a^s$ for conjugation in the quadratic extension $\F_{s^2}/\F_s$. Following Refs.~\cite{Ketkar,Stichtenoth,JX}, the relative trace, absolute trace, and norm are respectively
+\[
+\operatorname{Tr}_{\F_{s^2}/\F_s}(a)=a+\bar a,\qquad
+\operatorname{Tr}_{\F_s/\F_p}(t)=\sum_{j=0}^{e-1}t^{p^j},\qquad
+\mathrm N(a)=a\bar a
+\]
+($a\in\F_{s^2},t\in\F_s$). Both the relative trace $\operatorname{Tr}_{\F_{s^2}/\F_s}:\F_{s^2}\to\F_s$ and the norm on nonzero elements $\mathrm N:\F_{s^2}^\times\to\F_s^\times$ are surjective. Define the additive character
+\[
+\chi_s(t)=\exp(2\pi\ii\operatorname{Tr}_{\F_s/\F_p}(t)/p),\qquad \ii^2=-1.
+\]
+The absolute trace in the exponent is represented by the integers $0,\ldots,p-1$ for elements of $\F_p$ (the exponent does not depend on the choice of representative). Hence $\sum_{t\in\F_s}\chi_s(ct)$ is $s$ when $c=0$, and zero otherwise. By nondegeneracy of the trace pairing, for any basis $(b_i)$ of $\F_s/\F_p$ there exists a unique trace-dual basis $(b_i^*)$ such that $\operatorname{Tr}_{\F_s/\F_p}(b_i b_j^*)=\delta_{ij}$, where $\delta_{ij}$ is the Kronecker delta.
+
+\begin{definition}[Linear codes, weight, and distance, \cite{Stichtenoth,JX}]\label{def:code}
+A linear code of length $n$ over a finite field $F$ is a linear subspace $C$ of $F^n$ with dimension $h=\dim_F C$. For codewords $u,v\in F^n$, the Hamming weight, distance, and minimum distance of the code ($h>0$) are respectively defined by
+\[
+\wt(u)=|\{i:u_i\ne0\}|,\qquad
+d_H(u,v)=\wt(u-v),\qquad
+\delta=\min_{u\in C\setminus\{0\}}\wt(u).
+\]
+The parameters are denoted by $[n,h,\delta]_{|F|}$. The rows of a generator matrix $G$ form a basis; a parity-check matrix $H$ satisfies $C=\{u:Hu^t=0\}$ (codewords are row vectors).
+\end{definition}
+\begin{definition}[MDS codes, \cite{Stichtenoth,JX}]
+A nonzero linear code of length $n$ and dimension $h$ satisfies the Singleton bound
+\[
+\delta\le n-h+1.
+\]
+If $\delta=n-h+1$, the code is called maximum distance separable (MDS).
+\end{definition}
+
+\begin{definition}[Additive codes and Hermitian duality, \cite{Ketkar,JX}]\label{def:hermitian}
+A subspace of $\F_{s^2}^n$ that is linear over the prime field $\F_p$ is called an additive code. For a linear code $C$ over $\F_{s^2}$, define the Hermitian inner product and dual code by
+\[
+\langle u,v\rangle_H=\sum_{i=1}^n u_i\bar v_i,\qquad
+C^{\perp_H}=\{v\in\F_{s^2}^n:\langle u,v\rangle_H=0\text{ for every }u\in C\}.
+\]
+If $C\subseteq C^{\perp_H}$, the code is called Hermitian self-orthogonal; if $C=C^{\perp_H}$, it is Hermitian self-dual. Since the Hermitian inner product is nondegenerate, $\dim_{\F_{s^2}} C^{\perp_H}=n-h$, so a self-dual code has length $n=2h$. Its parameters are written as $[n,h,\delta]_{s^2}$ here.
+\end{definition}
+
+\begin{definition}[Generalized Reed--Solomon codes, \cite{Stichtenoth,WZ,ZM}]
+Let $F$ be a finite field, $1\le h\le n$, let $a_1,\ldots,a_n\in F$ be pairwise distinct, and let $v_1,\ldots,v_n\in F^\times$. The generalized Reed--Solomon (GRS) code is defined as
+\[
+ \operatorname{GRS}_h(\boldsymbol a,\boldsymbol v)
+ =\{(v_i f(a_i))_{i=1}^n:f\in F[X],\ \deg f<h\}.
+\]
+An extended GRS code additionally includes a coordinate determined by the coefficient of $X^{h-1}$ in $f$ and a nonzero weight.
+\end{definition}
+Twisted generalized Reed--Solomon (TGRS) codes replace the usual low-degree polynomial space by a space containing specified higher-degree terms prior to weighted evaluation. We use these codes only for comparison with the literature; the specific polynomial spaces and parameter restrictions are given in Refs.~\cite{WZ,ZMYS}. For a linear code $C\subseteq\F_{s^2}^n$, its Hermitian hull (the intersection with its Hermitian dual) is $C\cap C^{\perp_H}$~\cite{WanZhu25}.
+
+\subsection{Quantum codes and uniform states}
+We explain how uniform states are obtained from classical codes, and hence how the existence of AME states is proved.
+
+\begin{definition}[Quantum codes, \cite{Ketkar,HG}]\label{def:qcode}
+A quantum code is a nonzero subspace $\mathcal Q$ of $\mathcal H_n=(\C^s)^{\otimes n}$. Write $D_Q=\dim_{\C}\mathcal Q$, and let $P$ be its orthogonal projection. If the error operator $E$ satisfies
+\[
+PEP=\lambda_E P\qquad(\lambda_E\in\C),
+\]
+then $E$ is detectable by the code. The weight of an error is the smallest number of parties on which it acts nontrivially. When $D_Q>1$, the minimum weight of an undetectable error is called the distance $\Delta$ of the quantum code. The parameters are denoted by $((n,D_Q,\Delta))_s$; if $D_Q=s^\kappa$, we write $[[n,\kappa,\Delta]]_s$. The number of logical parties is $\kappa$, and the quantum distance is $\Delta$, distinct from the uniformity $k$ and classical distance $\delta$.
+\end{definition}
+
+\begin{definition}[Weyl operators and the trace-symplectic form, \cite{Ketkar}]\label{def:weyl}
+Let $s=p^e$. For $x,z,y\in\F_s^n$, define
+\[
+X(x)\ket y=\ket{y+x},\qquad
+Z(z)\ket y=\chi_s(z\cdot y)\ket y,\qquad W(x,z)=X(x)Z(z),
+\]
+where $x\cdot z=\sum_i x_iz_i$. The support of a vector $(x,z)$ is $\{i:(x_i,z_i)\ne(0,0)\}$, whose cardinality is called the symplectic weight, denoted by $\wt(x,z)$. The trace-symplectic form is defined by
+\[
+\langle(x,z),(x',z')\rangle_s
+=\operatorname{Tr}_{\F_s/\F_p}(x\cdot z'-z\cdot x').
+\]
+Without the absolute trace, write the symplectic form as $[(x,z),(x',z')]_s=x\cdot z'-z\cdot x'$. For an additive space $S\subseteq\F_s^{2n}$, respectively define
+\[
+ S^{\perp_{\rm tr}}=\{v:\langle u,v\rangle_s=0\ \text{ for every }u\in S\},
+ \qquad
+ S^{\perp_{\rm sp}}=\{v:[u,v]_s=0\ \text{ for every }u\in S\}.
+\]
+If $S\subseteq S^{\perp_{\rm tr}}$, then $S$ is trace-symplectic self-orthogonal; if $S=S^{\perp_{\rm tr}}$, it is trace-symplectic self-dual. Replacing the orthogonal complement with $S^{\perp_{\rm sp}}$ gives the corresponding symplectic definitions. When $S$ is $\F_s$-linear, the two orthogonal complements coincide, by nondegeneracy of the trace pairing.
+\end{definition}
+
+The Weyl operators form an orthogonal operator basis with respect to the Hilbert--Schmidt inner product $\tr(A^\dagger B)$ and are traceless except for the identity. Upon taking the partial trace over $T^c$, Weyl operators with support not contained in $T$ have zero partial trace. The product of two Weyl operators corresponds to addition of their vectors up to a scalar phase; the operators commute if and only if their trace-symplectic product is zero.
+
+\begin{definition}[Pure quantum codes, \cite{Ketkar,HG}]
+If $PW(x,z)P=0$ holds for all Weyl operators satisfying $0<\wt(x,z)<\Delta$, the quantum code is called pure to distance $\Delta$. For one-dimensional codes we use the pure-state convention for distance, namely the minimum symplectic weight of nonzero vectors satisfying $PW(x,z)P\ne0$.
+\end{definition}
+
+\begin{definition}[Quantum MDS codes, \cite{Rains,HG}]
+The quantum Singleton bound is $D_Q\le s^{n-2(\Delta-1)}$; codes attaining this bound are called quantum maximum distance separable (QMDS) codes, see Theorem 3 of Ref.~\cite{HG}.
+\end{definition}
+
+When $D_Q=1$, $P=\pr\psi$ and hence $PW(x,z)P=\bra\psi W(x,z)\ket\psi P$. By the Weyl operator basis and the definition of uniform states, a one-dimensional pure quantum code has distance at least $k+1$ if and only if $\ket\psi$ is a $k$-uniform state. Thus an $\AME(2h,s)$ state corresponds to a one-dimensional pure quantum code with parameters $[[2h,0,h+1]]_s$~\cite{HG}. If a pure quantum MDS code $[[2k+1,1,k+1]]_s$ exists, its purity ensures that every unit vector in the codespace has zero expectation for all nonidentity Weyl operators of weight at most $k$, and hence is an $\AME(2k+1,s)$ state.
+
+\begin{definition}[Stabilizer codes and stabilizer states, \cite{Ketkar}]\label{def:stab}
+The generalized Pauli group is generated by the Weyl operators and scalar phases ($p$-th roots of unity in odd characteristic and fourth roots of unity in characteristic two). For any commuting subgroup $\mathcal G$ containing no nonidentity scalar operator, the common eigenvalue-one subspace is called a stabilizer code; when this space is one-dimensional, the normalized pure state is called a stabilizer state.
+\end{definition}
+
+We use finite-field stabilizer constructions, not the stabilizer convention for the cyclic group $\mathbb Z_d$~\cite{Cha,WMBA}.
+
+\begin{lemma}[Uniform states from classical codes, see \cite{Ketkar,Klobus}]\label{lem:stab}
+Let $s=p^e$ and $1\le k\le n$. If there is a Hermitian self-orthogonal linear code over $\F_{s^2}$ of length $n$ and dimension $h$ in which every nonzero codeword has weight greater than $k$, then there exists an $n$-partite $k$-uniform state of local dimension $s$ and rank $s^{n-2h}$.
+
+More generally, if $S\subseteq\F_s^{2n}$ is a trace-symplectic self-orthogonal additive space of dimension $b$ over the prime field $\F_p$ and each nonzero vector has symplectic weight greater than $k$, then there exists a corresponding $n$-partite $k$-uniform state of rank $s^n/p^b$.
+\end{lemma}
+\begin{proof}
+By Theorems 13 and 15 of Ketkar, Klappenecker, Kumar, and Sarvepalli~\cite{Ketkar}, $S$ determines a stabilizer group $\mathcal G$ of order $p^b$, with orthogonal projection
+\[
+P_S=\frac1{p^b}\sum_{g\in\mathcal G}g,\qquad
+\tr P_S=\frac{s^n}{p^b}.
+\]
+Normalization gives the density operator $\rho=P_S/\tr P_S$. For an arbitrary $k$-element subset $T$, all nonidentity group elements have weight greater than $k$, so only the identity term survives the partial trace over $T^c$. Therefore
+\[
+\tr_{T^c}\rho
+=\frac{s^{n-k}/p^b}{s^n/p^b} I_{s^k}
+=\frac{I_{s^k}}{s^k}.
+\]
+Consequently $\rho$ is the required uniform state, with $\rk\rho=\tr P_S$ (see Ref.~\cite{Klobus} for related methods).
+
+For a Hermitian self-orthogonal code $C$, fix $\beta\in\F_{s^2}\setminus\F_s$ and write codewords as $u=x+\beta z$ and \allowbreak$v=x'+\beta z'$, where $x,z,x',z'\in \F_s^n$. By
+\[
+\langle u,v\rangle_H-\overline{\langle u,v\rangle_H}
+=(\bar\beta-\beta)(x\cdot z'-z\cdot x')
+\]
+and Hermitian self-orthogonality, we obtain $x\cdot z'-z\cdot x'=0$. Hence $C$ gives a trace-symplectic self-orthogonal additive space $S$ under this coordinate correspondence, which preserves weight; moreover $\dim_{\F_p}S=2eh$. The uniform state therefore has rank $s^n/p^{2eh}=s^{n-2h}$.
+\end{proof}
+
+In particular, a Hermitian self-dual MDS code $[2h,h,h+1]_{s^2}$ satisfies the hypotheses of the lemma; taking $k=h$ gives a rank-one $h$-uniform state. Thus
+\[
+[2h,h,h+1]_{s^2}\text{ Hermitian self-dual MDS code exists}
+\quad\Longrightarrow\quad \AME(2h,s)\text{ exists}.
+\]
+The resulting AME state has stabilizer structure; for odd lengths, the same lemma yields rank bounds for uniform states.
+
+We next explain the relation between Weyl expansions and restricted matrix columns.
+The input and output spaces of an isometric encoding are called the logical and physical spaces, respectively~\cite{SW,Ketkar}. An operator $B$ is supported on the image of a projection $P$ if $PBP=B$.
+
+When $s=p^e$, select a trace-dual basis and write the trace-symplectic form of $\F_s^{2n}$ as the ordinary symplectic form in $\F_p^{2ne}$; then
+\[
+W(x,z)\ket y=\exp(2\pi\mathrm i z\cdot y/p)\ket{y+x},
+\qquad x,z,y\in\F_p^{ne}.
+\]
+Support is still counted over the original $n$ parties, each corresponding to $e$ shift and $e$ phase coordinates. Take independent generating rows of $S$; their corresponding Weyl operators commute pairwise. When $p=2$, multiply by $\mathrm i^{x\cdot z}$ (the inner product is 0 or 1) to make each generating operator square to the identity; no adjustment is needed in odd characteristic. Their common eigenvalue-one projection is the aforementioned $P_S$, whose Weyl expansion contains only vectors in $S$.
+
+If $E$ is an additive subspace of $S^{\perp_{\rm tr}}$ with $E\cap S=\{0\}$, the Weyl operators corresponding to vectors in $E$ preserve the image of $P_S$. Multiplying linear combinations of these operators by $P_S$ produces Weyl expansions whose vectors all lie in $S+E$; for multiple such spaces use the corresponding union.
+
+Let the rows of a full-row-rank matrix $M$ represent these vectors, and let $M|_U$ denote the submatrix retaining only the shift and phase columns corresponding to the party set $U=T^c$. If $M|_U$ still has full row rank, then $uM|_U=0$ implies $u=0$, so the row space of $M$ contains no nonzero vector supported on $T$.
+
+\subsection{Graph states and graph encodings}
+\begin{definition}[Weighted graphs and graph states, \cite{SW,Helwig}]\label{def:graph}
+We use undirected graphs with vertex set $[n]$ and edge weights in $\F_s$. The adjacency matrix $M$ satisfies $M_{ij}=M_{ji}$ and $M_{ii}=0$; $M_{ij}\ne0$ denotes an edge joining $i,j$ of weight $M_{ij}$. Write $Q_M(x)=\sum_{i<j}M_{ij}x_ix_j$ and $\ket x=\bigotimes_{i=1}^n\ket{x_i}$. For a phase vector $b\in\F_s^n$ (a column vector), define the graph state
+\[
+\ket{M;b}=s^{-n/2}\sum_{x\in\F_s^n}\chi_s\left(\sum_{i<j}M_{ij}x_ix_j+b^tx\right)\ket x.
+\]
+For $b=0$ this is the graph state of graph $M$; other $b$ give graph states with an additional linear phase.
+\end{definition}
+\begin{definition}[Graph encodings and matrix notation]\label{def:graphcode}
+Let $L$ be a full-row-rank $h\times n$ matrix over $\F_s$ (allowing $h=0$). For $a\in\F_s^h$, define the encoding map $V:\C^{s^h}\to(\C^s)^{\otimes n}$ by
+\[
+V\ket a=\ket{M;L^ta}.
+\]
+Because $L$ has full row rank, the map $a\mapsto L^ta$ is injective. Character orthogonality shows that the states are orthonormal; hence $V$ is an isometry. Graph encodings were constructed in Ref.~\cite{SW,Helwig}.
+\end{definition}
+
+For $T\subseteq[n]$ let $U=T^c$; let $M_{U,T}$ denote the submatrix with row set $U$ and column set $T$, and let $M_T=M_{T,T}$ and $L_T$ denote the restrictions of $L$ to column set $T$, with the original order of indices retained. Write $\F_s^T$ for the coordinate space indexed by $T$ and define
+\[
+ \mathsf A_T=M_{U,T},\qquad
+ \mathsf B_T=\binom{\mathsf A_T}{L_T},\qquad
+ \mathsf D_T=[\mathsf A_T\mid L_U^t].
+\]
+Their numbers of columns are respectively $|T|,|T|,|T|+h$. For a logical-space operator $B$, write
+\[
+\Phi_T(B)=\tr_U(VBV^\dagger).
+\]
+
+First compute the partial trace of the matrix unit $\ket a\bra{a'}$ for use in the following two lemmas. Split the graph-state variables as $(y,u)$, where $y\in\F_s^T$ and \allowbreak$u\in\F_s^U$. Then
+\[
+Q_M(y,u)=Q_{M_T}(y)+Q_{M_U}(u)+u^t\mathsf A_T y .
+\]
+The quadratic polynomials associated with principal submatrices are defined as in Definition~\ref{def:graph}. On taking the partial trace, $u$ is the same in the two terms, so $Q_{M_U}(u)$ cancels. Write $v=y-y'$; the phase involving $u$ is $u^t(\mathsf A_Tv+L_U^t(a-a'))$. Summing over $u$ and using character orthogonality yields
+\begin{equation}\label{eq:graph_partial_trace}
+\begin{aligned}
+ \bra y\Phi_T(\ket a\bra{a'})\ket{y'}&=
+ s^{-|T|}\chi_s\big(Q_{M_T}(y)-Q_{M_T}(y')
+ +a^tL_T y-(a')^tL_T y'\big)\\
+ &\quad{}\times \mathbf1_{\{\mathsf A_Tv+L_U^t(a-a')=0\}}.
+\end{aligned}
+\end{equation}
+where $\mathbf1_{\{\mathcal E\}}$ is the indicator function of condition $\mathcal E$.
+
+\begin{lemma}[Rank criterion for uniform states from graph encodings]\label{lem:graph}
+Let $s$ be a prime power, let $M$ be a symmetric, zero-diagonal matrix of order $n$ over $\F_s$, and let $L$ be a full-row-rank $h\times n$ matrix. The state constructed in Definition~\ref{def:graphcode},
+\[
+\rho=s^{-h}\sum_{a\in\F_s^h}\pr{M;L^ta}
+\]
+has rank $s^h$, and for $T\subseteq[n]$, its reduced state on $T$ is maximally mixed if and only if
+\begin{equation}
+\rk\mathsf B_T=\rk\binom{M_{T^c,T}}{L_T}=|T|.
+\label{eq:aug}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\rho=V(I_{s^h}/s^h)V^\dagger$, its rank is $s^h$. Set $a'=a$ in Eq.~\eqref{eq:graph_partial_trace} and average over $a$. Character orthogonality introduces the additional condition $L_Tv=0$, so the matrix elements are nonzero only when $\mathsf A_Tv=0$ and $L_Tv=0$. All diagonal elements are $s^{-|T|}$, while a nonzero $v$ satisfying $\mathsf B_Tv=0$ yields a nonzero off-diagonal element. Hence the reduced state is maximally mixed if and only if $\mathsf B_T$ has full column rank.
+\end{proof}
+Taking $h=0$ gives the criterion for pure graph states. Theorem 7 of Helwig~\cite{Helwig} is for prime local dimension; the proof above extends it to prime-power dimensions and mixed states from graph encodings.
+
+\begin{lemma}[Partial-trace conditions for graph encodings]\label{lem:graph_map}
+With the notation of Lemma~\ref{lem:graph} and that above, write $J_T=I_{s^{|T|}}/s^{|T|}$.
+\begin{enumerate}
+\item If $\mathsf B_T$ has full column rank, then $\Phi_T(I_{s^h}/s^h)=J_T$.
+\item If $\mathsf A_T$ has full column rank, then $\Phi_T(\pr a)=J_T$ for every $a\in\F_s^h$.
+\item If $\mathsf D_T$ has full column rank, then $\Phi_T(B)=\tr(B)J_T$ for every logical-space operator $B$.
+\end{enumerate}
+For a physical Weyl operator $X(x)Z(z)$ supported on $T$, if its compression $V^\dagger X(x)Z(z)V$ is nonzero, then it equals a logical Weyl operator $X(a)Z(-b)$ up to a scalar of modulus one, and the corresponding vector $(a,b)$ satisfies
+\begin{equation}
+ M_{U,T}x_T+L_U^ta=0,\qquad b=L_Tx_T .
+ \label{eq:logical}
+\end{equation}
+If $\mathsf B_T$ has full column rank, the nonzero compression of a nonidentity physical Weyl operator cannot be a scalar identity.
+\end{lemma}
+\begin{proof}
+Part 1 follows from Lemma~\ref{lem:graph}. By Eq.~\eqref{eq:graph_partial_trace}, if $a'=a$ and $\mathsf A_T$ has full column rank, then $v=0$, giving part 2; if $\mathsf D_T$ has full column rank, only elements with $v=0$ and $a=a'$ remain. Hence $\Phi_T(\ket a\bra{a'})=\delta_{aa'}J_T$, and linear extension to arbitrary $B$ establishes part 3.
+
+Compute the compression of a physical Weyl operator onto the codespace, that is, the element of $V^\dagger X(x)Z(z)V$ in row $t+a$ and column $t$. By $Q_M(y+x)-Q_M(y)=Q_M(x)+y^tMx$, character orthogonality in the sum over $y$ shows that this element is nonzero precisely when $z-Mx=L^ta$. Since $L^t$ is injective, at most one $a$ satisfies this condition. The phase involving $t$ is then $\chi_s(-t^tLx)$, and the remaining phase is a fixed scalar. Thus the compression equals $X(a)Z(-Lx)$ up to a scalar of modulus one.
+
+If the physical Weyl operator is supported on $T$, then $x_U=z_U=0$. Restrict condition $z-Mx=L^ta$ to $U$ and set $b=Lx=L_Tx_T$ to obtain Eq.~\eqref{eq:logical}. If $\mathsf B_T$ has full column rank and $a=b=0$, then $\mathsf B_Tx_T=0$, yielding $x=0$; from $z-Mx=L^ta$ it follows that $z=0$. Hence the nonzero compression of a nonidentity physical Weyl operator cannot be a scalar identity.
+\end{proof}
+
+\subsection{Known constructions of AME states}
+We list three results from the literature used in this work.
+\begin{knownlemma}[Ref.~\cite{Shi2021}]\label{lem:product}
+If both $\AME(N,a)$ and \allowbreak$\AME(N,b)$ exist, then grouping corresponding parties in their tensor product gives $\AME(N,ab)$.
+\end{knownlemma}
+\begin{knownlemma}[Ref.~\cite{HZ}]\label{lem:projection}
+If $h\ge2$ and $\AME(2h,q)$ exists, projecting any party onto a computational basis vector and normalizing gives $\AME(2h-1,q)$. If $q=2^m$ and the original state is a finite-field stabilizer state, the projected state is also a finite-field stabilizer state.
+\end{knownlemma}
+Choose any $h$-party reduced state $I_{q^h}/q^h$ that includes the projected position. After projection, the unnormalized operator on the remaining $h-1$ parties is $I_{q^{h-1}}/q^h$. Dividing by the projection probability $1/q$ gives the maximally mixed state.
+The uniformity result for single-party projection does not require $q$ to be a prime power; we apply it directly when the auxiliary dimension in a later factorization is $s=1$.
+
+For the latter claim, choose a basis and trace-dual basis of $\F_q/\F_2$. Computational-basis projection on one party is equivalent to specifying the measurement outcomes of its $m$ independent commuting $Z$-type Pauli operators. Let the original stabilizer vector space be $S$ (dimension $2hm$ over $\F_2$). On measuring a vector $u$, if $u\in S$, a measurement branch of nonzero probability leaves the stabilizer vector space unchanged; otherwise replace $S$ by $(S\cap (\F_2u)^{\perp_{\rm tr}})+\F_2u$, whose dimension remains $2hm$, and the operator phases are determined by the measurement outcomes~\cite{Ketkar,HZ}. After all measurements, the stabilizer vector space contains the $m$-dimensional $Z$-type space of vectors on this party, and all its vectors have zero shift coordinates on this party. Deleting its coordinates gives a space of dimension $2hm-m=(2h-1)m$, which is still maximal trace-symplectic self-orthogonal. The projected state is therefore a stabilizer state.
+
+\begin{knownlemma}[Pandya~\cite{P}]\label{prop:couple}
+Let $N=2k+1$, $k\ge1$, and let $s,q\ge2$ be integers. If there exists a $N$-partite $k$-uniform state of local dimension $s$ and rank $R$, if $\AME(N+1,q)$ exists, and if $R\le q$, then $\AME(N,sq)$ exists.
+\end{knownlemma}
+
+Ref.~\cite{P} pairs the $R$ eigenvectors of the auxiliary state with the $R$ Schmidt branches of the even-party AME state and guarantees uniformity using the latter's cross partial-trace properties. Here $s,q$ need not be coprime or prime powers.
+
+In this paper, $R$ is the actual rank and $R_s$ is a proved upper bound, without requiring the minimum rank to be determined. Definition~\ref{def:rank} and Lemma~\ref{prop:couple} give
+\[
+\left.
+\begin{aligned}
+r_N(s)&\le R_s\le q,\\
+\AME(N+1,q)&\text{ exists}
+\end{aligned}
+\right\}
+\quad\Longrightarrow\quad \AME(N,sq)\text{ exists}.
+\]
+Lowering $R_s$ relaxes condition $q\ge R_s$, extending applicability of this construction.
+
+\subsection{Partial-trace criteria for joint encodings}
+On grouping corresponding parties of the encodings, the reduced map is the tensor product of the reduced maps of the constituent encodings. The next two lemmas respectively control all logical operators and specified Weyl expansions, providing proof tools for Section 4.
+\begin{lemma}[Partial-trace conditions for joint encodings]\label{lem:three}
+Let $m\ge2$, $1\le k\le N$, and for $1\le i\le m$ choose an isometry $V_i:\C^{b_i}\to(\C^{d_i})^{\otimes N}$. For each $k$-element subset $T\subseteq[N]$, denote $\Phi_{i,T}(B)=\tr_{T^c}(V_iBV_i^\dagger)$ and \allowbreak$J_i=I_{d_i^k}/d_i^k$. Suppose
+\[
+ \Phi_{i,T}(I_{b_i}/b_i)=J_i\quad(1\le i\le m),
+\]
+and for every such $T$ there are at least $m-1$ indices $i$ such that $\Phi_{i,T}(B)=\tr(B)J_i$ holds for every linear operator $B$. The choice of the indices may depend on $T$. If a density operator $\rho$ on $\bigotimes_i\C^{b_i}$ has all of its single-party reduced states maximally mixed, then grouping corresponding parties of its image under $V_1\otimes\cdots\otimes V_m$ gives an $N$-partite $k$-uniform state of local dimension $\prod_i d_i$ with the same rank as $\rho$.
+\end{lemma}
+\begin{proof}
+Fix $T$ and reorder the encoding factors so that the first $m-1$ indices satisfy $\Phi_{i,T}(B)=\tr(B)J_i$. By linearity, the reduced state of the encoded state on $T$ is
+\[
+ J_1\otimes\cdots\otimes J_{m-1}
+ \otimes\Phi_{m,T}(\tr_{1,\ldots,m-1}\rho)
+ =J_1\otimes\cdots\otimes J_m.
+\]
+The state is therefore $k$-uniform. The isometries preserve the nonzero spectrum, and thus the rank.
+\end{proof}
+
+For a specified operator subspace, one only needs to check the Weyl vectors actually involved.
+\begin{lemma}[Partial-trace conditions for Weyl expansions]\label{lem:weyl_trace}
+Let $1\le k\le n$, and let $P_i$ be nonzero orthogonal projections onto two $n$-party codespaces of local dimensions $d_i=p_i^{e_i}$ ($i=1,2$), respectively. Write $J_i=P_i/\tr P_i$. Let $\mathcal A_i$ be a complex linear operator space supported on the image of $P_i$ and containing $J_i$, such that each operator has a physical Weyl expansion using only the vectors in $\Omega_i$. If the density operator $\rho\in\mathcal A_1\otimes\mathcal A_2$ has reductions $J_1,J_2$ respectively, and for every $k$-element subset $T\subseteq[n]$,
+\begin{enumerate}
+\item $\tr_{T^c}J_i=I_{d_i^k}/d_i^k$ ($i=1,2$);
+\item at least one of $\Omega_i$ contains no nonzero vector supported on $T$,
+\end{enumerate}
+then, on grouping corresponding parties, $\rho$ is a $n$-partite $k$-uniform state of local dimension $d_1d_2$.
+\end{lemma}
+\begin{proof}
+Set $C=\rho-J_1\otimes J_2$; the full partial trace of $C$ over either encoding system vanishes. Since $\tr J_i=1$, there is a direct sum decomposition
+\[
+ \mathcal A_i=\C J_i\oplus\mathcal A_i^0,\qquad
+ \mathcal A_i^0=\{B\in\mathcal A_i:\tr B=0\}.
+\]
+Every $B\in\mathcal A_i$ decomposes uniquely as $(\tr B)J_i+(B-(\tr B)J_i)$, with the latter term in $\mathcal A_i^0$. The two decompositions and the vanishing full partial traces force all components involving $J_i$ to vanish, that is, $C\in\mathcal A_1^0\otimes\mathcal A_2^0$. The coefficient of the zero vector in the Weyl expansion of any $B\in\mathcal A_i^0$ is zero, since all other Weyl operators are traceless. Under the partial trace over $T^c$ only vectors supported on $T$ can survive. By condition 2, at least one factor satisfies $\tr_{T^c}B=0$, whence $\tr_{T^c} C=0$ (tracing out $T^c$ separately in the two encodings). Condition 1 now gives
+\[
+ \tr_{T^c}\rho
+ =\frac{I_{d_1^k}}{d_1^k}\otimes\frac{I_{d_2^k}}{d_2^k}.
+\]
+Grouping the corresponding positions establishes the claim.
+\end{proof}
+
+The rank bounds of uniform states from these two lemmas can be used in Lemma~\ref{prop:couple} to establish AME existence.
+
+
+\section{AME Constructions in Even Prime-Power Dimensions}\label{sec:even}
+By Lemmas~\ref{lem:stab} and~\ref{lem:projection}, constructing even-length Hermitian self-dual MDS codes suffices to obtain AME states for even and adjacent odd party numbers.
+
+For each nonzero evaluation point, take a coordinate pair constructed from conjugate coefficients. We use multiplicities of zeros of a norm polynomial to prove the distance, and the Lagrange interpolation identity to prove Hermitian self-duality.
+\begin{theorem}\label{thm:even_code}\label{thm:even}
+Let $q=2^m$, where $m\in\mathbb Z_{\ge1}$. For every integer $1\le h\le q-1$, there is a Hermitian self-dual MDS code over $\F_{q^2}$ with parameters
+\[
+ [2h,h,h+1]_{q^2}.
+\]
+In particular, stabilizer $\AME(N,q)$ states exist for every integer $2\le N\le2q-2$.
+\end{theorem}
+\begin{proof}
+Let $K=\F_q$, $L=\F_{q^2}$, with conjugation $\bar a=a^q$, applied coefficientwise to polynomials. Since the relative trace $\operatorname{Tr}_{L/K}$ is surjective, take $\theta\in L$ such that $\theta+\bar\theta=1$. Characteristic two gives $\theta\notin K$ and $c=\theta\bar\theta\in K^\times$. Select $h$ distinct nonzero elements forming $S\subseteq K^\times$ and fix their order. Put
+\[
+ P(X)=\prod_{x\in S}(X-x),\qquad
+ t_x=x^{q/2},\qquad w_x=(t_xP'(x))^{-q/2},
+\]
+where $P'$ denotes the formal derivative. Since $P'(x)=\prod_{y\in S\setminus\{x\}}(x-y)\ne0$, we have $t_x,w_x\in K^\times$. In addition, $u^q=u$ ($u\in K$) gives
+\[
+ t_x^2=x,\qquad w_x^2t_x=\frac{1}{P'(x)}.
+\]
+These two identities are used to establish distance and Hermitian self-orthogonality, respectively.
+
+Let the polynomial pair $(A,B)$ satisfy
+\[
+ \deg A\le\lfloor(h-1)/2\rfloor,\qquad
+ \deg B\le\lfloor(h-2)/2\rfloor
+ \quad(A,B\in L[X]).
+\]
+Adopt $-\infty$ for the degree of the zero polynomial; consequently, if $h=1$, then $B=0$. For each $x\in S$ take the two coordinates
+\begin{equation}
+ w_x\big(A(x)+\theta t_x B(x),\,
+           A(x)+\bar\theta t_xB(x)\big)
+ \label{eq:paired}
+\end{equation}
+and arrange them in order into a vector of length $2h$. Denote the linear map by $\varphi$ and its image by $\mathcal C\subseteq L^{2h}$. We prove that $\mathcal C$ is the desired code.
+
+First compute the dimension and minimum distance of the code. The dimension of the polynomial-pair space is
+\[
+ \left\lfloor\frac{h-1}{2}\right\rfloor+1+
+ \left\lfloor\frac{h-2}{2}\right\rfloor+1=h.
+\]
+Choose a nonzero polynomial pair $(A,B)$ and define the auxiliary polynomial obtained from field norms
+\[
+ F(X)=A(X)\bar A(X)+cX B(X)\bar B(X)\in K[X].
+\]
+If $A,B$ are both nonzero, then the degrees of the two terms are
+\[
+ \deg(A\bar A)=2\deg A,\qquad
+ \deg(cXB\bar B)=1+2\deg B.
+\]
+They have different parity, so their leading terms cannot cancel. If just one polynomial is nonzero, $F$ is the corresponding nonzero product. Thus $F\ne0$, and the degree restrictions imply
+\[
+ \deg F\le\max\left\{2\left\lfloor\frac{h-1}{2}\right\rfloor,
+ 1+2\left\lfloor\frac{h-2}{2}\right\rfloor\right\}\le h-1.
+\]
+
+For \allowbreak$x\in S$, let \allowbreak$z_x$ be the number of zero coordinates in Eq.~\eqref{eq:paired}. If \allowbreak$z_x\ge1$, characteristic two gives \allowbreak$A(x)=\theta t_xB(x)$ or \allowbreak$A(x)=\bar\theta t_xB(x)$. Taking norms gives \allowbreak$A(x)\bar A(x)=c xB(x)\bar B(x)$, hence \allowbreak$F(x)=0$. If \allowbreak$z_x=2$, subtracting the two equations gives \allowbreak$t_xB(x)=0$, and thus \allowbreak$A(x)=B(x)=0$. Since \allowbreak$x\in K$, both \allowbreak$A,\bar A,B,\bar B$ are divisible by \allowbreak$X-x$, so \allowbreak$(X-x)^2\mid F(X)$. Combining the three possible values of \allowbreak$z_x$, we have
+\[
+ \prod_{x\in S}(X-x)^{z_x}\mid F(X).
+\]
+Since $F\ne0$ and $\deg F\le h-1$,
+\[
+ \sum_{x\in S}z_x\le h-1,
+ \qquad \wt(\varphi(A,B))\ge 2h-(h-1)=h+1.
+\]
+In particular, the zero vector has $2h$ zero coordinates, exceeding $h-1$. Thus a nonzero polynomial pair cannot be mapped to the zero vector. This shows that $\varphi$ is injective and that $\dim_L\mathcal C=h$. By the Singleton bound, the minimum distance of $\mathcal C$ is exactly $h+1$, so it is an MDS code.
+
+The weight lower bound has been established. To prove Hermitian self-duality, it suffices to use the weights to cancel the inner product of any two codewords. Choose two polynomial pairs $(A,B),(C,D)$ satisfying the degree restrictions. At $x\in S$ let $A,B,C,D$ and their conjugates all be evaluated at $x$. The contribution to the Hermitian inner product from the two coordinates in Eq.~\eqref{eq:paired} is
+\begin{align*}
+ &w_x^2\bigl[(A+\theta t_x B)(\bar C+\bar\theta t_x\bar D)
+ +(A+\bar\theta t_x B)(\bar C+\theta t_x\bar D)\bigr]\\
+ &\qquad=w_x^2t_x(A\bar D+B\bar C)(x).
+\end{align*}
+Here the two terms $A\bar C$ and the two terms $c t_x^2B\bar D$ cancel separately; the coefficient of the cross terms is $\theta+\bar\theta=1$. When $h\ge2$, put $U=A\bar D+B\bar C$; then
+\[
+ \deg U\le\lfloor(h-1)/2\rfloor+\lfloor(h-2)/2\rfloor=h-2.
+\]
+The Lagrange interpolation formula ~\cite{Stichtenoth} gives
+\[
+ U(X)=\sum_{x\in S}\frac{U(x)}{P'(x)}\frac{P(X)}{X-x}.
+\]
+Comparing the coefficients of $X^{h-1}$ on both sides, and noting that $P(X)/(X-x)$ is monic of degree $h-1$, yields
+\[
+ \sum_{x\in S}\frac{U(x)}{P'(x)}=0.
+\]
+In view of $w_x^2t_x=1/P'(x)$, this is exactly the Hermitian inner product of two arbitrary codewords. The inner product is thus zero for any two polynomial pairs, so $\mathcal C\subseteq\mathcal C^{\perp_H}$. When $h=1$, a codeword is $(w_xA,w_xA)$, and the inner product of any two codewords is $2w_x^2A\bar C=0$; the assertion still holds. Nondegeneracy of the Hermitian inner product implies
+\[
+ \dim_L\mathcal C^{\perp_H}=2h-h=h=\dim_L\mathcal C .
+\]
+Hence $\mathcal C=\mathcal C^{\perp_H}$, and the constructed code has parameters $[2h,h,h+1]_{q^2}$.
+
+Apply the code to construct AME states. Taking $n=2h,k=h,s=q$ in Lemma~\ref{lem:stab}, the resulting $h$-uniform state has rank $q^{2h-2h}=1$, so it is a stabilizer $\AME(2h,q)$ state. For $h\ge2$, apply Lemma~\ref{lem:projection}, projecting any party onto a computational basis vector (with probability $1/q$) and normalizing to obtain a stabilizer $\AME(2h-1,q)$ state.
+
+Letting $h$ range over $1,\ldots,q-1$, the even numbers of parties $2h$ and odd numbers of parties $2h-1$ ($h\ge2$) exactly cover $2\le N\le2q-2$.
+\end{proof}
+
+\subsection{Ten AME parameters in dimension sixteen}\label{sec:q16}
+Let $K=\F_2[\alpha]/(\alpha^4+\alpha+1)$ and take $L=K[\theta]/(\theta^2+\theta+\alpha^3)$. The first polynomial has no binary roots and is not divisible by the unique binary irreducible quadratic $X^2+X+1$, so it is irreducible. Since $\alpha^3\ne1$ and $\alpha^5=\alpha^2+\alpha\ne1$, the multiplicative order of $\alpha$ is 15. Direct simplification using $\alpha^4=\alpha+1$ gives
+\[
+ \operatorname{Tr}_{K/\F_2}(\alpha^3)
+ =\alpha^3+\alpha^6+\alpha^{12}+\alpha^9=1 .
+\]
+The kernel of the map $y\mapsto y^2+y$ is $\F_2$, and its image is exactly the set of elements of $K$ with zero absolute trace. Consequently the second quadratic is irreducible over $K$, and $L=\F_{256}$ and $\bar\theta=\theta^{16}=\theta+1$. For $1\le h\le15$ take $S_h=\{1,\alpha,\ldots,\alpha^{h-1}\}$, \allowbreak$P_h(X)=\prod_{x\in S_h}(X-x)$, and put $t_x=x^8$ and $w_x=(x^8P_h'(x))^{-8}$. Ordering column pairs according to $x\in S_h$, the generator matrix of the code defined in Eq.~\eqref{eq:paired} consists of the following two types of rows:
+\begin{align*}
+ &\bigl(w_xx^j,\ w_xx^j\bigr)_{x\in S_h},
+ &&0\le j\le\lfloor(h-1)/2\rfloor,\\
+ &\bigl(w_x\theta x^{8+j},\ w_x(\theta+1)x^{8+j}\bigr)_{x\in S_h},
+ &&0\le j\le\lfloor(h-2)/2\rfloor .
+\end{align*}
+Taking $h=11,12,13,14,15$ gives the five even- and five odd-party AME states in Table~\ref{tab:16}. For the longest instance $h=15$, we have $P_{15}(X)=X^{15}-1$, $P_{15}'(x)=x^{14}$ (formal derivative), hence $w_x=x^4$, and the 30-column generator matrix simplifies to
+\begin{align*}
+ & (x^{j+4},x^{j+4})_{x\in K^\times},
+ &&0\le j\le7,\\
+ & (\theta x^{j+12},(\theta+1)x^{j+12})_{x\in K^\times},
+ &&0\le j\le6 .
+\end{align*}
+It gives the code $[30,15,16]_{256}$ and $\AME(30,16)$.
+
+To explicitly specify the corresponding pure stabilizer state, choose a basis of $L/\F_2$,
+$1,\alpha,\alpha^2,\alpha^3,\theta,\alpha\theta,\alpha^2\theta,\alpha^3\theta$.
+multiply the $h$ rows of the generator matrix by each basis element, and write the results as $\boldsymbol u_j+\theta\boldsymbol v_j$ ($\boldsymbol u_j,\boldsymbol v_j\in K^{2h}$), obtaining $8h$ binary linearly independent vectors. Following the proof of Lemma~\ref{lem:stab}, put
+\[
+ g_j=\mathrm i^{\operatorname{Tr}_{K/\F_2}(\boldsymbol u_j\cdot\boldsymbol v_j)}
+ X(\boldsymbol u_j)Z(\boldsymbol v_j),\qquad
+ \Pi_h=\prod_{j=1}^{8h}\frac{I+g_j}{2}.
+\]
+where the trace in the exponent is represented by the integer $0$ or \allowbreak$1$. By the projection formula in that lemma and code distance $h+1$, $\Pi_h$ is a rank-one $h$-uniform state; single-party projection yields the adjacent odd-party AME state. The shorter $h=9,10$ similarly give the $[18,9,10]_{256}$ and \allowbreak$[20,10,11]_{256}$ codes and their projections.
+\begin{table}[H]\centering\small
+\caption{Ten AME parameters in dimension sixteen from five self-dual codes}\label{tab:16}
+\begin{tabular}{cccc}\toprule
+$h$&Hermitian self-dual MDS code&Direct construction&Single-party projection\\\midrule
+11&$[22,11,12]_{256}$&$\AME(22,16)$&$\AME(21,16)$\\
+12&$[24,12,13]_{256}$&$\AME(24,16)$&$\AME(23,16)$\\
+13&$[26,13,14]_{256}$&$\AME(26,16)$&$\AME(25,16)$\\
+14&$[28,14,15]_{256}$&$\AME(28,16)$&$\AME(27,16)$\\
+15&$[30,15,16]_{256}$&$\AME(30,16)$&$\AME(29,16)$\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $\AME(21,16)$ was recorded earlier by our group. The other nine parameters follow from the uniform construction in this section; comparison with related literature follows in the next subsection.
+\end{table}
+
+\subsection{Comparison with existing constructions}
+
+Section S4.2 of the supplementary material of Hontarenko and Życzkowski~\cite{HZ} uses field norms and zero counting in odd characteristic. We instead use $\theta+\bar\theta=1$ in characteristic two and choose weights on a nonzero evaluation set $S$, simultaneously satisfying distance and self-duality requirements. The restriction on $q=2^m\ge8$ in Lemma S11 of Ref.~\cite{HZ} concerns only the bordered circulant matrix in Eq. (S65).
+
+For $11\le h\le15$, pure quantum MDS codes $[[2h,0,h+1]]_{16}$ and $[[2h-1,1,h]]_{16}$ yield AME states with even and odd numbers of parties, respectively. We only compare the parameters achievable by these sufficient conditions; existence of the latter codes is not assumed necessary for the corresponding odd-party AME states. Section VI.G and Fig. 2 of Ref.~\cite{GR} do not list the target codes; the length $16t,17t+2$ of Ref.~\cite{FF18} is outside the interval $[21,30]$. The lengths in Theorems 2 and 3 of Ref.~\cite{FF19} when $q=16$ must satisfy $n\equiv1\pmod{17}$ or \allowbreak$n\equiv1\pmod{15}$ respectively, neither of which holds in this interval; Theorems 4 and 5 require $2s\mid17$ and do not apply. The shortening operation in its Lemma 2 reduces length and distance by one while increasing the number of logical parties by one, so it cannot produce new codes with zero logical parties; the input codes for the targeted one-logical-party codes would be the corresponding even-length zero-logical-party codes, which the preceding constructions do not yield.
+
+In Table IX of Sok's preprint~\cite{Sok}, the self-dual code examples over $\F_{256}$ have length at most 18. In Theorem 3.2 of Ref.~\cite{GalHern} the classical code dimension upper bounds for $q=16$, \allowbreak$n=22,24,26,28,30$ are respectively $5,6,6,7,7$, both less than $n/2$. Ref.~\cite{WZ} excludes Hermitian self-dual (extended) GRS codes of $n>q+1$; Ref.~\cite{ZM} classifies the case $n\le q+1$. The explicit self-dual TGRS code lengths $n\mid(q-1)$, \allowbreak$n=q$, \allowbreak$n=2\sqrt q$ (square number $q$) or $n=q+1$ (odd number $q$) in Ref.~\cite{ZMYS} likewise omit the five desired even lengths.
+
+Cases (a)--(c) of Theorem 1.1 in McGuire's third version~\cite{McG} have length at least 172 when $q=16$, and the length $2^{2j}+1$ in (e) is outside $[21,30]$. Case (d) gives $[[2^a-u,2^a-u-2k,k+1]]_q$ requiring $3(u+k-1)\le2^a-2$; taking $2^a-u=2k$ or \allowbreak$2k+1$ requires $2u+k\le1$ or \allowbreak$2u+k\le2$ respectively, contradicting the target code's $k\ge10$. Its Theorem 9.1 and Eq. (24) require code length $n\ge3k-1$ and also do not apply; Table 7 in Section 7.5 does not list the target codes. We only assert that the listed methods do not directly yield the target parameters, without excluding other constructions.
+
+Finite-field verification programs for the dimension-sixteen examples are available in Ref.~\cite{rankarchive}; distance and self-duality are guaranteed by the theoretical proof above.
+
+\section{Odd-Party AME States and Rank Upper Bounds for Uniform States}\label{sec:rankbasic}\label{sec:rankjoint}
+This section first constructs odd-party AME states using quadratic algebras over finite fields and then derives auxiliary rank bounds for composite dimensions. Let $q=p^e$ be a prime power and write $K=\F_q$, \allowbreak $L=\F_{q^2}$, with $\operatorname{Tr}_{K/\F_p}$ the absolute trace and $\Nrm_{L/K}(u)=u^{q+1}$ the norm. We use the symplectic form defined in Section 2, counting weight by nonzero coordinate pairs.
+
+\begin{lemma}[Existence of symplectic self-dual codes, \cite{HZ} and Theorem~\ref{thm:even_code}]\label{lem:aux}
+If $q$ is an odd prime power, $2\le m\le2q$ and $m$ is even, there exists a symplectic self-dual code of length $m$, \allowbreak $K$ dimension $m$ and minimum weight at least $m/2+1$. If $q=2^e$, the same conclusion holds for every even $m$ satisfying $2\le m\le2q-2$.
+\end{lemma}
+\begin{proof}
+For odd $q$, $q+1\le m\le2q$ follows from the paired projection construction in \cite{HZ}. Starting from a symplectic self-dual code, this construction imposes linear projection constraints over the base field $K$ and deletes the corresponding coordinates, preserving $K$ linearity. The resulting stabilizer vectors form a symplectic self-dual code of minimum weight at least $m/2+1$. Self-duality ensures its $K$ dimension is $m$; the resulting code need not be $L$ linear. For $m\le q+1$, one may use an extended Reed--Solomon MDS code $U$ (length $m$, dimension $m/2$, evaluated at distinct points of the projective line) and set $S=U\times U^\perp$, where $U^\perp$ denotes the ordinary inner-product orthogonal complement. Both codes are MDS with distance $m/2+1$. For even $q$, the paired evaluation construction of Theorem~\ref{thm:even_code} yields a Hermitian self-dual MDS code of length $m$; expanding into coordinate pairs gives the conclusion.\end{proof}
+
+
+By Lemma~\ref{lem:stab}, constructing low-rank uniform states requires control of both the size and minimum weight of a trace-symplectic self-orthogonal code. To obtain $2q$ finite evaluation coordinates, choose a quadratic relation with two distinct roots at each base-field abscissa. Use the determinant of multiplication and the ideal codimension to control vanishing conditions on the support. Additional coordinates are then appended to cancel the symplectic product of the finite part and control the minimum weight of the appended part. The same construction thus yields both rank-one AME states and corresponding rank bounds when the number of parties increases.
+\subsection{Quadratic algebras and ideal codimensions}\label{sec:quadratic}
+Let $q\ge3$, $g=\lfloor q/2\rfloor$. Choose $P\in K[X]$ of degree $g$, a constant $\eta\in K$ and a binary homogeneous quadratic form $Q,R$ such that
+\begin{equation}
+ F=XQ(P,1)+R(P,1),\qquad Y^2=\eta Y+F.\label{eq:quad}
+\end{equation}
+We require $Q$ to be anisotropic, i.e., $Q(u,v)=0$ only if $(u,v)=(0,0)$; and the quadratic equation at each $x\in K$ to have two distinct roots in $K$. We prove that such a choice exists.
+
+If $q$ is odd, choose $\alpha\in L$ such that $\nu=\Nrm_{L/K}(\alpha)$ is a nonsquare. The norm map is surjective and the norm of a base-field element is its square, so $\alpha\notin K$. Set
+\[
+P=X^g,\quad \eta=0,\quad Q(U,V)=\Nrm_{L/K}((U+V)+\alpha(U-V)),\quad R(U,V)=V^2-U^2.
+\]
+If $Q(U,V)=0$, the linear independence of $1,\alpha$ and characteristic different from two imply $U=V=0$. By Euler's criterion $x^g=\pm1$ for nonzero $x$, $F(x)$ is respectively $1,4x,4\nu x$ when $x=0$, a nonzero square, or a nonsquare; all are nonzero squares.
+
+If $q=2^e$, choose $\gamma\in K$ satisfying $\operatorname{Tr}_{K/\F_p}(\gamma)=1$, and set
+\[
+P=\sum_{j=0}^{e-1}(\gamma X)^{2^j},\quad \eta=1,\quad
+Q(U,V)=U^2+UV+\gamma V^2,\quad R(U,V)=\gamma UV.
+\]
+If $V\ne0$, then $Q(U,V)=0$ requires $(U/V)^2+U/V=\gamma$, contradicting the absolute trace one on the right-hand side; if $V=0$, then $U=0$. For $x\in K$, $P(x)=\operatorname{Tr}_{K/\F_p}(\gamma x)\in\F_2$, so $F(x)=\gamma(x+P(x))$, whose absolute trace is zero. The kernel of $y\mapsto y^2+y$ has size two and its image is exactly the absolute-trace-zero subspace. Hence each $x$ gives two roots differing by one.
+
+By $Q(1,0)\ne0$, $\deg F=2g+1$. Set
+\[
+\begin{gathered}\A=K[X,Y]/(Y^2-\eta Y-F),\\
+\delta(A+YB)=\max\{2\deg A,\,2g+1+2\deg B\},\qquad V_j=\{f\in\A:\delta(f)\le j\}.\end{gathered}
+\]
+Here $A,B\in K[X]$, $\deg0=\delta(0)=-\infty$, and $\lc(P)$ is the leading coefficient of $P$. $\A$ is a free $K[X]$ module with basis $1,Y$. We use the quadratic algebra itself, without requiring the corresponding affine curve to be smooth. The matrix of multiplication by $f=A+YB$ and its determinant are
+\[
+\begin{pmatrix}A&FB\\ B&A+\eta B\end{pmatrix},
+\qquad A^2+\eta AB-FB^2.
+\]
+When $f\ne0$, the degrees of the nonzero end terms have different parity, and the middle term has degree smaller than the larger one. Thus the determinant is nonzero, of degree $\delta(f)$. Consequently $\A$ is an integral domain, and $\delta(fh)=\delta(f)+\delta(h)$, by multiplicativity of the determinant of multiplication. Smith normal form (the diagonal form obtained by invertible row and column operations over the principal ideal domain $K[X]$) gives
+\begin{equation}\dim_K(\A/f\A)=\delta(f)\qquad(f\ne0).\label{eq:codim}\end{equation}
+The monomials $X^j,YX^j$ of weights $2j$ and $2g+1+2j$ respectively form a $K$ basis; write $f_i$ for the coefficient of the weight-$i$ monomial (zero if absent). When $j\ge2g-1$, $\dim_K V_j=j+1-g$. For $f=A+YB$ define
+\[
+\mathcal L_0(f)=[X^{-1}]_\infty\frac{A}{P},
+\]
+where $[X^{-1}]_\infty$ is the coefficient of $X^{-1}$ in the Laurent expansion in $X^{-1}$.
+\begin{lemma}\label{lem:ideal}
+In the quadratic algebra $\A$ determined by (~\eqref{eq:quad}), if $J\subseteq\A$ is an ideal of finite codimension and $b=\dim_K(\A/J)\le2g-2$, there exists $j\in J\cap V_{2g-1+b}$ satisfying $\mathcal L_0(j)\ne0$.
+\end{lemma}
+\begin{proof}
+If $b=0$, take $j=X^{g-1}$, whose functional value is $1/\lc(P)$. Suppose $b>0$ and assume for contradiction that the functional vanishes on $J\cap V_{2g-1+b}$. Since $J$ has finite codimension, it is a free rank-two $K[X]$ submodule; choose a basis matrix $B_J$ normalized so that $u=\det B_J$ is monic. Smith normal form gives the codimension as the sum of degrees of the two nonzero diagonal entries, namely $\deg u=b$; the adjugate formula gives $u\A\subset J$. Write
+\[
+u=Pw+v,\qquad\deg v<g.
+\]
+If $\deg v\ge\lfloor b/2\rfloor$, set $l=g-1-\deg v\ge0$. Then $2l+2b\le2g-1+b$ and $X^lu\in J$, yet $\mathcal L_0(X^lu)=\lc(v)/\lc(P)\ne0$. Thus $\deg v<\lfloor b/2\rfloor$, in particular $w\ne0$ (otherwise $v=u$). If $b<g$, the quotient must be zero and we already have a contradiction; hence only $g\le b\le2g-2$ remains, and
+\begin{equation}\deg w=b-g<\lfloor b/2\rfloor,\qquad \deg v<\lfloor b/2\rfloor.\label{eq:degree}\end{equation}
+Under our assumption, $\mathcal L_0$ on $V_{2g-1+b}$ induces a functional on $(V_{2g-1+b}+J)/J$ via the quotient map. Extend it linearly to $\A/J$, then pull back to $\A/u\A$. On $K[X]/(u)$ the pairing $\langle c,d\rangle=[X^{-1}]_\infty cd/u$ is nondegenerate: if $0\ne c$ and $\deg c<b$, taking $d=X^{b-1-\deg c}$ gives a nonzero value. Thus the pullback functional can be written as
+\[
+\phi(A+YB)=[X^{-1}]_\infty\frac{w_0A+zB}{u},\qquad\deg w_0,\deg z<b.
+\]
+For $0\le i<b$, $X^i\in V_{2g-1+b}$; moreover the highest power of $1/P-w/u=v/(Pu)$ is at most $-b-1$. Comparing the values on these monomials and using nondegeneracy yields $w_0=w$. For $0\le i<\lfloor b/2\rfloor$, we have $YX^i\in V_{2g-1+b}$, whose functional value is zero; hence $\deg z<\lceil b/2\rceil$, since otherwise taking $i=b-1-\deg z$ would be a contradiction.
+
+Every element of $J$ and every polynomial multiple of it after multiplication by $Y$ still belongs to $J$. Using nondegeneracy, apply the vanishing condition for $\phi$ to the two basis vectors to obtain
+\[
+\begin{pmatrix}w&z\\z&Fw+\eta z\end{pmatrix}B_J\equiv0\pmod u.
+\]
+Every entry of the matrix product is a multiple of $u$, so its determinant is divisible by $u^2$. By $\det B_J=u$, cancelling the nonzero polynomial $u$ gives $u\mid Fw^2+\eta wz-z^2$. Substituting $Pw\equiv-v\pmod u$ and (~\eqref{eq:quad}) gives
+\[
+u\mid XQ(-v,w)+R(-v,w)+\eta wz-z^2.
+\]
+Set $m=\max(\deg v,\deg w)$. By anisotropy of $Q$ the first term has degree exactly $2m+1$. If $\deg z\le m$, it is the unique highest-degree term; if $\deg z>m$, then $-z^2$ is the unique highest-degree term. By (~\eqref{eq:degree}), $2m+1\le2\lfloor b/2\rfloor-1$; also $2\deg z\le2\lceil b/2\rceil-2$. Whether $b$ is odd or even, both upper bounds are strictly smaller than $b$, so the degree of this nonzero polynomial is less than $b$, contradicting $\deg u=b$.
+\end{proof}
+
+\medskip
+Let $D_0=\prod_{x\in B}(X-x)$, where $B$ is the set of chosen abscissae and $\Omega_0$ is the corresponding set of all two-root points. For $T\subseteq\Omega_0$, write $I_T$ for the ideal of functions vanishing on $T$. If $f\ne0$ and $f$ vanishes on $\Omega_0\setminus T$, set
+\[
+J=\{j\in\A:D_0j\in fI_T\}.
+\]
+The Chinese remainder theorem gives $\A/D_0\A\simeq K^{\Omega_0}$, \allowbreak $\dim_K(\A/I_T)=|T|$; hence $fI_T\subseteq D_0\A$ and $D_0J=fI_T$. Since $\A$ is an integral domain, multiplication by $D_0,f$ respectively gives isomorphisms
+$\A/J\simeq D_0\A/fI_T$, \allowbreak $\A/I_T\simeq f\A/fI_T$. Calculating the codimension of $\A/fI_T$ via $D_0\A$ and $f\A$ respectively and using (~\eqref{eq:codim}) gives
+\begin{equation}
+ b=\dim_K(\A/J)=\delta(f)+|T|-\delta(D_0).\label{eq:ratio}
+\end{equation}
+If $b\le2g-2$, Lemma~\ref{lem:ideal} gives $j\in J$ such that $\mathcal L_0(j)\ne0$; writing $D_0j=fh$ ($h\in I_T$), we obtain
+\begin{equation}
+ \delta(h)=\delta(D_0)+\delta(j)-\delta(f)\le2g-1+|T|.\label{eq:ratioh}
+\end{equation}
+These two formulas will be used in the two cases of the next theorem.
+
+\subsection{Appending coordinates and general rank bounds}
+\begin{lemma}\label{lem:tail}
+Let $q\ge3$ be a prime power and $a\ge0$ an integer, with $a\le q-1$ for odd $q$ and $a\le q-2$ for even $q$. There exists a $K$ linear injection
+\[
+\mathcal B:K^{a+1}\times K^{a+1}\longrightarrow (K^2)^{2a+1}
+\]
+where $u=(u_0,\ldots,u_a)$, \allowbreak $c=(c_0,\ldots,c_a)$; each nonzero image has weight at least $a+1$, and
+\begin{equation}
+[\mathcal B(u,c),\mathcal B(u',c')]_q=u_0c'_0-c_0u'_0.\label{eq:tail}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $l=2a+1$. If $l\le q$, choose $l$ distinct $x_i\in K$, set $w_i=\prod_{j\ne i}(x_i-x_j)^{-1}$, and let
+\[
+\mathcal B(u,c)_i=\left(\sum_{j=0}^a u_jx_i^{a-j},\ w_i\sum_{j=0}^a c_jx_i^{a-j}\right).
+\]
+A nonzero input has at least one nonzero polynomial, hence at most $a$ zero coordinate pairs, and the map is injective. For a polynomial $H$ of degree at most $2a$, Lagrange interpolation gives $\sum_i w_iH(x_i)=[X^{2a}]H$; applying this to the difference of two products gives (~\eqref{eq:tail}). This also covers $a=0$.
+
+Otherwise, $2a+2$ is an allowed length in Lemma~\ref{lem:aux}. Take its symplectic self-dual code, of minimum weight at least $a+2$. Hence deletion of one coordinate pair is injective (a nonzero kernel word could have only weight one). The resulting length-$2a+1$ code still has dimension $2a+2$ and minimum weight at least $a+1$. Projection of the original code onto the deleted position is surjective, for otherwise the symplectic orthogonal complement of the projection would produce a nonzero word of weight one in the original code. The projection kernel has dimension $2a$. Choose two original-code vectors whose deleted positions are respectively $(1,0),(0,-1)$, then a basis of the projection kernel; by surjectivity and the kernel dimension, these $2a+2$ vectors form a basis of the original code. Use $u_0,c_0$ as the coefficients of the first two, and the remaining coefficients for the kernel basis vectors. The original symplectic product is zero; after deletion it is the negative of the deleted product, giving (~\eqref{eq:tail}).
+\end{proof}
+\begin{theorem}\label{th:long}
+Let $q\ge3$ be a prime power.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength\itemsep{1pt}
+\item For an integer $a$, if $0\le a\le q-1$ for odd $q$ and $0\le a\le q-2$ for even $q$, then
+\begin{equation}r_{2q+2a+1}(q)\le q^{2a}.\label{eq:longrank}\end{equation}
+In particular, $\AME(2q+1,q)$ exists.
+\item If $q=2^e\ge16$, then $\AME(2q-1,q)$ exists.
+\end{enumerate}
+All of the above AME states can be chosen as stabilizer states.
+\end{theorem}
+\begin{proof}
+First prove (i). The construction has three steps: evaluation and interpolation, symplectic self-orthogonality, and a weight lower bound. Use the quadratic algebra and notation of Section~\ref{sec:quadratic}. Let $D=X^q-X$, $M=q+2g-1$, so $\dim_K V_M=M+1-g=q+g$. Define the finite coordinate set
+$\Omega=\{(x,y)\in K^2:y^2=\eta y+F(x)\}$, of size $2q$. Write $Ef=(f(x,y))_{(x,y)\in\Omega}$ and let
+\[
+\ell_0(A+YB)=[X^{-1}]_\infty\frac A{DP}.
+\]
+Then $\ell_0(Dj)=\mathcal L_0(j)$. If $Ef=0$, the two distinct roots at the same abscissa give $A(x)=B(x)=0$, hence $D\mid A,B$; both degrees are less than $q$ on $V_M$, so $E|_{V_M}$ is injective.
+
+When $\ell=-1$ or $0\le\ell\le q-1$, restriction of $V_{M+\ell}$ to any at most $q+\ell$ finite coordinates is surjective. If both values are prescribed at $b$ abscissae, dividing the difference of values by the difference of roots determines the values of $B$ at those abscissae. Since $b\le\lfloor(q+\ell)/2\rfloor$ and $\deg B\le\lfloor(q+\ell-2)/2\rfloor$, interpolation yields $B$. Then interpolate $A$, requiring at most $\min(q,q+\ell)$ values, and $\lfloor(M+\ell)/2\rfloor+1\ge\min(q,q+\ell)$, which suffices to realize all prescribed values.
+
+Use the evaluations of $f$ as the first component of each finite coordinate. The symmetric bilinear form $\ell_0(fh)$ determines the second component and additional coefficients. The appended coordinates cancel the finite-coordinate symplectic product and ensure the minimum weight of the appended part. For $f\in V_M$, \allowbreak $z\in K^\Omega$ and $c=(c_0,\ldots,c_a)\in K^{a+1}$, require
+\begin{equation}
+ z\cdot Eh+\sum_{i=0}^a c_i h_{M+i}=\ell_0(fh)\qquad(h\in V_{M+a}).\label{eq:constraint}
+\end{equation}
+Since $M-a\ge2g$, the weights $M-a,\ldots,M+a$ each correspond to a unique basis monomial. Let $u=(f_M,\ldots,f_{M-a})$ and take the map $\mathcal B$ of Lemma~\ref{lem:tail}. All vectors satisfying (~\eqref{eq:constraint}) of the form
+\begin{equation}
+\big((Ef,z),\,\mathcal B(u,c)\big)\label{eq:code}
+\end{equation}
+form the code $C\subseteq (K^2)^{2q+2a+1}$, with the first $2q$ positions arranged as coordinate pairs $(f(x,y),z_{(x,y)})$. The map from $h$ to the vector $(Eh,h_M,\ldots,h_{M+a})$ is injective, because its kernel lies in $V_{M-1}$ and all finite evaluations are zero. Also $\dim_K V_{M+a}=M+a+1-g=q+g+a$, so the constraint matrix for $(z,c)$ has full row rank $q+g+a$ and is solvable for every right-hand side $f$. Both $E|_{V_M}$ and $\mathcal B$ are injective, so
+\[
+\dim_K C=(q+g)+(2q+a+1)-(q+g+a)=2q+1.
+\]
+For two codewords, substitute $f,f'$ into each other's (~\eqref{eq:constraint}). Since $f,f'\in V_M$, coefficients of weights above $M$ all vanish. Subtracting and using $\ell_0(ff')=\ell_0(f'f)$ gives
+\[
+[ (Ef,z),(Ef',z')]_q = c_0 f'_M-f_M c'_0.
+\]
+By (~\eqref{eq:tail}), the symplectic product of the appended coordinates is $f_Mc'_0-c_0f'_M$, cancelling the other contribution; hence $C$ is symplectic self-orthogonal.
+
+For the minimum-weight bound, suppose (~\eqref{eq:code}) has a nonzero codeword of weight at most $q+a$. Let $T\subset\Omega$ be the support of the first $2q$ positions, $t_0=|T|$. By Lemma~\ref{lem:tail} there are two cases:
+\[
+\begin{array}{c|c|c|c}
+ &t_0\text{ upper bound}&\delta(f)\text{ upper bound}&\text{test space on which the sum vanishes}\\\hline
+\mathcal B(u,c)\ne0&q-1&M&V_{M-1}\\
+\mathcal B(u,c)=0&q+a&M-a-1&V_{M+a}
+\end{array}
+\]
+The first row follows because the appended part has weight at least $a+1$. In the second row, injectivity of $\mathcal B$ gives $c=0$ and $f_M=\cdots=f_{M-a}=0$, hence $\delta(f)\le M-a-1$. If $f=0$, the evaluation property above allows arbitrary values on $T$ within the corresponding space, and (~\eqref{eq:constraint}) forces $z=0$. Substituting the basis monomials of weights $M,\ldots,M+a$ into (~\eqref{eq:constraint}) one at a time gives $c=0$, contradicting the nonzero codeword.
+
+Let $f\ne0$. In the evaluation-codimension formula~\eqref{eq:ratio}, take $D_0=D$. Since $f$ vanishes on $\Omega\setminus T$, and $\delta(D)=2q$, the bounds in the two cases give
+\[
+0\le b=\delta(f)+t_0-2q\le2g-2.
+\]
+By (~\eqref{eq:ratioh}) choose $j\in J$ and $h\in I_T$ such that $Dj=fh$, \allowbreak $\mathcal L_0(j)\ne0$, and $\delta(h)\le2g-1+t_0$.
+In the first case, $h\in V_{M-1}$; in the second, $h\in V_{M+a}$. In both cases the sum in (~\eqref{eq:constraint}) may be dropped. Since $z$ is supported on $T$ and $Eh$ vanishes on $T$, we obtain
+\[
+0\ne\mathcal L_0(j)=\ell_0(Dj)=\ell_0(fh)=z\cdot Eh=0,
+\]
+a contradiction. Thus every nonzero word has weight at least $q+a+1$. By Lemma~\ref{lem:stab}, the length-$N=2q+2a+1$ code gives a $(q+a)$-uniform state of rank $q^{N-(2q+1)}=q^{2a}$, which is pure when $a=0$.
+
+
+Now prove (ii). For even prime powers and $2q-1$ parties, remove the two finite evaluation points with abscissa zero and append the highest-weight coefficient as one coordinate. The same codimension argument then controls weight. Retain the notation in Section~\ref{sec:quadratic}, and let $r=q-1$, $D'=X^r-1$, $M'=r+2g-1$. Take the two roots over $x\in K^\times$ as finite coordinates and add a coefficient coordinate $\infty$, denoting the entire set by $\Omega'$. For $f=A+YB\in V_{M'}$, define $E'f$ to be the vector of its finite evaluations and final coordinate $f_{M'}=[X^r]A$. Since $q$ is even in this case, $g=q/2$, $M'=2q-2=2r$, hence $\deg A\le r$, $\deg B\le g-2$. Let $\ell'(f)=[X^{-1}]_\infty A/(D'P)$, so for every $j\in\A$ we have $\ell'(D'j)=\mathcal L_0(j)$. If $E'f=0$, then $D'\mid A,B$; the zero final coordinate also rules out $A$ being a nonzero constant multiple of $D'$. Therefore $E'$ is injective.
+
+Take any $r$ coordinates forming $T$. At most $g-1$ pairs of roots can both be prescribed at the same abscissa, so first interpolate $B$ of degree at most $g-2$. Next interpolate the values of $A$. If $\infty$ is included, first subtract the prescribed $X^r$ term; the remaining polynomial of degree at most $r-1$ needs to meet at most $r-1$ finite values. If $\infty$ is not included, the polynomial of degree at most $r$ can meet at most $r$ finite values. Hence $E'|_T$ is surjective.
+
+Construct a coordinate-pair code $C'=\{(E'f,z):f\in V_{M'},\ z\in K^{\Omega'},\ z\cdot E'h=\ell'(fh)\ (h\in V_{M'})\}$ of length $2r+1$. Since $E'$ is injective, the linear constraint on $z$ has rank $\dim_K V_{M'}=r+g$; for each $f$ the system is consistent, with solution-space dimension $2r+1-r-g$. Therefore $C'$ has $K$ dimension $2r+1$. Substituting $f$ from each of two words into the other's equation, and using $\ell'(fh)=\ell'(hf)$, gives symplectic self-orthogonality. If a nonzero word has weight at most $r$, take $r+1$ zero coordinates forming $S$, with complement $T$. Let $\eps=1$ when $\infty\in S$, and $\eps=0$ otherwise. If $f=0$, surjectivity forces $z=0$, a contradiction. Thus $f\ne0$, $\delta(f)\le M'-\eps$. Set $T_0=T\setminus\{\infty\}$, so $|T_0|=r-1+\eps$. Apply the evaluation-codimension formula~\eqref{eq:ratio} to $D_0=D'$, \allowbreak $T_0$, to obtain
+\[
+0\le b=\delta(f)+|T_0|-2r=\delta(f)-r-1+\eps\le2g-2.
+\]
+By (~\eqref{eq:ratioh}) choose $j$ and $h\in I_{T_0}$ such that $D'j=fh$, \allowbreak $\mathcal L_0(j)\ne0$ and $\delta(h)\le M'-1+\eps$, hence $h\in V_{M'}$. When $\infty\in T$, $\eps=0$, so the final position is also zero; therefore $E'h$ vanishes on all of $T$. Consequently
+$0\ne\mathcal L_0(j)=\ell'(D'j)=\ell'(fh)=z\cdot E'h=0$, a contradiction. Thus the minimum weight is at least $r+1$. Applying Lemma~\ref{lem:stab} gives $\AME(2q-1,q)$.
+\end{proof}
+
+When $a=0$, Lemma~\ref{lem:tail} allows $\mathcal B(u,c)=(u_0,c_0)$, so the sole appended coordinate is the coefficient of weight $M$ and its corresponding symplectic coordinate. In particular, for $q=13$ choose $P=X^6$, \allowbreak $\alpha^2=-2$, such that
+\[
+F=3X^{13}-X^{12}-2X^7+3X+1.
+\]
+The norm of $\alpha$ is $2$, and $2,-2$ are both nonsquares in $\F_{13}$. Taking $\deg A\le12,\deg B\le5$, the construction in (~\eqref{eq:constraint}), \eqref{eq:code} gives $\AME(27,13)$; all nonzero codewords have weight at least 14. For $q=16$, take $K=\F_2[\theta]/(\theta^4+\theta+1)$, \allowbreak $\gamma=\theta^3$, whose absolute trace is one. In this case
+$P=\sum_{j=0}^3(\gamma X)^{2^j}$, $F=\gamma(X^{17}+X^2+X+P)$, and the same theorem constructs $\AME(33,16)$.
+
+For example, take $q=16$ and retain $K,\gamma,P,F$ given earlier. Then $r=15$, \allowbreak $D'=X^{15}-1$, \allowbreak $M'=30$, with corresponding polynomial degrees $\deg A\le15$, \allowbreak $\deg B\le6$. The above construction yields a length-31 symplectic self-orthogonal code of $K$ dimension 31 and minimum weight at least 16. Hence $\AME(31,16)$ exists.
+
+
+For $a=0$, constructions for the corresponding odd-party $q\in\{3,4,5,7,8,9,11\}$ are known ~\cite{P,OpenRSI,McG,Bench,OQP}. Reference~\cite{OQP} records an earlier public version of our $2q\pm1$-party construction and reports independent verification of all cuts for small dimensions and some cuts for larger dimensions. Constructions for seven and fifteen parties over even prime powers $q=4,8$ are also known ~\cite{Shi7,P,OQP}. Theorem~\ref{th:long} connects with Theorem~\ref{thm:even}, but together they do not imply existence of $\AME(2q,q)$ for general even prime powers. For $a=1$ and $q\ge13$, (~\eqref{eq:longrank}) improves the previous general sufficient rank bound $q^3$ to $q^2$ (except parameters with stronger known specific bounds). Coverage of other parameters and comparison with integer criterion ~\cite{ZhangCriterion} and known MDS codes are given in the fixed supplementary materials ~\cite{rankarchive}.
+
+\subsection{Joint graph encoding and rank bounds}
+This subsection lists the auxiliary rank bounds used in the next two sections. The theoretical criteria and graph-encoding properties used in pure-state constructions remain in the main text; complete constructions and exact verification of the specific rank bounds are collected in the fixed supplementary materials ~\cite{rankarchive}.
+
+\begin{lemma}\label{lem:15_graphs}
+For $s\in\{3,4,5,7,8\}$, there exist isometries $V_s:\C^s\to(\C^s)^{\otimes15}$ and families $E_s$ of seven-element subsets such that
+\[
+ \Phi_{s,T}(I_s/s)=I_{s^7}/s^7,
+ \qquad
+ \Phi_{s,T}(B)=\tr(B)I_{s^7}/s^7\quad(T\notin E_s).
+\]
+where $\Phi_{s,T}(B)=\tr_{T^c}(V_sBV_s^\dagger)$. The first identity holds for every seven-element subset $T$; the second holds for every linear operator $B$ on $\C^s$; and the families $E_s$ are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Take the fixed fifteen-party graph matrices $M_s$ and single-row matrices $L_s$ in file \nolinkurl{graph_code/rank_certificate_inputs.tex} accompanying reference~\cite{rankarchive}. Define $V_s\ket a=\ket{M;L^ta}$ via the graph encoding in Lemma~\ref{lem:graph_map}. Fix a seven-element set $T$, and let $U=T^c$. Adopt notation $\mathsf A_T,\mathsf B_T,\mathsf D_T$ following Definition~\ref{def:graphcode}. For every encoding and all $\binom{15}{7}=6435$ seven-element sets $T$, we have $\rk\mathsf B_T=7$. Set $E_s=\{T:\rk\mathsf D_T<8\}$. Their cardinalities are $|E_3|=535,|E_4|=274,|E_5|=154,|E_7|=18,|E_8|=57$, and $E_s\cap E_{s'}=\varnothing$ ($s\ne s'$). If $T\in E_s$, then $\rk\mathsf D_T=6$; otherwise the rank is eight. These finite rank conditions and intersections are verified by the exact finite-field elimination program \nolinkurl{graph_code/verify_graphs.py} in reference~\cite{rankarchive}. By the partial-trace formula of Lemma~\ref{lem:graph_map}, the reduced state of input $I_s/s$ is always maximally mixed; when $T\notin E_s$, we have $\Phi_{s,T}(B)=\tr(B)I_{s^7}/s^7$.
+\end{proof}
+
+
+Lemmas~\ref{lem:three} and ~\ref{lem:weyl_trace} separate uniformity from rank computation. For the former, if the logical system and a $a$-dimensional auxiliary system form a pure state with all one-party reductions maximally mixed, tracing out the auxiliary system yields rank $a$, whence the isometric encoding gives a uniform state of rank $a$. For the latter, take the tensor product of such a logical density operator with a maximally mixed state of dimension $c_1,c_2$; if the result satisfies the operator-space conditions of the lemma, the uniform state has rank $ac_1c_2$. Furthermore, under that lemma's assumptions, if $P_1=\sum_{j=1}^t F_j$ is a sum of pairwise orthogonal projections, $F_j\in\mathcal A_1$, \allowbreak $f_j=\rk F_j$, \allowbreak $f=\sum_j f_j$, and the density operator $\tau_j\in\mathcal A_2$ satisfies $\sum_j(f_j/f)\tau_j=P_2/\tr P_2$, then
+\[
+ \rho=\frac1f\sum_{j=1}^t F_j\otimes\tau_j,
+ \qquad \rk\rho=\sum_{j=1}^t f_j\rk\tau_j.
+\]
+The two reductions are respectively $P_1/f$ and \allowbreak $P_2/\tr P_2$, so Lemma~\ref{lem:weyl_trace} guarantees uniformity. General arguments for the three rank calculations and their applications appear in the joint-encoding section of reference~\cite{rankarchive}.
+
+\begin{lemma}\label{lem:lowfamilies}
+For each of the following six parameter pairs, $r_N(s)\le s$:
+\[
+(N,s)\in\{(21,7),(21,8),(21,9),(23,9),(23,7),(27,9)\}.
+\]
+\end{lemma}
+\begin{proof}
+$(21,7)$ follows from the full-rank condition for graph encoding; the other five follow by tracing out one party from the corresponding even-party uniform pure states. By Schmidt decomposition, the maximally mixed reduction of the discarded party ensures that the resulting uniform state has rank exactly $s$. The source graphs and codes and rank checks of all cuts appear in Section 4 of reference~\cite{rankarchive}.
+\end{proof}
+
+\begin{corollary}\label{lem:15_ranks}
+Write $r(s)=r_{15}(s)$. For every $s$ in the table below, $r(s)\le R_s$:
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+s&2&3&4&5&6&7&8&10&12&14&15&20\\\hline
+R_s&8&3&4&5&8&1&1&4&2&8&3&2
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For $s=3,4,5$, the normalized encoding projection in Lemma~\ref{lem:15_graphs} gives a seven-uniform state of rank $s$; for $s=7,8$ the AME state ~\cite{CT158,P} is known. The binary graph encoding has logical-space dimension 8, and the augmented submatrix is of full column rank for every seven-element set, hence $r_{15}(2)\le8$; the coordinatewise tensor product with a seven-dimensional pure state gives $r_{15}(14)\le8$. For $s=6,10,12,15,20$, joint encoding and corresponding logical density operators yield ranks at most $8,4,2,3,2$, respectively. Complete partial traces, rank calculations and finite-field checks are in Section 4 of reference~\cite{rankarchive} (the fifteen-party rank-bound theorem); the specific matrices, input weights and cross-cut checks are in the archived program.
+\end{proof}
+
+Compared with Appendix H of reference~\cite{P}, for $s=3,6,10,12,15$ the constructive rank bounds decrease from $9,24,10,6,9$ to $3,8,4,2,3$ respectively.
+
+\begin{corollary}\label{lem:17_ranks}
+For the following values of $s$, $r_{17}(s)\le R_s$:
+\[
+\begin{array}{c|rrrrrrr}
+s&2&3&4&6&8&12&24\\\hline
+R_s&64&27&16&216&1&60&6
+\end{array}
+\]
+Furthermore, $r_{19}(2)\le64$, \allowbreak $r_{19}(3)\le81$, and \allowbreak $r_{21}(4)\le64$.
+\end{corollary}
+\begin{proof}
+Appendix H of reference~\cite{P} gives \allowbreak $r_{17}(2)\le64$, \allowbreak $r_{17}(3)\le27$ and \allowbreak $r_{17}(6)\le216$; the \allowbreak $[[17,0,9]]_8$ code in the quantum code table ~\cite{CT178} gives \allowbreak $r_{17}(8)=1$. For \allowbreak $s=12$, take the projections \allowbreak $P_3,P_4$ of the three- and four-dimensional elementary encodings, of ranks 27 and 16. The archived construction decomposes \allowbreak $P_3$ into nine pairwise orthogonal rank-three projections \allowbreak $F_j$ and constructs nine positive semidefinite operators \allowbreak $J_j$ on the image space of \allowbreak $P_4$. Here \allowbreak $\tr J_j=16/9$, \allowbreak $\sum_{j=1}^9 J_j=P_4$, the first eight terms having rank 2 and the last term rank 4. Thus
+\[
+ \rho=\frac1{48}\sum_{j=1}^9 F_j\otimes J_j,\qquad
+ \rk\rho=3(8\cdot2+4)=60.
+\]
+Tracing out the two encoding factors in turn yields reductions $P_3/27$ and \allowbreak $P_4/16$. The Weyl expansions and joint rank conditions on eight-element sets appear in reference~\cite{rankarchive}. They satisfy Lemma~\ref{lem:weyl_trace}, hence $\rho$ is eight-uniform.
+For $s=24$, the archived construction takes in $\C^9\otimes\C^8\otimes\C^2$
+\[
+ \ket\varphi=\frac1{\sqrt{72}}\sum_{i=0}^7
+ (\sqrt{8-i}\ket{i,i,0}+\sqrt{i+1}\ket{i+1,i,1}).
+\]
+Any two indices uniquely specify a nonzero term. The three sets of one-party weights are $8/72=1/9$, \allowbreak $9/72=1/8$ and \allowbreak $36/72=1/2$, so all three single-party reductions are maximally mixed. Tracing out the two-level factor yields rank 2, then tensoring with $I_3/3$ yields rank $2\cdot3=6$. Combine the nine-dimensional logical factor and three-dimensional factor, embed into the three-dimensional encoding space, and embed the eight-dimensional logical factor into the eight-dimensional encoding space. Both reductions remain normalized encoding projections. The support conditions in the archive and Lemma~\ref{lem:weyl_trace} ensure eight-uniformity. The normalized projection of the four-dimensional elementary encoding has rank 16. The other three nineteen- and twenty-one-party bounds follow from additive codes and graph encodings, and Hermitian self-orthogonal codes. All fixed matrices, explicit joint density operators, and complete proofs of uniformity and rank appear in Section 4 of reference~\cite{rankarchive} (the seventeen-party rank-bound theorem and direct rank bounds).
+\end{proof}
+
+Compared with Appendix H of reference~\cite{P}, the bounds for $s=4,12,24$ decrease from $64,128,9$ to $16,60,6$, respectively. These bounds are used in the existence constructions of Section~\ref{sec:seventeen}.
+
+\section{Existence of fifteen-party AME states}\label{sec:fifteen}\label{sec:composite}
+First we give a direct graph-encoding construction in dimension 24, then combine Lemma~\ref{lem:15_graphs}, Corollary~\ref{lem:15_ranks} and Pandya's construction theorem (Lemma~\ref{prop:couple}) to prove sufficient existence ranges for fifteen-party AME states.
+
+\subsection{Direct construction of the fifteen-party AME state in dimension 24}\label{sec:15d24}
+Since $\AME(15,3)$, ~\cite{fela15,Pnonexist} does not exist, and an ordinary tensor product cannot construct the desired pure state from $3\times8$. Inspired by Pandya's method in Section III.3 of ~\cite{P} of combining distinct factors in $\AME(11,12)$ to cancel off-diagonal terms, choose two graph encodings. The eight-dimensional encoding makes the seven-position reduction of each input basis state maximally mixed; the three-dimensional encoding need only make the average of its three input basis states satisfy this property. For cross terms between different input basis states, it suffices that at least one encoding cancel each term on each seven-element subset. Thus no prior construction of $\AME(16,8)$ is required.
+\begin{theorem}\label{thm:15d24}
+There exists an $\AME(15,24)$ state.
+\end{theorem}
+\begin{proof}
+
+Let $\F_8=\F_2[t]/(t^3+t+1)$, identifying the binary coefficients of the integer $0,\ldots,7$ with linear combinations of $1,t,t^2$. For a five-tuple $w=(w_0,\ldots,w_4)$, denote by $C(w)$ the circulant matrix with first row $w$, i.e., $C(w)_{ij}=w_{(j-i)\bmod 5}$ ($0\le i,j<5$). Five-digit strings in the following matrices abbreviate the corresponding five-tuples. Over $\F_3$ take
+{\small\setlength{\arraycolsep}{4pt}
+\[
+ M_3=\begin{bmatrix}
+ C(\mathtt{00110})&C(\mathtt{01221})&C(\mathtt{01001})\\
+ C(\mathtt{01221})&C(\mathtt{02002})&C(\mathtt{22002})\\
+ C(\mathtt{01001})&C(\mathtt{22002})&C(\mathtt{01001})
+ \end{bmatrix},
+ \qquad L_3=(\mathbf0_5^t,\mathbf1_5^t,\mathbf0_5^t).
+\]}
+Over $\F_8$ take
+{\small\setlength{\arraycolsep}{4pt}
+\[
+ \widetilde M_8=\begin{bmatrix}
+ C(\mathtt{03223})&C(\mathtt{56546})&C(\mathtt{36742})\\
+ C(\mathtt{56456})&C(\mathtt{03223})&C(\mathtt{24763})\\
+ C(\mathtt{32476})&C(\mathtt{23674})&C(\mathtt{00000})
+ \end{bmatrix},
+ \qquad
+ \widetilde L_8=(6\mathbf1_5^t,2\mathbf1_5^t,\mathbf1_5^t).
+\]}
+Both adjacency matrices are symmetric with zero diagonal, and $L_3,\widetilde L_8$ are nonzero row vectors, agreeing with the fixed matrices in reference~\cite{rankarchive}. Definition~\ref{def:graphcode} gives the three- and eight-dimensional graph encodings $V_3,\widetilde V_8$; here $\widetilde V_8$ differs from $V_8$ in Lemma~\ref{lem:15_graphs}. Choose three distinct field elements $t_0=0,t_1=1,t_2=t$, where subscripts $0,1,2$ are representatives of elements of $\F_3$. Construct
+\[
+ \ket\lambda=\frac1{\sqrt3}\sum_{a\in\F_3}\ket a\otimes\ket{t_a},
+ \qquad
+ \ket\Psi=(V_3\otimes\widetilde V_8)\ket\lambda
+   =\frac1{\sqrt3}\sum_{a\in\F_3}
+        \ket{M_3;L_3^ta}\otimes\ket{\widetilde M_8;\widetilde L_8^tt_a}.
+\]
+By Definition~\ref{def:graphcode}, both encodings are isometries. Since the three input basis vectors are pairwise orthogonal, $\ket\lambda$ and \allowbreak $\ket\Psi$ are normalized. Combining corresponding parties of the two encodings gives a fifteen-party pure state with local space $\C^3\otimes\C^8\cong\C^{24}$.
+
+Fix an arbitrary seven-element subset \allowbreak $T\subseteq[15]$ and let \allowbreak $U=T^c$. Retain the graph-encoding matrix notation of Section~\ref{sec:prelim}, denoting by \allowbreak $A_{s,T},\allowbreak B_{s,T},\allowbreak D_{s,T}$ the values of \allowbreak $\mathsf A_T,\allowbreak \mathsf B_T,\allowbreak \mathsf D_T$ in the encoding of local dimension \allowbreak $s$, respectively; use tilded matrices when \allowbreak $s=8$. Write \allowbreak $\rho_T=\tr_{T^c}\pr\Psi$. By Lemma~\ref{lem:graph_map}, the following three rank conditions suffice to establish \allowbreak $\rho_T=I_{24^7}/24^7$:
+\begin{equation}
+ \rk B_{3,T}=7,\qquad \rk A_{8,T}=7,\qquad
+ \max\{\rk D_{3,T},\rk D_{8,T}\}=8.
+ \label{eq:joint15conditions}
+\end{equation}
+First check these conditions, then calculate diagonal and cross-input terms of the reduced state separately. The archived exact finite-field elimination program \nolinkurl{graph_code/verify_graphs.py} gives
+\[
+ \rk B_{3,T}=\rk A_{8,T}=7
+\]
+for all $\binom{15}{7}=6435$ seven-element sets, with the following rank distribution of $D_{3,T},D_{8,T}$:
+\[
+\begin{array}{c|rrr}
+(\rk D_{3,T},\rk D_{8,T})&(8,8)&(8,7)&(6,8)\\\hline
+\text{Count}&5190&710&535
+\end{array}
+\]
+The above covers all 6435 seven-element sets, and at least one of $D_{s,T}$ has full column rank (eight columns), proving (~\eqref{eq:joint15conditions}).
+
+Write the reduction maps for the three- and eight-dimensional encodings as $\Phi_{3,T}$ and \allowbreak $\widetilde\Phi_{8,T}$, respectively. Using notation of Lemma~\ref{lem:graph_map}, let $J_{s,T}=I_{s^7}/s^7$. Then the reduction of $\ket\Psi$ on $T$ is
+\[
+ \rho_T=\frac13\sum_{a,b\in\F_3}
+ \Phi_{3,T}(\ket a\bra b)\otimes
+ \widetilde\Phi_{8,T}(\ket{t_a}\bra{t_b}).
+\]
+If $a\ne b$, then $t_a\ne t_b$ and both input matrix units have trace zero. At least one of $D_{s,T}$ has full column rank; by item 3 of Lemma~\ref{lem:graph_map} the reduction map of that factor sends the corresponding matrix unit to zero. This holds for every combination of $a\ne b$, so all off-diagonal terms vanish.
+
+For the remaining $a=b$ terms, $\rk A_{8,T}=7$ and item 2 of the lemma give
+\[
+ \widetilde\Phi_{8,T}(\pr{t_a})=J_{8,T}.
+\]
+Also, by $\rk B_{3,T}=7$ and item 1 of the lemma,
+\[
+ \frac13\sum_{a\in\F_3}\Phi_{3,T}(\pr a)
+ =\Phi_{3,T}(I_3/3)=J_{3,T}.
+\]
+Substituting the last two identities into the reduced-state sum gives
+\[
+ \rho_T=J_{3,T}\otimes J_{8,T}
+ =\frac{I_{24^7}}{24^7}.
+\]
+Since $T$ is an arbitrary seven-element subset, by definition $\ket\Psi$ is an $\AME(15,24)$ state.
+\end{proof}
+
+An earlier public record of this construction is included in reference~\cite{OQP}, which reports an independent recomputation of the rank conditions on all seven-element subsets.
+
+\subsection{Sufficient existence ranges for fifteen-party AME states}
+The preceding construction addresses dimension 24. For larger local dimensions, we first select parameters admitting a direct combination of three graph encodings, then use prime-power factorization and Lemma~\ref{prop:couple} to cover the remaining dimensions. The following theorem establishes the complete finite interval.
+\begin{theorem}\label{thm:15}
+For every integer $d$ satisfying $d\in\{60,66\}$ or \allowbreak $71\le d\le209$, there exists $\AME(15,d)$.
+\end{theorem}
+\begin{proof}
+Case 1. $d=66$.
+
+When $d=66=6\cdot11$, Corollary~\ref{lem:15_ranks} gives $r_{15}(6)\le8\le11$; Theorem 1 of reference~\cite{HZ} applies to odd primes $11$ and $16\le2\cdot11$, guaranteeing existence of $\AME(16,11)$. Applying Lemma~\ref{prop:couple} yields $\AME(15,66)$.
+
+\Needspace{3\baselineskip}\medskip\noindent Case 2. $d\in\{60,84,105,120,140,168\}$.
+
+For these six dimensions, successively choose three distinct auxiliary local dimensions
+\[
+ (a,b,c)\in\{(3,4,5),(3,4,7),(3,5,7),
+             (3,5,8),(4,5,7),(3,7,8)\},
+ \qquad d=abc.
+\]
+Each auxiliary dimension belongs to a graph encoding in Lemma~\ref{lem:15_graphs}. That lemma ensures the corresponding families of seven-element subsets are pairwise disjoint. Thus by Lemma~\ref{lem:three} it suffices to construct a tripartite pure state with single-party reductions $I_a/a,I_b/b,I_c/c$ to obtain a fifteen-party seven-uniform pure state of local dimension $d$.
+
+Take an integer matrix $F=(F_{ij})$ and a nonnegative integer matrix $W=(W_{ij})$, both of order $a\times b$, where $0\le F_{ij}<c$, $0\le i<a$, \allowbreak $0\le j<b$. Define
+\[
+ \ket\lambda=\sum_{i=0}^{a-1}\sum_{j=0}^{b-1}
+       \sqrt{\frac{W_{ij}}{abc}}\ket{i,j,F_{ij}},
+ \qquad
+ \ket\Psi=(V_a\otimes V_b\otimes V_c)\ket\lambda.
+\]
+As an example, for $d=60$ take the following weight and symbol matrices; the remaining five fixed matrix pairs are given in the fifteen-party weight matrices in file \nolinkurl{graph_code/rank_certificate_inputs.tex} accompanying reference~\cite{rankarchive}.
+{\small\setlength{\arraycolsep}{3pt}\[
+d=60,\qquad F=\begin{bmatrix}2&3&4&0\\1&4&0&2\\4&2&1&3\end{bmatrix},\qquad W=\begin{bmatrix}2&3&9&6\\12&2&6&0\\1&10&0&9\end{bmatrix}.\]}
+
+For each pair of matrices above, every row and column of $F$ has distinct entries, and
+\[
+ \sum_{j=0}^{b-1}W_{ij}=bc,\qquad
+ \sum_{i=0}^{a-1}W_{ij}=ac,\qquad
+ \sum_{\{(i,j):F_{ij}=u\}}W_{ij}=ab
+ \quad(0\le u<c).
+\]
+For example, when $d=60$, $(a,b,c)=(3,4,5)$, each row sum is 20, each column sum is 15, and the weight sum of each symbol is 12. The other five pairs directly satisfy the same three sets of sum identities.
+
+The first set of identities gives $\sum_{i,j}W_{ij}=abc$, so $\ket\lambda$ is normalized. In the triples of its support, any two coordinates uniquely determine the third: $(i,j)$ determines $F_{ij}$, while the uniqueness from $(i,F_{ij})$ or \allowbreak $(j,F_{ij})$ follows from the absence of repetitions in the rows and columns of $F$, respectively. Hence all off-diagonal matrix entries disappear upon tracing out any two factors. The three sets of sum identities give
+\[
+ \tr_{2,3}\pr\lambda=I_a/a,\qquad
+ \tr_{1,3}\pr\lambda=I_b/b,\qquad
+ \tr_{1,2}\pr\lambda=I_c/c.
+\]
+The families corresponding to the encodings are pairwise disjoint. Hence on any seven-element set $T$, for $s\in\{a,b,c\}$ at least two encodings satisfy the full-operator reduction condition $\Phi_{s,T}(B)=\tr(B)I_{s^7}/s^7$ of Lemma~\ref{lem:three}, and all three satisfy the reduction condition for maximally mixed input. By that lemma, after merging the parties of three encodings positionwise, $\ket\Psi$ is a seven-uniform pure state of local dimension $abc$, yielding AME states in the six listed dimensions.
+
+\Needspace{3\baselineskip}\medskip\noindent Case 3. The remaining dimensions in $71\le d\le209$.
+
+Let $71\le d\le209$ and factor $d=\prod_{i=1}^{\ell}p_i^{e_i}$, where $p_i$ are distinct primes and $e_i\ge1$. Multiply the prime-power factors belonging to $\{2,3,4,5,7,8\}$ to obtain $s$, and all other factors to obtain $q$, namely
+\[
+ s=\prod_{\{i:p_i^{e_i}\in\{2,3,4,5,7,8\}\}}p_i^{e_i},
+ \qquad q=d/s,
+\]
+The empty product is one, and $\gcd(s,q)=1$. Treat $q=1$ and \allowbreak $q>1$ separately: the former reduces to a proven direct construction; for the latter check existence of even-party AME states and the rank condition.
+
+If $q=1$, then $d=2^a b$, where $0\le a\le3$ and $b\in\{1,3,5,7,15,21,35,105\}$. If $b\le7$, then $d\le56$, contradicting $d\ge71$. If $b=15,21,35,105$, $71\le2^ab\le209$ gives respectively $d=120$, $84,168$, $140$ and $105$. All these dimensions were handled in Case 2.
+
+If $q>1$, every prime-power factor of $q$ is an odd prime power at least 9 or an even prime power at least 16. Thus for the odd prime-power factor $q_i\ge9$ of $q$, Theorem 1 of reference~\cite{HZ} gives $\AME(16,q_i)$; for its even prime-power factor $q_i\ge16$, Theorem~\ref{thm:even} gives $\AME(16,q_i)$. Lemma~\ref{lem:product} yields $\AME(16,q)$, and $q\ge9$.
+
+On the other hand, $s\le209/9<24$. Since
+\[
+ s=2^a3^b5^c7^e,\qquad 0\le a\le3,\quad b,c,e\in\{0,1\},
+\]
+the values satisfying $s<24$ are precisely $s$ listed in Table~\ref{tab:15} and 21. If $s=21$, then $9\le q\le209/21<10$, leaving only $q=9$; this contradicts $\gcd(s,q)=1$. Thus $s$ can only take the values in Table~\ref{tab:15}. For $s>1$ in the table we have $R_s\le8$, and $q\ge9$; hence $r_{15}(s)\le R_s<q$ from Corollary~\ref{lem:15_ranks} satisfies the rank condition of Lemma~\ref{prop:couple}. For $s=1$, Lemma~\ref{lem:projection} gives $\AME(15,q)$ from $\AME(16,q)$. Both cases yield $\AME(15,d)$, covering the whole interval.
+
+For example, for $d=90=10\cdot9$ the above factorization is $s=10,q=9$. Corollary~\ref{lem:15_ranks} gives $r_{15}(10)\le4\le9$, and $\AME(16,9)$ is guaranteed by Theorem 1 of reference~\cite{HZ}. Thus coupling a fifteen-party ten-dimensional seven-uniform mixed state with a sixteen-party nine-dimensional AME state yields $\AME(15,90)$. This illustrates how lowering rank bounds in composite dimensions directly improves existence results in smaller local dimensions.
+\end{proof}
+
+Of these, $\AME(15,140)$ already appears in Appendix H of reference~\cite{P}.
+\begin{table}[H]\centering\small
+\caption{All nonempty cases of $q>1$ in the fifteen-party interval factorization. The third column of each group gives the smallest $q$; for $s=1$ we set $R_1=1$ solely for uniform presentation.}\label{tab:15}
+\begin{tabular}{rrr@{\qquad}rrr}\toprule
+$s$&$R_s$&Minimum $q$&$s$&$R_s$&Minimum $q$\\\midrule
+1&1&71&8&1&9\\
+2&8&37&10&4&9\\
+3&3&25&12&2&11\\
+4&4&19&14&8&9\\
+5&5&16&15&3&11\\
+6&8&13&20&2&9\\
+7&1&11&&&\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{corollary}\label{cor:15} For every $d\ge71$ satisfying $d\ne210$, there exists $\AME(15,d)$.\end{corollary}
+\begin{proof}
+This follows directly from Theorem~\ref{thm:15} and the result concerning $d\ge211$ in reference~\cite{P}.
+\end{proof}
+The sufficient existence range does not include $d=210$, which does not imply nonexistence at this parameter.
+Using the even-party AME states, fifteen-party $2q$ existence families and rank recursion in reference~\cite{P2,P} as the baseline, the following 12 of the 142 listed dimensions in Theorem~\ref{thm:15d24} and ~\ref{thm:15} do not yield rank one from that recursion:
+\[
+ 24,60,66,78,84,90,102,105,114,120,138,168.
+\]
+Dimensions 90, 114 and 138 also appear in Yu's independent construction ~\cite{Yu,OQP}.
+
+\section{Existence of seventeen-party AME states}\label{sec:seventeen}
+First use Corollary~\ref{lem:17_ranks} to prove existence for specific seventeen-party AME states, then consider factorization of arbitrary integer local dimensions to establish a unified sufficient existence threshold. Both parts use Lemma~\ref{prop:couple}, requiring both the rank condition and existence of eighteen-party AME states.
+\subsection{Specific parameters}
+\begin{theorem}\label{thm:17points}
+For each of the following twenty local dimensions $d$, there exists $\AME(17,d)$:
+\[\begin{gathered}d\in\{68,76,92,108,116,124,148,164,168,172,188,196,\\212,236,244,252,732,780,804,852\}.\end{gathered}\]
+\end{theorem}
+\begin{proof}
+We divide the proof into three cases according to the auxiliary local dimension.
+
+\medskip\noindent Case 1. $s=4$.
+
+By Corollary~\ref{lem:17_ranks}, $r_{17}(4)\le16$. Take
+\[
+ q\in\{17,19,23,27,29,31,37,41,43,47,49,53,59,61,63\}.
+\]
+Except for \allowbreak $q=63$, all \allowbreak $q$ are odd prime powers at least 16, satisfying \allowbreak $18\le2q$; thus Theorem 1 of reference~\cite{HZ} assures existence of \allowbreak $\AME(18,q)$. For \allowbreak $q=63=7\cdot9$, the quantum code table ~\cite{CT187} and reference~\cite{HZ} give \allowbreak $\AME(18,7)$ and \allowbreak $\AME(18,9)$ respectively, and Lemma~\ref{lem:product} gives \allowbreak $\AME(18,63)$. Consequently, for each listed \allowbreak $q$, we have \allowbreak $16\le q$ and the required even-party AME state exists. Applying Lemma~\ref{prop:couple} gives fifteen \allowbreak $\AME(17,4q)$ states.
+
+\medskip\noindent Case 2. $s=24$.
+
+Corollary~\ref{lem:17_ranks} gives $r_{17}(24)\le6$. The $[[18,0,10]]_7$ code from the quantum code table ~\cite{CT187} gives $\AME(18,7)$, and $7\ge6$. Thus Lemma~\ref{prop:couple} yields $\AME(17,168)$.
+
+\medskip\noindent Case 3. $s=12$.
+
+By Corollary~\ref{lem:17_ranks}, $r_{17}(12)\le60$. Take $q\in\{61,65,67,71\}$, where 61, 67 and 71 are primes and the required eighteen-party AME states follow from Theorem 1 of reference~\cite{HZ}. For $q=65=5\cdot13$, quantum code table ~\cite{CT185} gives $\AME(18,5)$, reference~\cite{HZ} gives $\AME(18,13)$, and Lemma~\ref{lem:product} gives $\AME(18,65)$. All four $q$ are at least 60, so Lemma~\ref{prop:couple} yields $\AME(17,732)$, \allowbreak $\AME(17,780)$, \allowbreak $\AME(17,804)$ and \allowbreak $\AME(17,852)$.
+
+The fifteen, one and four parameters in the three cases are distinct and are precisely the twenty parameters in the theorem.
+\end{proof}
+Of these, fifteen $4q$ parameters follow from the previous rank-16 bound; the remaining five follow from rank-60 and rank-6 constructions.
+
+\subsection{Sufficient existence range}
+\Needspace{5\baselineskip}
+\begin{theorem}\label{thm:17}
+For all integers $d\ge1291$, there exists $\AME(17,d)$.
+\end{theorem}
+\begin{proof}
+Let $d\ge1291$. In the prime factorization of $d$, multiply prime-power factors belonging to $\{2,3,4,8\}$ to obtain $s$, and the remaining factors to obtain $q$ (the empty product is one). Thus
+\[
+ d=sq,\qquad s\in\{1,2,3,4,6,8,12,24\}.
+\]
+Since $s\le24<1291$, necessarily $q>1$.
+
+First check existence of even-party AME states. Each prime-power factor $q_i$ of $q$ is 5, 7, an odd prime power at least 9, or an even prime power at least 16. When $q_i=5,7$, a self-dual quantum code of distance 10 in quantum code table ~\cite{CT185,CT187} gives $\AME(18,q_i)$. When $q_i$ is an odd prime power and $q_i\ge9$, Theorem 1 of reference~\cite{HZ} gives the required even-party AME state; when $q_i$ is an even prime power and $q_i\ge16$, Theorem~\ref{thm:even} gives it. Repeatedly applying Lemma~\ref{lem:product} gives $\AME(18,q)$.
+
+Next check the rank condition. For $s=1$, Lemma~\ref{lem:projection} directly gives $\AME(17,q)$. For $s>1$, Corollary~\ref{lem:17_ranks} gives $R_s$ in Table~\ref{tab:17}. Since $q=d/s$ is an integer, the rank bound satisfies
+\[
+ q\ge R_s
+ \quad\Longleftrightarrow\quad
+ q>R_s-1
+ \quad\Longleftrightarrow\quad
+ d>s(R_s-1).
+\]
+Maximizing over all values of $s>1$ in the eight kinds of factorization, Table~\ref{tab:17} gives
+\[
+ \max_{s\in\{2,3,4,6,8,12,24\}}s(R_s-1)
+ =6(216-1)=1290.
+\]
+Thus when $d\ge1291$, for every possible $s>1$ we have $q\ge R_s\ge r_{17}(s)$. Applying Lemma~\ref{prop:couple} gives $\AME(17,d)$.
+\end{proof}
+\begin{table}[H]\centering\small
+\caption{Rank upper bounds and sufficient thresholds for the seventeen-party dimension factorizations. The last column gives a lower bound on $q$ when $d\ge1291$; for $s=1$ we set $R_1=1$.}\label{tab:17}
+\begin{tabular}{rrrr}\toprule
+$s$&$R_s$&$s(R_s-1)$&$\lfloor1290/s\rfloor+1$\\\midrule
+1&1&0&1291\\
+2&64&126&646\\
+3&27&78&431\\
+4&16&60&323\\
+6&216&1290&216\\
+8&1&0&162\\
+12&60&708&108\\
+24&6&120&54\\\bottomrule
+\end{tabular}
+\end{table}
+
+The twelve-dimensional rank bound 128 of reference~\cite{P} gives restriction $12(128-1)=1524$. We reduce that bound to $12(60-1)=708$, so the unified threshold is now determined by the six-dimensional upper bound 216.
+
+Hence the sufficient existence threshold decreases from 1525 to 1291 (we do not claim optimality). In the interval $1291\le d\le1524$, using the inputs, $2q$ existence families and rank recursion of reference~\cite{P2,P}, the dimensions for which rank one is not obtained are
+\[
+ 1308,1356,1380,1428,1452,1500,1524.
+\]
+These seven cases have earlier research records; no separate priority claim is made.
+
+\section*{Conclusion}
+The paired evaluation construction in characteristic two guarantees both Hermitian self-duality and MDS distance. Quadratic algebras over finite fields extend the odd-party existence range in prime-power dimensions to $2q+1$. In composite dimensions, joint graph encoding directly constructs pure states and improves sufficient existence ranges of coupling constructions by reducing auxiliary uniform-state rank. Our rank bounds beyond rank one are not claimed to be optimal.
+
+All six parameter pairs \allowbreak $(N,s)$ in Lemma~\ref{lem:lowfamilies} satisfy \allowbreak $r_N(s)\le s$. Hence for odd prime powers \allowbreak $t\ge\max\{s,(N+1)/2\}$ or even prime powers \allowbreak $t\ge\max\{s,(N+3)/2\}$, Lemma~\ref{prop:couple} and the corresponding prime-power AME constructions give \allowbreak $\AME(N,st)$. Similarly, the nineteen- and twenty-one-party auxiliary rank bounds give five specific parameters \allowbreak $\AME(19,134)$, \allowbreak $\AME(19,249)$, \allowbreak $\AME(21,268)$, \allowbreak $\AME(21,284)$, \allowbreak $\AME(21,292)$: their dimensions factor respectively as \allowbreak $2\cdot67,3\cdot83,4\cdot67,4\cdot71,4\cdot73$, satisfying the conditions of Corollary~\ref{lem:17_ranks} and Lemma~\ref{prop:couple}. For odd prime powers \allowbreak $t\ge17$, Theorem~\ref{thm:even} and reference~\cite{HZ} also yield \allowbreak $\AME(23,16t)$ and \allowbreak $\AME(25,16t)$ by tensor products.
+
+Furthermore, 57 groups of algebraic-curve rank bounds, five classes of nested algebraic-geometric code rank bounds, and corresponding sufficient AME existence families appear in the fixed supplementary materials ~\cite{rankarchive}. Archived examples include \allowbreak $\AME(23,104)$, \allowbreak $\AME(25,117)$, \allowbreak $\AME(25,143)$, \allowbreak $\AME(29,221)$ and \allowbreak $\AME(25,536)$. For each such rank upper bound \allowbreak $r_N(s)\le B$, if \allowbreak $t\ge\max(2,B)$ and \allowbreak $\AME(N+1,t)$ exists, Lemma~\ref{prop:couple} guarantees existence of \allowbreak $\AME(N,st)$. The 178 finite parameter pairs recorded in the archive include known cases and direct corollaries, and should not be interpreted as 178 new existence results.
+
+Open problems include general existence of $\AME(2q,q)$ for even prime powers, existence for fifteen parties in dimension 210, and further improvements of auxiliary uniform-state rank upper bounds.
+
+\section*{Data and code availability}
+Complete supplementary proofs, fixed matrices, rank-bound parameter indices, existence families, and exact verification programs are given in reference~\cite{rankarchive}. This paper uses version 1.2.0 (1 January 2027) of that archive, citing its concept DOI; for reproduction, select that version. The archived ZIP contains execution entry points, dependency instructions, checksums and rerun logs; the same fixed data are used in the main text. The matrices and cut checks for the direct fifteen-party dimension-24 construction, and the fifteen- and seventeen-party auxiliary rank bounds, are available in its \nolinkurl{graph_code/} directory.
+
+\begin{thebibliography}{99}
+\small\linespread{0.90}\selectfont\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Rains} E. M. Rains, Nonbinary quantum codes, \emph{IEEE Trans. Inf. Theory} 45, 1827--1832 (1999), \href{https://doi.org/10.1109/18.782103}{doi:10.1109/18.782103}.
+\bibitem{SW} D. Schlingemann, R. F. Werner, Quantum error-correcting codes associated with graphs, \emph{Phys. Rev. A} 65, 012308 (2002), \href{https://doi.org/10.1103/PhysRevA.65.012308}{doi:10.1103/PhysRevA.65.012308}.
+\bibitem{Ketkar} A. Ketkar, A. Klappenecker, S. Kumar, P. K. Sarvepalli, Nonbinary stabilizer codes over finite fields, \emph{IEEE Trans. Inf. Theory} 52, 4892--4914 (2006; preprint August 2005).
+\bibitem{Stichtenoth} H. Stichtenoth, \emph{Algebraic Function Fields and Codes}, 2nd ed., Springer (2009), \href{https://doi.org/10.1007/978-3-540-76878-4}{doi:10.1007/978-3-540-76878-4}.
+\bibitem{HCRLL} W. Helwig, W. Cui, J. I. Latorre, A. Riera, H.-K. Lo, Absolute maximal entanglement and quantum secret sharing, \emph{Phys. Rev. A} 86, 052335 (2012), \href{https://doi.org/10.1103/PhysRevA.86.052335}{doi:10.1103/PhysRevA.86.052335}.
+\bibitem{JX} L. Jin, C. Xing, Euclidean and Hermitian self-orthogonal algebraic geometry codes and their application to quantum codes, \emph{IEEE Trans. Inf. Theory} 58, 5484--5489 (2012), \href{https://doi.org/10.1109/TIT.2011.2177066}{doi:10.1109/TIT.2011.2177066}.
+\bibitem{Helwig} W. Helwig, Absolutely maximally entangled qudit graph states, \href{https://arxiv.org/abs/1306.2879}{arXiv:1306.2879} (2013).
+\bibitem{GZ} D. Goyeneche, K. {\fontspec{lmroman10-regular.otf}Życzkowski}, Genuinely multipartite entangled states and orthogonal arrays, \emph{Phys. Rev. A} 90, 022316 (2014), \href{https://doi.org/10.1103/PhysRevA.90.022316}{doi:10.1103/PhysRevA.90.022316}.
+\bibitem{Goyeneche} D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera, K. {\fontspec{lmroman10-regular.otf}Życzkowski}, Absolutely maximally entangled states, combinatorial designs, and multiunitary matrices, \emph{Phys. Rev. A} 92, 032316 (2015; preprint June 2015).
+\bibitem{GR} M. Grassl, M. R{\fontspec{lmroman10-regular.otf}ö}tteler, Quantum MDS codes over small fields, \emph{Proc. IEEE ISIT}, 1104--1108 (2015), \href{https://doi.org/10.1109/ISIT.2015.7282626}{doi:10.1109/ISIT.2015.7282626}.
+\bibitem{HGS} F. Huber, O. G\"uhne, J. Siewert, Absolutely maximally entangled states of seven qubits do not exist, \emph{Phys. Rev. Lett.} 118, 200502 (2017), \href{https://doi.org/10.1103/PhysRevLett.118.200502}{doi:10.1103/PhysRevLett.118.200502}.
+\bibitem{Raissi} Z. Raissi, C. Gogolin, A. Riera, A. Acín, Optimal quantum error correcting codes from absolutely maximally entangled states, \emph{J. Phys. A: Math. Theor.} 51, 075301 (2018), \href{https://doi.org/10.1088/1751-8121/aaa151}{doi:10.1088/1751-8121/aaa151}.
+\bibitem{Keevash} P. Keevash, The existence of designs II, \href{https://arxiv.org/abs/1802.05900}{arXiv:1802.05900} (2018).
+\bibitem{FF18} W. Fang, F.-W. Fu, Two new classes of quantum MDS codes, \emph{Finite Fields Appl.} 53, 85--98 (2018), \href{https://doi.org/10.1016/j.ffa.2018.06.003}{doi:10.1016/j.ffa.2018.06.003}.
+\bibitem{Klobus} W. K{\fontspec{lmroman10-regular.otf}ł}obus, A. Burchardt, A. Ko{\fontspec{lmroman10-regular.otf}łodziej}ski, M. Pandit, T. V{\fontspec{lmroman10-regular.otf}é}rtesi, K. {\fontspec{lmroman10-regular.otf}Życzkowski}, W. Laskowski, $k$-uniform mixed states, \emph{Phys. Rev. A} 100, 032112 (2019), \href{https://doi.org/10.1103/PhysRevA.100.032112}{doi:10.1103/PhysRevA.100.032112}.
+\bibitem{FF19} W. Fang, F.-W. Fu, Some new constructions of quantum MDS codes, \emph{IEEE Trans. Inf. Theory} 65, 7840--7847 (2019), \href{https://doi.org/10.1109/TIT.2019.2939114}{doi:10.1109/TIT.2019.2939114}; preprint \href{https://arxiv.org/abs/1804.08213v3}{arXiv:1804.08213v3}.
+\bibitem{HG} F. Huber, M. Grassl, Quantum codes of maximal distance and highly entangled subspaces, \emph{Quantum} 4, 284 (2020), \href{https://doi.org/10.22331/q-2020-06-18-284}{doi:10.22331/q-2020-06-18-284}.
+\bibitem{Ball} S. Ball, Some constructions of quantum MDS codes, \emph{Des. Codes Cryptogr.} 89, 811--821 (2021), \href{https://doi.org/10.1007/s10623-021-00846-y}{doi:10.1007/s10623-021-00846-y}.
+\bibitem{Shi2021} F. Shi, M.-S. Li, L. Chen, X. Zhang, $k$-uniform states and quantum information masking, \emph{Phys. Rev. A} 104, 032601 (2021), \href{https://doi.org/10.1103/PhysRevA.104.032601}{doi:10.1103/PhysRevA.104.032601}.
+\bibitem{Sok} L. Sok, Constructions of optimal Hermitian self-dual codes from unitary matrices, \emph{Finite Fields Appl.} 79, 102000 (2022), \href{https://doi.org/10.1016/j.ffa.2022.102000}{doi:10.1016/j.ffa.2022.102000}; preprint \href{https://arxiv.org/abs/1911.10456}{arXiv:1911.10456}.
+\bibitem{GalHern} C. Galindo, F. Hernando, On the generalization of the construction of quantum codes from Hermitian self-orthogonal codes, \emph{Des. Codes Cryptogr.} 90, 1103--1112 (2022), \href{https://doi.org/10.1007/s10623-022-01018-2}{doi:10.1007/s10623-022-01018-2}.
+\bibitem{CT185} M. Grassl, \href{https://www.codetables.de/QECC.php?q=25&n=18&k=0}{Code table entry $[[18,0,10]]_5$}, self-dual quasi-cyclic code, construction type Ball (last modified 23 May 2024; accessed 1 January 2027).
+\bibitem{CT187} M. Grassl, \href{https://www.codetables.de/QECC.php?q=49&n=18&k=0}{Code table entry $[[18,0,10]]_7$}, self-dual quasi-cyclic code, construction type Ball (last modified 23 May 2024; accessed 1 January 2027).
+\bibitem{Zhang2024} X. Zhang, S. Pang, S.-M. Fei, Z.-J. Zheng, Purity and construction of arbitrary dimensional $k$-uniform mixed states, \emph{Adv. Quantum Technol.} 7, 2400245 (2024), \href{https://doi.org/10.1002/qute.202400245}{doi:10.1002/qute.202400245}.
+\bibitem{WanZhu25} R. Wan, S. Zhu, Three classes of propagation rules for generalized Reed-Solomon codes and their applications to EAQECCs, \emph{Discrete Math.} 348, 114405 (2025), \href{https://doi.org/10.1016/j.disc.2025.114405}{doi:10.1016/j.disc.2025.114405}.
+\bibitem{WZ} S. Zhu, R. Wan, On the existence of Galois self-dual GRS and TGRS codes, \emph{Finite Fields Appl.} 105, 102608 (2025; preprint 2022), \href{https://doi.org/10.1016/j.ffa.2025.102608}{doi:10.1016/j.ffa.2025.102608}.
+\bibitem{Cha} H. Cha, Non-existence of stabilizer absolutely maximally entangled states across infinitely many configurations, \href{https://arxiv.org/abs/2603.13442v2}{arXiv:2603.13442v2} (first posted 13 March 2026; version 2, 23 March 2026).
+\bibitem{WMBA} J. W\'ojcik, O. Makuta, W. Bruzda, R. Augusiak, Nonexistence of absolutely maximally entangled canonical graph states in even local dimensions, \href{https://arxiv.org/abs/2603.18193v4}{arXiv:2603.18193v4} (first posted 18 March 2026; version 4, 28 December 2026).
+\bibitem{Review} G. Rajchel-Mieldzio\'c, R. Bistro\'n, A. Rico, A. Lakshminarayan, K. \.Zyczkowski, Absolutely maximally entangled pure states of multipartite quantum systems, \emph{Rep. Prog. Phys.} 89, 057601 (2026), \href{https://doi.org/10.1088/1361-6633/ae672a}{doi:10.1088/1361-6633/ae672a}.
+\bibitem{WL} P. Wang, J. Luo, A generic construction on self-orthogonal algebraic geometric codes and its applications, \emph{Des. Codes Cryptogr.} 94, 89 (2026), \href{https://doi.org/10.1007/s10623-026-01824-y}{doi:10.1007/s10623-026-01824-y}.
+\bibitem{Shi7} F. Shi, X. Zhang, Q. Zhao, L. Li, Complete existence classification of seven-partite absolutely maximally entangled states, \href{https://arxiv.org/abs/2608.01011v1}{arXiv:2608.01011v1} (2 August 2026).
+\bibitem{BB} S. Bevins, Y. Bidav, Symmetry-guided constructions of absolutely maximally entangled states in five open cases, \href{https://arxiv.org/abs/2608.05781v2}{arXiv:2608.05781v2} (first posted 6 August 2026).
+\bibitem{HZ} M. Hontarenko, K. {\fontspec{lmroman10-regular.otf}Życzkowski}, Absolutely Maximally Entangled States for Odd Prime Power Local Dimension, \href{https://arxiv.org/abs/2609.11796v2}{arXiv:2609.11796v2} (first posted 10 September 2026; version 2, 13 November 2026).
+\bibitem{CT158} M. Grassl, \href{https://www.codetables.de/QECC.php?q=64&n=15&k=0}{Code table entry $[[15,0,8]]_8$}, self-dual cyclic code, construction type Gra (last modified 21 October 2026; accessed 1 January 2027).
+\bibitem{CT178} M. Grassl, \href{https://www.codetables.de/QECC.php?q=64&n=17&k=0}{Code table entry $[[17,0,9]]_8$}, self-dual cyclic code, construction type Gajewski (last modified 21 October 2026; accessed 1 January 2027).
+\bibitem{ZMYS} C. Zhao, W. Ma, T. Yan, Y. Sun, Hermitian self-dual MDS twisted generalized Reed--Solomon codes, \emph{Entropy} 28(11), 1169 (2026), \href{https://doi.org/10.3390/e28111169}{doi:10.3390/e28111169}.
+\bibitem{ZM} C. Zhao, W. Ma, Complete classification and construction of Hermitian self-dual generalized Reed--Solomon codes, \emph{Finite Fields Appl.} 119, 102952 (2027; available online in 2026), \href{https://doi.org/10.1016/j.ffa.2026.102952}{doi:10.1016/j.ffa.2026.102952}; preprint \href{https://arxiv.org/abs/2602.06377}{arXiv:2602.06377}.
+\bibitem{P2} P. Pandya, Explicit Absolutely Maximally Entangled states in dimensions twice a prime power, \href{https://arxiv.org/abs/2611.17216v2}{arXiv:2611.17216v2} (first posted 12 November 2026; version 2, 13 November 2026).
+\bibitem{P} P. Pandya, Absolutely maximally entangled states in composite dimensions beyond product constructions, \href{https://arxiv.org/abs/2612.00509v2}{arXiv:2612.00509v2} (first posted 30 November 2026; version 2, 18 December 2026).
+\bibitem{OpenRSI} OpenRSI Foundation. Absolutely maximally entangled states AME(19,9) and AME(23,11), D44, 2026-12-02. \href{https://github.com/OpenRSI-Foundation/openrsi-physics/blob/9118c0d523fb6631894bafcaf5fc201832b2c2f9/data/site.json}{Fixed result record (9118c0d)}.
+\bibitem{CL} X. Cheng, M. Li, Construction of self-orthogonal codes and applications to quantum codes, \emph{Entropy} 28(12), 1339 (2026), \href{https://doi.org/10.3390/e28121339}{doi:10.3390/e28121339} (3 December 2026).
+\bibitem{McG} G. McGuire, Quantum MDS codes with $d>q+1$, \href{https://arxiv.org/abs/2612.17724v3}{arXiv:2612.17724v3} (first posted 10 December 2026; version 3, 21 December 2026); see also the \href{https://arxiv.org/abs/2612.17724v1}{first version}.
+\bibitem{Bench} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng, X. Bai, Y. Li, X. Han, Y. Li, C. Li, Y. Sun, S. Xiang, W. Zhang, Z. Li, B. Czech, X. Fan, H. Zhou, U. Singh, H. Banjade, S. Das, K. Shum, Y. Peng, K. Liang, J. Wang, K. Tlili, L. Yan, C. Xue, Y. Chen, H. Mariji, Y. Wang, Y. He, X. Huang, K. Lin, R. Wang, J. Zhang, M. Ahmadi, L. Bainsla, S. Chu, S. Dyda, P. Escapil-Inchauspé, C. Han, K. Liu, N. Sheoran, K. Walayat, C. Xu, S. Zhang, C. Zhang, Z. Zhao, M. Chen, X. Cui, C. Li, X. Liu, Z. Miao, S. Wang, F. Xu, L. Xu, Z. Yang, A. Zang, M. Gao, F. Yan, R. Dong, J. Xie, L. Lai, A. Qin, Y. Wang, T. Rothschild, A. Mishra, R. Bharat, M. Birring, R. S. MacKay, R. Poovendran, P. Kránitz, A. Yuille, OpenPhysics-Bench: Measuring autonomous AI research at the frontier of physics, \href{https://arxiv.org/abs/2612.18501v1}{arXiv:2612.18501v1} (11 December 2026), Appendix E, D44.
+\bibitem{ZhangCriterion} Y.-X. Zhang. An integer criterion for absolutely maximally entangled states. Technical note, v1, Zenodo, 2026-12-16. DOI: \href{https://doi.org/10.5281/zenodo.25297375}{10.5281/zenodo.25297375}.
+\bibitem{fela15} felayerlatos, Nonexistence of unrestricted AME(15,3) by a Lean-verified three-copy certificate, Open Quantum Problems, issue 160 (18 December 2026), \url{https://github.com/jpbruneton/open_quantum_problems/issues/160}.
+\bibitem{Pnonexist} P. Pandya, Absolutely maximally entangled states of fifteen qutrits do not exist, \href{https://arxiv.org/abs/2612.37243v1}{arXiv:2612.37243v1} (22 December 2026).
+\bibitem{Yu} H.-M. Yu, Three fifteen-party absolutely maximally entangled states, Physics Commons issue 10826, proof and verification code (27 December 2026), \href{https://github.com/hmyuuu/OP/tree/bee2df77647993ad68da3010190b29d88430abe2/problems/PC-261}{fixed commit}.
+\bibitem{OQP} Open Quantum Problems, E14: Absolutely maximally entangled states, \url{https://openquantumproblems.com/p/E14} (accessed 2 January 2027).
+\bibitem{rankarchive} X. Ge, Y. Zang, Z. Tian, \emph{Rank Bounds for Odd-Party Uniform Mixed States and Corresponding AME Existence Families: Consolidated Supplementary Proofs and Verification Certificates}, version 1.2.0, Zenodo (1 January 2027), \href{https://doi.org/10.5281/zenodo.25790697}{doi:10.5281/zenodo.25790697}.
+\end{thebibliography}
+\end{document}
