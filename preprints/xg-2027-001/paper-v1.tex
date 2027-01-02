@@ -1,0 +1,1274 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% WinEdt: UTF-8; XeLaTeX twice (or until references stabilize).
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,longtable,array,float,geometry,xcolor,calc,hyperref,enumitem}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=.86]{DejaVu Sans Mono}}{\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}}
+\IfFontExistsTF{Liberation Serif}{\newfontfamily\latinfont{Liberation Serif}}{\IfFontExistsTF{Times New Roman}{\newfontfamily\latinfont{Times New Roman}}{\newfontfamily\latinfont{Latin Modern Roman}}}
+
+
+\geometry{left=24mm,right=24mm,top=25mm,bottom=25mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.2em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.09}
+\raggedbottom
+\hypersetup{colorlinks=true,allcolors=black,breaklinks=true,pdftitle={Nonexistence of Butson-Type Hadamard Matrices},pdfauthor={Xi Ge, Zihong Tian}}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\refname}{References}
+\renewcommand{\tablename}{Table}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{rem}[theorem]{Remark}
+\newcommand{\BH}{\operatorname{BH}}
+\newcommand{\GH}{\operatorname{GH}}
+\newcommand{\EA}{\operatorname{EA}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nrm}{\mathcal N}
+\newcommand{\meantr}{\mathcal T}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\SzoName}{{\latinfont Szöll{\latinfont ő}si}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\PA}{\operatorname{PAut}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\au}{\operatorname{aug}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\muf}{\mu_{10}}
+\newcommand{\fth}{\F_{13}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ch}{\chi}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\half}{\tfrac12}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{navy}{HTML}{000000}
+\definecolor{teal}{HTML}{000000}
+\definecolor{graytext}{HTML}{000000}
+\newcommand{\manualthm}[1]{\par\noindent\textbf{#1}\quad}
+
+\providecommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\providecommand{\lbl}[1]{\textbf{#1}}
+\providecommand{\C}{\mathbb C}
+\providecommand{\oo}{\mathcal O}
+\providecommand{\DA}{\mathcal A}
+\providecommand{\DB}{\mathcal B}
+\providecommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\providecommand{\dlt}{\Delta}
+
+% R22: final editorial revision of R21; mathematical statements and original proof locators retained.
+% Authors confirmed the concept DOI for the English supplement V1.1.0.
+\newcommand{\SupplementDOI}{10.5281/zenodo.25866483}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Nonexistence of Butson-Type Hadamard Matrices}\par\vspace{0.65em}{\large Xi Ge\qquad Zihong Tian}\par\end{center}
+\begin{abstract}
+We study the nonexistence of Butson-type Hadamard matrices, focusing on phase numbers that are products of two distinct prime powers. Using decompositions of vanishing sums of roots of unity, phase projections, joint difference counting and determinant congruences, we prove that for any distinct primes $p,q$ and positive integers $a,b$, $\BH(p+q,p^aq^b)$ does not exist. For $p>q\ge5$ and $1\le s<p$, we show that $\BH(p+sq,p^aq^b)$ does not exist when $s\le4$, and give exclusion conditions when $s=5,6$; for $s\ge7$, existence requires $p\le(s-3)^2+3$. When $q=5$, existence requires $p\le\max\{6s,19s/3-6\}$; for any distinct primes $p>q\ge5$ and any $\varepsilon>0$, the uniform upper bound $p\le s^2-((2048/27)^{1/4}-\varepsilon)s^{3/2}$ holds for sufficiently large $s$. For primes $p\ge5$ and $a\ge1$, we prove the nonexistence of $\BH(2p+6,3p^a)$; when $3\le s<p$, a necessary condition for the existence of $\BH(2p+3s,3p^a)$ is $2p+3s<3s^2+4s+3$. We further exclude $\BH(25,21)$, $\BH(31,39)$, $\BH(40,39)$, $\BH(55,91)$, $\BH(68,87)$ and the corresponding one-sided prime-power phases.
+\end{abstract}
+\noindent\textbf{Keywords:} Butson-type Hadamard matrix; vanishing sums of roots of unity; nonexistence; phase projection; determinant congruence
+\section{Introduction}
+Hadamard matrices are important objects in combinatorics, with applications to combinatorial designs, error-correcting codes, communications and cryptography. Generalizing their real entries from $\{1,-1\}$ to complex numbers on the unit circle gives complex Hadamard matrices. These are closely related to mutually unbiased bases and play an important role in quantum state tomography and quantum information processing \cite{TZ}. In 1962, Butson \cite{Butson} introduced complex Hadamard matrices whose entries are roots of unity. Let $n,h$ be positive integers and write $\zeta_h=\exp(2\pi\mathrm i/h)$ and $\mu_h=\langle\zeta_h\rangle$. If all entries of a complex matrix of order $n$, denoted by $H$, belong to $\mu_h$ and
+\begin{equation}\label{def:BH}
+ HH^*=nI_n,
+\end{equation}
+where $H^*$ denotes conjugate transpose and $I_n$ is the identity matrix of order $n$, then $H$ is called a Butson-type Hadamard matrix, written $H\in\BH(n,h)$. Here $h$ is the allowed phase number; not all $h$-th roots need occur. Real Hadamard matrices correspond to $h=2$. Fourier matrices and Kronecker products provide basic existence results and recursive constructions \cite{TZ,SWX}. Butson-type Hadamard matrices are also special cases of complex generalized weighing matrices, which can be used to construct Hermitian self-orthogonal codes over finite fields and quantum error-correcting codes \cite{Egan}. Determining their existence for various orders and phase numbers is thus important.
+
+Previous investigations of the nonexistence of Butson-type Hadamard matrices have principally used algebraic number theory, vanishing sums of roots of unity, matrix classification and combinatorial structures. De Launey \cite{deLauney} studied the nonexistence of generalized weighing matrices using algebraic number theory, while Brock \cite{Brock} derived necessary conditions for generalized Hadamard matrices via Hermitian congruences over cyclotomic fields. For $H\in\BH(n,h)$, necessarily $|\det H|^2=n^n$ and $\det H\in\Z[\zeta_h]$; norm equations over cyclotomic fields thus provide important arithmetic obstructions. In 1997, Haagerup \cite{Haagerup} proved that every complex Hadamard matrix of order five is equivalent to the Fourier matrix of order five. Together with that Fourier matrix this gives the necessary and sufficient condition $5\mid h$ for the existence of $\BH(5,h)$. In 1999, Schmidt \cite{SchmidtDescent} developed the field descent method for cyclotomic integers, using multiplication by roots of unity to locate them in subfields under a given absolute-value constraint and providing an important tool for such norm obstructions. In 2000, Winterhof \cite{Winterhof} investigated nonexistence for prime-power and twice-prime-power phases. He proved that when $p$ is a prime congruent to 3 modulo 4 and $a\ge1$, if the odd integer $n$ has a prime divisor that is a quadratic nonresidue modulo $p$ and occurs to an odd power, neither $\BH(n,p^a)$ nor $\BH(n,2p^a)$ exists. In the same year, Lam and Leung \cite{LL} established a decomposition theory for vanishing sums of roots of unity. In particular, for distinct primes $p,q$ and positive integers $a,b$, if $\BH(n,p^aq^b)$ exists and $n>1$ then $n=up+vq$ for nonnegative integers $u,v$. However, for $n=p+q$ or, more generally, $n=p+sq$, this necessary condition is always satisfied and cannot directly determine nonexistence. In 2009, Banica, Bichon and Schlenker \cite{BBS} used parity of row differences to show that for any odd prime $p$ and positive integer $b$, $\BH(p+2,2p^b)$ does not exist. In 2016, Hiranandani and Schlenker \cite{HS} gave nonexistence results under additional structural assumptions for distinct primes $p,q\ge5$, order $p+q$ and phase number $pq$; they raised the general nonexistence problem for $\BH(p+q,pq)$. In 2020, Lampio, {\latinfont Östergård} and \SzoName{}\cite{Lampio} used exhaustive computational enumeration to prove the nonexistence of $\BH(8,15)$, $\BH(11,10)$, $\BH(11,14)$ and $\BH(11,15)$, resolving small parameters not excluded by classical necessary conditions. In 2025, Egan \cite{Egan} reviewed necessary existence conditions for complex generalized weighing matrices, their constructions and progress on small parameters. In 2026, Czifra, Matolcsi and \SzoName{}\cite{CMS} established a new nonexistence criterion using positive definite functions on finite groups. They proved that for primes $p\equiv1\pmod4$, $\BH(p+1,2p)$ does not exist, and gave alternative proofs of nonexistence for $\BH(p+2,2p)$ and $\BH(5,12)$. However, the criterion does not exclude $\BH(8,15)$, known to be nonexistent, and cannot exclude order-eight matrices whose phase number is a positive multiple of 15. Subsequently, in their 2026 preprint, Bruzda, Czifra, Nagy and \SzoName{}\cite{BCNS} studied three-phase projections of $\BH(p+3s,3p)$ under $p\equiv2\pmod3$ and $2\le s<p$, deriving common multiplicity equations from projection Gram matrices. Their Theorem 3.3 further proves that if $p\equiv2\pmod3$, $n=p+3s$, $\sqrt{4p+5}\le2s-3\le2p-5$, $k=(n-1-\sqrt{(n-1)(n-4s+3)})/2$ is integral, $4s-3$ is not a perfect square, and the unique nonincreasing nonnegative integer solution of the multiplicity equations $u+v+w=n$ and $uv+uw+vw=s(n-1)$ is $(n-k-1,k,1)$, then $\BH(n,3p)$ does not exist. Using the spectrum of strongly regular graphs, that theorem excludes $\BH(17,15)$. They also exclude $\BH(16,15)$ by projection classification and finite-field lifting, and explicitly establish the nonexistence of $\BH(50,87)$. However, these projection methods mainly address phase number $3p$; their general results remain constrained by congruence or projection structure. Proving nonexistence of $\BH(p+q,pq)$ without structural restrictions, extending nonexistence criteria for $\BH(p+sq,p^aq^b)$ to arbitrary products of two prime powers, and establishing general necessary relations between primes $p,q$ and integer $s$ are the central problems of this paper.
+
+Using decomposition of vanishing sums of roots of unity, phase projections, integer lifting and joint difference counting, we first prove that for arbitrary distinct primes $p,q$ and positive integers $a,b$ there is no
+\[
+ \BH(p+q,p^aq^b).
+\]
+This resolves the nonexistence problem raised in \cite{HS} and extends the phase number to arbitrary products of two prime powers. For distinct primes $p>q\ge5$, positive integers $a,b$ and $1\le s<p$, we further show that when $s\le4$, $\BH(p+sq,p^aq^b)$ does not exist; for $s=5,6$, nonexistence holds apart from a few parameters not excluded by our theorem; when $s\ge7$, existence requires $p\le(s-3)^2+3$. In particular, for $q=5$ we obtain the linear bound $p\le\max\{6s,19s/3-6\}$. For any distinct primes $p>q\ge5$ and each $\varepsilon>0$, sufficiently large $s$ satisfies the uniform upper bound
+\[
+ p\le s^2-\big((2048/27)^{1/4}-\varepsilon\big)s^{3/2}.
+\]
+For primes $p\ge5$ and positive integers $a$, we establish the nonexistence of $\BH(2p+6,3p^a)$; for $3\le s<p$, the existence of $\BH(2p+3s,3p^a)$ requires $2p+3s<3s^2+4s+3$. Using determinant congruences and joint difference counting, we further exclude $\BH(25,3\cdot7^a)$, \allowbreak$\BH(31,3\cdot13^a)$, \allowbreak$\BH(40,3\cdot13^a)$, \allowbreak$\BH(55,7\cdot13^a)$ and $\BH(68,3\cdot29^a)$, where $a\ge1$. Combining known necessary conditions with our criteria, among the 273 parameter pairs with prime $p>3$, $2\le s<p$ and $p+3s\le100$, at least 261 satisfy nonexistence of $\BH(p+3s,3p^a)$ for every positive integer $a$.
+
+Section 2 gives preliminaries, Section 3 develops necessary conditions, Sections 4--7 discuss nonexistence by matrix type, and Section 8 discusses open problems. Longer proofs for local configurations, the complete parameter tables and exact verification programs are given in the English supplementary material \cite{Supplement}, which retains the original proof numbering.
+\section{Notation and preliminaries}
+Use the definition in \eqref{def:BH}. Write $I_n,J_n$ for the identity and all-ones matrices of order $n$, respectively. From $HH^*=nI_n$ we obtain $H^*H=nI_n$, so the entrywise quotients of any two distinct rows or columns sum to zero.
+\begin{definition}\label{def:equiv}
+Two matrices are equivalent in our sense if one is obtained from a $\BH(n,h)$ matrix by permuting rows and columns and multiplying individual rows or columns by roots of unity in $\mu_h$. These are the standard equivalence operations for complex Hadamard matrices \cite{TZ}, with multiplication restricted to the allowed group of roots.
+\end{definition}
+
+These operations correspond to multiplication by unitary matrices on the left and right and preserve the BH property; phase normalizations below use only these operations. Entrywise complex conjugation and Galois automorphisms of cyclotomic fields also preserve the BH property because they preserve the allowed group of roots and commute with complex conjugation. These may be used in existence tests and multiplicity analysis, but need not be equivalences in the sense of Definition \ref{def:equiv}.
+
+Write $C_m=\mathbb Z_m=\mathbb Z/m\mathbb Z$, using additive notation for group elements; $C_m^\times$ denotes the group of units modulo $m$. Let $\mathbb F_p$ be the finite field of order $p$, and $\ord_m(u)$ the multiplicative order of the unit $u$ modulo $m$. Denote the cyclotomic polynomial by $\Phi_m$ and Euler's function by $\varphi(m)=|C_m^\times|$. The discrete valuation at a prime $\ell$ is $v_\ell$, i.e., for a nonzero integer $m$, the highest exponent of $\ell$ dividing $m$. We follow \cite{Washington} for conventions concerning cyclotomic fields, decomposition groups and complex conjugation.
+
+For a number field $F$, let $\mathcal O_F$ denote its ring of integers and $N_{K/F}$ the relative norm, namely $N_{K/F}(z)=\prod_\sigma\sigma(z)$, with the product over the embeddings $\sigma:K\hookrightarrow\mathbb C$ fixing $F$. Elements of $\Z[\zeta_3]$ are Eisenstein integers; their norm is $z\bar z$. The Frobenius automorphism at an unramified prime $\ell$ induces the $\ell$-th power map on the residue field. For a matrix $V$, denote by $\|V\|_F^2=\sum_{i,j}|V_{ij}|^2$ the squared Frobenius norm. Write $[P]$ for the indicator of proposition $P$. Hamming distance between equal-length words counts the differing coordinates. An exact cover selects members of a given family of subsets such that each element to be covered appears exactly once.
+
+\begin{definition}\label{def:cycle}
+For a positive integer $h$ and a prime $r\mid h$, the $r$ elements, each taken once, of a coset of the subgroup of order $r$ in $\mu_h$ are called an $r$-cycle. Their sum is zero. This terminology follows the prime-order coset decomposition of Lam and Leung \cite{LL}.
+\end{definition}
+
+\begin{definition}\label{def:projection}
+For distinct primes $p,q$ and $a,b\ge1$, every $p^aq^b$-th root of unity has a unique representation $\zeta_{p^a}^{x}\zeta_{q^b}^{y}$, where $x\in C_{p^a}$ and $y\in C_{q^b}$. For matrix entries decomposed in this way, the matrices formed by the first and second factors respectively are the corresponding phase projections. We examine row and column differences via this decomposition; see \cite{BCNS} for the related projection idea based on entrywise powers.
+\end{definition}
+
+Group indices are always evaluated in their groups; $\supp v=\{t:v_t\ne0\}$, and $\ind{E}$ denotes the indicator of $E$. Matrix ranks are taken over the indicated number field or finite field. For $n=p+sq$ with $1\le s<p$, we have $q\nmid n$ and $p\nmid n$.
+
+\begin{lemma}\label{r16:lift}
+Let $D_0$ be an integer matrix and $q$ a prime. If $\operatorname{rank}_{\F_q}D_0=\operatorname{rank}_{\Q}D_0$, every kernel vector modulo $q$ lifts to an integer kernel vector.
+\end{lemma}
+\begin{proof}
+Let $r$ be the common rank. The case $r=0$ is immediate. Otherwise choose an $r$-order minor invertible modulo $q$; its rows and columns determine the principal equations and variables. Lift the remaining coordinates of the specified kernel vector modulo $q$ arbitrarily to integers and solve the principal equations. The minor is invertible over the rationals and the denominators of the resulting rational numbers are coprime to $q$. The principal equations modulo $q$ have a unique solution, so the full vector modulo $q$ equals the original kernel vector. Rank $r$ ensures that the other equations are rational linear combinations of the principal equations and are satisfied. Choose a common multiple $d$ of all denominators with $(d,q)=1$, choose an integer $t$ such that $dt\equiv1\pmod q$, and multiply the vector by $dt$. The result is an integer kernel vector unchanged modulo $q$.
+\end{proof}
+
+\begin{lemma}\label{r16:minor}
+Let $D_0$ be a $0,1$ matrix whose columns are divided into three groups, each row having at most one 1 in each group. For any minor of order $l$, if the smallest group of its columns contains $j$ columns, the absolute determinant is at most the product of the numbers of nonzero entries in these $j$ columns (1 when $j=0$).
+\end{lemma}
+\begin{proof}
+For a minor of order $l$, choose the group with the fewest columns, say $j\le l/3$. Expand along these $j$ columns, whose eligible row sets are disjoint. Upon deleting this group, negate one of the remaining two groups. Each row of the resulting matrix has at most one of each $1,-1$, so its determinant is $0,\pm1$ (expand along a sparse row, or else the sum of the columns is zero). The original minor is thus bounded in absolute value by the product of the nonzero counts of these $j$ columns, with empty product 1.
+\end{proof}
+
+\section{Necessary conditions for the existence of Butson-type Hadamard matrices}\label{sec:necessary}
+
+This section develops necessary conditions used below, starting with phase projections onto individual prime-order subgroups and their counting properties, followed by determinant conditions, parameter upper bounds and rank restrictions.
+
+\subsection{Phase projections}\label{sec:cycle}\label{sec:triangle}
+
+\begin{lemma}\label{r16:cycle}
+Let $p,q$ be distinct odd primes, $a,b\ge1$, $1\le s<p$, and $n=p+sq$. Suppose $H\in\BH(n,p^aq^b)$ and write $H_{ij}=\zeta_{p^a}^{x_{ij}}\zeta_{q^b}^{y_{ij}}$. The entrywise quotients of any two distinct rows or columns decompose into one $p$-cycle $P$ and $s$ $q$-cycles $Q_1,\ldots,Q_s$. On $P$, the differences of the $p^a$-component exponents run through a coset of a subgroup of order $p$, while the $q^b$-component differences are constant. On each $Q_j$, the former are constant and the latter run through a coset of a subgroup of order $q$.
+\end{lemma}
+\begin{proof}
+By the group-ring decomposition of Lam and Leung \cite{LL} for two prime factors, when the phase number $p^aq^b$ has exactly two distinct prime divisors, a vanishing sum of roots of unity with nonnegative integer multiplicities decomposes into complete prime-order subgroup cosets. Thus the coordinates of entrywise quotients of any distinct pair of rows or columns can be partitioned by multiplicity into $u$ $p$-cycles and $v$ $q$-cycles. From $up+vq=p+sq$ we have $v=s+tp$ ($t\ge0$) and $u=1-tq\ge0$, so $u=1,v=s$. By the unique product decomposition from the Chinese remainder theorem, the subgroup of order $p$ is $p^{a-1}C_p$ in $C_{p^a}$ and its component in $C_{q^b}$ is zero; the subgroup of order $q$ is analogous. Thus the coordinates in each block have the prescribed exponent-difference distribution. Different blocks may have the same coset label, and uniqueness of the decomposition is not required.
+\end{proof}
+
+Take the difference of row $i$ minus row $j$ (analogously for columns). For each ordered pair of distinct rows, denote by $c_{ij}$ the constant $y$-difference on $P$ in Lemma \ref{r16:cycle}. As $s<p$, only the constant value on $P$ can occur at least $p$ times in the projection; this constant is independent of the chosen decomposition.
+
+We now ask whether both the row-pair and column-pair constants satisfy
+\begin{equation}\label{eq:triangle-relation}
+ c_{ij}+c_{jk}+c_{ki}=0
+\end{equation}
+(where $i,j,k$ are pairwise distinct).
+
+\begin{lemma}\label{r16:triangle}
+Under the hypotheses of Lemma \ref{r16:cycle}, if $p>s^2+2s$, $p>2sq$ or $b=1$, the row and column constants both satisfy \eqref{eq:triangle-relation}. Whenever this relation holds, row and column phase adjustments make every $y$-difference on $P$ zero. The resulting normalized $A=(\zeta_{q^b}^{y_{ij}})$ satisfies
+\begin{equation}\label{nine-eq:gram}
+AA^*=A^*A=sqI+pJ.
+\end{equation}
+where $J$ is the all-ones matrix, $AJ=JA=\alpha J$ and $\alpha\bar\alpha=R=pn+sq$.
+\end{lemma}
+\begin{proof}
+Choose any three rows and their directed differences $12,23,31$, subtracting the respective constant $y$-differences on $P$. Originally the three directed exponent differences sum to zero in each coordinate, so after adjustment their sum in each coordinate equals the constant $\delta=-(c_{12}+c_{23}+c_{31})\in C_{q^b}$. If $\delta\ne0$, there is no position common to all three $P$-blocks. Fix the $P$-block of one edge. If exactly one of the other two edges is a $Q$-block, its adjusted $y$-difference must be $\delta$; since the $y$-differences within each $Q$-block are distinct, the two choices of edge give at most $2s$ positions in total. If both other edges are $Q$-blocks, their constant $x$-differences determine the $x$-difference on the fixed edge because the original three $x$-differences sum to zero. Differences of $x$ are distinct on $P$, so each pair of blocks can intersect it in at most one position. There are at most $s^2$ such positions. The fixed $P$-block has $p$ positions, giving $p\le s^2+2s$.
+If $\delta\ne0$, there is no triple intersection of the $P$; counting membership in the three $P$ gives $3p\le2n$, i.e., $p\le2sq$.
+We explain the normalization when both row and column constants satisfy \eqref{eq:triangle-relation}. Since $c_{ji}=-c_{ij}$, fixing the first row gives $c_{ij}=c_{i1}-c_{j1}$. Subtracting $c_{i1}$ from each row makes the $y$-differences on $P$ zero. The column argument is analogous; adjusting column phases leaves row differences unchanged. If instead $b=1$, the sum of $y$-exponents on each $Q$-block is zero. Summing the three row differences coordinatewise gives $n\delta=0\pmod q$. Since $q\nmid n$, both \eqref{eq:triangle-relation} and the corresponding normalization hold for all $1\le s<p$.
+After normalization each $Q_j$ projection sums to zero and the $P$ projection sums to $p$, yielding \eqref{nine-eq:gram}.
+From $A(A^*A)=(AA^*)A$ we obtain $AJ=JA$, hence every row and column has a common sum $\alpha$ satisfying $\alpha\bar\alpha=R=pn+sq$.
+\end{proof}
+
+When \eqref{eq:triangle-relation} fails, we use local descent as follows. Fix $p,q,s,a$. If some three ordered row or column constants have nonzero sum, consider local three-edge configurations satisfying the same block and coordinatewise conditions and choose the smallest $b$ among them. From the $y$-differences on the three edges subtract their respective $P$-constants; write their new coordinatewise sum as $\delta\ne0$. The coordinatewise sum of the three $x$-differences remains zero. The $y$-differences on each edge's $P$-block vanish, and the $y$-differences on each $Q$-block run through a coset of the subgroup of order $q$. Summing modulo $q$, each $Q$-block has exponent sum zero (all residues when $b=1$, and $q$ equal residues when $b>1$). Hence $n\delta=0\pmod q$, $q\mid\delta$, and $b\ge2$.
+
+On each edge introduce one variable for each nonzero residue modulo $q$ occurring there, but none for the zero residue. The triples of residues that actually occur (whose sum is zero) define the rows of an integer matrix $D_0$, with coefficient one in each column corresponding to an occurring nonzero residue. If rank modulo $q$ equals rational rank, Lemma \ref{r16:lift} lifts the residues to an integer kernel vector of $D_0$. Subtract from each $Q$-block the integer lift corresponding to its edge and residue (zero for the zero class), then divide by $q$ via $qC_{q^b}\cong C_{q^{b-1}}$. The $P$-blocks remain zero, each $Q$-block still runs through a coset of the order-$q$ subgroup, and the $x$-differences and partition are unchanged, but the coordinatewise sum is the nonzero $\delta/q$, a contradiction. Lemma \ref{r16:minor} and three-edge block intersection counts restrict the number of nonzero variables, so only the remaining finite configurations need a kernel-lifting check. This descent concerns only local triples of edges, and no extension to a full matrix after descent is assumed.
+
+\begin{lemma}\label{lem:projection}\label{BH-B-L1}
+Let $p,q$ be distinct odd primes, $a\ge1$, $1\le s<p$, and $n=p+sq$. If $H\in\BH(n,p^aq)$, write $H_{ij}=\zeta_{p^a}^{x_{ij}}\zeta_q^{y_{ij}}$. Equivalence can normalize all row and column sums of both exponent arrays to zero. For each pair of distinct rows or columns, on $P$ the $y$-difference is zero and the $x$-difference runs through a coset of the subgroup of order $p$; on each $Q$, the $x$-difference is constant and the $y$-difference runs through $C_q$. Let $A=(\zeta_q^{y_{ij}})$. Then
+\begin{equation}\label{eq:gram}
+AA^*=A^*A=sqI+pJ,\qquad AJ=JA=\alpha J.
+\end{equation}
+All rows and columns have a common phase multiplicity vector $(a_0,\ldots,a_{q-1})$ satisfying
+\begin{align}
+\sum_i a_i&=n,\label{eq:sum}\\
+C_0=\sum_i a_i^2&=n^2-s(q-1)(n-1),\label{eq:c0}\\
+C_t=\sum_i a_i a_{i+t}&=s(n-1)\quad(t\not\equiv0\pmod q).\label{eq:ct}
+\end{align}
+Indices are modulo $q$, and all $a_i$ are nonnegative integers.
+\end{lemma}
+\begin{proof}
+Since $n$ and $p^aq$ are coprime, subtract the row and column means from each entry of either exponent array and add the overall mean in the respective residue ring. All row and column sums then vanish, and only row and column phases have changed. By Lemma \ref{r16:cycle}, projecting a row or column difference to $C_q$ gives $s$ complete cycles of order $q$ and $p$ copies of the same $c$. Their exponent sum is $pc=0$. As $q\ne p$, we have $c=0$. The structure of the $x$-differences follows from the same lemma. Thus $AA^*=A^*A=sqI+pJ$.
+
+By associativity, $A( A^*A)=(AA^*)A$ gives $AJ=JA$; hence there is a common row and column sum $\alpha$ satisfying $|\alpha|^2=sq+pn$. For multiplicity vectors $(a_i),(b_i)$ of any two rows or columns, we have $\sum_i(a_i-b_i)\zeta_q^i=0$ and $\sum_i(a_i-b_i)=0$. The cyclotomic polynomial for the prime $q$ is $\Phi_q(X)=1+X+\cdots+X^{q-1}$, so the difference polynomial is a constant multiple of it. Evaluating at $X=1$ makes that multiple zero. Thus all rows and columns share a multiplicity vector.
+
+Fix one row and count its projected differences with every row, including itself. Counting by columns, the total multiplicity of difference $t$ is $C_t$, since each column and the fixed row have the same multiplicity vector. Counting by row pairs, for $t\ne0$ the count is $s(n-1)$, and for $t=0$ it is $n+(p+s)(n-1)=n^2-s(q-1)(n-1)$. This establishes \eqref{eq:sum}--\eqref{eq:ct}.
+\end{proof}
+
+Lemma 3.1 of \cite{BCNS} gives the three-phase Gram matrix and common row and column sums under $p\equiv2\pmod3$, $2\le s<p$ and phase $3p$. The proof of Proposition 3.2 there also gives the common multiplicity equation and agreement of row and column multiplicities. The present lemma gives the analogous Gram matrix and all autocorrelation identities for general one-sided prime-power phases. The previously known three-phase case is not counted as a separate new result.
+
+\subsection{Multiplicities and block intersections}\label{sec:reduced}\label{sec:joint}\label{sec:joint-count}\label{ext:2:s2}
+
+\begin{definition}\label{def:reduced}
+In a cyclic additive group $G$ of order $q^b$, let $K$ be its subgroup of order $q$. For the nonnegative integer multiplicity vector $w=(w_t)_{t\in G}$, subtract the minimum multiplicity within each $K$-coset from every entry in that coset. The resulting vector is called the reduced multiplicity vector of $w$. For any multiplicity vector $v$, define its cyclic autocorrelation by
+\[
+C_t=\sum_{x\in G}v_xv_{x+t}\qquad(t\in G).
+\]
+The autocorrelation above refers only to operations on the group indices of the multiplicity vector.
+\end{definition}
+
+\begin{lemma}\label{r16:reduced}
+Under the normalization in Lemma \ref{r16:triangle}, suppose $q\ge5$, put $G=\Z/(q^b)$ and let $K$ be its subgroup of order $q$. Subtracting the minimum multiplicity in each $K$-coset from each row or column exponent-multiplicity vector yields the same nonnegative vector $v$. Translate so that $v_0=M=\max v_t$ and define $\sum v_t=n-\ell q$, $C=s(n-1)$, $D=R+C$, $C_t=\sum_xv_xv_{x+t}$ and $B=\sum_{t\ne0}v_t^2$. Then $C_t\le C$ ($t\ne0$); on $K\setminus\{0\}$, $C_0-C_t=R$; on every other $K$-coset, $C_t$ is constant. Furthermore,
+\[
+ M>p,\quad M^2\le D,\quad 0\le\ell\le s-1,
+ \quad B\le\frac C M(n-M)<s^2(1+sq/p)q,
+\]
+\[
+ R\le M^2+\lfloor C/M\rfloor(n-M),
+\]
+\begin{equation}\label{nine-eq:block}
+(n-M-\lfloor(n-M)/q\rfloor) M(M-1)\le s(s+1)(n-1)(n-2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By $\Phi_{q^b}(X)=\sum_{i=0}^{q-1}X^{iq^{b-1}}$, the difference of two multiplicity polynomials vanishing at $\zeta_{q^b}$ is divisible by that cyclotomic polynomial. Both degrees are below $q^b$, so the quotient has degree below $q^{b-1}$, and difference coefficients are constant in each $K$ coset. Subtracting the minima gives the common reduced vector $v$. Row and column sums are unchanged, since a full $q$-cycle sums to zero. Fix one row and count its exponent difference $t$ from all rows across the columns. If $t\ne0$, each distinct row pair contributes at most once on each of the $s$ $Q$ blocks, so the count is at most $s(n-1)$. The actual multiplicities of the fixed row and all columns dominate $v$ coordinatewise; thus the count of difference $t$ is at least $\sum_xv_xv_{x+t}=C_t$. Comparing cyclotomic coefficients via $\alpha\bar\alpha=R$ yields $C_0-C_t=R$ ($t\in K\setminus\{0\}$) and constancy on other cosets. Hence $C_0\le R+C=D=n^2-s(q-1)(n-1)$.
+By $R\le C_0\le M\sum v_t\le Mn$ we get $M>p$; also $M^2\le C_0\le D$ and $\sum v_t=n-\ell q\ge M>p$, so $0\le\ell\le s-1$. For $t\ne0$ we have $M(v_t+v_{-t})\le C$, hence
+\[
+ B\le\lfloor C/M\rfloor\sum_{t\ne0}v_t
+ \le(C/M)(n-M)<s^2(1+sq/p)q.
+\]
+Applying $R\le M^2+B$ gives the stated norm bounds.
+Fix a row and take its positions with nonzero $y$ as points. Blocks are the restrictions to this point set of the zero-$y$ positions in other rows. The fixed row's multiplicity of zero is at most $M+\lfloor(n-M)/q\rfloor$, so there are at least $n-M-\lfloor(n-M)/q\rfloor$ points, each occurring at least $M$ times. At a common point of any two blocks, the $p$-component differences of the two rows from the fixed row are chosen from their respective $s$ $Q$-labels. Thus their mutual $p$-component difference can take at most $s^2$ values. Differences on $P$ are distinct, and on each $Q$ a zero $y$-difference occurs at most once. The block intersection size is therefore at most $s^2+s$. Let $d_j$ be the block multiplicity of point $j$; then $d_j\ge M$. Counting points together with ordered pairs of distinct containing blocks gives $\sum_jd_j(d_j-1)\le s(s+1)(n-1)(n-2)$; substituting the lower bound on the point count yields \eqref{nine-eq:block}.
+\end{proof}
+\begin{lemma}\label{r16:support}
+Under the hypotheses of Lemma \ref{r16:reduced}, if $b=1$ then $G=K$. If $b\ge2$, additionally suppose $n/M<q$ and that for every prime divisor $l\mid R$ having odd multiplicative order modulo $q$ one has $l^{q-1}\not\equiv1\pmod{q^2}$. Then $v$ is supported on a single $K$-coset. In particular, since $M>p$, $p(q-1)\ge sq$ is sufficient for $n/M<q$.
+\end{lemma}
+\begin{proof}
+Indeed, $q\nmid R$. The decomposition group of every prime divisor $l$ with even order modulo $q$ contains complex conjugation. Thus $(\alpha)$ has valuation $v_l(R)/2$ at every prime ideal above $l$. For a prime of odd order modulo $q$, $l^{q-1}\not\equiv1\pmod{q^2}$ and successive power lifting give $\ord_{q^b}(l)=q^{b-1}\ord_q(l)$; its decomposition group therefore contains the principal unit group $U=\{u:u\equiv1\pmod q\}$. Hence $U$ fixes the ideal $(\alpha)$. The decomposition groups and root-of-unity adjustments used here relate to the field descent method of \cite{SchmidtDescent}. Take a generator $u$ of $U$ and its corresponding Galois automorphism $\sigma$. Equality of principal ideals implies that $\sigma(\alpha)/\alpha$ is an algebraic integer unit; $\alpha\bar\alpha=R$ implies all its conjugates have absolute value one. By Kronecker's theorem \cite{Washington} it is a root of unity $\pm\zeta_{q^b}^t$ in $\mathbb Q(\zeta_{q^b})$. Reduction modulo the prime ideal $(1-\zeta_{q^b})$ sends both $\sigma(\alpha)$ and $\alpha$ to $n\not\equiv0\pmod q$, so their ratio reduces to one. Since $q$ is odd, its sign must be positive. By uniqueness of the reduced multiplicity vector, $v$ is invariant under the affine permutation $x\mapsto ux-t$, belonging to the semidirect product of the translation group $G$ and $U$, and thus of $q$-power order. There are at most $n/M<q$ maximal multiplicity positions, so at least one is fixed. Translate it to zero; the permutation is then multiplication by $u$. If $x=q^jz\notin K$ with $q\nmid z$ and $j\le b-2$, for every $k$ choose $m\in U$ such that $mx=x+kq^{b-1}$, by solving $(m-1)z\equiv kq^{b-1-j}\pmod{q^{b-j}}$. Every orbit outside $K$ therefore contains the entire $K$-coset in which it lies. At least one reduced multiplicity in each coset is zero, so there is no positive support outside $K$.
+\end{proof}
+
+Suppose $n=p+sq$, $2\le s<p$, with distinct odd primes $p,q$ and $q\ge5$. Write $C_m=\Z/m\Z$ and express matrix entries as $\zeta_{p^a}^{x_{ij}}\zeta_{q^b}^{y_{ij}}$. Let $K\le C_{q^b}$ be its subgroup of order $q$. Use the $P,Q_j$ decomposition of Section~\ref{sec:cycle}.
+\begin{lemma}\label{r16:vector}
+Suppose both row and column constants satisfy \eqref{eq:triangle-relation}. Put
+\[
+ E(y)=\varphi(q^b)^{-1/2}\big(\zeta_{q^b}^{uy}\big)_{u\in C_{q^b}^\times}.
+\]
+Use the real part of the Hermitian inner product as the inner product. The vector sum of each row and column is the same vector $U$, with $\|U\|^2=R$. Group the positions of each ordered pair of distinct rows (columns) by their $x$ difference. A group has size $L=qd+e$, where $d$ is the number of $Q$ blocks in the group and $e\in\{0,1\}$ indicates whether it contains a position of $P$. Let $F$ be the sum of the vectors of the second row (column) in the group. Then
+\begin{equation}\label{eq:unified-R3-4}
+\sum_{\text{all ordered pairs and their groups in both directions}}(\|F\|^2-L-(L-1)e)=0.
+\end{equation}
+Moreover,
+\[
+\sqrt R\le p+s\max_{0\le x\le1}(\sqrt{q+(q+1)x}-x).
+\]
+\end{lemma}
+\begin{proof}
+Take the real part of the Hermitian inner product. By $\sum_{u\in C_{q^b}^\times}\zeta_{q^b}^{u d}=\sum_{u\in C_{q^b}}\zeta_{q^b}^{ud}-\sum_{v\in C_{q^{b-1}}}\zeta_{q^{b-1}}^{vd}$, the inner product of identical vectors is 1, that of distinct vectors in the same $K$ coset is $-1/(q-1)$, and otherwise it is zero. Each row and column has the same vector sum $U$, with $\|U\|^2=R$. Fix an ordered pair of distinct rows and group positions by their $x$ difference. A group has size $L=qd+e$, where $d$ counts the $Q$ blocks and $e=0,1$ indicates whether the group contains a position of $P$. Let $F$ be the sum in the second row over the group. Define the same quantities for column pairs. Then
+\[
+ \sum_{\text{row pairs and their groups}}(\|F\|^2-L)=\sum_{\text{column pairs and their groups}}(L-1)e.
+\]
+Indeed, expanding the left-hand side gives inner products over ordered pairs of distinct columns in the same group. Fixing a column pair first, the same-group condition is invariant under transposition. Each second row can be paired with $L-1$ first rows, and the sum of the within-group inner products over rows equals $e$, since each primitive character sum on $Q$ vanishes.
+Adding the two directions gives equation \eqref{eq:unified-R3-4}.
+There is thus an ordered pair for which the sum over groups on the left is at most the corresponding sum on the right. Discard the singleton groups. Let $r$ denote the number of groups with $d>0$, and $h$ the number of these with $e=1$. Over the $r$ groups, the ordered pair selected by equation \eqref{eq:unified-R3-4} satisfies $\sum\|F\|^2\le sq+h+q\sum ed\le q(2s-r)+(q+1)h$; the vectors of the remaining $p-h$ singleton groups each have norm 1. The triangle and Cauchy--Schwarz inequalities give
+\[
+ \sqrt R\le p-h+\sqrt{r\{q(2s-r)+(q+1)h\}}
+ \le p+s\max_{0\le x\le1}(\sqrt{q+(q+1)x}-x).
+\]
+The last step uses $r\le s$, $0\le h\le r$ and $r(2s-r)\le s^2$ and sets $x=h/s\in[0,1]$.
+\end{proof}
+
+Throughout the following argument, let $p,q$ be distinct odd primes, $a\ge1$, $1\le s<p$, $n=p+sq$, and the phase number be $p^aq$.
+
+Use the exponent normalization of Lemma \ref{lem:projection} and write $A=(\zeta_q^{y_{ij}})$. Denote the common row and column sum by $\alpha$ and the multiplicity vector by $w$, and write $R=\alpha\bar\alpha=pn+sq$, $C=s(n-1)$, $D=R+C$ and $M=\max_i w_i$. By that lemma,
+\begin{equation}
+ \sum_iw_i=n,\quad \sum_iw_i^2=D,\quad
+               \sum_iw_iw_{i+t}=C\ (t\ne0).                      \label{eq:unified-1}
+\end{equation}
+Translate the colors uniformly so that $w_0=M$; this preserves all row and column differences.
+
+Fix two distinct rows and group the columns by their $x$ difference, calling each group a label class. For such a class let $d$ be the number of $q$ cycles in it and $e$ the number of positions from a $p$ cycle. By Lemma~\ref{BH-B-L1}, $e\in\{0,1\}$, and
+\[
+ L=qd+e,\qquad \#\{y\text{ differences equal to zero}\}=d+e .
+\]
+Denote by $f_t$ the number of entries of color $t$ in the second row within this class, and by $z_t$ the number of positions in which both rows have color $t$. Use analogous definitions for column pairs.
+
+\begin{lemma}\label{BH-B-L2}
+For each color $t$, sum over all ordered pairs of distinct rows and their label classes, and then over all ordered pairs of distinct columns and their label classes. This gives
+\begin{equation}
+        \sum_{\text{both directions}}\left[f_t(f_t-1)-(L-1)z_t\right]=0.       \label{eq:unified-2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider $i\ne j,c\ne b$ satisfying
+\[
+ x_{ic}-x_{jc}=x_{ib}-x_{jb},\qquad y_{jc}=y_{jb}=t.
+\]
+Fix $(i,j)$ first: each label class contributes $f_t(f_t-1)$. Fix $(c,b)$ first: the second row $j$ must have both entries equal to $t$ in this class of the column pair, and choose any other row $i$ in the class, giving contribution $(L-1)z_t$. Adding the transposed identity gives the result.
+\end{proof}
+
+For an ordered pair, set
+\[
+ V=\sum_{\text{classes}}\sum_t f_t(f_t-1),\qquad
+ U=\sum_{\text{classes}}(d+e)(L-1).
+\]
+Summing \eqref{eq:unified-2} over the colors gives total $V-U$ equal to zero over all ordered pairs. Thus at least one pair of rows or columns satisfies $V\le U$. Fix such a pair. We retain the color information below and count $t=0$ and $t\ne0$ separately.
+
+When $a>1$, the $x$-labels of some $q$-cycles may lie outside the coset of the $p$-cycle. All tests below allow $d>0,e=0$. Hence the same computation is valid for arbitrary $a$.
+
+\begin{lemma}\label{r16:centered}
+Use the notation of Lemma~\ref{BH-B-L2}. Let $r$ be the number of nonsingleton classes and $h$ the number of these with $e=1$; set $k=p-h$, let $g$ be the color multiplicity vector of singleton classes, and $E=0$ ($h=0$) or $E=s-r+h$ ($h>0$). Equation \eqref{eq:unified-R1-1} holds for every ordered pair.
+\end{lemma}
+\begin{proof}
+For $v\in\mathbb R^q$ let $v^\circ=v-q^{-1}(\sum_i v_i)\mathbf1$. In one group,
+\[
+ \sum_i f_i(f_i-1)-(L-1)(d+e)
+ =\|f^\circ\|^2-(q-1)(d+ed+e/q).
+\]
+The original expression vanishes for a singleton group. Sum over the remaining groups and apply Cauchy--Schwarz and $\sum_{d>0} ed\le E$, where $E=0$ if $h=0$ and otherwise $E=s-r+h$, to obtain
+\begin{equation}
+ V-U\ \ge\ \frac{\|(w-g)^\circ\|^2}{r}-(q-1)(s+E+h/q). \label{eq:unified-R1-1}
+\end{equation}
+
+\end{proof}
+
+Let $r$ be the number of classes with $d>0$, $h$ the number of these with $e=1$, and $k=p-h$ the number of singleton classes. Then $1\le r\le s$ and $0\le h\le r$. Let $b=s-r+1$ and $\ep=[h>0]$, and set
+\[
+ U_0=(b+\ep)(qb+\ep-1)+2q(h-\ep)+(q-1)(r-1-h+\ep),
+ \qquad T=r(U_0+sq+h).
+\]
+We have $U\le U_0$. Indeed, the contribution of a class is $qd^2-d+(q+1)ed$. First put the $h$ marks on the largest $d$, then move all remaining surplus over $1$ to a largest entry. Neither operation decreases the sum.
+
+\begin{lemma}\label{BH-B-L3}
+Let $g_t$ be the total number of entries of color $t$ in the second row on singleton classes. There is at least one choice of $r,h$ satisfying
+\begin{equation}
+\begin{aligned}
+ &\|w-g\|_2^2\le T,\qquad \sqrt D\le k+\sqrt T,\\
+ &D-2kM+k\le T,\qquad
+ M\le k+\frac{r+\sqrt{r^2+4rU_0}}2 .                           
+\end{aligned}\label{eq:unified-3}
+\end{equation}
+If $M-k\ge\lfloor C/M\rfloor$, then also $D-2kM+k^2\le T$.
+\end{lemma}
+\begin{proof}
+Fix the ordered pair selected above by double counting, transposing if necessary. Applying Cauchy's inequality to the multiplicities of each color among the $r$ nonsingleton classes gives
+\[
+ \sum_t(w_t-g_t)^2\le r\sum_{d>0}\sum_t f_t^2
+      = r(V+sq+h)\le T.
+\]
+Use $\|g\|_2\le k$, $\|g\|_2^2\ge k$ and $w\cdot g\le kM$ for the first three inequalities. Put $F=M-g_0$; then $V\ge F^2/r-F$, and solving the quadratic inequality gives the fourth. By \eqref{eq:unified-1}, $w_t\le C/M$ when $t\ne0$. Under the additional condition, subtracting $k$ units from $w$ minimizes the squared norm of the remainder by subtracting all of them from the maximal entry, since it remains at least as large as every other entry at each step. Thus the final bound holds.
+\end{proof}
+
+Furthermore, $D\le nM$ and $M^2\le D$. By \eqref{eq:unified-1} we obtain $M(w_t+w_{-t})\le C$, so
+\begin{equation}
+ n-M\le\tfrac{q-1}2\lfloor C/M\rfloor,\quad
+ \tfrac{(n-M)^2}{q-1}\le D-M^2\le(n-M)\lfloor C/M\rfloor.       \label{eq:unified-4}
+\end{equation}
+
+Suppose $2\le s<p$ and $n=p+sq$. Use the preceding normalization and $w,M,R,C,D$, with $K\le C_{p^a}$ the subgroup of order $p$. From $(n-M)^2\le(q-1)(D-M^2)$ and $qD-n^2=(q-1)R$ we have
+\[
+ M\le\frac{n+(q-1)\sqrt R}{q}.
+\]
+
+\subsection{Determinant norms and congruences}\label{sec:joint-screen}\label{sec:joint-enum}\label{sec:detnew}
+
+\begin{proposition}\label{thm:det}
+
+Let $p>q\ge5$ be primes, $1\le s<p$ and $n=p+sq$. If $n$ is even and $\BH(n,pq)$ exists, then for each prime $\ell$ satisfying $\ell\ne q$ and $-1\in\langle\ell\bmod q\rangle$, $v_\ell(s)$ is even.
+
+\end{proposition}
+\begin{proof}
+Suppose the indicated matrix exists. Take $A$ from Lemma \ref{lem:projection} and let $K=\mathbb Q(\zeta_q)$ and $\beta=\det(A)/\alpha\in K^\times$. By \eqref{eq:gram}, $\alpha\bar\alpha=sq+pn$; the eigenvalues of $J$ are $n$ (once) and zero ($n-1$ times), so
+\[\beta\bar\beta=(sq)^{n-1}.\]
+As $\ell\ne q$, the prime $\ell$ is unramified in $K$. The decomposition group of any prime ideal $\mathfrak p$ above $\ell$ is generated by $\ell\bmod q$, hence contains complex conjugation \cite{Washington}, i.e., $\bar{\mathfrak p}=\mathfrak p$. Taking normalized discrete valuations in the above equation gives
+\[
+2v_{\mathfrak p}(\beta)=(n-1)v_\ell(s).
+\]
+
+The left side is even and $n-1$ is odd, so $v_\ell(s)$ is even. Here only integrality of prime ideal valuations of nonzero field elements is needed; there is no need first to prove integrality of $\beta$.
+\end{proof}
+
+Similarly, for odd order $n$, if $\BH(n,pq)$ exists, then for every prime $\ell$ satisfying $\ell\nmid pq$ and $-1\in\langle\ell\bmod pq\rangle$, from
+
+\[\det(H)\overline{\det(H)}=n^n\]
+
+we find that $v_\ell(n)$ is even. This is the classical self-conjugacy determinant condition \cite{deLauney,Brock,Washington,Winterhof} and is not a new theorem. Proposition \ref{thm:det} is an application of the traditional valuation method to the specified phase projection.
+
+In the case of one-sided prime-power phase $p^aq$, we use the normalization and common multiplicities of Section \ref{sec:joint}.
+
+First use the determinant and norm conditions.
+Let $\ell$ be a prime. If $\ell\nmid m$ and some power $\ell^j\equiv-1\bmod m$, then in $\mathbb Q(\zeta_m)$ each prime ideal above $\ell$ is fixed by complex conjugation. Indeed its decomposition group is generated by Frobenius $\ell$. Since $\ell$ is unramified, if $\beta\bar\beta$ is rational then its $\ell$-adic valuation is even. The following tests are used only for primes satisfying these conditions.
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=1pt]
+\item Determinant of the original matrix: when $n$ is odd, use $|\det H|^2=n^n$ \cite{Brock,Winterhof}. If $\ell$ occurs in $n$ to an odd power, and a power of it modulo $pq$ is $-1$, a contradiction follows. Raising further to the $p^{a-1}$-th power lifts to modulo $p^a q$ because $p$ is odd.
+\item Determinant of the projection: if $n$ is even, $|\det A/\alpha|^2=(sq)^{n-1}$. If $\ell\ne q$ occurs to an odd power in $s$ and $\ord_q(\ell)$ is even, this yields a contradiction.
+\item Norm of the common row and column sum: similarly check $\alpha\bar\alpha=R$. Since $R\equiv p^2\bmod q$, $q\nmid R$.
+\end{itemize}
+
+Next test the multiplicity inequalities.
+Enumerate $r,h$, testing the square-root bound in \eqref{eq:unified-3} and all conditions \eqref{eq:unified-3} and \eqref{eq:unified-4} for the integer $\lceil D/n\rceil\le M\le\lfloor\sqrt D\rfloor$. If there is no admissible $M$, the parameter is excluded.
+
+Finally, test the multiplicities on multiplicative orbits.
+In $\F_q^*$ take the subgroup $P$ of order
+\[
+ d_0=\gcd\bigl(\{q-1\}\cup
+ \{\ord_q(\ell):\ell\mid R,\ \ord_q(\ell)\text{ is odd}\}\bigr).
+\]
+For even order, every prime ideal above $\ell$ has exponent $v_\ell(R)/2$ in $(\alpha)$. For odd order, $P$ lies in each corresponding decomposition group. Thus $P$ fixes $(\alpha)$. Let $g$ generate $P$, with $\sigma_g(\zeta_q)=\zeta_q^g$. Every conjugate of the unit $\sigma_g(\alpha)/\alpha$ has absolute value $1$, so by Kronecker's theorem it is a root of unity of the form $\pm\zeta_q^t$. Modulo $1-\zeta_q$, $\alpha\equiv n\ne0$; hence only the positive sign is possible.
+
+Compare the coefficients of $\sigma_g(\alpha)=\zeta_q^t\alpha$. Since both coefficient sums agree, $w$ is invariant under $i\mapsto gi-t$. If $d_0>1$, translate its unique fixed point to $0$; allow $w_0$ to range from $0$ to $M$. If $d_0=1$, we may put $w_0=M$. Each of the remaining $(q-1)/d_0$ orbits has one multiplicity taking values from $0$ to $M$; for $w_0=M$ use also the upper bound $\lfloor C/M\rfloor$.
+
+In enumeration, the initial required sum and sum of squares of the undetermined orbit values are respectively $(n-w_0)/d_0,(D-w_0^2)/d_0$, which must be integers. If $j$ terms remain, let the required sum and sum of squares be $z,b$ and the upper bound $c$. By nonnegativity and Cauchy--Schwarz necessarily
+\[
+ 0\le z\le b\le\min(cz,z^2),\qquad z^2\le jb,\quad b\equiv z\bmod 2.
+\]
+Substitute the values successively, subtracting their respective values and squares. Finally, check the maximum and all nonzero shifts in \eqref{eq:unified-1}. If no multiplicity vector remains, the parameter is excluded. If solutions remain within the scope of Lemma A.1 of the supplement, check their $M$ and numbers of positive entries, then test the weighted inequality (28) therein. The original determinant, projected determinant, common row and column sum norm, multiplicity inequalities, orbit multiplicities, and weighted inequality correspond respectively to B, G, R, I, W, and J in the original logs.
+
+We retain the normalization in Lemma \ref{lem:projection} and the notation $w$ and $A,\alpha,R,C,D$ in \eqref{eq:unified-1}.
+
+Let $F=\Q(\zeta_q)$ and $K=\Q(\zeta_{p^a},\zeta_q)$. Over the ring of integers set $\zeta_{p^a}\mapsto1$ to obtain
+\[
+ \rho:\mathcal O_K\longrightarrow S=\F_p[X]/(\Phi_q),\qquad
+ \rho(\zeta_q)=X,\quad \rho(\det H)=\rho(\det A).
+\]
+Since $p\ne q$, $S$ is a direct product of finite fields; division below is only by units.
+
+\begin{lemma}\label{lem:detres}
+If every prime $\ell$ dividing $ns$ other than $q$ has even order modulo $q$, let $r$ denote the number of distinct prime factors of $n$. Then
+\begin{equation}\label{eq:detres}
+ \rho(\alpha)^{2^r}\in\F_p^\times\langle X\rangle.
+\end{equation}
+Equivalently, after reducing $(\sum_iw_iX^i)^{2^r}$ modulo $(p,X^q-1)$, at least $q-1$ of its $q$ coefficients coincide.
+\end{lemma}
+\begin{proof}
+Write $d=\det H,\ \beta=\det A/\alpha$. Since $A\mathbf1=\alpha\mathbf1$, the monic characteristic polynomial of $A$ is divisible in $\mathcal O_F[T]$ by $T-\alpha$, and the quotient has constant term $(-1)^{n-1}\beta$, hence $\beta\in\mathcal O_F$. Taking the Gram determinant gives $d\bar d=n^n$ and $\beta\bar\beta=(sq)^{n-1}$. Also $p\nmid nsq$ and $\alpha\bar\alpha=R\equiv sq\pmod p$, so the images of $d,\beta,\alpha$ in $S$ are units. Since $q$ is totally ramified and every prime ideal above each other prime factor of $s$ is fixed by conjugation, $\bar\beta/\beta$ is a unit, all of whose conjugates have modulus 1, hence a root of unity.
+
+For each $\ell\mid n$ choose a power $\tau_\ell$ of its Frobenius automorphism restricting to complex conjugation on $F$. Since $K/\Q$ is Abelian, $\tau_\ell$ fixes each prime ideal over $\ell$. Define the multiplicative operator $\Delta_\tau(z)=\tau(z)/z$. Apply each $\Delta_{\tau_\ell}$ successively to $d$. Since $d\bar d=n^n$, $(d)$ contains only prime ideals over prime factors of $n$. Each $\Delta_{\tau_\ell}$ removes valuations over $\ell$ without introducing valuations above other rational primes; the operators commute because the Galois group is Abelian. The resulting unit has conjugates all of absolute value one and is therefore a root of unity. Its image belongs to $\{\pm X^j\}$. Each $\tau_\ell$ induces $X\mapsto X^{-1}$ on $S$; consequently
+\[
+ \rho((\overline{\det A}/\det A)^{(-2)^{r-1}})\in\{\pm X^j\}.
+\]
+Cancel $\bar\beta/\beta$ and use $\alpha\bar\alpha=R$ to obtain equation \eqref{eq:detres}. Two polynomials of degree below $q$ agree modulo $\Phi_q$ if and only if the difference of their coefficient vectors is constant. This proves the equivalent criterion.
+\end{proof}
+
+\begin{lemma}\label{lem:modpsq}
+Let $p\ge5$ be primes, $\gcd(n,3p)=1$, $H=(\zeta_{p^a}^{x_{ij}}\omega^{y_{ij}})\in\BH(n,3p^a)$, $\omega=\zeta_3$ and $A=(\omega^{y_{ij}})$. If every prime factor of $\ell\mid n$ satisfies $\ell^{p-1}\not\equiv1\pmod{p^2}$, put $F=\Q(\omega)$ and $K_0=F(\zeta_p)$. By row scaling one can make $d=\det H\in K_0$, and
+\[
+ N_{K_0/F}(d)\equiv(\det A)^{p-1}\pmod{p^2\Z[\omega]}.
+\]
+If every $\ell\mid n$ additionally satisfies $\ell\equiv2\pmod3$, then $(\det A)^{6(p-1)}$ is congruent to a rational integer modulo $p^2$.
+\end{lemma}
+\begin{proof}
+Let $\zeta=\zeta_{p^a},\eta=\zeta_p,t=\eta-1,h=p^{a-1},K=F(\zeta)$. Since $p\nmid n$, scale one row so that $\sum_{ij}x_{ij}\equiv0\pmod{p^a}$. Take nonnegative integer representatives and set $D(X)=\det(X^{x_{ij}}\omega^{y_{ij}})$. By $H^{-1}=H^*/n$ and the determinant derivative formula, $n\zeta D'(\zeta)=d\sum_{ij}x_{ij}$, hence $D'(\zeta)\in p^a\mathcal O_K$.
+
+When $a>1$, by $v_p(\ell^{(p-1)p^i}-1)=i+1$ the generator of $\operatorname{Gal}(K/K_0)$ given by $\sigma(\zeta)=\zeta^{1+p}$ and $\sigma|_F=1$ fixes every prime ideal above $\ell\mid n$. Thus $\sigma(d)/d$ is a root of unity. Its relative norm to $K_0$ is one, its sixth-root component is one, and the exponent of the $p^a$-th root component is divisible by $p$ ($v_p(\sum_{i=0}^{h-1}(1+p)^i)=a-1$). By $\sigma(\zeta)/\zeta=\zeta^p$, write $d=\zeta^jf(\eta)$, $0\le j<h$, $f\in\Z[\omega][X]$, $\deg f\le p-2$. For $a=1$ take $j=0$ directly. Hence
+\[
+ D(X)=X^jf(X^h)+\Phi_{p^a}(X)E(X),\qquad E\in\Z[\omega][X].
+\]
+Differentiate and multiply by $\zeta$; using $\zeta\Phi'_{p^a}(\zeta)=p^a/t$ gives
+\[
+ jd+h\zeta^j\eta f'(\eta)+(p^a/t)E(\zeta)\in p^a\mathcal O_K.
+\]
+The last two terms are divisible by $h$, and $d$ is a unit above $p$; hence $h\mid j$, i.e., $j=0$. Divide by $h$ to get $E(\zeta)\equiv-\eta t f'(\eta)/p\pmod{t\mathcal O_K}$. The right-hand side is an algebraic integer, so $f'(\eta)\in t^{p-2}\mathcal O_{K_0}$. Write $f(1+T)=\sum_{i=0}^{p-2}c_iT^i$. At each prime ideal above $p$, normalize the valuation of $t$ to 1. The valuations of the nonzero terms $ic_it^{i-1}$ are pairwise distinct modulo $p-1$, so $p\mid c_i$ ($i\ge1$). Then $E(\zeta)\equiv0\pmod t$, and reducing modulo $\zeta-1$ gives $p\mid E(1)$. Therefore
+\[
+ d\equiv f(1)\equiv f(1)+pE(1)=D(1)=\det A\pmod{t^p\mathcal O_{K_0}}.
+\]
+Each Galois automorphism fixing $F$ preserves the ideal $(t^p)$, so the product congruence for the relative norm still holds in this ideal. The prime $p$ is unramified in $F$; at every prime ideal of $K_0/F$ over $p$, $t$ has valuation one and $p$ has valuation $p-1$. Therefore $(t^p)\cap\mathcal O_F=p^2\mathcal O_F$, yielding the first equation. If every $\ell\mid n$ is congruent to two modulo three, it is inert in $F$. By $N(d)\overline{N(d)}=n^{n(p-1)}$, $N(d)$ equals $n^{n(p-1)/2}$ times a sixth root of unity; taking sixth powers gives the result.
+\end{proof}
+
+\subsection{Upper bounds on parameters}\label{ext:1:s1}\label{ext:1:s2}
+
+For $p>q\ge5$, $1\le s<p$ and $a,b\ge1$, Theorem 4.6 of supplement \cite{Supplement} already gives finite bounds
+\[
+ q<3s^2+5s+6,\qquad p<2s^3+10s^2+8s+1;
+\]
+If $q\ge4s+10$, then $p<2(3s^2+3s+1)$. We establish stronger bounds below. The case $s=1$ in Theorem \ref{thm:q5linear} and Proposition \ref{ext:4:t2} is excluded directly by Theorem \ref{thm:sumall}, proved independently in Section \ref{sec:sum} without relying on these bounds.
+
+\begin{theorem}\label{ext:2:t3}
+Let $p>q\ge5$ be primes, $2\le s<p$ and $a,b\ge1$. If $\BH(p+sq,p^a q^b)$ exists, then
+\[
+ p\le\max\{\min(s^2+2s,2sq),B(s,q)\},\quad
+ B(s,q)=
+ \begin{cases}
+ (49s-45)/3,&q=5,\\
+ 2s-1+4(s-1)/(\sqrt{2q+1}-3),&q\ge7 .
+ \end{cases}
+\]
+In particular, if the row and column constants both satisfy \eqref{eq:triangle-relation}, then $p\le B(s,q)$.
+\end{theorem}
+\begin{proof}
+If \eqref{eq:triangle-relation} fails, Lemma \ref{r16:triangle} gives $p\le\min(s^2+2s,2sq)$. If it holds, Lemma \ref{r16:vector} gives $\sqrt R\le p+sc$, where $c=7/3$ ($q=5$) or $c=\sqrt{2q+1}-1$ ($q\ge7$). Squaring (equivalently $p(q-2c)\le sc^2-q$, with $c$ the indicated maximum) gives $p\le B(s,q)$, proving Theorem~\ref{ext:2:t3}.
+\end{proof}
+
+\begin{corollary}\label{ext:1:t2}
+Let $p,q$ be distinct odd primes, $2\le s<p$ and $a\ge1$. If $\BH(p+sq,p^a q)$ exists, then
+\[
+ {\ \begin{aligned}
+ q\ge7&\ \Longrightarrow\quad p\le 2s-1+\frac{4(s-1)}{\sqrt{2q+1}-3},\\
+ q=5&\ \Longrightarrow\quad 3p\le49s-45 .
+ \end{aligned}\ }
+\]
+In particular, when $p>q\ge5$, both $p,q$ admit linear upper bounds in $s$.
+\end{corollary}
+\begin{proof}
+By Lemma \ref{r16:triangle}, \eqref{eq:triangle-relation} holds when $b=1$. The case where \eqref{eq:triangle-relation} holds in the proof of Theorem \ref{ext:2:t3} uses only Lemma \ref{r16:vector}, without requiring $p>q$, giving the two stated inequalities.
+\end{proof}
+
+\begin{lemma}\label{BH-B-L4}
+Under the one-sided prime-power phase hypotheses of Section \ref{sec:joint}, suppose $p>q$ and $s\ge2$. Write $T$ as $T(q,s,r,h)$ and define
+\[
+                   A_s=\max_{r,h}T(1,s,r,h).
+\]
+If the matrix exists, then $q<4A_s/s$ and $p<s^2q$.
+\end{lemma}
+\begin{proof}
+For fixed $r$, increasing $h$ only increases $T$. When $h=r$, $U_0$ is proportional to $q$, so $T(q,s,r,h)\le T(q,s,r,r)\le qT(1,s,r,r)\le qA_s$. Also,
+\[
+ D=p^2+spq+sp+s(s+1)q-s>p^2+spq .
+\]
+Square the radical inequality in \eqref{eq:unified-3} and use $p>q$ to obtain
+\[
+                 sq<2\sqrt{qA_s}+A_s.
+\]
+When $q=4A_s/s$, the right-hand side equals $(1+4/\sqrt s)A_s<4A_s$, and the right-hand side divided by $q$ decreases with $q$, a contradiction.
+
+From $D=n(p+s)+s(q-1)$ we get $M>p+s$. Let $p\ge s^2q$; then $C/M<s+1$. Using \eqref{eq:unified-4} gives $k'=n-M\le s(q-1)/2$. On the other hand,
+\[
+ s(q-1)(n-1)=n^2-D\le 2nk'-(k')^2-k'.
+\]
+If $k'=0$ there is a contradiction. If $k'\ge1$, the right-hand side is at most $2(n-1)k'$, with equality requiring $k'=1$. As $s(q-1)\ge4$, this is impossible.
+\end{proof}
+
+For $s=2,6,7,8$ we compute $A_s$ directly below. Increasing $h$ does not decrease $T$, so only $h=r$ is needed. Put $t=s-r$; from the expression for $U_0$ we obtain
+\[
+T(1,s,r,r)=(s-t)(t^2+4s),\qquad
+4s^2-T(1,s,r,r)=t\{4s-(s-t)t\}\ge0,
+\]
+since $(s-t)t\le s^2/4\le4s$. Equality is attained by $t=0$, so $A_s=4s^2$ and the corresponding values of $4A_s/s$ are $32,96,112,128$, respectively.
+
+\begin{theorem}\label{thm:q5linear}
+Let $p>5$ be a prime, $1\le s<p$ and $a,b\ge1$. If $\BH(p+5s,p^a5^b)$ exists, then
+\[
+ p\le\max\{6s,19s/3-6\}.
+\]
+\end{theorem}
+\begin{proof}
+When $s=1$, Theorem \ref{thm:sumall} excludes the case directly. Henceforth $s\ge2$; suppose that $p$ exceeds the right-hand side. If the $P$ sets on the three edges have no common position, each intersection of two $P$ sets contains at most one point in each $Q$ of the third edge, since its $y$ difference is fixed. Thus $3p\le n+3s$, contradicting $p>4s$. Likewise for columns, so we may normalize the $y$ differences on $P$ to zero.
+
+Write $\Gamma=C_{5^b}$ and let $K_5$ be its subgroup of order 5. By the coefficient relations for the common row and column sum $\alpha$ and $\Phi_{5^b}$, subtracting the minimum multiplicity in each $K_5$ coset of any row or column gives the same reduced vector $v$. Translate a largest entry to zero, and write $v_0=m$, $E=\sum_{i\notin K_5}v_i$ and $C_u=\sum_iv_iv_{i+u}$. Autocorrelation counting gives $C_u\le s(n-1)$ ($u\ne0$), and $C_u$ is constant on each external coset. From $\alpha\bar\alpha=R=p^2+5s(p+1)$ we obtain $C_0-C_u=R$ ($u\in K_5\setminus\{0\}$). Hence $mn\ge C_0\ge R>pn$, $m>p$, and $mv_u\le C_u$ ($u\ne0$). Therefore
+\[
+ R\le m^2+s(n-1)(n-m)/m.
+\]
+The right-hand side is increasing for $m\ge p$ (its derivative is at least $2p-sn^2/p^2>0$); at $p+7s/4$ its value is at most $p^2+7ps/2+(49/16+143/31)s^2<R$. Thus $m>p+7s/4$.
+
+For $i\in K_5$ put $w_i=v_i+(n-\sum_{j\in K_5}v_j)/5$, which equals the actual multiplicity plus one fifth of the number of external entries in the row or column. For an external coset $A_0$ write $r_{A_0}=\sum_{i\in A_0}v_i$ and set
+\[
+ B=\sum_{A_0\ne K_5}\sum_{i\in A_0}(v_i-r_{A_0}/5)^2,\quad
+ T=3s-w_0+p,\quad t=T/s,\quad h=E/(5s).
+\]
+Averaging over all primitive characters gives mean inner product $-1/4$ for distinct entries of the same coset and zero for distinct cosets. Consequently
+\begin{equation}\label{eq:q5mean}
+ \sum_{i\in K_5} w_i^2+B=(n^2+4R)/5,\quad t<5/4,\quad
+ \sum_{i\in K_5\setminus\{0\}}w_i=(2+t)s.
+\end{equation}
+
+Group by $x$ differences. Each group has length $L=5d+e$, with $d$ the number of $Q$ and $e\in\{0,1\}$. Suppose the second row has $z$ external entries in the group. Let $f_i$ be the original count in $K_5$ plus $z/5$, with $x'_i=f_i-d$; let $B'$ be the corresponding centered sum of squares of the external counts, and $\sum_i x'_i=e$. Average the rectangle identity of Lemma \ref{r16:vector} over all primitive characters and multiply by $4/5$. The following group quantity sums to zero over all ordered pairs in both row and column directions:
+\[
+ V=\sum_{i\in K_5}(x'_i)^2+B'-4(1+e)d-e.
+\]
+Indeed, the sum of $y$ phase differences in each group is $e$, so the group's contribution in the rectangle double count is $(L-1)e$. Expanding gives the displayed formula. Set $\delta=V-6f_0+16d+6e$. When $d\ge1$, for any $j\in K_5\setminus\{0\}$,
+\begin{equation}\label{eq:q5delta}
+ \delta\ge(6-4e)(d-1),\qquad \delta-2f_j+2d\ge(6-4e)(d-1).
+\end{equation}
+Each $x'_i$ has fractional part $r=\{z/5\}$, and every integer $k$ satisfies $(x'_i-k)(x'_i-k-1)\ge-r(1-r)$. Distributing the external counts evenly within cosets minimizes the sum of squares, yielding $B'\ge5r(1-r)$ (using $x(1-x)+y(1-y)\ge\{x+y\}(1-\{x+y\})$). Take $k=2$ at index zero and $k=-1$ at the other indices; summing gives $\sum_i(x'_i)^2+B'\ge6x'_0-e-6$. Replacing the $j$ term by $k=0$ adds $2x'_j$ to the right-hand side. Substitution proves equation \eqref{eq:q5delta}. Both left-hand sides are also nonnegative for singleton groups, since $6f_0+2f_j\le6$. The sum of $\delta$ over the groups of each pair has mean $6T-2s$. Hence
+\begin{equation}\label{eq:q5t}
+ t\ge1/3,\qquad hs\le w_j\le3T\quad(j\ne0,\ j\in K_5).
+\end{equation}
+
+Note that $t\ge1/3$ in \eqref{eq:q5t} uses only \eqref{eq:triangle-relation}, rectangle double counting, and the sums of squares of each group; it does not depend on the initial contradiction hypothesis or $m>p+7s/4$. Thus whenever $p>4s$ (when the preceding triangle count already ensures \eqref{eq:triangle-relation}), one may use $3(w_0-p)\le8s$ directly.
+
+Let $N$ denote the number of positions in the group whose $y$ differences are outside $K_5$, and $\delta'$ the value for the reverse ordered pair in the same group. Then $\delta+\delta'\ge4N/25$. If $N=0$ or $d\ge2$, this follows immediately from \eqref{eq:q5delta} and $N\le5d$. In the remaining case $d=1,N=5$, distribute the nonzero color multiplicities evenly among the intra- and extra-group terms and compare the quotients of the two rows to exclude $5(\delta+\delta')<4$. The componentwise lower bounds and the contradiction in the sole remaining case are in the proof of Theorem 4.9 of supplement \cite{Supplement}.
+
+Each column contains at least $m$ zeros and $E$ external entries, so at least $2mE$ ordered pairs of distinct rows have nonzero quotient-group difference in each column. Sum over the row direction and divide by $n(n-1)$ to obtain a mean $\sum N$ of at least $2mE/(n-1)$ per pair; the column direction is analogous. Averaging the estimate for reversed pairs yields $6T-2s\ge4mE/[25(n-1)]$. Since the four $w_j$ ($j\ne0$) are at least the common shift $w_0-m$ and sum to $(2+t)s$, we have $w_0-m\le(2+t)s/4$. For $t\le2/5$ this gives $m\ge p+(5/2-5t/4)s\ge p+2s$ and hence $m/n\ge8/11$. Substitution into $E=5sh$ gives $6(t-1/3)\ge(32/55)h$ and therefore $h\le11(t-1/3)$.
+
+Choose one representative from each pair of nonzero quotient classes $A_0,-A_0$, writing $E_{A_0}=r_{A_0}+r_{-A_0}$, $W=\sum_{i\in K_5}v_i$ and $c_{A_0}$ for the constant value of $C_u$ on that class. Then $m(v_u+v_{-u})\le c_{A_0}$ and $5c_{A_0}=WE_{A_0}+D_{A_0}$, where $D_{A_0}$ is the weight sum of pairs with both ends external and difference in $A_0$. By pairing opposite classes, $\sum_{A_0}D_{A_0}\le E^2/2$. Since $W\ge m,\sum E_{A_0}^2\le E^2$,
+\[
+ B\le\sum_{A_0}(E_{A_0}c_{A_0}/m-E_{A_0}^2/10)
+ \le (1/10+(W-m+E/2)/(5m))E^2 .
+\]
+From $W+E\le n$, $p>6s$ and $m>p+7s/4$ we obtain $W-m+E/2\le n-m<13s/4$ and $m>31s/4$, so the coefficient in parentheses is smaller than $1/10+13/155<1/5$. If $t\le2/5$, use $w_0=m+(n-W)/5$ and $E\le n-W$ to obtain $W-m+E/2\le n-w_0=(2+t)s\le12s/5$; also $m>8s$, so the coefficient is smaller than $1/10+3/50<1/6$.
+
+Let $S_0=2+t,L_0=S_0-4h,k_0=3t-h$. By equation \eqref{eq:q5t}, the four $w_j/s\ge h$ satisfy $L_0\ge0$. Also $3k_0-L_0=8t+h-2>0$, hence $0\le L_0\le3k_0$. Choose $j=0,1,2$ such that $jk_0\le L_0\le(j+1)k_0$. The four $w_i/s$ ($i\ne0$) are in $[h,3t]$ and sum to $S_0$. Moving surplus to larger entries until an endpoint is reached maximizes their sum of squares, which is at most
+\[
+ P_j=j(3t)^2+(h+L_0-jk_0)^2+(3-j)h^2.
+\]
+On the other hand, \eqref{eq:q5mean} shows that this sum of squares plus $B/s^2$ equals $2(p/s)t+4/s-4+6t-t^2>18t-t^2-34/9$. The last step uses $p>6s$ for $s\le18$ and $p>19s/3-6$ together with $4-12t\le0$ for $s\ge18$. Thus $F_j=P_j+C_0h^2+t^2-18t+34/9$ must be positive. Add $0\le h\le S_0/4$ and the interval condition above for each $j$; since $F_j$ is convex, its maximum is attained at a polygon vertex. All vertices are obtained by intersecting pairs of boundary lines.
+For $t\in[1/3,2/5]$ take $C_0=25/6$ and add $h\le11(t-1/3)$; for $t\in[2/5,5/4]$ take $C_0=5$. Exact rational vertex checks show that the maxima for all three $j$ are nonpositive (final table in the supplementary proof of Theorem 4.9 and \texttt{bounds.py}), a contradiction.
+\end{proof}
+
+\begin{proposition}\label{ext:4:t2}
+Let $p>q\ge5$ be distinct primes, $a,b\ge1$ and $1\le s<p$. If $\BH(p+sq,p^a q^b)$ exists, then for each integer $3\le m\le3s$ define $k=\lceil 2m/3\rceil$,
+\[
+ F_s(m)=(s+1-\lceil k/2\rceil)(s+1-\lfloor k/2\rfloor)+\lfloor k/2\rfloor-1 .
+\]
+Let $h=\lfloor m/3\rfloor$, write $m=hv+w$ and $0\le w<h$, and put $D(m)=v^{h-w}(v+1)^w$.
+Then
+\begin{equation}
+ {p\le\max\left\{10s-1,\ \max_{3\le m\le3s}
+ \min\left(F_s(m),\left\lfloor\frac{s(D(m)+3)-m}{2}\right\rfloor\right)\right\}.} \label{eq:unified-R4-4}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $s=1$ use Theorem \ref{thm:sumall}. If \eqref{eq:triangle-relation} holds, supplementary Lemma B.10 gives $p<10s$. Otherwise use the local descent argument in Section \ref{sec:triangle} to take a minimal nonzero-defect configuration; let $r_1,r_2,r_3$ denote the numbers of distinct nonzero residues on the three edges and $m=r_1+r_2+r_3$. Position counting for the blocks of three rows (supplement Section B.3.4) gives
+\[
+ 2p\le s(q+3)-m.
+\]
+Denote the largest two $r_i$ by $t\ge u$. The same count gives $p+1\le(s+1-t)(s+1-u)+u$. Since $t+u\ge\lceil2m/3\rceil$, balancing maximizes the right-hand side for fixed sum, and the maximum decreases with the sum. Thus $p\le F_s(m)$. On the other hand $D_0$ must drop rank modulo $q$; otherwise Lemma \ref{r16:lift} permits descent. Choose a nonzero full-rank minor of order $l\le m$, whose absolute value is divisible by $q$. Lemma \ref{r16:minor} bounds its absolute value by a product of at most $\lfloor m/3\rfloor$ positive integers with sum at most $m$, requiring $m\ge3$. Filling the sum and balancing the factors gives $q\le D(m)$ (if there are too few factors, a factor at least four may be split into two and its complement). Substituting both counting bounds gives \eqref{eq:unified-R4-4}. The complete derivation appears in Sections B.3.4 and C.1 of supplement \cite{Supplement}.
+\end{proof}
+
+\begin{theorem}\label{thm:asymnew}
+Let $\kappa=(2048/27)^{1/4}$. For each $\varepsilon>0$ and all sufficiently large $s$, if $p>q\ge5$ is prime, $s<p$, $a,b\ge1$ and $\BH(p+sq,p^aq^b)$ exists, then
+\[
+ p\le s^2-(\kappa-\varepsilon)s^{3/2}.
+\]
+where the threshold for $s$ depends only on $\varepsilon$.
+\end{theorem}
+\begin{proof}
+Fix a cycle decomposition for each pair (use the same positions for its reverse) and write $A=(\zeta_{q^b}^{y_{ic}})$. All inner products between distinct rows or columns have modulus $p$.
+
+First estimate grouped inner products. Let $V$ be a unit-modulus matrix with inner product modulus at most $B_0$ between distinct rows. For uniform ordered distinct row pair $(i,j)$ and independent uniform $k$, group by $x$ differences,
+\begin{equation}\label{r17:eq:avgroup}
+ \mathbb E_{i,j,k}\sum_G\left|\sum_{c\in G}A_{ic}V_{ck}\right|^2
+ \le n+B_0sq/n .
+\end{equation}
+Expand the left side; the diagonal terms give $n$. For fixed distinct columns $c,d$ first sum over $i,j$. Group by their $x$ differences, with group size $L=qd+e$ (here $d$ counts $Q$ in the group). Each $i$ has $L-1$ choices of $j$ in the group, and $\left|\sum_i A_{ic}\overline{A_{id}}\right|=e$. The total contribution of all groups is at most $sq$. Summing over $k$ and dividing by $n^2(n-1)$ gives \eqref{r17:eq:avgroup}. The singleton combination has at most $p$ terms; averaging over $k$ gives mean square at most $p+B_0p^2/n$. The remainder contains at most $s$ groups. Cauchy's inequality and the root-mean-square triangle inequality yield
+\begin{equation}\label{r17:eq:avnorm}
+ \frac{\|AV\|_F}{n}\le\sqrt{p+B_0p^2/n}+\sqrt{s(n+B_0sq/n)}.
+\end{equation}
+
+If \eqref{eq:triangle-relation} holds, Theorem \ref{ext:2:t3} gives $p=O(s)$ independently of $q,a,b$. Otherwise Lemma \ref{r16:triangle} yields $p\le s^2+2s$. Choose three directed edges with nonzero sum of constants; the three $P$ sets have no common position, and at most $3s$ positions lie in exactly two $P$ sets, since in each $Q$ on each edge at most one position has adjusted $y$ difference equal to nonzero $\delta$. Thus $3p\le n+3s$, or $2p\le s(q+3)$. If the assertion fails, a sequence of counterexamples exists for fixed $\varepsilon>0$ with $s\to\infty$ (only $0<\varepsilon<\kappa$ is needed). By $p\le s^2+2s$ the lower limit of $(s^2-p)/s^{3/2}$ is nonnegative, and the upper bound is $\kappa-\varepsilon$. Pass to a convergent subsequence with $p=s^2-(c+o(1))s^{3/2}$ and $0\le c\le\kappa-\varepsilon$. From $2p\le s(q+3)$ obtain $q\ge(2-o(1))s$. In \eqref{r17:eq:avnorm} take $V=A^*,B_0=p$; the left side is $\sqrt{n+(1-1/n)p^2}$. If $q/s$ is bounded, division by $p$ gives first-term upper limit at most $1/\sqrt3$ and second term tending to zero, a contradiction. Hence $q/s\to\infty$; the first term divided by $p$ tends to zero and the second equals $(1+o(1))\sqrt{q/s^2}$. By $q<p$,
+\begin{equation}\label{r17:eq:scales}
+ q\sim s^2,\qquad n\sim s^3.
+\end{equation}
+
+Next estimate triple-row intersections. Let $C=(AA^*-sqI)/p$ and $D_1=(A^*A-sqI)/p$, both root-of-unity matrices, so $CA=AD_1$. For $V=D_1$ take $B_0=n$ in \eqref{r17:eq:avnorm}, obtaining $\|CA\|_F^2/n^2=O(s^4)$. For any $u\in C_{q^b}^\times$ the corresponding entrywise powers $A_u,C_u$ satisfy the same relation. Put $g_{ic}=\#\{j\ne i:c\in P_{ij}\}$. Each term counted by $g_{ic}$ in $(C_uA_u)_{ic}\overline{(A_u)_{ic}}$ is one; the remaining terms averaged over primitive characters give $1,0$ or $-1/(q-1)$. Hence
+\[
+ g_{ic}\le \mathbb E_u|(C_uA_u)_{ic}|+n/(q-1),\qquad
+ \sum_{i,c}g_{ic}^2=O(n^2s^4).
+\]
+Let $T=|P_{ij}\cap P_{ik}\cap P_{jk}|$ denote the intersection count for three uniform ordered distinct rows. Then $\mathbb E T\le\sum g_{ic}^2/[n(n-1)(n-2)]=O(s)$.
+For fixed $(i,j,k)$ denote by $c_{ik}$ the common $y$ difference between rows $i,k$ on $P_{ik}$. For $c\in P_{ij}$ multiply $(A_u)_{ic}\overline{(A_u)_{kc}}$ by $\zeta_{q^b}^{-uc_{ik}}$; each of the $T$ common positions contributes one, and the average over $u$ at other positions is at least $-1/(q-1)$. Multiplication by this root does not change the absolute value of the sum; thus $T\le\mathbb E_u|\sum_{c\in P_{ij}}(A_u)_{ic}\overline{(A_u)_{kc}}|+p/(q-1)$. Expand the squared absolute value and use the column Gram matrix: diagonal contributions sum to $np$ and distinct-column contributions are at most $p(p-1)p$. Summing over $k$ is therefore at most $np+p^3$. Consequently
+\begin{equation}\label{r17:eq:condT}
+ \mathbb E_{k\ne i,j}T\le\sqrt{(np+p^3)/(n-2)}+p/(q-1)=O(s^{3/2}).
+\end{equation}
+The column direction is analogous.
+
+Call the $x$ difference on each $Q$ a label. There are $s-l_i$ distinct labels on the three edges, respectively. When the third edge lies in $P$, remove common $P$ positions and positions where exactly one of the other edges belongs to $Q$; at least $p-T-2s$ positions then have $Q$ on both first edges. Their label pairs are distinct because they determine distinct $P$ differences on the third edge; at most $s$ of them can occur again on three $Q$ sets. Classify simultaneous $Q$ positions by label triples. The number $M$ of classes satisfies
+\begin{equation}\label{r17:eq:Mtag}
+ M\le(s-l_1)(s-l_2)-p+T+3s.
+\end{equation}
+The three edges may be permuted arbitrarily. Fix an edge, use $M\ge0$ and $(s-l_1)(s-l_2)\le s(s-l_1)$, and average over the third vertex; \eqref{r17:eq:condT} gives $sl_1\le s^2-p+O(s^{3/2})+3s$. Thus $l=O(\sqrt{s})$ on every edge, uniformly. By $\mathbb ET=O(s)$ and Markov's inequality, for any $\eta>0$, outside a vanishing fraction of triangles any two edges satisfy $l_1+l_2\le(c+\eta)\sqrt{s}$. If the proportion of edges with $l>(c/2+\eta)\sqrt{s}$ were at least $\delta_0>0$ on a subsequence, their graph would have $\sum_i d_i\ge\delta_0 n(n-1)$. By $\sum_i d_i(d_i-1)\ge(\sum_i d_i)^2/n-\sum_i d_i$, division by $n(n-1)(n-2)$ shows at least $\delta_0^2-o(1)$ of ordered triangles contain two such edges, contradiction. Hence such edges have proportion $o(1)$.
+
+Take $c<\lambda<\kappa$ and put $U=\min\{1,2l/(\lambda\sqrt{s})\}$ on each edge. Select row or column direction equally and then three distinct ordered vertices; write the three edge $U$ values in descending order $x\ge y\ge z$. Let $Z$ be the sum of squared class lengths when simultaneous $Q$ positions are classified by label triples. For edges corresponding to $x,y$ denote their label defects by $l_1,l_2$. For fixed $\lambda-c>0$, by $\mathbb ET=O(s)$ and Markov's inequality, apart from a fraction $O(s^{-1/2})$ of triangles, $T/s^{3/2}\le(\lambda-c)/4$ holds. Since $l_1l_2=O(s)$, for sufficiently large $s$, \eqref{r17:eq:Mtag} gives
+\[
+ \frac{M}{s^{3/2}}\le c+\frac{\lambda-c}{2}-\frac{l_1+l_2}{\sqrt{s}}\le\lambda\left(1-\frac{x+y}{2}\right)-\frac{\lambda-c}{2}.
+\]
+Here $U\le2l/(\lambda\sqrt{s})$ and $M\ge0$, so $x+y<2$. The number of positions where all three $Q$ occur is at least $n-3p$. Cauchy--Schwarz gives
+\[
+ \frac{Zs^{3/2}}{n^2}\ge\frac{(1-3p/n)^2}{\lambda}\frac2{2-x-y}.
+\]
+The implicit constants above are independent of $q,a,b$. On the other hand, any pair of distinct columns counted by $Z$ puts the three rows in the same $x$ difference group of that column pair. For each ordered distinct column pair, within one label group there are $L(L-1)(L-2)$ ordered triples of distinct rows. Divide by $n(n-1)(n-2)$, exchange the two directions, and average; the diagonal terms are at most $n$, hence
+\[
+ \mathbb EZ\le n+\frac{\mathbb E_{\rm pair}\sum L(L-1)(L-2)}{n-2}.
+\]
+For group length $L=qd+e$, $L(L-1)(L-2)\le q^3d^3$ and $\sum d^3\le(l+1)^3+s$ hold because concentrating multiplicities above one in a single group maximizes the sum. By \eqref{r17:eq:scales} and $l=O(\sqrt{s})$, exceptional edges truncated by $U$ contribute $o(1)$, giving
+\begin{equation}\label{r17:eq:upperZ}
+ \frac{s^{3/2}}{n^2}\mathbb EZ\le\frac{\lambda^3}{8}\mathbb E_{\rm pair}U^3+o(1).
+\end{equation}
+The lower bound is at least $(1-3p/n)^2/\lambda$ on a proportion $1-o(1)$ of the triangles, while \eqref{r17:eq:upperZ} gives a corresponding upper bound on the expectation; hence $\mathbb E_{\rm pair}U^3$ has positive lower limit.
+
+Put $t_0=3/4$, $R_0=256/27$, $f(u)=u-t_0$ ($u\le t_0$), and $f(u)=(24u-12)(u-t_0)$ ($u\ge t_0$). Section C.2 of the supplement establishes by piecewise substitution and nonnegative polynomial coefficients that
+\[
+ \frac6{2-x-y}\ge R_0(x^3+y^3+z^3)+f(x)f(y)+f(y)f(z)+f(z)f(x).
+\]
+The average product of $f(U)$ on two edges incident to one vertex is at least $-O(1/n)$, since including coincident endpoints gives the square of the mean. Removing the exceptional triangles above changes this by only $o(1)$. Thus $s^{3/2}\mathbb EZ/n^2\ge R_0\mathbb E_{\rm pair}U^3/\lambda-o(1)$. Comparing both expectation estimates and taking limits yields $\lambda^4\ge8R_0=2048/27$, contrary to $\lambda<\kappa$. All constants are independent of $q,a,b$. The detailed derivation of group inner products, exceptional triangles and polynomials appears in Section C.2 of supplement \cite{Supplement}.
+\end{proof}
+
+\phantomsection\label{r6:local-general-cor}Further, let $p,q$ be distinct odd primes, $2\le s<p$, $a,b\ge1$, without restricting the relative sizes of $p,q$. If $\BH(p+sq,p^a q^b)$ exists and $q>3^s$, then \eqref{eq:triangle-relation} holds. Indeed, there are at most $3s$ nonzero entries on three edges, and the minor order is $l\le3s$. The product in Lemma \ref{r16:minor} is at most one when $j=0$ and at most $(l/j)^j\le3^{l/3}\le3^s$ when $0<j\le l/3$, using the monotonicity of $x\log(l/x)$ on $0<x\le l/3$. Thus a nonzero full-rank rational minor remains nonzero modulo $q$, so ranks agree over both fields. Local descent as in Section \ref{sec:triangle} excludes nonzero defects.
+Since $s\ge2$, we have $q\ge11$. Lemma \ref{r16:vector} imposes no additional restriction on the ordering of $p,q$, and applies directly. Let $c=\sqrt{2q+1}-1$. Its radical upper bound gives
+\[
+ \sqrt{p^2+psq+sq}\le p+sc,
+ \qquad p(q-2c)\le sc^2-q.
+\]
+Let $t=\sqrt{2q+1}$; then $q-2c=(t-1)(t-3)/2>0$. Substitute $c=t-1$ and cancel to obtain
+\[
+ p\le\frac{sc^2-q}{q-2c}
+ =2s-1+\frac{4(s-1)}{\sqrt{2q+1}-3}= B(s,q).
+\]
+The hypothesis $p>q$ of Theorem \ref{ext:2:t3} is not used here.
+
+\begin{theorem}\label{thm:large-s-bound}
+Let $p>q\ge5$ be distinct primes, $a,b\ge1$, $7\le s<p$. If $\BH(p+sq,p^aq^b)$ exists, then
+\[
+p\le(s-3)^2+3.
+\]
+\end{theorem}
+\begin{proof}
+Suppose $p>(s-3)^2+3$. By Lemma B.8 of supplement \cite{Supplement} (four exceptions having already been excluded by determinant conditions), \eqref{eq:triangle-relation} holds; Lemma B.10 gives $p<10s$. For $s\ge16$, $(s-3)^2+3\ge10s$, a contradiction. For $7\le s\le15$, supplementary Lemma B.11 excludes the remaining finite prime pairs. This proves the stated bound.
+\end{proof}
+
+\subsection{Row and column classes of ternary projections}\label{sec:three-class}
+
+Lemmas 2.2 and 2.3 of \cite{BCNS} provide the ternary projection and block Gram matrix of $\BH(16,15)$ (i.e. $p=5,s=2,a=1$). We consider two $p$ cycles and extend the analysis to arbitrary powers of $p$. Let $p\ge5$ be prime, $2\le s<p$, $n=2p+3s$, $a\ge1$. Suppose $H=(\zeta_{p^a}^{x_{ij}}\omega^{y_{ij}})\in\BH(n,3p^a)$, where $\omega=\zeta_3$, and put $A=(\omega^{y_{ij}})$. By \cite{LL} and $s<p$, each row or column difference zero sum contains exactly two $p$ cycles and $s$ three-cycles. Since $3\nmid n$, multiplying rows and then columns by third roots of unity makes the row and column sums of $y$ zero modulo three. Once the row sums are zero, the sum of the column sums is zero, so the sum of the column constants added in the second step is also zero, leaving row sums unchanged. The sum of the constant $y$ differences on the two $P$ multiplied by $p$ is zero modulo three, so they are opposites. Hence the three multiplicities in any row or column difference can only be
+\[
+ (n-2s,s,s)\quad\text{or}\quad(s,p+s,p+s).
+\]
+The two Hamming distances (numbers of unequal coordinates) are $2s$ and $n-s$, respectively. Since $4s<n-s$, the relation of distance $2s$ together with equality is an equivalence relation. If $n>6s$, there are at most three classes: otherwise four representatives have at most five unequal pairs out of six in each column, implying $6(n-s)\le5n$. Denote the row-class sizes by $m_i$. Then
+\begin{equation}\label{eq:twogram}
+ AA^*=3sI+pG,\quad A^*A=3sI+pG',\quad GA=AG',\qquad G=3\operatorname{diag}(J_{m_i})-J.
+\end{equation}
+and $G'$ is defined analogously using the column classes.
+
+\begin{lemma}\label{lem:twobound}
+Let $p\ge5$ be a prime, $a\ge1$, $3\le s<p$ and $n=2p+3s>6s$. If $\BH(n,3p^a)$ exists, every row or column class has size at most $\lfloor(s+1)^2-2s/3\rfloor$.
+\end{lemma}
+\begin{proof}
+Transpose if necessary so that the largest among all row and column classes is a row class of size $m$. Since $3\nmid n$, $3m>n$. Suppose $m>(s+1)^2-2s/3$. Let $P_0$ be the orthogonal projection that subtracts the mean within this class and sets all other rows to zero. By $P_0G=0$ and equation \eqref{eq:twogram}, $A^*P_0A/(3s)$ is an orthogonal projection annihilating the image of $G'$. If column $j$ belongs to a column class of size $f$, then $G'e_j$ equals 2 in this class and $-1$ elsewhere, with squared norm $n+3f$. Hence
+\[
+ \|P_0Ae_j\|^2\le3s(1-4/(n+3f))\le3s(1-2/(3m)).
+\]
+If the three symbols of this column occur $a_0,b_0,c_0$ times in the largest row class, the left-hand side equals $3(a_0b_0+b_0c_0+c_0a_0)/m$. Let $e=m-\max(a_0,b_0,c_0)$; then $e(m-e)\le s(m-2/3)$. If $s+1\le e\le2m/3$, concavity makes it sufficient to check the endpoints, giving respectively $(s+1)(m-s-1)>s(m-2/3)$ and $2m^2/9>sm$ (using $m>9s/2$), both contradictory. Therefore $e\le s$.
+
+Relative to the columnwise modal symbols, denote the set of changed positions of row $i$ by $S_i$, of size $t_i$. The distance of two rows is $2s$, so at most one row has $t_i<s$. If some row satisfies $t_i=s+b$ and $b\ge1$, its set intersects the changed positions of each of at least $m-2$ rows of size at least $s$ in at least $\lceil b/2\rceil$ positions. At each position at most $s-1$ other rows have a change. Thus
+\[
+ m-2\le(s+b)(s-1)/\lceil b/2\rceil\le(s+2)(s-1),
+\]
+contradicting $m>(s+1)^2-2s/3$. Hence every $t_i\le s$, and the distance condition implies each $t_i=s$ with pairwise disjoint changed supports. Thus $n\ge sm\ge3m>n$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:two-bound}
+Let $p\ge5$ be prime, $a\ge1$, $3\le s<p$. If $\BH(2p+3s,3p^a)$ exists, then
+\[
+2p+3s<3s^2+4s+3.
+\]
+\end{corollary}
+\begin{proof}
+
+If $n\ge3s^2+4s+3$, then $n>6s$; the largest class size $m>n/3\ge(s+1)^2-2s/3$ contradicts Lemma \ref{lem:twobound}.
+
+\end{proof}
+
+\begin{lemma}\label{lem:twocol}
+Let $p\ge5$ be a prime, $a\ge1$, $3\le s<p$ and $n=2p+3s>6s$. If $\BH(n,3p^a)$ exists, transpose if necessary and take row-class sizes $m_1=m\ge m_2\ge m_3\ge0$ (padding with zeros if fewer than three classes), where $m$ is at least every column-class size. Set $z=m_1m_2+m_1m_3+m_2m_3$. Then
+\begin{equation}\label{eq:twodet}
+ \det(AA^*)=(3s)^{n-2}(9s^2+6psn+3p^2z),
+\end{equation}
+and the sums and pairwise-product sums of the row- and column-class sizes agree, respectively $n,z$. Furthermore there is a column (whose column class has size $f$) with three color multiplicities $u_r,v_r,w_r\in\Z_{\ge0}$ in each row class satisfying $u_r+v_r+w_r=m_r$ ($1\le r\le3$) and $f>0$. Let $E=m-\max(u_1,v_1,w_1)$, $a_r=u_r+v_r\omega+w_r\omega^2$, $X_r=u_rv_r+u_rw_r+v_rw_r$ and $S_1=\sum_ra_r$. Then
+\begin{align}
+ m-2&\le(s+2)(E-1),\label{eq:twoE}\\
+ \sum_{r:m_r>0} X_r/m_r&\le s(1-2/(3m)),\label{eq:twoX}\\
+ \sum_{r<t}|a_r-a_t|^2&=6s+p(n+3f),\label{eq:moment1}\\
+ \sum_r m_r|3a_r-S_1|^2&=3s(n+3f)+p\{2n(n+3f)-6z\}.\label{eq:moment2}
+\end{align}
+\end{lemma}
+\begin{proof}
+If fewer than three classes occur, pad with empty classes (the three color counts of each empty class are zero). The matrix $G$ is obtained by congruence of $3I_3-J_3$ with the indicator matrix of the three classes. Its rank is at most 2, its trace is $2n$, and the sum of its principal minors of order two is $3z$. Hence $G^3=2nG^2-3zG$, giving equation \eqref{eq:twodet}. The matrices $G'$ and $G$ are cospectral and hence have the same $n,z$.
+
+Choose column $j$ in the largest class having the most non-majority entries, namely $E$. If each row differs in at most $s$ places, the distance argument of Lemma \ref{lem:twobound} gives $n\ge sm\ge3m>n$, contradiction. Thus choose a row with $s+b,b\ge1$ modifications, intersecting at least $m-2$ rows in at least $\lceil b/2\rceil$ modified positions each; every position has at most $E-1$ other modified rows, giving \eqref{eq:twoE}. Replace the projection in Lemma \ref{lem:twobound} by the orthogonal projection subtracting the mean in each nonempty row class. It still annihilates $G$, yielding \eqref{eq:twoX}. By \eqref{eq:twogram}, $A^*G^i A=3sG'^i+pG'^{i+1}$. Set $v=Ae_j$; then $v^*Gv=\sum_{r<t}|a_r-a_t|^2$, and $Gv$ is constant $3a_r-S_1$ on class $r$. Also $G'_{jj}=2,\ (G'^2)_{jj}=n+3f$; substitution into $i=1,2$ gives the last two formulas.
+\end{proof}
+
+\subsection{Rank restrictions}
+
+\begin{proposition}\label{thm:32rank}
+Fix $a\ge1$. If $\BH(32,7^a5^b)$ exists, let $b$ be the smallest positive integer for which it exists. Normalize the row and column sums of the $5^b$ exponents to zero, and write $Y$ for the matrix modulo 5. Then
+\[
+ b\ge2,\qquad 2\le\operatorname{rank}_{\F_5}Y\le15.
+\]
+If $b=2$, there are at least five distinct row types of $Y$ whose multiplicities are not divisible by 5; the same holds for columns.
+\end{proposition}
+
+\begin{proof}
+If the row constants satisfy \eqref{eq:triangle-relation}, row normalization gives $AA^*=25I+7J$. Now $(A^*A-25I)/7$ is a rank-one positive semidefinite matrix with all diagonal entries one and entries $5^b$-th roots. Write this rank-one matrix as $zz^*$ and choose $z$ as its first column (first entry one); then $z_i\in\mu_{5^b}$. Replacing $A$ by $A\operatorname{diag}(z)$ preserves $AA^*$ and gives $A^*A=25I+7J$. The common row and column sum must satisfy $\alpha\bar\alpha=249=3\cdot83$. As the order of three modulo five is four, complex conjugation fixes every prime ideal above three, forbidding odd valuation. When $b=1$ the relation holds automatically, so $b\ge2$.
+
+The $y$ difference of every pair of rows vanishes modulo five on $P$, and the low-digit difference is constant on each $Q$. Thus the self-inner product of any row difference is zero modulo five. Since the row vectors sum to zero and $5\nmid32$, each row belongs to the span of row differences. Polarizing two differences relative to a fixed baseline row gives $YY^T=0$, and transposing gives $Y^TY=0$. The rows also belong to the orthogonal complement of the all-ones vector, a nondegenerate 31-dimensional space; hence the rank is at most 15. If the rank is at most one, write $Y=uv^T$ and lift $u,v$ to integer vectors using fixed representatives. Subtract the lifted outer product from the original exponents and divide by five. If $u_i=u_j$ for two rows, the subtracted difference is zero; otherwise the corresponding $v_c$ vanishes on $P$ and is constant on each $Q$. Choosing zero's representative to be zero preserves constancy on $P$ and the complete five-cycles $Q$, yielding a smaller-exponent matrix, a contradiction.
+
+Let $b=2$. The distinct row types are $u_i$ with multiplicities $m_i$. By $Y^TY=0$ and zero column sums, $\sum_i m_i u_i^Tu_i=0,\sum_i m_i u_i=0$. If the number of row types with nonzero multiplicity modulo 5 is $k\le4$, retain only those types. On $\F_5^k$ take the nondegenerate diagonal form with weights $m_i$; all columns are mutually orthogonal and self-orthogonal, and orthogonal to the all-ones vector of self-inner product 32. Thus the column-space dimension is at most $\lfloor(k-1)/2\rfloor\le1$, and the retained types lie on the same line through the origin. If one of these row types is nonzero, its coordinates cannot all coincide because its row sum is zero. Choose two columns with different coordinates in this type. Their difference is injective on the line. The occurrence count of this nonzero difference should be divisible by 5, but modulo 5 equals the nonzero multiplicity of the type, a contradiction. Hence only the zero type has multiplicity not divisible by 5.
+
+For a row pair let $a(t)$ be the number of its five $Q$ blocks with low-digit difference $t$, and let $c$ be the original $y$ difference on $P$. Then
+\[
+ 7c+5\sum_{t=0}^4ta(t)\equiv0\pmod{25},\quad
+ 5a(t)+7[t=0]=\#\{j:Y_{ij}-Y_{i'j}=t\}.
+\]
+Thus $c$ depends only on the two low-digit row types and $c=0$ when they agree. Compress $AA^*$ onto the normalized indicator vectors of three row groups. If the directed phase product between groups is not one, nonnegativity of the third-order principal determinant yields
+\[
+ 625(25+7(m_1+m_2+m_3))\ge343m_1m_2m_3(5+\sqrt5)/2.
+\]
+This excludes a nonzero defect for group sizes componentwise at least $(5,5,5)$ or $(2,5,10)$. If $k\le4$, every nonzero row type has multiplicity at least five and divisible by five, while the zero-type multiplicity is two modulo five. Classifying by zero-type multiplicity and its phase grouping with nonzero types, the inequality forces consistency of every triangle, contrary to the norm obstruction at 249. The full classification is in Proposition B.6 of supplement \cite{Supplement}. Thus $k\ge5$, and likewise for the transpose.
+\end{proof}
+The higher-phase part constrains only the structure of candidate matrices; it does not directly exclude any specified higher phase exponent and does not constitute a complete order-32 determination. Section B.4 of the supplement gives three pairwise orthogonal rows with phase 175 and nonzero directed constant sum; hence local three-row conditions alone cannot exclude this parameter.
+
+\section{\texorpdfstring{Nonexistence of $\BH(p+q,p^aq^b)$}{Nonexistence at order p+q}}\label{sec:sum}
+\begin{theorem}\label{thm:sumall}
+Let $p,q$ be distinct primes and $a,b$ positive integers. Then $\BH(p+q,p^aq^b)$ does not exist.
+\end{theorem}
+\begin{proof}
+Suppose $H\in\BH(p+q,p^aq^b)$. Interchanging $p,q$ and $a,b$ simultaneously leaves the problem unchanged, so assume $p<q$. If $(p,q)=(2,3)$, the classification of order-five complex Hadamard matrices \cite{Haagerup} states that every such matrix is equivalent in the usual complex Hadamard sense to the Fourier matrix $F_5$. Row and column permutations and multiplication by unimodular scalars preserve the set of products $H_{ic}H_{jd}\overline{H_{id}H_{jc}}$, and this set for $F_5$ contains a primitive fifth root, contradicting $5\nmid 2^a3^b$.
+
+Henceforth $q\ge5$. Write $H_{ic}=\zeta_{p^a}^{x_{ic}}\zeta_{q^b}^{y_{ic}}$ and $n=p+q$. By the two-prime zero-sum decomposition in \cite{LL} (also for $p=2$), the zero sum of every distinct row or column pair decomposes into exactly one $p$ cycle $P$ and one $q$ cycle $Q$. Indeed, nonnegative integers $i,j$ satisfying $ip+jq=p+q$ must have $i=j=1$. The $y$ difference on $P$ is constant; because all $y$ differences on $Q$ are distinct, that constant occurs at least $p$ times in the entire row difference and each other value occurs at most once, so it is uniquely determined. For any three rows take their three differences in a common orientation and subtract the respective $y$ constants on $P$. The adjusted differences in each column sum to some $\delta\in C_{q^b}$. If $\delta\ne0$, among all local configurations with these three directed differences, blocks, and pointwise sums choose one with minimal $b$; it need not extend to a full BH matrix. Summing over columns modulo $q$ gives $n\delta=0$, hence $q\mid\delta,\ b\ge2$. The $y$ difference on $Q$ of edge $i$ is constant $r_i$ modulo $q$. Form the integer matrix $B$ with each row indicating the column's membership in the three $Q$; then $Br=0\pmod q$. All nonzero minors of a three-column $0,1$ matrix have absolute value at most two: the first- and second-order cases are immediate; for a third-order submatrix $T$, adjoin an all-one row and column and replace the inner block by $J-2T$. The resulting fourth-order $\{1,-1\}$ matrix has determinant satisfying $8|\det T|\le16$ by Hadamard's bound. Since $q\ge5$, the ranks modulo $q$ and over the rationals agree. Lemma \ref{r16:lift} gives $B\tilde r=0$ and $\tilde r\equiv r\pmod q$. Subtract $\tilde r_i$ on each $Q$ and divide the three differences by $q$; each $Q$ remains a full $q$ cycle, while the column sums are nonzero $\delta/q$, contradiction. The column argument is identical.
+
+Therefore the $P$ constants of any three directed row differences sum to zero, likewise for columns. Denote the row-pair constants by $c_{ij}$. Then $c_{ji}=-c_{ij}$ and $c_{ij}=c_{i1}-c_{j1}$; subtract $c_{i1}$ from each row to zero its pairwise constants. Apply the same operation columnwise; column phase adjustments preserve row differences. Put $A=(\zeta_{q^b}^{y_{ic}})$. From the normalized row and column differences, $AA^*=A^*A=qI+pJ$. Using $A(A^*A)=(AA^*)A$ gives $AJ=JA$, so a common row and column sum $\alpha$ exists. Applying $AA^*$ to the all-ones column gives
+\[
+ AJ=JA=\alpha J,\qquad |\alpha|^2=p^2+pq+q.
+\]
+Group each ordered distinct row pair by equal $x$ differences. The $x$ difference is constant on $Q$ and $x$ differences on $P$ are distinct. Thus the unique non-singleton group $G$ has length $q+e$, where $e\in\{0,1\}$, and the remaining $p-e$ groups are singletons. For each group $B$ of the ordered row pair $(i,j)$, put $F_B=\sum_{c\in B}A_{jc}$. Define the same quantities for column pairs. Expanding squared absolute values and interchanging the counting directions using zero alternating rectangle differences gives
+\[
+ \sum_{\text{ordered pairs in both directions}}\left\{\sum_B(|F_B|^2-|B|)-qe\right\}=0.
+\]
+Indeed, for fixed distinct columns $(c,d)$, provided two rows lie in the same group of that column pair, fixing the second row leaves group size minus one choices for the first. In the group $\sum_j A_{jc}\overline{A_{jd}}=e$, so the non-singleton contribution is $(q+e-1)e=qe$. Hence at least one pair satisfies $|F_G|^2\le q+(q+1)e$, giving
+\[
+ |\alpha|\le p-e+\sqrt{q+(q+1)e}.
+\]
+For $e=0,1$, subtracting the squares of the respective right-hand sides from $|\alpha|^2$ gives $p(q-2\sqrt q)$ and $(p-1)(q+2-2\sqrt{2q+1})$, both strictly positive, a contradiction.
+\end{proof}
+Theorem \ref{thm:sumall} answers the nonexistence question posed in \cite{HS} and covers arbitrary positive integers $a,b$, including $p=2,3$. The case $p=2,a=1$ is treated in \cite{BBS}, and \cite{CMS} provides another proof for $p=2,a=b=1$; the order-five classification is also known \cite{Haagerup}. These known special cases are not counted as independent new results.
+
+\section{\texorpdfstring{Nonexistence of matrices of order $p+sq$}{Nonexistence of matrices of order p+sq}}\label{sec:psum}
+
+We establish nonexistence for order $p+sq$ according to phase type, mainly treating $s\ge2$. If a conclusion includes $s=1$, it agrees with the corresponding result in Section \ref{sec:sum}.
+
+\subsection{\texorpdfstring{$\BH(p+sq,p^aq^b)$}{BH(p+sq,pᵃqᵇ)}}
+
+\begin{theorem}\label{thm:combined}
+Let $p>q\ge5$ be distinct primes, $a,b\ge1$ and $1\le s<p$. In each of the following cases, $\BH(p+sq,p^a q^b)$ does not exist:
+\begin{enumerate}[label=(\roman*)]
+\item $1\le s\le4$;
+\item $s=5$, except that $(p,q)=(7,5)$ and $b\ge2$ are not covered by this conclusion;
+\item $s=6$, except that $(p,q)\in\{(7,5),(11,5),(13,5),(11,7),(13,7)\}$ is not covered by this conclusion;
+
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+
+For $s=1$, Theorem \ref{thm:sumall} directly gives (i). Henceforth $2\le s\le6$. When \eqref{eq:triangle-relation} fails, apply local descent from Section \ref{sec:triangle}.
+
+If both row and column constants satisfy \eqref{eq:triangle-relation}, Lemmas \ref{r16:triangle}, \ref{r16:reduced}, and \ref{r16:support} yield common reduced multiplicities and autocorrelation conditions. Using $M=\max v_t$, $C=s(n-1)$, and $R=p^2+sq(p+1)$, we obtain
+\[
+ C_0\ge R,\qquad R\le M^2+\lfloor C/M\rfloor(n-M).
+\]
+If the support lies in a coset of an order-$q$ subgroup, restore the removed complete $q$ cycles to obtain a multiplicity vector of length $q$. Combine determinant norms, block intersections, and joint differences to test nonnegative integer solutions. Higher phases that cannot directly lie in a single coset are excluded using support or multiplicative-orbit conditions.
+
+For $2\le s\le4$ in (i) and for (ii), B.1--B.5 of supplement \cite{Supplement} give local integer lifting, multiplicity screening, and full checks at orders 27, 36, 51, and 68; the case $b=1$ with $s=5$ and $(p,q)=(7,5)$ is excluded by supplementary Lemma B.2. For (iii), B.7--B.11 establish lower bounds on local configuration variables and the linear bound $p<10s$; $p\ge17$ is excluded by supplementary Lemma B.11. Among the remainder with $q\ge11$, only $(p,q)=(13,11)$ remains, order 79, excluded by the local configuration and weighted counting of supplementary Lemma B.12. The other prime pairs are exactly the five listed in (iii). Appendix B of the supplement contains detailed finite screening, separate proofs for exceptions, and reproducible checks.
+
+\end{proof}
+
+The exceptions are simply cases not excluded by this theorem. Higher phases for order 32 remain unresolved; see Proposition \ref{thm:32rank} for rank restrictions, and Theorem \ref{thm:large-s-bound} for upper bounds when $s\ge7$.
+
+\begin{theorem}\label{ext:2:t2}
+Let $q>5$ be primes, $a,b\ge1$, and write
+\[
+ R=25+24q,\qquad
+ m_0=\gcd\big(\{q-1\}\cup\{\ord_q(\ell):\ell\mid R,\ \ell\text{ is prime and }\ord_q(\ell)\text{ is odd}\}\big).
+\]
+If any of the following conditions holds, then $\BH(5+4q,5^a q^b)$ does not exist:
+\[
+ \begin{aligned}
+ &11\le q\le347,\quad q\ne67,\\
+ &q\ge127,\quad (q-1)/m_0\le2,\\
+ &q=7,\quad b=1.
+ \end{aligned}
+\]
+\end{theorem}
+The second condition has no upper bound; we do not prove that infinitely many primes satisfy this multiplicative-order condition. When $q=67$, the criteria do not decide existence of $\BH(273,5^a67^b)$ ($a,b\ge1$).
+
+\begin{proof}
+For $q\ge11$, supplementary Lemma B.4 establishes \eqref{eq:triangle-relation}; for $q=7,b=1$, Lemma \ref{r16:triangle} gives it directly. If $q\ge127$ and $(q-1)/m_0\le2$, put $m=(q-1)/2$; then $m\mid m_0$. The multiplicative subgroup of order $m$ modulo $q^b$ fixes $(\alpha)$: for prime divisors with odd order modulo $q$ their decomposition groups contain the subgroup; for primes of even order the valuations of ideals above them are determined uniquely by norm $R$. Using the root-of-unity adjustment in Lemma \ref{r16:support}, translate the unique fixed point of the affine permutation to zero; the remaining orbits have length $m$. Retain the common reduced multiplicities $v$ of Lemma \ref{r16:reduced}. Let $\ell_0$ count the removed complete $q$ cycles, $x=v_0$, let $u_i$ be the multiplicities of nonzero positive-multiplicity orbits, and $t=4-\ell_0\in[1,4]$. Then
+\[
+ x+m\sum_i u_i=5+tq,\qquad x^2+m\sum_i u_i^2\le80m+81 .
+\]
+Thus $x=5+t+jm$ ($j\ge0$) and $\sum_i u_i=2t-j\le8$. For the multiplicity vector $f$ in a coset of an order-$q$ subgroup, put $E_q(f)=(q\sum f_i^2-(\sum f_i)^2)/(q-1)$; the total over cosets is $R=48m+49$. If $j\ge1$, the coset containing zero contributes at least $x(x-8)\ge(m+6)(m-2)>R$ ($m\ge63$); if $j=0$, then $\sum_i u_i=2t\le8$. Comparing coset energies according to these integer partitions leaves no solution. The complete energy inequalities and handling of external orbit intersections are in Section B.1.2 of the English supplement (joint proof of Lemma B.5 and Theorem 4.13).
+ 
+Among the 66 primes with $7\le q\le347$, the original determinant, projected determinant, norm, orbit multiplicities, and the above large-prime criterion successively exclude 6, 0, 36, 15, and 8, leaving $q=67$. The prime $q=7$ is counted only when $b=1$. Section B.1.2 of the supplement gives finite screening and the stepwise descent conditions.
+\end{proof}
+
+\subsection{\texorpdfstring{$\BH(p+sq,p^aq)$}{BH(p+sq,pᵃq)}}\label{sec:single}
+
+In this subsection let $p,q$ be distinct odd primes, $1\le s<p$ and $a\ge1$. Unlike the preceding subsection, $p<q$ and $q=3$ are allowed, but the exponent of $q$ in the phase is one. We focus on the ranges and specific parameters not covered above.
+
+\begin{theorem}\label{BH-B-T1}\label{ext:1:t1}
+Let $p,q$ be distinct odd primes and $a\ge1$. If one of the following conditions holds, then $\BH(p+sq,p^a q)$ does not exist:
+\[
+\text{(i) }s=2;\qquad
+\text{(ii) }s=3,\ p\ge5;\qquad
+\text{(iii) }s=4,\ p\ge7.
+\]
+No ordering of $p,q$ is imposed. The third condition does not include $p=5$.
+\end{theorem}
+\begin{proof}
+For (i), when $p>q$, Lemma \ref{BH-B-L4} restricts parameters to a finite range. When $p<q$, supplementary Lemmas A.2 and A.3 exclude large parameters. The remainder is completely checked by determinant, norm, multiplicity, and joint-difference conditions in Section \ref{sec:joint-screen}; details are in Appendix A of the supplement. In particular $p=3<q$ gives the nonexistence of the infinite family $\BH(2q+3,3^a q)$.
+
+For (ii) and (iii), if $p\ge2s+1$ and $q\ge7$, then
+\[
+ (p-2s+1)(\sqrt{2q+1}-3)\le4(s-1),\qquad
+ q\le ((2s+1)^2-1)/2.
+\]
+When $q=3$, Lemma~\ref{BH-B-L4} yields $p<3s^2$. Alternatively use $M\ge D/n>p+s$ directly. If $p\ge3s^2$, then $w_j+w_{-j}\le C/M<s+1$ (translate the maximum entry to zero). Thus $b=n-M\le s$, while $2s(n-1)=n^2-D\le b(2n-b-1)<2s(n-1)$, contradiction. Only $q$ without an upper bound when $p=2s-1$ remain. For $(p,s)=(5,3)$ or $(7,4)$, supplementary Lemma A.4 excludes $q\ge67$ or $q\ge277$, respectively.
+Only finite ranges remain. For $s=3,4$ take $Q_0=67,277$, respectively. By Section~\ref{ext:1:s2} and the preceding lemmas it suffices to enumerate distinct odd primes in
+\[
+ 3\le q<Q_0,\qquad 2s-1\le p\le\max\{3s^2,\lfloor(49s-45)/3\rfloor\}
+\]
+distinct odd primes within the range. For $q=3$ use $p<3s^2$; for $q=5$ and $q\ge7$ apply the two bounds in Corollary \ref{ext:1:t2}. For $q\ge7$, a coarse bound on $p$ follows by substituting $q=7$ into Corollary~\ref{ext:1:t2}. Apply the original determinant, projected determinant, common row and column sum norm, and orbit multiplicity checks of Section \ref{sec:joint-screen} successively.
+\par In the orbit multiplicity test, if $d_0>1$ then any nonzero orbit has at least two points, so its squared multiplicity is at most $C$. Multiplying the color index by a suitable power of a generator of $\F_q^*$ puts the largest multiplicity among nonzero orbits in the first orbit. For $(p,q,s)=(7,37,4)$, $R=1233=3^2\cdot137$ and $\ord_{37}(3)=18$, so all prime ideals over $3$ are fixed under complex conjugation. By $\alpha\bar\alpha=R$, $\alpha\in3\Z[\zeta_{37}]$. Comparing cyclotomic coefficients modulo $3$ shows all $w_i$ congruent; by $\sum_iw_i=n=155$, $w_i\equiv2\pmod3$.
+\begin{center}\begin{tabular}{rrrrrrr}
+\toprule $s$&Tested&Original det.&Projected det.&Norm&Orbit multiplicities&Remaining\\ \midrule
+3&37&0&22&5&10&0\\
+4&85&15&0&51&19&0\\ \bottomrule
+\end{tabular}\end{center}
+\noindent Each parameter is counted only under the first condition that excludes it. This completes (ii) and (iii).
+\end{proof}
+\begin{theorem}\label{BH-B-T2}
+Let $p>q\ge5$ be primes, $p\ge11$ and $a\ge1$. None of the following matrices exists:
+\[
+              {\BH(p+7q,p^a q),\qquad \BH(p+8q,p^a q)} .
+\]
+If $p>q\ge7$ and $s=6$, then $\BH(p+6q,p^a q)$ does not exist except possibly for the two cases $(p,q)=(11,7),(13,7)$.
+\end{theorem}
+\begin{proof}
+Lemma \ref{BH-B-L4} restricts $p>q$ to finitely many prime pairs. Test the remainder by determinant, norm, multiplicity and joint-difference conditions in Section \ref{sec:joint-screen}; Appendix A of the supplement gives complete proofs and counts by class.
+\end{proof}
+
+\subsection{Specific parameters}\label{sec:smallnew}
+
+\begin{corollary}\label{cor:q5linear}
+For every pair $(n,p)$ below, $\BH(n,p^a5^b)$ is excluded for all $a,b\ge1$:
+\[
+\begin{gathered}
+ (116,71),(241,151),(316,191),(349,239),(477,347),(491,311),\\
+ (153,83),(313,173),(473,263).
+\end{gathered}
+\]
+\end{corollary}
+\begin{proof}
+The first row violates Theorem \ref{thm:q5linear}. In the second row $p>4s$; the argument for \eqref{eq:triangle-relation} in the proof of Theorem \ref{thm:q5linear} permits normalization and direct use of $3(w_0-p)\le8s$ under its stated conditions. The values $R$ are respectively $113^2,233^2,353^2$; each of the three primes has order four modulo five, hence $\alpha/\sqrt R$ is a root of unity. Modulo $1-\zeta_{5^b}$, $n\equiv\sqrt R\pmod5$, so take the positive sign. Translating to zero, $w_0=\sqrt R+(n-\sqrt R)/5$ is respectively 121, 249, and 377, all violating $3(w_0-p)\le8s$ in \eqref{eq:q5t}.
+\end{proof}
+
+By supplementary Lemma A.1, for $a\ge1$ the following matrices do not exist:
+\[
+\begin{array}{ll}
+ \BH(25,3^a\cdot11), &\BH(61,19^a\cdot7),\\
+ \BH(79,13^a\cdot11),&\BH(85,19^a\cdot11).
+\end{array}
+\]
+
+The following one-sided prime-power phase results use $A,\alpha,w,R,C,D,F,K,S,\rho$ from Sections \ref{sec:joint} and \ref{sec:detnew}. Write $d=\det H$ and $\beta=\det A/\alpha$; $r$ denotes the number of distinct prime factors of $n$. When $q=3$ put $\omega=\zeta_3$.
+\begin{theorem}\label{thm:detlist}
+For each pair $(n,p)$ in Table \ref{tab:detlist}, $\BH(n,p^aq)$ does not exist for any positive integer $a$.
+\end{theorem}
+\begin{table}[htbp]\centering
+\caption{Parameters excluded by the determinant residue-class criterion}\label{tab:detlist}
+\small\begin{tabular}{rp{.84\linewidth}}\toprule
+$q$&$(n,p)$\\\midrule
+3&$(44,17),(53,17),(53,29),(83,53),(85,37),(89,29),(89,41)$\\
+5&$(156,31),(171,31),(201,41),(259,79),(261,101)$\\
+&$(289,59),(316,191),(321,61),(411,131),(411,181)$\\
+&$(449,89),(459,79),(471,191),(481,101),(489,139),(499,149)$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+All pairs satisfy the prime-factor condition of Lemma \ref{lem:detres}. The complete enumeration of Section D.2 of the supplement finds all multiplicities in \eqref{eq:unified-1}, then checks \eqref{eq:detres}; none survive. For example, at $n=53,p=17$ the sole sorted multiplicity is $(38,9,6)$ with cyclic convolution square $(5,6,10)$ modulo 17. At $n=85,p=37$ the two solutions $(64,21,0),(66,10,9)$ have fourth powers $(14,36,13),(36,14,13)$, respectively, both excluded.
+\end{proof}
+
+\begin{theorem}\label{thm:relativenorm}
+For every $a\ge1$, none of $\BH(59,3\cdot23^a)$, $\BH(331,5\cdot101^a)$ and $\BH(369,5\cdot89^a)$ exists.
+\end{theorem}
+\begin{proof}
+At order 59, $s=12$. As the order of 59 modulo 23 is 11, its order modulo $23^a$ remains odd; since $59\equiv-1\pmod3$ choose a Frobenius power $\tau$ fixing $\zeta_{23^a}$ and conjugating $\zeta_3$. The quotient $\tau(d)/d$ is a root of unity congruent to one modulo $1-\zeta_3$, hence a third root. Moreover $\beta/36^{29}$ is a root of unity since the prime ideals above two and three are self-conjugate. Thus $\rho(\bar\alpha)=X^j\rho(\alpha)$ requires multiplicities modulo 23 invariant under a reflection, but the sole sorted solution $(44,12,3)$ has pairwise distinct entries modulo 23.
+
+Henceforth $q=5$. The two values of $s$ are 46 and 56. Since $\bar\beta/\beta$ is a root of unity, $\rho(\beta)^2\in\F_p^\times\langle X\rangle$. The order of 331 modulo 101 is 100, and 331 is 1 modulo 5. Its decomposition group contains an element $\tau$ of order 100 which fixes $F$, with $\tau(\zeta_{101^a})=\zeta_{101^a}^g$ and $g\not\equiv1\pmod{101}$. The root of unity $\tau(d)/d$ reduces to 1 and thus belongs to $\mu_{101^a}$. Solving a linear congruence for $g-1$, choose $\xi\in\mu_{101^a}$ so that $\xi d$ is fixed by $\tau$. Take $E=K^{\langle\tau\rangle}$ and $D_0=N_{E/F}(\xi d)$; for order 369 take $E=K,\xi=1$ directly. Note that all embeddings above $E$ fixing $F$ come from automorphisms acting only on the $p^a$-th roots; their images in $S$ agree, and $\rho(\xi)=1$. In both cases,
+\[
+ D_0\overline{D_0}=n^{nm},\qquad \rho(D_0)=\rho(\det A)^m,\qquad
+ m=[E:F]=m_0p^{a-1},
+\]
+where $m_0=1,88$. Put $\sigma(\zeta_5)=\zeta_5^2$; the $\gamma$ in the following table satisfies $\gamma\bar\gamma=\ell$ and is represented by a five-component coefficient vector.
+\begin{center}\small
+\begin{tabular}{rrlrl}\toprule
+$n$&$\ell$&$\gamma$&$k$&$\gamma^k\bmod(p,X^5-1)$\\\midrule
+331&331&$(78,60,66,57,68)$&20&$(10,10,97,10,10)$\\
+369&41&$(6,10,8,11,4)$&30&$(59,8,8,8,8)$\\\bottomrule
+\end{tabular}\end{center}
+$\ell$ splits completely in $F$. By cyclically permuting the prime ideals according to $\sigma$, the valuation vector of $\gamma,\sigma\gamma$ can be taken as $(1,1,0,0),(0,1,1,0)$. The vector of $D_0$ has the form $(u,v,M-u,M-v)$, $M=nm$, an integral linear combination of the preceding two vectors and the all-ones vector, with coefficients $u+v-M,v-u,M-v$. At order 369 there is also the inert prime 3, with valuation given by $3^{nm}$. Removing these factors gives a unit all of whose conjugates have modulus 1, hence a root of unity. Therefore $\rho(D_0)^k$ is a scalar times a power of $X$. Since $k$ is even, cancel $\beta$ and use invertibility of Frobenius to get $\rho(\alpha)^{km_0}\in\F_p^\times\langle X\rangle$.
+
+The two representative multiplicity vectors are $(208,4,16,51,52)$ and $(205,4,62,10,88)$. Raising to powers 20 and 2640, respectively, gives $(67,73,98,17,42)$ and $(36,59,51,44,78)$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:det7and11}
+For every $a\ge1$, none of the following matrices exists:
+\[
+ \BH(222,7\cdot61^a),\quad \BH(152,11\cdot31^a),\quad
+ \BH(323,11\cdot37^a),\quad \BH(359,11\cdot73^a).
+\]
+\end{theorem}
+\begin{proof}
+For seven phases, $s=23,\ n=2\cdot3\cdot37$. In the multiplicative group modulo seven, the subgroup generated by each of $2,3,37,23$ contains two. Let $\sigma(\zeta_7)=\zeta_7^2$ and for each $\ell\mid n$ take a Frobenius power restricting to $\sigma$ on $F$. Since $\sigma$ fixes prime ideals above seven and 23 and $(\beta)$ is supported only there, $\sigma(\beta)/\beta$ is a root of unity. As in Lemma \ref{lem:detres}, applying the multiplicative operator $(\sigma-1)^3$ to $\rho(\alpha)$ gives $\pm X^j$. By $\sigma^3=1$, $(\sigma-1)^3=-3\sigma(\sigma-1)$. Let $u=\rho(\sigma(\alpha)/\alpha)$; then $u^3\in\{\pm X^j\}$. Moreover $61^3\equiv-1\pmod7$ and $\alpha\bar\alpha=R$ yield $u^{61^3+1}=1$. Since $3\nmid61^3+1$, choose integers $j_1,j_2$ such that $3j_1+(61^3+1)j_2=1$, yielding $u=(u^3)^{j_1}$; hence $u$ also belongs to this group, and $u\sigma(u)\sigma^2(u)=1$ shows its sign is positive. Thus multiplicities modulo 61 are invariant under an affine permutation of slope two (the difference of coefficient vectors is constant, and equal coefficient sums force that constant to vanish). This permutation has two three-element orbits, so at least three entries are congruent. Enumeration in Section D.2 of the supplement shows exactly six solutions after translating the maximum to zero, all obtained from $(129,9,1,7,27,31,18)$ by multiplying nonzero indices. At most two entries are equal modulo 61, contradiction.
+
+For eleven phases each case has $r\le2$; primes other than 11 dividing $ns$ have even order modulo 11, and primes dividing $R$ have order five modulo 11. Thus the square-residue subgroup fixes $(\alpha)$; its generator acting on $\alpha$ yields a quotient which is a root of unity and congruent to one modulo $1-\zeta_{11}$, hence of positive sign. Multiplicities are invariant under the corresponding affine permutation. Translate its fixed point to zero; the other two orbits consist of residues and nonresidues. Denote the three multiplicities by $A_0,B_0,C_0$ and take $B_0\ge C_0$. Enumerating $0\le B_0\le n/5$ using $A_0+5(B_0+C_0)=n$ and $A_0^2+5(B_0^2+C_0^2)=D$ gives the table below. Put $U=2A_0-B_0-C_0,V=B_0-C_0$.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrr}\toprule
+$n$&$p$&$s$&$R$&$A_0$&$B_0$&$C_0$&$U\bmod p$&$V\bmod p$&$(U^2-11V^2)\bmod p$\\\midrule
+152&31&11&$33\cdot179$&77&8&7&15&1&28\\
+323&37&26&$3\cdot4079$&128&26&13&32&13&16\\
+359&73&26&$3\cdot8831$&174&33&4&19&29&16\\\bottomrule
+\end{tabular}\end{center}
+By the quadratic Gauss sum, $2\alpha=U+V\sqrt{-11}$ (with interchangeable signs). Lemma \ref{lem:detres} requires $\rho(\alpha)^4$ to be a scalar times $X^j$. Since it is fixed by the square-residue group, $j=0$. However, the radical coefficient $4UV(U^2-11V^2)$ in $(2\alpha)^4$ is nonzero modulo $p$ in every case, and the radical is invertible and changes sign under conjugation, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:modpsqlist}
+For every $a\ge1$, none of $\BH(25,3\cdot7^a)$, $\BH(40,3\cdot13^a)$ and $\BH(68,3\cdot29^a)$ exists.
+\end{theorem}
+\begin{proof}
+Take $n=p+3s$; the unique sorted solutions of \eqref{eq:unified-1} are listed below. The final column lists $\ell^{p-1}\bmod p^2$ in ascending order of $\ell$.
+\begin{center}\small
+\begin{tabular}{rrrlrl}\toprule
+$n$&$p$&$s$&$w$&$\alpha$&Congruence values\\\midrule
+25&7&6&$(16,9,0)$&$16+9\omega$&43\\
+40&13&9&$(27,13,0)$&$27+13\omega$&40,14\\
+68&29&13&$(52,13,3)$&$49+10\omega$&30,146\\\bottomrule
+\end{tabular}\end{center}
+Let $\beta=\det A/\alpha$, $\beta\bar\beta=(3s)^{n-1}$ and $k=6(p-1)$. Each $\ell\mid n$ is 2 modulo 3, so Lemma \ref{lem:modpsq} requires $(\alpha\beta)^k$ to be scalar modulo $p^2$. In the first two cases 2 is inert and 3 ramified; hence $\beta^k$ is an invertible scalar, whereas
+\[
+ (16+9\omega)^{36}\equiv15+21\omega\pmod{49},\qquad
+ (27+13\omega)^{72}\equiv14+91\omega\pmod{169}.
+\]
+At order 68, $13=(4+\omega)(3-\omega)$; thus $\beta=\epsilon(1-\omega)^{67}(4+\omega)^i(3-\omega)^{67-i}$, $0\le i\le67,\epsilon^6=1$. Representing the two coefficients modulo 841 gives $\alpha^{168}=(30,174)$, $(4+\omega)^{168}=(126,102)$, $(3-\omega)^{168}=(24,739)$. The factor $(1-\omega)^{168}$ is an invertible scalar. Applying $(u,v)(c,d)=(uc-vd,ud+vc-vd)$ to the 68 possible values $(30,174)(126,102)^i(24,739)^{67-i}$, all second components are nonzero (attachment \texttt{arithmetic.py}), a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:31}
+For each $a\ge1$, $\BH(31,3\cdot13^a)$ does not exist.
+\end{theorem}
+\begin{proof}
+Suppose the matrix exists. Take $n=31,p=13,s=6$; the unique sorted multiplicities of \eqref{eq:unified-1} are $(24,4,3)$. By a common color translation and conjugation if necessary, the common multiplicities are 24, 4, and 3, respectively; these operations preserve orthogonality and difference multiplicities. Let $B,E$ be the indicator matrices of colors 1 and 2, respectively. Expand the Gram matrix of $A=J+(\omega-1)B+(\omega^2-1)E$ and compare real and imaginary parts to obtain
+\begin{equation}\label{eq:31gram}
+ BE^T=EB^T,\qquad BB^T+EE^T+BE^T=6I+J .
+\end{equation}
+Consequently the nonzero supports of any two rows either meet in one point of the same color or meet in exactly two points, with intersections of types $E,B$ and $B,E$ respectively. The same holds for columns.
+
+Fix row 30 (numbering from zero) and denote its seven nonzero columns by $E_i$ and $B_j$ ($0\le i<3,0\le j<4$). Two $E$ columns or two $B$ columns intersect only in row 30; each pair $E_i,B_j$ also intersects in a unique row where the entries are respectively $B,E$. Consequently in these seven fixed columns, after permuting rows, each $E_i$ column has two other rows occurring only in $E_i$, each $B_j$ column has three other rows occurring only in $B_j$, and the remaining twelve rows are determined by pairs $(i,j)$ with $E,B$ in columns $B_j,E_i$. These exhaust the 30 rows. The other 24 columns have zero in row 30.
+Each additional column selects three $E$ entries and four other $B$ entries in the first 30 rows. There are 32,328 candidates satisfying \eqref{eq:31gram} with the seven fixed columns. Each column covers 30 ordered pairs of distinct rows: nonzero entries of the same color cover both orientations, while different colors cover only the orientation from $E$ to $B$. After fixing seven columns, 720 ordered pairs remain, each needing to be covered once. At each step choose the uncovered ordered pair having the fewest available candidates and traverse all candidates covering that pair and compatible with the chosen columns. Any completion must contain exactly one of them; the enumeration is exhaustive. Program \texttt{repro31.cpp} yields node counts $1,912,77040,649728,266976,0$ by depth; depth five is empty, so 24 columns cannot be completed. The fixed columns, exhaustive enumeration, and logs appear in the proof of Theorem 5.15 of supplement \cite{Supplement}. This necessary projection condition holds for any $a$.
+\end{proof}
+
+\begin{theorem}\label{thm:55}
+For each $a\ge1$, $\BH(55,7\cdot13^a)$ does not exist.
+\end{theorem}
+\begin{proof}
+Write $H_{ij}=\zeta_{13^a}^{x_{ij}}\zeta_7^{y_{ij}}$, $n=55=13+6\cdot7$. After normalization, the $y$ difference on $P$ vanishes. The common multiplicities of the seven-phase projection satisfy $\sum w_i=55,\sum w_i^2=1081,\sum_i w_iw_{i-r}=324$ ($r=1,2,3$). Enumerating nonincreasing seven-tuples of nonnegative integers, placing the maximum at zero and permuting the remaining six entries, gives only $w=(31,2,2,6,2,6,6)$ and its reflection; take the former.
+
+Group by $x$ differences. Each group contains $d$ positions of type $Q$ and $e$ positions of type $P$, with $0\le d\le6,e=0,1$. The type $k$ of a nonempty group is $d$ ($e=1$) or $6+d$ ($e=0$). Denote type parameters by $d_k,e_k$ and let $m_k(i)=d_k+e_k[i=0]$, with $[P]$ an indicator. Let $M_{ab}$ count columns whose two rows have $y$ values $a,b$ in the group. Define analogous quantities for column pairs. For $[f]_k$, sum over all $k$-type groups of all ordered distinct row and column pairs, divide by $110$, and average over the maps $y\mapsto hy$ preserving $w$ ($h=1,2,4$). Define
+\[
+ N_k=[1]_k,\quad F^k_{ab}=[M_{ab}]_k,\quad
+ T^k_{abcu}=[M_{ab}(M_{cu}-[(a,b)=(c,u)])]_k.
+\]
+Every quantity is in $[0,55^3]$, since the total number of ordered pairs of distinct columns within groups of a fixed row pair is at most $55\cdot54$. $T^0=0$. At fixed type, $F$ allows the two rows to be exchanged, and $T$ allows separate row or column exchanges; all color indices may be multiplied by 2 simultaneously. The following five families of equalities correspond to entries 2--6 of the attached certificate:
+\[
+\begin{gathered}
+ \sum_kd_kN_k=54\cdot6,\qquad \sum_k F^k_{ab}=w_a(w_b-[a=b]),\\
+ \sum_a F^k_{a,a-i}=m_k(i)N_k,\qquad
+ \sum_c T^k_{ab,c,c-i}=(m_k(i)-[a-b=i])F^k_{ab},\\
+ \sum_kT^k_{abcu}=\sum_kT^k_{acbu}.
+\end{gathered}
+\]
+The first four equations follow from counting within classes; the last follows because the rectangle condition $x_{ij}-x_{i'j}-x_{ij'}+x_{i'j'}=0$ is invariant under transpose. Since transposition need not preserve group size, sum over all types. For any $\mathcal U\subseteq\F_7^2$ and integer $j$, substitute $C_1=\sum_{(a,b)\in\mathcal U}M_{ab}$ into $-(C_1-j)(C_1-j-1)\le0$ to obtain relation 7.
+\[
+ 2j\sum_{(a,b)\in\mathcal U}F^k_{ab}
+ -\sum_{(a,b),(c,u)\in\mathcal U}T^k_{abcu}-j(j+1)N_k\le0.
+\]
+Attachment \texttt{BH55.py} encodes sets by $\sum_{(a,b)\in\mathcal U}2^{7a+b}$. Move the variables on the right of each equality to the left, apply the weights of the 545 integer multiplier records (inequality multipliers nonnegative), and collect like terms. The sum of negative coefficients on the left is $-2112$, while the right side is $-9999999999956$. By the variable upper bounds the left is at least $-2112\cdot55^3=-351384000$, contradiction. The complete certificate and integer verification are in the proof of Theorem 5.16 of supplement \cite{Supplement}, requiring no linear programming solver.
+\end{proof}
+
+\subsection{Determination of finite parameters}\label{sec:finnew}\label{sec:fin100}
+
+\begin{proposition}\label{thm:finite}
+Let $p>5$ be prime, $1\le s<p$, $n=p+5s<500$. There are 3,876 pairs $(p,s)$, among which at least 3,847 admit no $\BH(n,5p^a)$ for any $a\ge1$. The criteria employed in this proposition leave 29 pairs unexcluded.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:unified-1} there exist nonnegative integer multiplicities $(a_0,\ldots,a_4)$ satisfying
+\begin{equation}\label{eq:five}
+ \sum_i a_i=n,\quad \sum_i a_i^2=n^2-4s(n-1),\quad
+ \sum_i a_ia_{i+1}=s(n-1).
+\end{equation}
+Since $C_1=C_4,C_2=C_3$ and $\sum_t C_t=n^2$, this is equivalent to the full multiplicity equations. Sections A.4 and D.2 of the supplement provide exhaustive enumeration. Both original independent enumerations \texttt{check5.cpp} and \texttt{q5.cpp} find 84 pairs with solutions of the multiplicity conditions. The original projected determinant condition excludes 23 even-order cases, and the classical determinant condition excludes six odd-order cases, leaving 55. Both criteria hold for all $a$: the even-order test involves only the fifth-root field; the odd-order case derives a power equal to $-1$ modulo $5p$, which lifts modulo $5p^a$ after taking its $p^{a-1}$-th power.
+
+Of the 55 remaining pairs, the five-phase part of Theorem \ref{thm:detlist} excludes 16, Theorem \ref{thm:relativenorm} excludes two, and Corollary \ref{cor:q5linear} excludes nine. The first and third groups intersect only in $(n,p)=(316,191)$. The union therefore has size 26, giving a total $3876-55+26=3847$. See attachment \texttt{residue.py} for recomputation. The complete list of the remaining 29 cases is in Table 3 of the supplement.
+\end{proof}
+
+\begin{corollary}\label{cor:five}
+Let $p>5$ be primes, $1\le s\le15$ and $s<p$. Except for the three pairs in Table \ref{tab:five}, $\BH(p+5s,5p^a)$ does not exist for any $a\ge1$.
+\end{corollary}
+\begin{proof}
+Theorem \ref{thm:q5linear} gives $p\le\max\{6s,19s/3-6\}=6s$ when existence holds, so $n\le11s\le165<500$. Among the remaining cases of Proposition \ref{thm:finite}, those with $s\le15$ are exactly the following:
+\end{proof}
+\begin{table}[htbp]\centering
+\caption{Parameters for $1\le s\le15$ not excluded by the listed criteria}\label{tab:five}
+\begin{tabular}{rrrrl}\toprule
+$n$&$p$&$s$&$5p$&Vectors satisfying the multiplicity equations\\\midrule
+37&7&6&35&$(21,4,4,4,4)$\\
+77&17&12&85&$(45,8,8,8,8)$\\
+78&23&11&115&$(50,7,7,7,7)$\\\bottomrule
+\end{tabular}
+\end{table}
+The multiplicity vectors satisfy necessary conditions only and are not construction certificates.
+
+Among the 273 pairs with $p>3$ prime, $2\le s<p$ and $n=p+3s\le100$, Section D.1 of the supplement first excludes 249 pairs. The three-phase part of Theorem \ref{thm:detlist} and order 59 of Theorem \ref{thm:relativenorm} exclude another eight; Theorems \ref{thm:modpsqlist} and \ref{thm:31} exclude another four, totaling 261 pairs for arbitrary positive integers $a$. The screening leaves 12 pairs:
+\[
+\begin{gathered}
+ (43,39),(49,39),(49,57),(56,51),(56,87),(67,57),\\
+ (70,129),(71,69),(80,69),(89,141),(91,93),(97,93).
+\end{gathered}
+\]
+Of the 162 pairs in Tables A and B of Section D.1 of the supplement, 158 were originally excluded. Theorem \ref{thm:55} additionally excludes $(55,91)$, leaving the three pairs $(53,77)$, \allowbreak$(74,77)$ and $(90,91)$. The two ranges are disjoint, so 420 pairs in total are excluded; this is not a definitive list of all unresolved phases within order 100. The complete parameter index records 4,727 excluded pairs, of which 1,068 satisfy $n\le100$ and 306 satisfy $n,h\le100$. These are counts over the recorded scope, not counts of original parameters or a complete spectrum. Literature attribution and coverage for each entry are in Appendix D and the index of the supplement. Versions of \cite{Lampio} report $(13,15)$ inconsistently; it is therefore not counted as an independent new result.
+
+\section{\texorpdfstring{Nonexistence of $\BH(2p+3s,3p^a)$}{Nonexistence of BH(2p+3s,3p^a)}}\label{sec:twoP}
+
+We retain the ternary projection and row and column class notation of Section \ref{sec:three-class}.
+
+\subsection{\texorpdfstring{The case $s=2$}{The case s=2}}
+
+\begin{theorem}\label{thm:twomain}
+For each prime $p\ge5$ and positive integer $a$, $\BH(2p+6,3p^a)$ does not exist.
+\end{theorem}
+\begin{proof}
+Suppose the stated matrix exists.
+
+$s=2$, so $n>12$ and \eqref{eq:twogram} holds. Distances within a class are four, and across classes $n-2$. Let $m$ be the maximum row-class size. For $p\ge7$, $m\ge8$ except when $p=7,m=7$. In the exceptional case $n=20$ and class sizes are $7,7,6$. The matrix $G$ in \eqref{eq:twogram} has rank at most two, trace 40, and sum of second-order principal minors $3(7\cdot7+2\cdot7\cdot6)=399$. Thus $\det(AA^*)=6^{18}(36+2\cdot6\cdot7\cdot20+3\cdot7^2\cdot133)=6^{18}3^2\cdot17\cdot139$, contradicting that the valuation at 17 in an Eisenstein-integer norm is even.
+
+For any eight ternary words with every pairwise difference containing exactly two ones and two $-1$, deletion of constant columns leaves precisely sixteen columns, each with exactly one non-majority entry. Translate columns so the first word vanishes, and permute columns so the second word is $(1,1,2,2)$ (omitting identically zero columns). Each additional word has support size four and intersects the second word's support at least twice, so it introduces at most two new columns. Extensions with the same column-vector multiset are related by permutations preserving the existing words; retain one representative, making enumeration exhaustive. The three leaves produced by \texttt{eight.py} satisfy the assertion. Applying it to any eight rows shows that when $m\ge8$ each column also has at most one non-majority entry. Relative to the majority, each row changes exactly two positions, with pairwise disjoint supports. The row exponent sums being equal in $\F_3$ imply that the two modified symbols in each row have either the same orientation (which may be positive) or opposite orientations.
+
+For $p=5$, additionally check $m=6,7$. Using the enumeration above and allowing row permutations and column translations gives 13 and seven candidate representatives covering all possible maximum classes, respectively. Append zero columns to length 16. Differences of external words with existing words must have multiplicities $(2,7,7)$. Let such external words be vertices of a graph, joining two if their difference multiplicities are $(2,7,7)$ or $(12,2,2)$. Any completion yields a clique of size $16-m$.
+
+In the search, greedily color the current candidate vertices, taking pairwise nonadjacent vertices successively as a color class until all candidates are colored. A clique contains at most one vertex from each color class. Thus if $t$ more vertices are needed and the coloring has fewer than $t$ colors, the branch cannot complete. Enumerate vertices from largest to smallest color index; upon choosing a vertex, recurse only among its unprocessed neighbors, otherwise delete it. The largest remaining color index bounds clique size, so no pruning discards a possible completion. Program \texttt{test16.py} searches each candidate and finds the required clique size only in two representatives with $m=7$; both have at most one non-majority entry per column. The original enumeration and programs are in the proof of Theorem 6.2 of English supplement \cite{Supplement}. Thus assume $m\ge7$ with two modified positions per row and pairwise disjoint supports. Theorem 2.9 of \cite{BCNS} already excludes $\BH(16,15)$, not counted as new; the following lifting applies to any $a\ge1$.
+
+First examine the projection's structure. Translate each column so the modal symbols of the largest class become zero. Each of the $m$ rows $B_j$ is nonzero only on its own pair of columns, and there are $L=n-2m$ remaining columns, $0\le L\le m$. Write $e=(1,-1)$. The inner product of any external row $r$ with $B_j$ is $-p$, so
+\[
+ (\omega^u-1)\omega^{-r_{j,+}}+(\omega^v-1)\omega^{-r_{j,-}}
+\]
+is independent of $j$, where $(u,v)$ are the two changed symbols of $B_j$. For changes in opposite directions, exchange the columns within each pair to make $(u,v)=e$. Since $r-B_j$ has multiplicities $(2,p+2,p+2)$ and $B_j$ changes just two positions, $r$ has at most four zeros and at most $p+4<2m$ of either nonzero symbol.
+
+If $(u,v)=(1,1)$, the constant requires the unordered values of every pair to agree, so they can only be $\{1,-1\}$. In the remaining $L$ columns the three symbol multiplicities are $(1,L/2-1,L/2)$ and $L>0$. There are $m+L$ external rows in two classes $C,D$ (each class has size at most $m$). Encode orientations of pairs by binary words and reverse the orientations of class $D$. Then the between-class orientation distance is at most 1 because two original rows of different classes agree in exactly two positions. If neither class has constant orientation, each has at most two distinct orientations (radius-1 balls about distinct binary words intersect in at most two points). The space spanned jointly by the within-class projected row differences of the two classes has dimension at most $L+2$, but equation \eqref{eq:twogram} makes it exactly $|C|+|D|-2=m+L-2$, a contradiction. Thus assume class $D$ has fixed orientation; the row differences on the remaining $L$ columns have dimension $|D|-1\le L-1$. As $|D|\ge L$, $|D|=L$. The square matrix $V$ on those remaining columns satisfies $VV^*=6I+(L-6)J$, $V\mathbf1=\alpha\mathbf1$ and $\alpha=1+(L/2-1)\omega+(L/2)\omega^2\ne0$. Consequently
+\[
+ (L^2-6L+12)/4=|\alpha|^2=6+L(L-6),
+\]
+requires $L^2-6L+4=0$, which is impossible.
+
+If $(u,v)=e$, the constant divided by $\omega-1$ equals $\omega^{-r_{j,+}}-\omega^{-1-r_{j,-}}$. If nonzero, both entries are uniquely determined and constant in each pair; the upper bounds on zero and nonzero multiplicities exclude a zero entry and equal signs. Removing $-e$, which would make the constant zero, leaves $e$ in every pair; call this a $T$ row. If zero, each pair is one of $-e,(1,0),(0,-1)$; call this an $F$ row. Difference with $B_j$ merely swaps the entries of the $j$-th pair, so the full row has exactly two zeros and at most two pairs departing from $-e$. Any two $F$ rows agree in at least $2(m-4)>2$ places, hence are in the same class; similarly $T$ rows share a class. Thus the number of $T$ rows is $t\ge L$. If $L>0$, the remaining $L$ columns of each $T$ row contain equal numbers of $1,-1$; the Gram matrix of the corresponding real binary vectors is $8I_t+(L-8)J_t$, of rank at most $L-1$. Since $t\ge L$, necessarily $t=L$ and $8+t(L-8)=0$, contradicting that $L$ is positive and even. Thus $L=0$, $m=p+3$; all $T$ rows coincide and $t\le1$.
+
+Every $F$ row has two pairs departing from $-e$, one of each $(1,0),(0,-1)$. Any two rows have distance four, so their two-element sets of departure positions, if distinct, meet in exactly one point of identical type; if equal, their types must be exchanged and a third row cannot exist. Since $m-t\ge m-1>3$, the two-element sets are pairwise intersecting and distinct, hence have a common point and number at most $m-1$. Thus $t=1$. Conjugating and exchanging within each pair if needed, take common point zero of type $(1,0)$. Put $k=p+2$, and index column pairs $0,\ldots,k$; row $T$ is identically $e$, $B_j$ takes $e$ only at $j$, and $F_i$ takes $(1,0),(0,-1)$ at $0,i$, respectively, with all others $-e$ ($1\le i\le k$).
+
+We lift over the finite field. Over $\F_p$ first normalize row sums of $x$ to zero and translate columns so row $T$ vanishes. Since the row sum of $T$ was zero, all row sums remain zero. For every pair of rows, the sum of $x$ differences in columns with specified $y$ difference is zero: in each long cycle the sum of $x$ differences vanishes modulo $p$, the two 3-cycles contribute equally at the three specified values, and the total sum is zero. Hence each vanishes. All following calculations take place in $\F_p$. Denote pair $j$ of $B_i$ by $(a_{ij},b_{ij})$, with $d_i=a_{ii}$. Comparing with $T$ yields $b_{ii}=-d_i,\sum_{j\ne i}a_{ij}=\sum_{j\ne i}b_{ij}=0$; comparing $B_i,B_j$ where $y$ difference is one yields $b_{ij}=a_{ji}-d_i-d_j$. Thus $\sum_{j\ne i}a_{ji}=d_i+\sum_jd_j$. Summing over $i$ and using $k=p+2$ gives $4\sum_jd_j=0$, hence $\sum_{j\ne i}a_{ji}=d_i$.
+
+Comparing $F_i,F_h$ where the $y$ difference is one shows all $F$ rows have equal sums within each positively indexed pair, and likewise within pair zero. Denote pair $j$ of $F_i$ by $(c_{ij},z_j-c_{ij})$, with $\sum_j z_j=0$. Comparisons with $T,B_0,B_i,B_j$ ($j\ne0,i$) at positions of zero $y$ difference, respectively $\{0+,i-\},\{0+,i+\},\{0-,i-\},\{0-,i+\}$, give
+\[
+\begin{aligned}
+ c_{i0}&=c_{ii}-z_i,&c_{ii}+c_{i0}&=a_{0i}+d_0,\\
+ z_0-2c_{i0}&=a_{0i}-2d_i-d_0,&z_i+z_0&=a_{ji}+a_{0j}-d_j-d_0.
+\end{aligned}
+\]
+Thus $a_{0i}=d_i+(z_i+z_0)/2$ and $a_{ji}=z_i+(z_0-z_j)/2+d_0$. Using $\sum_{i=1}^kd_i=-d_0,\sum_{i=1}^kz_i=-z_0$ and $k\equiv2\pmod p$ gives
+\[
+ 0=\sum_{i=1}^k a_{0i}=-d_0+(k-1)z_0/2,\quad
+ -a_{j0}=\sum_{i\ne0,j}a_{ji}
+ =-z_0-z_j+(k-1)((z_0-z_j)/2+d_0).
+\]
+Thus $z_0=2d_0,a_{j0}=3z_j/2$. The off-diagonal sum in column zero is $d_0$, yielding $-3z_0/2=d_0$, i.e. $d_0=z_0=0$. The sum in positively indexed column $i$ yields $d_i+2z_i=d_i$, hence $z_i=0$. Thus $c_{i0}=c_{ii}=d_i/2$. Comparing with $T$ where $y$ difference is one gives $\sum_{j\ne0,i}c_{ij}=d_i/2$; comparing with $B_0$ at the same difference gives $-d_i=d_i$. All $d_i,a_{ij},b_{ij}$ vanish. Finally comparing with $B_j$ at difference one ($j\ne0,i$) gives $2c_{ij}=0$. Thus after normalization every $x$ vanishes modulo $p$. If $a>1$, reduce the exponent of $p$ and repeat; if $a=1$, only three phases remain, contradicting $3\nmid n$.
+\end{proof}
+
+\subsection{\texorpdfstring{The case $s\ge3$}{The case s>=3}}
+
+\begin{theorem}\label{thm:twocol}
+For each triple $(p,s,n)$ in Table \ref{tab:twocol} ($p\ge5$ prime, $3\le s<p$, $n=2p+3s$), $\BH(n,3p^a)$ does not exist for any positive integer $a$.
+\end{theorem}
+\begin{proof}
+In each case $n>6s$. First enumerate the nonincreasing partitions of $n=m_1+m_2+m_3$ satisfying $m_1\le\lfloor(s+1)^2-2s/3\rfloor$. Group by $z$ and use equation \eqref{eq:twodet} to test the Eisenstein integer norm: every prime factor of $(3s)^{n\bmod2}(9s^2+6psn+3p^2z)$ congruent to 2 modulo 3 must have even exponent. For each row-class partition, choose $f$ from the positive entries of partitions in the same group whose largest entry is at most $m_1$.
+
+For each row class enumerate nonnegative multiplicity triples summing to $m_r$; the first class may satisfy $u_1\ge v_1\ge w_1$ (three-color permutations are realized by scalar multiplication and conjugation). Screen by \eqref{eq:twoE} and \eqref{eq:twoX}, compute $f$ via \eqref{eq:moment1} and test feasibility, and finally test \eqref{eq:moment2}. Table 2 of the supplement lists partition counts $A_0,A_1$ before and after norm tests, and configuration counts $B_1,B_2$ after the first and second moment conditions. When $m_2=m_3$, the multiplicities of the two classes remain distinguished. Attachment \texttt{columns.py} uses integer arithmetic to obtain $B_2=0$ in every case, excluding all.
+\end{proof}
+\begin{table}[htbp]\centering\small
+\caption{Twenty parameter sets excluded by the column multiplicity criterion}\label{tab:twocol}
+\begin{tabular}{rrr|rrr}\toprule
+$s$&$p$&$n$&$s$&$p$&$n$\\\midrule
+3&11&31&5&23&61\\
+3&13&35&5&29&73\\
+4&11&34&5&31&77\\
+4&17&46&5&37&89\\
+4&19&50&5&41&97\\
+4&23&58&6&29&76\\
+5&11&37&6&37&92\\
+5&13&41&6&41&100\\
+5&17&49&8&37&98\\
+5&19&53&11&29&91\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}\label{cor:twofam}
+For each prime $p\ge11$ and any positive integer $a$, neither $\BH(2p+9,3p^a)$ nor $\BH(2p+15,3p^a)$ exists. If $p\ne13$, then $\BH(2p+12,3p^a)$ also does not exist.
+\end{corollary}
+\begin{proof}
+For $s=3,5,4$, Corollary \ref{cor:two-bound} excludes $p\ge17,43,29$ respectively; all primes satisfying the hypotheses below these bounds appear in Table \ref{tab:twocol}.
+\end{proof}
+
+\section{\texorpdfstring{Partial determination of $\BH(n,26)$}{Partial determination of BH(n,26)}}
+
+We give two applications of the classical determinant norm condition and establish a necessary and sufficient condition for a class of 26-phase matrices.
+\begin{corollary}\label{cor:odd26}
+Let $s\ge0$ be integers, $a_1,\ldots,a_s\ge1$ and $R=\prod_{i=1}^s(2^{12a_i}+1)$ (the empty product equals 1). Then $\BH(15R,26)$ does not exist. Take $M=2^{12a}+1$ ($a\ge1$); if $k$ is positive and odd, then $\BH(M^k,26)$ does not exist.
+\end{corollary}
+\begin{proof}
+Let $\omega=\exp(2\pi i/13)$. If a matrix of order $n$ exists, its determinant $\Delta$ belongs to $\mathbb Z[\omega]$ and $\Delta\overline\Delta=n^n$.
+For $n=15R$, since $2^{12}\equiv1\pmod5$, $v_5(n)=1$. Moreover $5^2\equiv-1\pmod{13}$; the classical self-conjugate prime ideal valuation condition in Section \ref{sec:joint-screen} implies $v_5(\Delta\overline\Delta)$ is even. But $v_5(n^n)=n$ is odd, contradiction.
+For $n=M^k$, $M\equiv2\pmod{13}$. Conjugation acts trivially in $\mathbb Z[\omega]/(1-\omega)\cong\mathbb F_{13}$, so $n^n$ must be a nonzero square. This is impossible since both $2^6\equiv-1\pmod{13}$ and $k,n$ are odd.
+\end{proof}
+Combining known construction methods yields a complete determination for one class. For integers $a\ge1$, $b,k\ge0$, put $M=2^{12a}+1$. Then $\BH(2^b M^k,26)$ exists if and only if $b\ge1$ or $k$ is even. Necessity follows from Corollary \ref{cor:odd26}. For sufficiency use the following construction (the complete argument follows Corollary 7.3 in Section 7 of the English supplement).
+
+Take $Q=2^{12a}$, with $\chi$ a multiplicative character of order 13 on $\F_Q^\times$ (existence follows from $13\mid Q-1$); put $\chi(0)=0$. Define the matrix $C$ indexed by $\F_Q\cup\{\infty\}$, where $C_{xy}=\chi(y-x)$, $C_{\infty,x}=C_{x,\infty}=1$, $C_{\infty,\infty}=0$ ($x,y\in\F_Q$). By the nontrivial multiplicative character sum formulas $\sum_x\chi(x)=0$ and $\sum_x\chi(x)\overline{\chi(x+d)}=-1$ ($d\ne0$) \cite{EtTaoui}, we have $CC^*=QI_M$. Hence
+\[
+ L=\begin{pmatrix}I_M&C\\-C^*&I_M\end{pmatrix}
+\]
+satisfies $LL^*=MI_{2M}$. If $H\in\BH(n,26)$ is already available and $n$ is even, rearrange the direct sum of $n/2$ copies of $L$ according to the $M$ indices into $M\times M$ blocks of order $n$. Each resulting block of $W$ is monomial with nonzero entries in $\mu_{26}$, and $WW^*=MI_{Mn}$. Hence $W(I_M\otimes H)\in\BH(Mn,26)$. Starting from the real Hadamard matrix of order two, repeat this construction $k$ times and take its Kronecker product with $b-1$ copies of the real order-two Hadamard matrix to obtain the desired matrix.
+
+If $b=0$ and $k$ is even, for every prime factor $\ell$ of $M$ we infer from $2^{12a}\equiv-1\pmod\ell$ that $\ord_\ell(2)$ has 2-adic valuation $v_2(12a)+1\ge3$; thus $\ell\equiv1\pmod8$ and $\ell\ge17$. In this case $\ell+2=13+2((\ell-11)/2)$. A complete sum of thirteen roots and several opposite-root pairs form a zero sum of length $\ell+2$ containing $-1$. Removing one $-1$ gives a sum of length $\ell+1$ equal to one, satisfying the square-order construction hypothesis in Theorem 1.2 of Schmidt, Wong and Xiang \cite{SWX}. Thus $\BH(\ell^2,26)$ exists. Taking Kronecker products of square-order matrices for all prime factors yields $\BH(M^k,26)$; for $k=0$ use the order-one matrix.
+
+\section{Conclusion}
+Combining vanishing-sum decompositions of roots of unity with common row and column structures yields nonexistence criteria inaccessible directly by classical norm conditions. Integer lifting of local configurations, joint-difference counting of common multiplicities, and determinant congruences provide further tools for two-prime-power phases. Existence of $\BH(32,7^a5^b)$ for $b\ge2$, index-six exceptions not excluded by Theorem \ref{thm:combined}, and optimal bounds for general indices remain open.
+
+\section*{Data and code availability}
+Complete proofs, the 4,727-parameter index, fixed inputs, verification programs, exact certificates, and replay logs appear in the English supplement \cite{Supplement} (V1.1.0). Original proof numbering is preserved; the correspondence for 43 numbered results is \nolinkurl{indices/BH_Main_Proof_Correspondence_EN.csv}. Detailed bases for finite-scope statistics in Section 5 appear in Section 7 and Appendix D of the supplement; the unnumbered equivalence in Section 7 follows its Corollary 7.3. Programs verify the associated finite steps only and do not replace analytical arguments. This manuscript consistently cites the archive's concept DOI.
+\begingroup\small\linespread{1.0}\selectfont\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Butson} A. T. Butson, Generalized Hadamard matrices, Proc. Amer. Math. Soc. 13 (1962), 894--898. DOI: 10.2307/2034082.
+\bibitem{deLauney} W. de Launey, On the non-existence of generalized weighing matrices, Ars Combin. 17A (1984), 117--132.
+\bibitem{Brock} B. W. Brock, Hermitian congruence and the existence and completion of generalized Hadamard matrices, J. Combin. Theory Ser. A 49 (1988), 233--261. DOI: 10.1016/0097-3165(88)90054-4.
+\bibitem{Haagerup} U. Haagerup, Orthogonal maximal abelian $*$-subalgebras of the $n\times n$ matrices and cyclic $n$-roots, in Operator Algebras and Quantum Field Theory, International Press, 1997, 296--322.
+\bibitem{Washington} L. C. Washington, Introduction to Cyclotomic Fields, 2nd ed., Springer, 1997.
+\bibitem{SchmidtDescent} B. Schmidt, Cyclotomic integers and finite geometry, J. Amer. Math. Soc. 12 (1999), 929--952. DOI: 10.1090/S0894-0347-99-00298-2.
+\bibitem{LL} T. Y. Lam and K. H. Leung, On vanishing sums of roots of unity, J. Algebra 224 (2000), 91--109. DOI: 10.1006/jabr.1999.8089.
+\bibitem{Winterhof} A. Winterhof, On the non-existence of generalized Hadamard matrices, J. Statist. Plann. Inference 84 (2000), 337--342. DOI: 10.1016/S0378-3758(99)00147-0.
+\bibitem{TZ} W. Tadej and K. {\latinfont Życzkowski}, A concise guide to complex Hadamard matrices, Open Systems \& Information Dynamics 13 (2006), 133--177. DOI: 10.1007/s11080-006-8220-2.
+\bibitem{BBS} T. Banica, J. Bichon and J.-M. Schlenker, Representations of quantum permutation algebras, J. Funct. Anal. 257 (2009), 2864--2910. DOI: 10.1016/j.jfa.2009.04.013.
+\bibitem{HS} G. Hiranandani and J.-M. Schlenker, Small circulant complex Hadamard matrices of Butson type, European J. Combin. 51 (2016), 306--314. DOI: 10.1016/j.ejc.2015.05.010;arXiv:1311.5390v4.
+\bibitem{Lampio} P. H. J. Lampio, P. R. J. {\latinfont Ö}sterg{\latinfont å}rd and F. \SzoName{}, Orderly generation of Butson Hadamard matrices, Math. Comp. 89 (2020), 313--331. DOI: 10.1090/mcom/3453; public preprint arXiv:1707.02287; publication information at Aalto University Research Portal.
+\bibitem{SWX} B. Schmidt, D. Q. Wong and Q. Xiang, Constructions of Butson Hadamard matrices invariant under Abelian $p$-groups, J. Combin. Theory Ser. A 181 (2021), 105433. DOI: 10.1016/j.jcta.2021.105433.
+\bibitem{EtTaoui} B. Et-Taoui, A note on complex conference matrices, Finite Fields Appl. 91 (2023), 102251. DOI: 10.1016/j.ffa.2023.102251.
+\bibitem{Egan} R. Egan, A survey of complex generalized weighing matrices and a construction of quantum error-correcting codes, Discrete Math. 348 (2025), 114201. DOI: 10.1016/j.disc.2024.114201.
+\bibitem{CMS} D. Czifra, M. Matolcsi and F. \SzoName{}, A nonexistence criterion and new constructions for Butson Hadamard matrices, J. Algebraic Combin. 64 (2026), article 29. DOI: 10.1007/s10801-026-01584-x; arXiv:2511.11230 (preprint v1).
+\bibitem{BCNS} W. Bruzda, D. Czifra, I. Nagy and F. \SzoName{}, Power projections, Gram structures, and finite-field lifting of Butson Hadamard matrices, preprint, 2026, arXiv:2611.24322v1.
+
+\bibitem{Supplement} Xi Ge and Zihong Tian, Nonexistence of Butson-Type Hadamard Matrices with Two Prime-Power Phases: Supplementary Proofs and Verification Materials (English Edition), version 1.1.0, Zenodo, 2027. DOI: \href{https://doi.org/\SupplementDOI}{\SupplementDOI}.
+\end{thebibliography}\endgroup
+\end{document}
