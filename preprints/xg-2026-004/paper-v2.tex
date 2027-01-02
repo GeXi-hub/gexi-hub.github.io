@@ -1,0 +1,994 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,longtable,graphicx}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\usepackage[hidelinks]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\QMOA}{\operatorname{QMOA}}
+\newcommand{\OA}{\operatorname{OA}}
+\newcommand{\MOA}{\operatorname{MOA}}
+\newcommand{\IrMOA}{\operatorname{IrMOA}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\dagger}
+\newcommand{\rref}[1]{[#1]}
+\newcommand{\stsec}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\title{Existence of Five-, Six-, and Seven-Party Quantum Mixed Orthogonal Arrays}
+\author{Xi Ge, Yajuan Zang, and Zihong Tian\thanks{Corresponding author: Zihong Tian.}\\Hebei Normal University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Quantum mixed orthogonal arrays (QMOAs) are closely related to heterogeneous multipartite uniform states and quantum error-correcting codes. We investigate the existence of five-, six-, and seven-party QMOAs by using cross partial traces and averaged reduced states of families of vectors, tensor products, and orthogonal projections. For five-party level tuples $(a,b,c,d,e)$, we establish existence criteria under common-divisor conditions, and necessary and sufficient conditions for several parameter families. For six parties, we determine the complete existence ranges for $(m,12,16,16,16,16)$ and $(m,15,25,25,25,25)$, attaining the upper bounds $3072$ and $9375$, respectively. When $q\ge3$, $q\not\equiv2\pmod4$, and $2\le d<q$, we prove that seven-party strength-two arrays with levels $(m,d,d,q,q,q,q)$ exist if and only if $2\le m\le d^2q^2$. For the seven-party strength-three parameters $(m,4q,4q,4q,8q,8q,8q)$, when $q\ge4$ and $v_3(q)\ne1$, every integer permitted by the necessary bound $8\le m\le8q^2$ is attained; when $q\ge6$ and $v_3(q)=1$, existence is proved for all but at most ten parameters in this interval. Here $v_3(q)$ is the exponent of $3$ in the prime factorization of $q$. These results hold for every positive integer number of rows.
+\end{abstract}
+\noindent\textbf{Keywords:} QMOA; mixed orthogonal array; uniform state; graph state; orthogonal projection.
+\section{Introduction}
+Orthogonal arrays (OAs) are fundamental structures in combinatorial design, widely used in experimental design, statistics, and coding theory \rref{4}. An OA with $r$ rows, $N$ columns, $q$ levels, and strength $k$ requires that each level combination in any $k$ columns occur exactly $r/q^k$ times. If the numbers of levels $d_1,\ldots,d_N$ may differ, the resulting array is a mixed orthogonal array (MOA), with the equal-frequency condition that each combination in columns indexed by a $k$-set $T$ occurs $r/\prod_{t\in T}d_t$ times. An MOA whose rows remain distinct after deleting any $k$ columns is called an irredundant mixed orthogonal array (IrMOA). In 2014, Chen, Ji, and Lei \rref{10} studied four- and five-column MOAs of strength two; Goyeneche and Życzkowski \rref{11} used irredundant OAs to construct multipartite uniform states. In 2016, Goyeneche, Bielawski, and Życzkowski \rref{13} extended this connection to heterogeneous systems.
+ 
+In 2018, Goyeneche, Raissi, Di Martino, and Życzkowski \rref{15} studied quantum Latin squares, quantum Latin cubes, and quantum orthogonal arrays. In 2019, Pang, Zhang, Lin, and Zhang \rref{19} used irredundant OAs to construct two- and three-uniform states. In 2020, Pang, Zhang, and Zhang \rref{21} introduced QMOAs. Let $R,N,k,d_1,\ldots,d_N$ be positive integers, $1\le k\le N$, and let $\Phi_1,\ldots,\Phi_R$ be unit vectors in $\bigotimes_{j=1}^N\C^{d_j}$. For a set $T$ of column indices, let $T^c$ be its complement, $I_T$ the identity on the retained subsystems, and $\Tr_{T^c}$ the partial trace over the complement. If
+\begin{equation}\left(\prod_{t\in T}d_t\right)\sum_{i,j=1}^R\Tr_{T^c}(\ket{\Phi_i}\bra{\Phi_j})=RI_T \tag{1}\end{equation}
+for every $|T|=k$, the array is denoted by $\QMOA(R,N;(d_1,\ldots,d_N),k)$. We use this double-sum definition: the row vectors need not be pairwise orthogonal, nor individually $k$-uniform. Their relative phases are part of the data of the array; thus this definition differs from one in which only the row density matrices are summed. In 2021, Shen and Chen \rref{22} studied tripartite heterogeneous absolutely maximally entangled states. Pang, Zhang, Fei, and Zheng \rref{23} constructed heterogeneous uniform states by column replacement, while Zang, Facchi, and Tian \rref{25} constructed them using quantum Latin squares and quantum Latin cubes. In 2022, Shi, Shen, Chen, and Zhang \rref{27} used distance conditions and column replacement to construct heterogeneous two- and three-uniform states and investigated a projection method reducing the uniformity strength. In 2023, Zang, Tian, Fei, and Zuo \rref{28} used QOAs to construct several classes of uniform states, and Feng, Jin, Xing, and Yuan \rref{29} treated heterogeneous dimensions using the minimum and dual distances of mixed-level linear codes and matrix constructions. In 2024, Antipin \rref{30} constructed uniform subspaces via isometries, Bruzda and Życzkowski \rref{31} investigated 2-unitary complex Hadamard matrices of order $36$, and Pang, Zhang, Chen, and Zhang \rref{32} used OAs to construct near quantum MDS codes. In 2025, Shi, Ning, Zhao, and Zhang \rref{35} investigated upper bounds for the uniformity strength of heterogeneous states. In 2026, Zhang, Zhang, Lv, and Cao \rref{36} studied the maximum cardinality of sets of quantum Latin squares and quantum Latin cubes, Bajalan, Boyvalenkov, and Özbudak \rref{37} studied MOA structure and irredundancy, Shi, Zhang, Zhao, and Li \rref{39} classified the existence of equal-level seven-party three-uniform states, Hontarenko and Życzkowski \rref{40} constructed AME states for several odd prime-power levels, Shan, Chen, and Sun \rref{41} studied six-column MOAs of strength two, Chen, Pang, Yan, and Zhu \rref{42} constructed mixed-level m-QMDS codes from OAs and their orthogonal partitions, and Zhang, Lv, and Cao \rref{43} studied possible cardinalities of sets of quantum Latin squares. However, the direct use of IrMOAs requires the number of rows to meet both divisibility and irredundancy conditions, while mixed-level linear code constructions depend on conditions on each prime-power component. These conditions are not equivalent to the necessary conditions for uniform states themselves, and are particularly difficult to use for nondivisible five-party parameters, complete ranges for the first level of six-party systems, and classifications of heterogeneous seven-party three-uniform states.
+
+Starting with the Schmidt expansion, we reduce the construction of uniform states to two conditions: cross partial traces and averaged reductions. We use four-party two-uniform vector families to construct five-party states, direct-sum subgroups of graph-state bases to construct six- and seven-party two-uniform states, and the ranks and partial traces of orthogonal projections to control the first level of seven-party three-uniform states. We focus on five- to seven-party parameters beyond classical array divisibility conditions and complete classifications attaining necessary rank bounds. Known special cases are attributed in the proofs of the corresponding theorems and are not counted as independent contributions. Table~1 lists the main conclusions; full hypotheses are given in the text.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{10mm}p{12mm}p{45mm}p{72mm}p{9mm}}
+\caption{Main existence results and corresponding theorems.}\\
+\toprule Parties&Str.&Levels&Main conclusion (sufficient unless stated otherwise)&No.\\\midrule
+5&2&$(q^{e_1},\ldots,q^{e_5})$&$q\ge2$, $1\le e_1\le\cdots\le e_5$; $e_4+e_5\le e_1+e_2+e_3$ (iff, including known special cases)&1\\
+&&$ (2,3,4,4,4)$;\newline $(3,3,4,4,4)$;\newline $(3,6,8,8,8)$;\newline $(2,3,3,3,6)$&All exist; two further families below&2\\
+&&$(2,8s,9s,12s,12s)$;\newline $(2,6s,6s,8s,9s)$&$s\ge1$ and $s\ge2$, respectively&2\\
+&&$(a,b,q,q,q)$&$2\le a\le b\le q$, $q\mid ab$. For $a=2$, $\gcd(b,q)\ge2$, iff $q=b$ or $q-b\mid b$; see Theorem 3&3\\
+&&$(m,Qx,Qy,Qz,Qxyz)$&$Q\ge3$, $1\le x\le y\le z$; $\max(2,z^2)\le m\le Q^2$ (iff)&4\\
+&&$(m,Q,Q,sQ,tQ)$&Under Theorem 5(1), $st\le m\le sQ^2/t$ (iff); also projection constructions&5\\
+&&$(a,b,c,d,e)$&$2\le a\le b\le c<d\le e$; $N\le G^2$, or factor extraction conditions with $N\le G^2\prod_jz_j$&6\\
+&&$(Q,Q,Q,Qs,Qt)$&$Q\ge2$, $1\le s\le t$; $st\le Q$ (iff)&Cor. 1\\
+6&2&$(a,b,q,q,q,q)$&$q\ge2$, $2\le a\le b$; $ab\le q^2$, or $q\ge3$, $q\not\equiv2\pmod4$, $b\le q^2$; see Theorem 7&7\\
+&&$(2,b,q,q,q,q)$&For odd $q\ge3$, $2\le b\le(3q^2-q)/2$; for $q\not\equiv2\pmod4$ and a prime with $p^2\mid q$, $2\le b\le2q^2$ (iff)&7\\
+&&$(m,12,16,16,16,16)$;\newline $(m,15,25,25,25,25)$&$2\le m\le3072$ and $2\le m\le9375$, respectively (iff)&7\\
+7&2&$(m,d,d,q,q,q,q)$&For $q\ge3$, $q\not\equiv2\pmod4$, $2\le d<q$, $2\le m\le d^2q^2$ (iff); also for $q\ge3$, $m,d\ge2$, $md^2\le q^2$&8\\
+&3&$(m,4q,4q,4q,8q,8q,8q)$&For $q\ge4$, $v_3(q)\ne1$, $8\le m\le8q^2$ (iff); for $q\ge6$, $v_3(q)=1$, existence in the same interval if $8q^2-m\notin E$&9\\\bottomrule
+\end{longtable}
+\end{center}
+\noindent\textit{Note.} $E=\{1,2,3,4,5,7,10,11,13,19\}$, $N=abcde$, and $L=\gcd(d,e)$.
+Write $G=\gcd(a,L)\gcd(b,L)\gcd(c,L)$. Except for conditions explicitly stated as necessary and sufficient, we make no nonexistence assertion in this table. Known special cases are retained for completeness, not counted as new results. Full hypotheses and references are given in the text.
+
+Section 2 introduces notation, preliminary results, and construction methods. Section 3 investigates five-party QMOAs. Section 4 investigates six- and seven-party QMOAs of strength two, and Section 5 seven-party QMOAs of strength three. Section 6 presents conclusions and future directions. Detailed constructions and exact verification are provided in \rref{44}.
+
+\section{Notation and preliminary results}
+\subsection{Basic notation and uniform states}
+Write $[n]=\{0,1,\ldots,n-1\}$. Let $d_1,\ldots,d_N$ be positive integers, and let the state space of subsystem $j$ be $\Hh_j=\C^{d_j}$. Write
+\[\Hh=\bigotimes_{j=1}^N\Hh_j,\quad D=\dim\Hh=\prod_{j=1}^Nd_j.\]
+We allow $d_j=1$ in constructions. Let $\delta_{ij}$ denote the Kronecker symbol and $1_C$ the indicator of condition $C$. For $T\subseteq\{1,\ldots,N\}$, set
+\[\Hh_T=\bigotimes_{j\in T}\Hh_j,\quad d_T=\prod_{j\in T}d_j,\]
+where $\Hh_{\varnothing}=\C$, $d_\varnothing=1$. Let $T^c$ be the complement and $I_T$ the identity operator on $\Hh_T$. Write $A_T=\Tr_{T^c}A$, the partial trace over the complement; in a product basis, $(A_T)_{x,y}=\sum_z A_{(x,z),(y,z)}$. The symbol $A^\dagger$ denotes the conjugate transpose. A density matrix is a positive semidefinite matrix of trace one; the density matrix of a unit vector $\ket\psi$ is $\proj\psi$. Write $\rho_T(\psi)=(\proj\psi)_T$ and $\mu_T=I_T/d_T$ for the maximally mixed state. See \rref{14} for these definitions.
+
+\stsec{Definition 2.1} A linear map $V$ with $V^\dagger V=I$ is called an isometry; if also $VV^\dagger=I$, it is unitary. An operator $P$ with $P=P^\dagger=P^2$ is called an orthogonal projection. Its rank equals $\Tr P$, and its complementary projection is $I-P$. See \rref{14}.
+
+\stsec{Definition 2.2} Let $\ket\psi\in\Hh$ be a unit vector. If $\rho_T(\psi)=\mu_T$ for every $|T|=k$, then $\ket\psi$ is called a $k$-uniform state \rref{27}. A $\lfloor N/2\rfloor$-uniform state on an equal-level system is called an absolutely maximally entangled (AME) state. Partial tracing shows that $\rho_S=\mu_S$ also holds for $|S|\le k$.
+
+\stsec{Definition 2.3} The MOA described in the introduction is denoted by
+\[\MOA(r,N;(d_1,\ldots,d_N),k).\]
+In the equal-level case it is denoted by $\OA(r,N,q,k)$, with index $r/q^k$. The Hamming distance between two rows is their number of differing coordinates. Irredundancy is equivalent to this distance being at least $k+1$ between any two rows \rref{4,13,27}.
+
+If the rows of an IrMOA are $x_i$, then $r^{-1/2}\sum_i\ket{x_i}$ is a $k$-uniform state \rref{13,23,27}: irredundancy eliminates cross terms, and the strength condition yields maximally mixed reductions.
+
+Write $\|x\|_\infty=\max_i|x_i|$, $\|B\|_\infty=\max_i\sum_j|B_{ij}|$. If all coordinates of a unit vector in a product orthonormal basis have modulus $D^{-1/2}$, it is said to have equal-modulus coordinates in that basis. Write $\omega_n=e^{2\pi i/n}$, $\Z_n$ for the ring of integers modulo $n$, and $\F_{p^e}$ for the field of order $p^e$. Let $v_p(q)$ be the exponent of the prime $p$ in the factorization of $q$, and call $p^{v_p(q)}$ ($p\mid q$) the maximal prime-power factors of $q$. Distinguish the field trace $\Tr_{\F_{p^e}/\F_p}(x)=\sum_{j=0}^{e-1}x^{p^j}$ from the matrix trace $\Tr$. The normalized Fourier matrix is $(n^{-1/2}\omega_n^{xy})_{x,y\in[n]}$.
+
+\stsec{Definition 2.4} Every row and column of a Latin square of order $q$ is a permutation of $[q]$. Two Latin squares are orthogonal if every ordered pair of symbols occurs exactly once when they are superimposed. A set of $u$ mutually orthogonal Latin squares of order $q$ is equivalent to an $\OA(q^2,u+2,q,2)$ \rref{4}.
+
+\stsec{Proposition 2.1} Let $\Phi_1,\ldots,\Phi_R$ be unit vectors in $\Hh$. They constitute a QMOA of strength $k$ if and only if
+\[\frac{1}{\sqrt R}\sum_{i=1}^R\Phi_i\]
+is a $k$-uniform state. In particular, if a $k$-uniform state exists in $\Hh$, then for every positive integer $R$, \[\QMOA(R,N;(d_1,\ldots,d_N),k)\] exists.
+\begin{proof}
+Let $\psi=R^{-1/2}\sum_{i=1}^R\Phi_i$. For each $|T|=k$,
+\[d_T\sum_{i,j=1}^R (\ket{\Phi_i}\bra{\Phi_j})_T=Rd_T(\proj\psi)_T.\]
+Hence the QMOA definition is equivalent to $(\proj\psi)_T=I_T/d_T$, and taking traces gives $\|\psi\|=1$. Conversely, let $\Omega$ be a $k$-uniform state. It suffices to choose $R$ complex numbers of modulus one, $c_i$, such that $\sum_i c_i=\sqrt R$, and put $\Phi_i=c_i\Omega$. For $R=1$, take $c_1=1$; for even $R$, take $R/2$ pairs $e^{\pm i\theta}$ with $\cos\theta=1/\sqrt R$; for odd $R>1$, take one $1$ and $(R-1)/2$ pairs $e^{\pm i\theta}$ with $\cos\theta=1/(1+\sqrt R)$. Then $R^{-1/2}\sum_i\Phi_i=\Omega$. The rows need not be orthogonal, as allowed by the double-sum definition.
+\end{proof}
+Unless otherwise specified, QMOAs below have strength two. By Proposition 2.1, it suffices to establish the existence of the corresponding uniform states. For five parties, use the labels $A,B,C,D,E$; write $\rho_T(\psi)$ as $\rho_T$ when $\psi$ is clear from context.
+
+\subsection{Necessary conditions}
+The Schmidt decomposition of a pure state is $\psi=\sum_{i=1}^r\lambda_i u_i\otimes v_i$, where $\lambda_i>0$ and each family of vectors is orthonormal, with Schmidt rank $r$ \rref{14}. The nonzero eigenvalues of complementary reductions are both $\lambda_i^2$. Hence a necessary condition for the existence of a $k$-uniform state is
+\begin{equation}\prod_{j\in T}d_j\le\prod_{j\notin T}d_j\quad(|T|=k).\tag{2}\end{equation}
+For other necessary conditions for heterogeneous systems, see Shi et al. \rref{35} and González-Lociga and Ball \rref{38}. The latter define entanglement conditions in terms of products of subsystem dimensions, not directly equivalent to $k$-uniformity as defined here by the number of subsystems.
+
+For a density matrix $\sigma$ on three subsystems, denote by $\sigma_T$ its corresponding reduction and by $F_i$ the operator swapping subsystem $i$ of the two copies. Since $I-F_i$ are pairwise commuting and positive semidefinite, the trace identity for swap operators (see \rref{16}) gives
+\begin{equation}0\le\Tr\left(\sigma^{\otimes2}\prod_{i=1}^3(I-F_i)\right)=1-\sum_i\Tr\sigma_i^2+\sum_{i<j}\Tr\sigma_{ij}^2-\Tr\sigma^2.\tag{3}\end{equation}
+
+\subsection{Quantum codes, standard operators, and matrices}
+\stsec{Definition 2.5} Suppose $P$ is the orthogonal projection onto a $K$-dimensional quantum code in an $n$-party system of equal level $q$. If $PEP=c_EP$ (with $c_E$ a scalar) for every operator $E$ supported on fewer than $\delta$ subsystems, the code has distance at least $\delta$, denoted by $((n,K,\delta))_q$. The support is the set of subsystems on which the operator may not be the identity. If $c_E=\Tr E/q^n$ always holds, the code is called pure (with respect to this distance); for mixed levels replace $q^n$ by $\prod_i d_i$. For an $[[n,r,\delta]]_q$ code, $K=q^r$. The quantum Singleton bound is $K\le q^{n-2\delta+2}$; codes attaining the bound are called quantum MDS codes \rref{6,20}.
+
+A $k$-uniform subspace is one in which every unit vector is a $k$-uniform state. Let $g_1,\ldots,g_K$ be an orthonormal basis of the code. Pure distance at least $\delta$ is equivalent to
+\[(\ket{g_i}\bra{g_j})_T=\delta_{ij}I_T/d_T\quad(|T|\le\delta-1).\]
+Thus codes of pure distance at least $k+1$ are precisely $k$-uniform subspaces \rref{20,30}. In particular, a one-dimensional code of pure distance at least $k+1$ is spanned by a $k$-uniform state.
+
+Let $\mathcal R=\Z_q$ or a product of finite fields of cardinality $q$. A character of a finite additive group $G$ is a homomorphism from $G$ to the multiplicative group of complex numbers of modulus one, and all characters form the dual group $\widehat G$. Take an additive character $\chi$ of $\mathcal R$ satisfying $\sum_{z\in\mathcal R}\chi(az)=q\delta_{a,0}$. On $\Z_q$, take $\chi(a)=\omega_q^a$; on $\F_{p^e}$ take $\chi(a)=\omega_p^{\Tr_{\F_{p^e}/\F_p}(a)}$; on a product of fields take the product of the component characters.
+
+\stsec{Definition 2.6} For $s,t\in\mathcal R$, set
+\[X_s\ket{x}=\ket{x+s},\quad Z_t\ket{x}=\chi(tx)\ket{x}.\]
+The operators $X_sZ_t$ are called Weyl operators or generalized Pauli operators \rref{6}. The multipartite operator $X_sZ_t$ ($s,t\in\mathcal R^n$) denotes the corresponding tensor product; its support is the set of coordinates with $(s_j,t_j)\ne(0,0)$. Single-party operators satisfy $\Tr((X_sZ_t)^\dagger X_{s'}Z_{t'})=q\delta_{s,s'}\delta_{t,t'}$, by character orthogonality. Hence a density matrix is maximally mixed if and only if the expectations of all nonidentity Weyl operators vanish.
+
+For $q=2$, write $X=X_1$, $Z=Z_1$, $Y=iXZ$, and $I$ for the identity. For $x,z\in\F_2^n$, set
+\[P_{x,z}=i^{\sum_jx_jz_j}X^xZ^z,\qquad X^x=\bigotimes_j X^{x_j},\quad Z^z=\bigotimes_j Z^{z_j}.\]
+The exponent is calculated over the integers. The symplectic pairing of the labels $(x,z),(x',z')$ of Hermitian Pauli operators is $x\cdot z'+z\cdot x'$ modulo 2; values 0 and 1 correspond to commuting and anticommuting pairs, respectively. If $r$ Hermitian Pauli generators have linearly independent labels and commute pairwise, their common $+1$ eigenspace is called the stabilizer code space \rref{7}.
+
+\stsec{Definition 2.7} On two $q$-dimensional subsystems the vectors
+\[\beta_{p,g}=q^{-1/2}\sum_{x\in\Z_q}\omega_q^{px}\ket{x+g,x},\quad p,g\in\Z_q,\]
+form a Bell orthonormal basis. Their one-party reductions are $I_q/q$, so they are maximally entangled; orthogonality and reductions follow by character summation \rref{14}.
+
+\stsec{Definition 2.8} Let $H$ be a unitary matrix of order $q^2$ with entries $H_{ij,kl}$ ($i,j,k,l\in[q]$). If its reshuffling $H^R_{ij,kl}=H_{ik,jl}$ and partial transpose $H^\Gamma_{ij,kl}=H_{il,kj}$ are also unitary, then $H$ is called 2-unitary. If $B$ is a matrix of order $n$ with all entries of modulus one and $BB^\dagger=nI_n$, then $B$ is called a complex Hadamard matrix; if $B/\sqrt n$ is 2-unitary, $B$ is called a 2-unitary complex Hadamard matrix \rref{31}.
+
+\stsec{Definition 2.9} Over a field, suppose $a_1,\ldots,a_h,b_1,\ldots,b_j$ are all distinct. The matrix $C_{uv}=(a_u-b_v)^{-1}$ is called a Cauchy matrix. By the Cauchy determinant formula, all square submatrices are invertible \rref{5}.
+
+\stsec{Definition 2.10} Let $\Gamma\in\mathcal R^{n\times n}$ be a symmetric, zero-diagonal, weighted adjacency matrix, $Q_\Gamma(x)=\sum_{i<j}\Gamma_{ij}x_ix_j$, and $\ell\cdot x=\sum_i\ell_ix_i$. Write $\Gamma_{S,T}$ for the submatrix with row and column indices in $S,T$. The graph state and its graph-state basis are defined by \rref{6}
+\[G_\ell=q^{-n/2}\sum_{x\in\mathcal R^n}\chi(Q_\Gamma(x)+\ell\cdot x)\ket{x},\quad \ell\in\mathcal R^n.\]
+
+\subsection{Tensor products, isometries, and orthogonal projections}
+If two $k$-uniform states have respective dimensions $(d_i)$ and $(e_i)$, the partywise tensor product gives a $k$-uniform state of dimensions $(d_ie_i)$. Moreover, splitting a single party preserves $k$-uniformity, since any $k$ new subsystems involve at most $k$ original subsystems.
+
+By Proposition 2.1, we need only construct uniform states. Lemma 2.2 reduces this to the conditions of cross partial traces and averaged reductions.
+
+\stsec{Lemma 2.2} Let $1\le k\le n$, and let $g_1,\ldots,g_m$ be unit vectors in $\bigotimes_{j=1}^n\C^{d_j}$. Set
+\[\Psi=\frac1{\sqrt m}\sum_{j=1}^m\ket j\otimes g_j.\]
+Then $\Psi$ is $k$-uniform if and only if
+\begin{align}(\ket{g_j}\bra{g_l})_T&=\delta_{jl}I_T/d_T\quad(|T|=k-1,1\le j,l\le m),\tag{4}\\
+\frac1m\sum_{j=1}^m(\proj{g_j})_S&=I_S/d_S\quad(|S|=k).\tag{5}\end{align}
+In particular, if every $g_j$ is $k$-uniform and satisfies (4), then $\Psi$ is $k$-uniform.
+\begin{proof}Denote the new party by $A$. Since $\{\ket j:1\le j\le m\}$ is an orthonormal basis, $\|\Psi\|=1$. For $|T|=k-1$, $|S|=k$, respectively,
+\[(\proj\Psi)_{AT}=\frac1m\sum_{j,l=1}^m\ket j\bra l\otimes(\ket{g_j}\bra{g_l})_T,\quad
+(\proj\Psi)_S=\frac1m\sum_{j=1}^m(\proj{g_j})_S.\]
+These are both maximally mixed if and only if (4) and (5) hold, and the two cases exhaust all choices of $k$ parties.
+\end{proof}
+
+The partywise tensor product of two vector families satisfying (4) and (5) again satisfies both conditions, since the partial traces and averages factor as tensor products. If all cross partial traces between different families vanish, their union also satisfies both conditions, with averages weighted by the family sizes.
+
+Taking traces in (4) shows that the family is orthonormal. Put $P=\sum_i\proj{g_i}$. Then (5) is equivalent to $P_S=(\Tr P)I_S/d_S$ for $|S|=k$. A unitary change of basis preserves the cross partial trace condition and $P$, without requiring each transformed vector to be $k$-uniform separately. Thus once the cross partial trace condition is verified, it suffices to check the averaged reductions of the projection sum. In particular, the single-party cross partial trace condition for a family $\{G_j\}$ on four $m$-dimensional subsystems is written as
+\begin{equation}\Tr_{R^c}\ket{G_j}\bra{G_k}=\delta_{jk}I_R/m\quad(|R|=1).\tag{6}\end{equation}
+
+Let $\Phi$ be a two-uniform state whose first party has dimension $U$, and let $P$ be a rank-$m$ ($1\le m<U$) orthogonal projection on the first party. If the normalized projected state $\Phi_P$ (with the image of $P$ identified with $\C^m$) is two-uniform, then the normalized state $\Phi_{I-P}$ obtained by the complementary projection is also two-uniform. Indeed, the probabilities of the two projections are $m/U$ and $(U-m)/U$, respectively; two-party reductions involving the first party follow directly by projecting the identity operator. For any other two parties $J,K$, the cross terms vanish under tracing out the first party, giving
+\begin{equation}\rho_{JK}(\Phi)=\frac mU\rho_{JK}(\Phi_P)+\frac{U-m}{U}\rho_{JK}(\Phi_{I-P}).\tag{7}\end{equation}
+Both the left-hand side and the reduction in the first term on the right are maximally mixed, so $\rho_{JK}(\Phi_{I-P})=I_{JK}/(d_Jd_K)$.
+
+Let $\Omega$ be an $n$-party $k$-uniform state, with every party of dimension $d$. Since the first-party reduction is $I_d/d$, its Schmidt decomposition can be written as
+\[\Omega=d^{-1/2}\sum_{i=0}^{d-1}\ket i V\ket i,\]
+where $V$ is an isometry from the first party to the other parties. By uniformity, for a subset $T$ of the remaining parties,
+\begin{align}\Tr_{T^c}(V\ket i\bra jV^\dagger)&=\delta_{ij}I_T/d^{|T|},\quad |T|\le k-1,\tag{8}\\
+\Tr_{T^c}(V(I_d/d)V^\dagger)&=I_T/d^{|T|},\quad |T|\le\min(k,n-1).\tag{9}\end{align}
+Here complements are taken among the remaining parties; the two identities follow from the Schmidt expansion and uniformity (see also \rref{30}, Lemma 1, Theorem 1 and Lemma 3). If the input and an external system $K$ have a joint operator $M$, then expanding in the input basis in the first identity gives, for $|T|\le k-1$,
+\begin{equation}\Tr_{T^c}[(V\otimes I_K)M(V^\dagger\otimes I_K)]=\frac{I_T}{d^{|T|}}\otimes\Tr_{\mathrm{in}}M.\tag{10}\end{equation}
+For $d=1$, use the one-dimensional identity map; the formula still holds. Specifically, if $\Omega$ is a four-party two-uniform state, then for any output party $R$ and any matrix $M$ of order $d$, (8) gives
+\begin{equation}\Tr_{R^c}(V\ket h\bra{h'}V^\dagger)=\delta_{hh'}I_R/d,\quad\Tr_{R^c}(VMV^\dagger)=\frac{\Tr M}{d}I_R.\tag{11}\end{equation}
+Equation (9) gives every two-party reduction of $V(I_d/d)V^\dagger$.
+\subsection{Graph states and graph codes}
+For the stabilizer code of Definition 2.6, the corresponding orthogonal projection is
+\begin{equation}Q=2^{-r}\prod_{j=1}^r(I+P_{g_j}).\tag{12}\end{equation}
+The nonidentity labels in the expansion all lie in $\langle g_1,\ldots,g_r\rangle$. Independence ensures that the empty product is the only identity term, so $\rank Q=2^{n-r}$. If an error $E$ anticommutes with a generator, then $QEQ=-QEQ=0$.
+
+By character orthogonality, $\{G_\ell\}$ is an orthonormal basis. For a vertex subset $T$, the $(x_T,x'_T)$ entry of the cross partial trace of two graph states is
+\begin{equation}q^{-n}\eta\sum_{z\in\mathcal R^{T^c}}\chi\big(z\cdot[\Gamma_{T^c,T}(x_T-x'_T)+(\ell-\ell')_{T^c}]\big),\tag{13}\end{equation}
+where the unit-modulus factor $\eta$ is independent of $z$. This follows by taking the phases involving only $T$ out of the sum in the graph-state expansion. In particular, for $\ell=\ell'$ and injective $u\mapsto\Gamma_{T^c,T}u$, all off-diagonal entries vanish and all diagonal entries are $q^{-|T|}$. If the condition holds for every $|T|=k$, every graph state is $k$-uniform.
+
+By Definition 2.6, shifting the summation variable by $s$ in the graph-state expansion gives
+\begin{equation}X_sZ_t G_\ell=\chi(Q_\Gamma(s)-(\ell+t)\cdot s)G_{\ell+t-\Gamma s}.\tag{14}\end{equation}
+Thus over fields of characteristic two, the shift of the graph-state label is $t+\Gamma s$. This formula will be used in the projection construction of seven-party three-uniform states.
+
+\stsec{Lemma 2.3} Let $q\ge2$ be an integer. The five-vertex cycle graph gives a two-uniform pure state, and the six-vertex wheel graph gives a three-uniform pure state, both with every subsystem of dimension $q$.
+\begin{proof}
+Over $\Z_q$, take ordinary unweighted graphs (edge weights one). For the five-vertex cycle, when the two retained vertices are adjacent or nonadjacent, the cut matrix contains a permutation submatrix of order two. The cycle consists of edges joined end to end; the six-vertex wheel consists of a five-vertex cycle and a center adjacent to all outer vertices (see \rref{33}, Fig. 8(a)). For three retained vertices, it suffices to consider the center and two outer vertices. According as the latter are adjacent or nonadjacent, the cut matrices are
+\[\begin{pmatrix}1&1&1\\0&0&1\\1&0&0\end{pmatrix},\quad\begin{pmatrix}1&1&1\\1&0&1\\1&1&0\end{pmatrix}.\]
+Both determinants are $\pm1$, so the result follows from the preceding graph-state reduction condition.
+\end{proof}
+
+\stsec{Lemma 2.4} Let $q\ge3$ be an integer such that $q\not\equiv2\pmod4$. There exist additive groups $U,V$ of order $q^2$ each and a two-uniform orthonormal basis $\{G_\ell:\ell\in U\oplus V\}$ on four $q$-dimensional subsystems. Write the four parties as $X_1,\ldots,X_4$. If $\ell-\ell'\in(U\cup V)\setminus\{0\}$, then for each $i\in\{1,2,3,4\}$,
+\[\Tr_{X_i^c}\ket{G_\ell}\bra{G_{\ell'}}=0.\]
+\begin{proof}
+Let $\mathcal R=\prod_{p\mid q}\F_{p^{v_p(q)}}$. Each field has at least three elements, so choose $t,\nu\in\mathcal R$ with every component distinct from 0 and 1. Take
+\[\Gamma=\begin{pmatrix}0&0&1&1\\0&0&1&t\\1&1&0&0\\1&t&0&0\end{pmatrix}.\]
+The determinants of the three two-party cut matrices are $t-1,-1,-t$, all units; hence by (13) every $G_\ell$ is two-uniform. Let $D_i(\ell,\ell')=(\ket{G_\ell}\bra{G_{\ell'}})_{X_i}$ and $e_i$ be the $i$th standard basis vector. By the same partial trace formula, a nonzero matrix entry requires
+\begin{equation}\ell-\ell'=ue_i-v\Gamma e_i,\quad v=x_i-y_i.\tag{15}\end{equation}
+Put $E_i=\{ue_i-v\Gamma e_i:u,v\in\mathcal R\}$. Since $\Gamma e_i$ has at least one unit component, $v$ is uniquely determined by the label difference. Simultaneously translating the labels by $h$ gives
+\begin{equation}D_i(\ell+h,\ell'+h)=\chi(h_iv)D_i(\ell,\ell')\quad(\ell-\ell'\in E_i).\tag{16}\end{equation}
+Take $U=\{(x,x):x\in\mathcal R^2\}$ and $V=\{(x,\nu x):x\in\mathcal R^2\}$. As $\nu-1$ is a unit, $\mathcal R^4=U\oplus V$. Over each field, for a nonzero vector in $E_i$ the two coordinate pairs have different positions of nonzero entries (numbers of nonzero positions 0 versus 1 or 2, or 1 versus 2); the coordinate pairs of vectors in $U,V$ have the same nonzero positions. Thus fieldwise comparison gives $U\cap E_i=V\cap E_i=\{0\}$. Equation (15) gives the cross partial trace condition.
+\end{proof}
+
+A quantum code spanned by a collection of graph-state basis vectors is called a graph code. We shall also use the graph-code criterion of Looi et al. \rref{6}, Sections IV B and C and Appendix B. If the vertices can be divided into two groups and for every vertex the sum of edge weights to the other group is relatively prime to $q$, then the $q^{n-2}$ graph-basis vectors whose labels sum to zero in each group form a graph code of distance two. If all basis vectors are two-uniform, choose any $m$ graph-code basis vectors $G_i$. From distance two, matrix elements of every single-party operator between different codewords vanish; the single-party reductions of the codewords are maximally mixed. Thus $\Tr_{J^c}\ket{G_i}\bra{G_j}=\delta_{ij}I_q/q$, and $m^{-1/2}\sum_i\ket i G_i$ is two-uniform on $(m,q,\ldots,q)$. The following three graphs satisfy the conditions:
+\begin{itemize}
+\item Odd $q$: a four-vertex cycle with one edge of weight two and the others of weight one, partitioned into two pairs of adjacent vertices. The three two-party cut determinants are $\pm1$ or $\pm2$.
+\item Odd $q$: a five-vertex cycle partitioned into alternating vertices, with cross-group weight sums one or two. By Lemma 2.3 the graph-basis vectors are two-uniform.
+\item Any $q\ge2$: two triangles joined by three edges between corresponding vertices, partitioned into the triangles. Cross-group weight sums are one, and every two-party cut contains a permutation submatrix of order two.
+\end{itemize}
+These are applications of existing graph-code criteria.
+
+\subsection{Four-party two-uniform vector families}
+\stsec{Lemma 2.5} Let $Q\ge3$ be an integer. On $(Q,Q,Q,Q)$ there exist $Q^2$ two-uniform states satisfying (6).
+\begin{proof}
+When $Q$ is odd or divisible by four, use all labels of the additive group $U$ in Lemma 2.4. Otherwise write $Q=2pv$, with $p$ an odd prime and $v$ odd. In dimension six use the Bell-basis diagonal 2-unitary matrix of \rref{31,34}; for $p\ge5$ use the phase construction. The explicit vectors and complete partial trace proofs for both cases appear in Section G.1 of the English archive \rref{44}. The resulting $(2p)^2$ vectors satisfy (6). Their partywise tensor products with the $v^2$ four-party vectors of dimension $v$ give the conclusion; no tensor product is required if $v=1$.
+\end{proof}
+
+\stsec{Lemma 2.6} Let $q\ge2$, $m\ge2$ be integers. There exists a two-uniform state on $(m,q,q,q,q)$ if and only if
+\[
+\begin{cases}2\le m\le q^2,&q\ge3,\\m\in\{2,4\},&q=2.\end{cases}
+\]
+For $q\ge3$, we also allow $m=1$, which denotes omission of the first party.
+\begin{proof}
+By the Schmidt rank bound $mq\le q^3$, so $m\le q^2$. When $q\ge3$, choose $m$ four-party two-uniform states $g_1,\ldots,g_m$ satisfying (6) by Lemma 2.5; by Lemma 2.2,
+\[\frac1{\sqrt m}\sum_{j=1}^m\ket j\otimes\ket{g_j}\]
+is the desired two-uniform state; when $m=1$, choose one of the four-party two-uniform states. When $q=2$, the five-qubit cycle graph state of Lemma 2.3 gives $m=2$; merging two parties of the six-qubit wheel graph state yields $m=4$ (see also \rref{28,27}). Suppose for $m=3$ a corresponding two-uniform state existed. By the Schmidt decomposition, the reduction on any three qubit subsystems is $P/6$ for a rank-six orthogonal projection $P$. Let $\sigma=(I_8-P)/2$. Its one- and two-party reductions are maximally mixed, and $\Tr\sigma^2=1/2$. Substituting into (3) gives
+\[0\le1-\frac32+\frac34-\frac12=-\frac14,\]
+a contradiction.
+\end{proof}
+
+\stsec{Lemma 2.7} Let $G_0,\ldots,G_{a-1}$ be two-uniform states on four $m$-dimensional factors, satisfying (6), and let $\xi_0,\ldots,\xi_{a-1}$ be unit vectors on $(e_B,e_C,e_D,e_E)$ whose single-party reductions are maximally mixed, with every two-party reduction of $a^{-1}\sum_j\proj{\xi_j}$ maximally mixed. Then a two-uniform state exists on $(a,me_B,me_C,me_D,me_E)$. A factor may have dimension one.
+\begin{proof}
+Merge corresponding factors $R_1,R_2$ into $R$, and put $g_j=G_j\otimes\xi_j$. By (6) and the single-party reduction condition for $\xi_j$,
+\[(\ket{g_j}\bra{g_k})_R=\delta_{jk}I_R/(me_R).\]
+For any two parties $R,S$, by the two-uniformity of $G_j$ and the averaged-reduction condition on $\xi_j$,
+\[\frac1a\sum_j(\proj{g_j})_{RS}=\frac{I_{R_1S_1}}{m^2}\otimes\frac1a\sum_j(\proj{\xi_j})_{R_2S_2}=\frac{I_{RS}}{m^2e_Re_S}.\]
+Therefore Lemma 2.2 gives the desired two-uniform state
+\begin{equation}\Psi=\frac1{\sqrt a}\sum_{j=0}^{a-1}\ket j_A\otimes G_j\otimes\xi_j.\tag{17}\end{equation}
+\end{proof}
+
+\section{Existence of five-party QMOAs}
+\stsec{Theorem 1} Let $q,e_1,\ldots,e_5$ be integers, $q\ge2$, $1\le e_1\le\cdots\le e_5$. A QMOA with parameters $(q^{e_1},\ldots,q^{e_5})$ exists if and only if
+\[e_4+e_5\le e_1+e_2+e_3.\]
+\begin{proof}
+Necessity follows from the Schmidt rank bound for the last two parties. If all maximal prime-power factors of $q$ are at least five, then for each such factor $r$ choose five pairwise coprime polynomials $(X-\alpha_i)^{e_i}$ in $\F_r[X]$, with distinct $\alpha_i$. The residues modulo these polynomials of polynomials of degree less than $e_4+e_5$ form a linear code satisfying the conditions of \rref{29}, Theorem 7 of the authors' version: projection onto any two columns is surjective, while any three columns determine the original polynomial. The partywise tensor product gives this case. Below we give a construction for arbitrary $q\ge2$.
+
+By Lemma 2.5, four-party two-uniform states exist in every dimension $D\ge3$. Splitting one party preserves two-uniformity. Abbreviate $(q^{f_1},\ldots,q^{f_5})$ as an exponent vector $(f_1,\ldots,f_5)$, allowing $f_i=0$. Partywise tensor products correspond to addition of exponent vectors. Let $x_i=e_i-e_{i-1}$, $2\le i\le5$, and $y=e_1-x_3-2x_4-x_5$. Then $y=e_1+e_2+e_3-e_4-e_5\ge0$ and the ordering ensures $x_2,x_3,x_4,x_5\ge0$. We have
+\begin{align*}(e_1,e_2,e_3,e_4,e_5)&=y(1,1,1,1,1)+x_2(0,1,1,1,1)+x_3(1,1,2,2,2)\\
+&\quad+x_4(2,2,2,3,3)+x_5(1,1,1,1,2).\end{align*}
+The five-party cycle graph state gives $(1,1,1,1,1)$. Merging two factors of the six-party wheel graph state yields $(1,1,1,1,2)$. Placing the factor of exponent two in the fourth and fifth positions, respectively, and tensoring the two states yields $(2,2,2,3,3)$. Splitting a party of a four-party two-uniform state of dimension $q^2$ into two $q$-dimensional factors yields $(1,1,2,2,2)$. If $x_2=0$, omit the second term; if $q^{x_2}\ge3$, the second term follows directly from a four-party two-uniform state. Only $q=2,x_2=1$ remains. Since $e_1=y+x_3+2x_4+x_5\ge1$, combine $(0,1,1,1,1)$ with one copy from another term. Taking the first positive value among $x_3,y,x_5,x_4$ gives, respectively,
+\[(1,2,3,3,3),\quad(1,2,2,2,2),\quad(1,2,2,2,3),\quad(2,3,3,4,4).\]
+The first is obtained by splitting one party of a four-party two-uniform state of dimension $q^3$; the second by Lemma 2.6 with $(m,Q)=(q,q^2)$; the fourth is the sum of the third and $(1,1,1,2,1)$. Hence it suffices to construct the binary exponent vector $(1,2,2,2,3)$. Use coordinate $u$ for $A$, $(x_i,y_i)$ for $B_i$ ($i\in\Z_3$), and $(z_0,z_1,z_2)$ for $C$, all bits. Take amplitudes $2^{-5}(-1)^F$, where
+\[F=u\sum_i x_i+\sum_i(x_iz_i+y_iz_{i-1})+y_0y_1+y_1y_2+y_2y_0.\]
+By cyclic symmetry it suffices to verify $AC,AB_0,B_0B_1,B_0C$. The table gives selected traced-out coordinates and their coefficients in the phase difference, computed over $\F_2$:
+\begin{center}\small
+\begin{tabular}{lll}\toprule Retained parties&Selected complementary coordinates&Phase difference coefficients\\\midrule
+$AC$&$y_0,y_1,y_2,x_0$&$\Delta z_2,\Delta z_0,\Delta z_1,\Delta u+\Delta z_0$\\
+$AB_0$&$x_1,z_0,z_2$&$\Delta u,\Delta x_0,\Delta y_0$\\
+$B_0B_1$&$z_1,z_2,u,y_2$&$\Delta x_1,\Delta y_0,\Delta x_0+\Delta x_1,\Delta y_0+\Delta y_1$\\
+$B_0C$&$u,x_1,x_2,y_2,y_1$&$\Delta x_0,\Delta z_1,\Delta z_2,\Delta z_1+\Delta y_0,\Delta z_0+\Delta y_0$\\\bottomrule
+\end{tabular}
+\end{center}
+The simultaneous vanishing of the coefficients in each row forces the difference of retained coordinates to be zero. Character orthogonality eliminates all off-diagonal entries. There are $2^{10}$ amplitudes of modulus $2^{-5}$, so the state is normalized and its reduction diagonals are constant. Hence it is two-uniform. The corresponding tensor products give the conclusion.
+\end{proof}
+\stsec{Theorem 2}
+(1) QMOAs with the following parameters all exist:
+\[(2,3,4,4,4),\quad(3,6,8,8,8),\quad(2,3,3,3,6),\quad(2,8,9,12,12).\]
+(2) A QMOA with parameters $(3,3,4,4,4)$ exists.
+
+(3) For every integer $s\ge1$, a QMOA with parameters $(2,8s,9s,12s,12s)$ exists.
+
+(4) For every integer $s\ge2$, a QMOA with parameters $(2,6s,6s,8s,9s)$ exists.
+\begin{proof}
+(1) By Proposition 2.1, it suffices to construct the following two-uniform states.
+
+(a) $(2,3,4,4,4)$. Write $\F_4=\{0,1,\alpha,\beta\}$, $\alpha^2=\beta=\alpha+1$, and $\chi(t)=(-1)^{t+t^2}$. Take $s=\sin(\pi/8)$, $c=\cos(\pi/8)$, $h=1/\sqrt2$, and
+\[K_0=\begin{pmatrix}s&-is&-c&-ic\\c&-ic&is&-s\\h&ih&(-1+i)/2&(1+i)/2\end{pmatrix},\quad
+K_1=\begin{pmatrix}s&is&c&-ic\\-c&-ic&is&s\\-h&ih&(-1+i)/2&(-1-i)/2\end{pmatrix}.\]
+Set $H_b(a,d)=K_a(b,d)$ and
+\[V\ket d=\frac12\sum_{e\in\F_4}\ket{e,e+d,e+\alpha d},\quad W_b\ket e=\chi(v_be)\ket{e+u_b},\]
+where $(u_0,u_1,u_2)=(0,0,1)$, $(v_0,v_1,v_2)=(0,1,1)$. The operator $W_b$ acts only on $C$. Define
+\begin{align*}\xi_b&=\frac12\sum_{a,d}H_b(a,d)\ket a_A W_bV\ket d,\\ \Psi_0&=3^{-1/2}\sum_b\ket b_B\xi_b.\end{align*}
+In the expansion of $\Psi_0$, the coefficient of the basis string $(a,b,e+u_b,e+d,e+\alpha d)$ is $(4\sqrt3)^{-1}\chi(v_be)H_b(a,d)$. Ordering $d$ as $0,1,\alpha,\beta$, direct calculation gives
+\begin{equation}H_bH_b^\dagger=2I_2\quad(b=0,1,2).\tag{18}\end{equation}
+The basis strings are distinct, and (18) gives $\|\Psi_0\|=1$. Write $G_T=48(\proj{\Psi_0})_T$. By Section A.1 of \rref{44},
+\[G_{AB}=8I_6,\quad G_{AR}=6I_8,\quad G_{BR}=4I_{12},\quad G_{RS}=3I_{16},\]
+where $R,S\in\{C,D,E\}$, $R\ne S$. Thus $\Psi_0$ is two-uniform.
+
+(b) $(3,6,8,8,8)$. The computational basis coordinates of the five parties are
+\[a,(b,x_0),(x_1,x_2,x_3),(x_4,x_5,x_6),(x_7,x_8,x_9),\]
+where $a,b\in\Z_3$, $x_i\in\F_2$. Set
+\begin{align*}Q(x)&=x_0(x_2+x_6+x_8+x_9)+x_1x_6+x_2x_5+x_3(x_4+x_7+x_9)+x_5x_7+x_6x_8,\\
+(f_0,f_1,f_2)&=(0,x_5,x_0+x_6),\quad(h_0,h_1,h_2)=(0,x_1+x_2,x_3).\end{align*}
+Take the amplitudes
+\[\frac1{96}(-1)^{Q(x)+f_a(x)+h_b(x)}\omega_3^{ab+ax_1+bx_4+(a+b)x_7}.\]
+The bits appearing in the exponent of the cubic root of unity are represented by the integers $0,1$. Let $\Gamma$ be the symmetric zero-diagonal coefficient matrix of the quadratic form $Q$. By the partial trace calculation of Section A.3 of \rref{44}, all off-diagonal entries in two-party reductions are zero. There are $96^2$ amplitudes, each of modulus $1/96$, so the state is normalized and the diagonal entries of every reduction are equal. Hence it is two-uniform.
+
+(c) $(2,3,3,3,6)$. Take $x,y\in\F_3$ and $a,b\in\{0,1\}$. Put
+\[f(a,b,x,y)=(b-x)y^2-(a+b+ab)y,\]
+\[\psi=\frac16\sum_{a,b,x,y}(-1)^{ab}\omega_3^{f(a,b,x,y)}\ket{a,x,y,x+y+b,(b,x-y+a)}.\]
+By Section A.4 of \rref{44}, this state is two-uniform.
+
+(d) $(2,8,9,12,12)$. Let $A,B,C,D,E$ denote the five subsystems of dimensions $2,8,9,12,12$, respectively. Take
+\[\Omega=\frac14\sum_{x,y\in\F_4}\ket{x,y,x+y,x+\alpha y}_{Q,B_4,D_4,E_4},\quad \alpha\in\F_4\setminus\{0,1\}.\]
+Any two columns define a bijection in $(x,y)$, so $\Omega$ is two-uniform. Split $Q$ into two 2-dimensional factors $A_2,B_2$. Take the nine unitary operators $W_i=P_{g_i}\otimes U_i$ given in Section A.5 of \rref{44}. Let $\{\Gamma_i\}_{i=0}^8$ be a Weyl--Bell orthonormal basis on $D_3\otimes E_3$, put $\Omega_i=(W_i\otimes I)\Omega$, and define
+\[\psi=\frac13\sum_{i=0}^8\ket i_C\Omega_i\otimes\Gamma_i.\]
+Merge factors as $A=A_2$, $B=B_2B_4$, $D=D_4D_3$, and $E=E_4E_3$ to obtain the desired dimensions. The particular choice of the nine unitary operators and verification of two-uniformity of $\psi$ are given in Section A.5 of \rref{44}.
+
+(2) Section A.2 of \rref{44} gives a five-party vector $\Psi(x)$ ($x\in\mathbb R^9$) and nine quadratic polynomials $G=(G_1,\ldots,G_9)$. For any two parties $P$, let $A_{P;t,k}(x)=4\Psi_{t,k}(x)$, with $k,t$ the basis indices of the retained and complementary parties, respectively. An exact coefficient comparison shows that both real and imaginary parts of
+\[B_{P;kl}(x)=d_P\sum_t A_{P;t,k}(x)\overline{A_{P;t,l}(x)}-16\delta_{kl}\]
+are real linear combinations of $G_1,\ldots,G_9$. Hence $G(x)=0$ gives maximally mixed two-party reductions, and taking traces yields $\|\Psi(x)\|=1$.
+
+Take the rational vector $x_*$ given in Section A.2 of \rref{44}, and put $L=DG(x_*)^{-1}$. The integer verification in the archive gives
+\[\|L\|_\infty<\tfrac14,\quad\|LG(x_*)\|_\infty<\tfrac12 10^{-12},\quad\max_k\sum_{i,j}|\partial_i\partial_jG_k|=6912.\]
+On the closed cube $\mathcal C=\{x:\|x-x_*\|_\infty\le\varepsilon\}$ ($\varepsilon=10^{-7}$), the map $\mathcal N(x)=x-LG(x)$ satisfies
+\[\|D\mathcal N(x)\|_\infty\le6912\varepsilon/4<1/5000,\quad
+\|\mathcal N(x)-x_*\|_\infty\le\varepsilon/5000+\tfrac12 10^{-12}<\varepsilon.\]
+The Banach fixed-point theorem gives a fixed point of $\mathcal N$ in $\mathcal C$. As $L$ is invertible, this point is a real zero of $G$, proving the conclusion.
+
+(3) If $s=1$, Theorem 2(1) applies. Assume $s\ge2$. Use the unitary matrices $P_{g_i},U_i$ ($i\in[9]$) of Section A.5 of \rref{44} to define
+\[\beta_i=(I_2\otimes U_i)(\ket{00}+\ket{11})/\sqrt2.\]
+By (S.2) of the English archive \rref{44} and orthogonality of vectors in the same group,
+\begin{equation}\frac19\sum_{i=0}^8\proj{\beta_i}=\tfrac14 I_4,\quad\langle\beta_j|\beta_i\rangle=0\quad(i\ne j,g_i=g_j).\tag{19}\end{equation}
+The two single-party reductions of each $\beta_i$ are $I_2/2$. Take a maximally entangled orthonormal basis $\{\Gamma_i:i\in[9]\}$ on two three-dimensional subsystems, for example
+\[\Gamma_{3u+v}=\frac1{\sqrt3}\sum_{x\in\Z_3}\omega_3^{vx}\ket{x,x+u},\quad u,v\in[3].\]
+Take a four-party two-uniform state $\Omega$ of dimension $2s$. Split one party into factors $A,C_0$ of dimensions $2,s$; denote the other three parties by $B_0,D_0,E_0$. Let $\Omega_i=P_{g_i}^{(A)}\Omega$, and construct
+\begin{equation}\Psi_s=\frac13\sum_{i=0}^8\Omega_i\otimes(\beta_i)_{B_1D_1}\otimes(\beta_i)_{B_2E_2}\otimes\ket i_{C_9}\otimes(\Gamma_i)_{D_3E_3}.\tag{20}\end{equation}
+Merge $B=B_0B_1B_2$, $C=C_0C_9$, $D=D_0D_1D_3$, and $E=E_0E_2E_3$ to obtain a unit vector of the desired dimensions. Tracing out $D_3E_3$ eliminates cross terms:
+\[\rho_{ABC}=\frac19\sum_i\mu_{AC_0B_0}\otimes\mu_{B_1B_2}\otimes(\proj i)_{C_9}=\mu_{ABC}.\]
+Since $d_{ABC}=d_{DE}$, the Schmidt decomposition gives $\rho_{DE}=\mu_{DE}$. Thus the reductions on $AB,AC,BC,DE$ meet the requirements. When retaining $AD,AE,BD,BE$, trace out $C_9$ to eliminate cross terms. By two-uniformity or maximal entanglement of the states and (19), $\rho_{AD}=\mu_{AD}$, $\rho_{AE}=\mu_{AE}$, and
+\[\rho_{BD}=\mu_{B_0D_0}\otimes\mu_{B_2D_3}\otimes\frac19\sum_i(\proj{\beta_i})_{B_1D_1}=\mu_{BD}.\]
+Similarly $\rho_{BE}=\mu_{BE}$. When retaining $CD$, we have $\rho_{AC_0D_0}(\Omega)=\mu_{AC_0D_0}$, so for $g_i\ne g_j$,
+\[\Tr_{AB_0E_0}\ket{\Omega_i}\bra{\Omega_j}=\frac{\Tr(P_{g_j}^\dagger P_{g_i})}{4s^2}I_{C_0D_0}=0.\]
+If $i\ne j$ and $g_i=g_j$, tracing out $B_2E_2$ eliminates the cross terms by (19). The diagonal terms are all maximally mixed on $C_0D_0D_1D_3$, so $\rho_{CD}=\mu_{CD}$. Similarly $\rho_{CE}=\mu_{CE}$. Hence $\Psi_s$ is two-uniform.
+
+(4) First take a two-uniform state $\eta$ on $(2,s,s,2s,s)$, with parties denoted by $A,B_0,C_0,D_0,E_0$. The case $s=2$ is in \rref{27}, and $s=3$ follows from (1). For $s\ge4$, take a four-party $s$-dimensional two-uniform state $s^{-1/2}\sum_{j\in[s]}\ket j_B\ket{g_j}_{CDE}$ (Lemma 2.5). Put
+\begin{align*}B_j&=\frac12\sum_{u,v=0}^1(-1)^{uv}\omega_s^{j(u+2v)}\ket{u,v},\\\eta&=\frac1{\sqrt s}\sum_{j\in[s]}\ket j_B\ket{g_j}_{CDE}\otimes B_j.\end{align*}
+and merge the second party of $B_j$ into $D$. Each $B_j$ is maximally entangled and $s^{-1}\sum_j\proj{B_j}=I_4/4$. When retaining $B$ and any other party, use the vanishing single-party cross partial traces of $g_j$; when retaining $A,D$, use the maximally mixed single-party reductions of each $g_j$ and the preceding average. When retaining any other two parties, the two-uniformity of the four-party state and the single-party reductions of $B_j$ give maximally mixed reductions. This construction is only an intermediate step needed below.
+
+In the preceding $s\ge4$ construction, relabel $B,C,D,E$ as $B_0,C_0,D_0,E_0$, with $D_0$ containing the additional factor. Note that $d_{AB_0E_0}=d_{C_0D_0}=2s^2$, $d_{AC_0E_0}=d_{B_0D_0}=2s^2$. By the Schmidt decomposition,
+\begin{equation}\rho_{AB_0E_0}(\eta)=\mu_{AB_0E_0},\quad\rho_{AC_0E_0}(\eta)=\mu_{AC_0E_0}.\tag{21}\end{equation}
+Using (19) and its $\beta_i,\Gamma_i,P_{g_i}$, let $\eta_i=P_{g_i}^{(A)}\eta$, and construct
+\begin{equation}\Theta_s=\frac13\sum_{i=0}^8\eta_i\otimes(\beta_i)_{B_1D_1}\otimes(\beta_i)_{C_1D_2}\otimes(\Gamma_i)_{B_3C_3}\otimes\ket i_{E_9}.\tag{22}\end{equation}
+Merge $B=B_0B_1B_3$, $C=C_0C_1C_3$, $D=D_0D_1D_2$, $E=E_0E_9$ to obtain a unit vector $\Theta_s$ of dimensions $(2,6s,6s,8s,9s)$.
+
+Verify as in the partial trace calculation for (20). After tracing out $B_3C_3$,
+\[\rho_{DE}=\frac19\sum_i\mu_{D_0E_0}\otimes\mu_{D_1D_2}\otimes(\proj i)_{E_9}=\mu_{DE}.\]
+Since $d_{ABC}=d_{DE}$, we have $\rho_{ABC}=\mu_{ABC}$. Trace out $E_9$ when retaining $AD,BD,CD$, and trace out $B_3C_3$ when retaining $AE$. By two-uniformity of $\eta_i$ and (19),
+\[\rho_{AD}=\mu_{AD},\quad\rho_{AE}=\mu_{AE},\quad\rho_{BD}=\mu_{B_0D_0}\otimes\mu_{B_3D_2}\otimes\frac19\sum_i(\proj{\beta_i})_{B_1D_1}=\mu_{BD}.\]
+Similarly $\rho_{CD}=\mu_{CD}$. When retaining $BE$, if $g_i\ne g_j$, use (21) to obtain
+\[\Tr_{AC_0D_0}\ket{\eta_i}\bra{\eta_j}=\frac{\Tr(P_{g_j}^\dagger P_{g_i})}{2s^2}I_{B_0E_0}=0.\]
+If $i\ne j$ and $g_i=g_j$, trace out $C_1D_2$ to eliminate cross terms by (19). The diagonal terms are all maximally mixed on $B_0E_0B_1B_3$, so $\rho_{BE}=\mu_{BE}$. Exchanging $B,C$ and corresponding factors yields $\rho_{CE}=\mu_{CE}$. Thus $\Theta_s$ is two-uniform.
+\end{proof}
+
+For an irredundant mixed orthogonal array with five columns of ordered levels $d_1\le\cdots\le d_5$, its row count $n$ satisfies
+\[\operatorname{lcm}_{i<j}(d_id_j)\mid n,\quad n\le d_1d_2d_3.\]
+The former follows from equal frequency of combinations in two columns, and the latter from any three columns determining a row. None of the five specific parameter sets of Theorem 2(1),(2) satisfies these conditions. Thus classical irredundant MOAs on identical levels cannot directly construct the corresponding QMOAs.
+
+To study equal levels in the last three parties, we first give the following criterion and constructions. Let $W_a(s,t)$ denote the assertion that a unit vector $\psi\in\C^a\otimes\C^s\otimes\C^t$ exists whose single-party reductions on the last two factors are $I_s/s$ and $I_t/t$. The following criterion is a direct consequence of Derksen and Makam's existence criterion for matrix tuples \rref{24}. See also \rref{17} for ranks of states with given reductions.
+\stsec{Lemma 3.1} Let $a,s,t$ be positive integers, $a\ge2$, $1\le s\le t$. Then $W_a(s,t)$ holds if and only if
+\begin{equation}s^2+t^2-ast\le\gcd(s,t)^2.\tag{23}\end{equation}
+\begin{proof}
+Expand the first party into $a$ coefficient matrices $Y_1,\ldots,Y_a$ of size $s\times t$. Let $F(Y)=\sum_j\Tr(Y_jY_j^\dagger)$. By Theorems 1.2 and 2.7 of \rref{24}, a nonzero matrix tuple exists whose orbit under the left and right action $Y_j\mapsto gY_jh^{-1}$ of $SL_s(\C)\times SL_t(\C)$ is closed if and only if $s^2+t^2-ast\le\gcd(s,t)^2$; here $SL_d(\C)$ is the group of complex matrices of determinant one (the quadratic expression is an integer multiple of $\gcd(s,t)^2$). If the condition fails, the orbit closure of every tuple contains zero. On a nonzero closed orbit, choose a minimum of $F$. Differentiating along one-parameter subgroups generated by traceless Hermitian matrices gives
+\[\sum_jY_jY_j^\dagger=F(Y)I_s/s,\quad\sum_jY_j^\dagger Y_j=F(Y)I_t/t.\]
+Normalizing the coefficients gives the required state. Conversely, if the two identities hold, then by polar decomposition the squared norm after any left and right action can be written as $F((e^HY_je^K)_j)$ for traceless Hermitian matrices $H,K$. Diagonalizing $H,K$ separately shows that $F((e^{uH}Y_je^{uK})_j)$ is a sum of real exponentials with nonnegative coefficients, hence convex in $u$, and its derivative vanishes at $u=0$. Thus the squared norm on the orbit is at least $F(Y)>0$ and zero is not in the closure. The preceding criterion gives necessity.
+\end{proof}
+
+Merge the five parties $A,B,C,D,E$ into $A,BC,DE$. Two-uniformity implies that the reductions of the last two parties are maximally mixed. Thus for any QMOA with parameters $(a,b,q,q,q)$, take $s=bq,t=q^2$ in Lemma 3.1 ($b\le q$), to obtain the necessary condition
+\begin{equation}b^2+q^2-abq\le\gcd(b,q)^2.\tag{24}\end{equation}
+
+\stsec{Lemma 3.2} Let $a,u,v$ be positive integers, $1\le u\le v$. If $3\le v\le a$, or $v=2$ and $a\ge4$, there exist $a$ unit vectors $\xi_0,\ldots,\xi_{a-1}$ on four subsystems of dimensions $u,v,v,v$ such that:
+\begin{enumerate}
+\item[(i)] The reduction of each $\xi_j$ on any single party is the normalized identity.
+\item[(ii)] The reduction of $a^{-1}\sum_j\proj{\xi_j}$ on any two parties is the normalized identity.
+\end{enumerate}
+\begin{proof}
+When $v\ge3$, take a four-party $v$-dimensional two-uniform state by Lemma 2.5 and write $V$ for the isometry in its Schmidt expansion (see (11)). Let
+\[w_{j,\alpha}=\frac1{\sqrt v}\sum_{\ell\in[v]}\omega_v^{\alpha\ell}\omega_a^{j\ell}\ket\ell,\quad\xi_j=\frac1{\sqrt u}\sum_{\alpha\in[u]}\ket\alpha Vw_{j,\alpha},\quad j\in[a].\]
+For fixed $j$, the $w_{j,\alpha}$ are orthonormal. By (11), the reduction of each $\xi_j$ on any two parties involving the first party is maximally mixed, so (i) holds. Since $a\ge v$, for any $\alpha$ we have
+\[\frac1a\sum_{j\in[a]}\proj{w_{j,\alpha}}=I_v/v.\]
+Equation (9) yields maximally mixed averaged reductions for the other three pairs as well.
+
+When $v=2,a\ge4$, put
+\begin{equation}\xi_j=\frac1{2\sqrt u}\sum_{\alpha\in[u],\,x,y\in[2]}(-1)^{\alpha x}\omega_a^{j(\alpha+2x+y)}\ket{\alpha,x,y,x+y\bmod2}.\tag{25}\end{equation}
+Any two of the last three coordinates determine $x,y$, and each coordinate occurs equally often. Summing over $x$ gives $I_u/u$ for the first-party reduction; the other single-party reductions follow from these coordinate properties. When retaining the first party and another party, the two traced-out coordinates determine $x,y$, and averaging over $j$ eliminates cross terms with different $\alpha$. When retaining two of the last three parties, tracing out the first forces equal $\alpha$, and averaging over $j$ forces $2x+y=2x'+y'$, that is $(x,y)=(x',y')$. The diagonal entries of these two types of averaged reductions are $1/(2u)$ and $1/4$, respectively, proving (ii).
+\end{proof}
+
+\stsec{Lemma 3.3} Let $\phi$ be a unit vector on $(a,n,c,c,c)$ with parties $A,B_0,C_0,D_0,E_0$. Suppose all nine two-party reductions except $AB_0$ are maximally mixed. If at most $s^2$ mutually orthogonal projections $P_\nu$ on $B_0$, summing to the identity, satisfy
+\[\sum_\nu(I\otimes P_\nu)\rho_{AB_0}(I\otimes P_\nu)=I_{an}/(an),\]
+then for $s\ge3$ there exists a two-uniform pure state on $(a,ns,cs,cs,cs)$.
+\begin{proof}
+Take a four-party $s$-dimensional two-uniform state $\chi$ by Lemma 2.5, with parties $B_1,C_1,D_1,E_1$. By Definition 2.6, choose $s^2$ $s$-dimensional Weyl unitary operators $W_\nu$ with $\Tr(W_\mu^\dagger W_\nu)=s\delta_{\mu\nu}$. The $P_\nu$ are mutually orthogonal and sum to the identity; thus $\mathcal U=\sum_\nu P_\nu\otimes W_\nu$ is a unitary on $B_0,C_1$. Write $\rho=\proj\phi$, $\sigma=\proj\chi$, and merge $J_0,J_1$ into $J$ for $J=B,C,D,E$. Before merging, the density operator is
+\[\rho'=\sum_{\nu,\mu}(P_\nu\rho P_\mu)\otimes(W_\nu\sigma W_\mu^\dagger).\]
+When retaining $AB$, by $\sigma_{B_1C_1}=I_{s^2}/s^2$ and trace orthogonality, $(W_\nu\sigma W_\mu^\dagger)_{B_1}=\delta_{\mu\nu}I_{B_1}/s$, hence
+\[\rho'_{AB}=\Big[\sum_\nu(I_A\otimes P_\nu)\rho_{AB_0}(I_A\otimes P_\nu)\Big]\otimes\frac{I_{B_1}}s=\frac{I_{AB}}{ans}.\]
+When retaining $BJ$ ($J=C,D,E$), from $\rho_{B_0J_0}=I_{B_0J_0}/(nc)$ and orthogonality,
+\[(P_\nu\rho P_\mu)_{B_0J_0}=\frac{\delta_{\nu\mu}}{nc}(P_\nu\otimes I_{J_0}).\]
+As $(W_\nu\sigma W_\nu^\dagger)_{B_1J_1}=I_{B_1J_1}/s^2$, summing yields $\rho'_{BJ}=I_{BJ}/(ncs^2)$. If the two parties $T$ do not include $B$, tracing out $B_0$ eliminates terms with distinct indices. Writing $T_0,T_1$ for the retained factors in the two groups, the two-uniformity of $\chi$ gives
+\[\rho'_T=\sum_\nu(P_\nu\rho P_\nu)_{T_0}\otimes\frac{I_{T_1}}{\dim\Hh_{T_1}}=\rho_{T_0}\otimes\frac{I_{T_1}}{\dim\Hh_{T_1}}=\frac{I_T}{\dim\Hh_T}.\]
+Thus the merged pure state is two-uniform.
+\end{proof}
+
+\stsec{Lemma 3.4} Suppose $g\ge a^2$ and an index-one $\OA(g^2,5,g,2)$ exists. Let $\tau$ be a pure state with first-party dimension $a$ and four other factors of dimensions $n_1,\ldots,n_4$. If every two-party reduction of the last four factors is maximally mixed, there exists a two-uniform state on $(a,gn_1,gn_2,gn_3,gn_4)$.
+\begin{proof}
+Let $\mathcal L$ be the row set of the orthogonal array. For $z\in[g]$, define unitary matrices
+\[U_z(r,i)=a^{-1/2}\omega_a^{ri}\omega_g^{(r+ai)z},\qquad r,i\in[a].\]
+Since $g\ge a^2$, the values $r+ai$ are distinct modulo $g$. By character orthogonality, for any matrix $M$ of order $a$,
+\[\frac1g\sum_zU_z(r,i)\overline{U_z(r',i')}=\frac{\delta_{rr'}\delta_{ii'}}a,\quad\frac1g\sum_zU_zMU_z^\dagger=\frac{\Tr M}a I_a.\]
+Let
+\[\Psi=\frac1g\sum_{(r_1,r_2,r_3,r_4,z)\in\mathcal L}\ket{r_1,r_2,r_3,r_4}\otimes(U_z\otimes I)\tau.\]
+Denote the first party by $A$, and merge label party $i$ with the corresponding original factor $J_i$ into $D_i$. For any two merged parties at least two label parties are traced out; since any two array columns determine a row, cross terms from different rows vanish. By uniformity of all pairs of columns and the preceding identities,
+\begin{align*}\rho_{D_iD_j}(\Psi)&=\frac{I_{g^2}}{g^2}\otimes\rho_{J_iJ_j}(\tau)=\frac{I_{D_iD_j}}{g^2n_in_j}\quad(i\ne j),\\
+\rho_{AD_i}(\Psi)&=\frac{I_g}g\otimes\frac1g\sum_z(U_z\otimes I)\rho_{AJ_i}(\tau)(U_z^\dagger\otimes I)=\frac{I_{AD_i}}{agn_i}.\end{align*}
+Hence $\Psi$ is two-uniform.
+\end{proof}
+
+The following proof also uses five auxiliary lemmas of Section E.1 of \rref{44}, treating $(2,2g,3g,3g,3g)$, divisibility conditions, $(r,2c,2r,2r,2r)$, $(3,b,2b,2b,2b)$, and $(4,4,6,6,6)$, respectively. The hypotheses are checked individually below.
+
+\stsec{Theorem 3}
+(1) Let $a,b,q$ be integers, $2\le a\le b\le q$. If any one of the following holds:
+\begin{enumerate}
+\item[(a)] $q=bt$, where $t$ is an integer with $1\le t\le a$;
+\item[(b)] $b=2g$, $q=3g$, where $g\ge2$ is an integer;
+\item[(c)] $q\mid ab$;
+\end{enumerate}
+then a QMOA with parameters $(a,b,q,q,q)$ exists. Moreover, when $q=bt$ for positive integer $t$, existence holds if and only if $t\le a$; when $b=2g,q=3g$ for positive integer $g$, existence holds if and only if $g\ge2$.
+
+(2) Let $a,b,q,h$ be integers, $2\le a\le b\le q$, $h\ge1$. A QMOA with parameters $(a,ahb,ahq,ahq,ahq)$ exists if and only if
+\[b^2+q^2-abq\le\gcd(b,q)^2.\]
+
+(3) Let $n,s$ be integers, $n\ge2$, $s\ge2$. Then a QMOA with parameters
+\[(2,ns,(n+1)s,(n+1)s,(n+1)s)\]
+exists. Further, if $2\le b\le q$ and $\gcd(b,q)\ge2$, a QMOA with parameters $(2,b,q,q,q)$ exists if and only if $q=b$ or $q-b$ is a positive divisor of $b$.
+
+(4) Assume all following parameters are positive integers and $g\ge3$. Both classes of QMOAs exist:
+\begin{enumerate}
+\item[(a)] On $(h,gu,gv,gv,gv)$ require $1\le u\le v$, $v\ge2$, and
+\[\begin{cases}h\ge v,&v\ge3,\\h\ge4,&v=2;\end{cases}\]
+also require $h\le g^2$.
+\item[(b)] On $(a,ag,vg,vg,vg)$ require $2\le a\le v$, $v=as+r$, where $0\le r<a$, $s+r\le a$. If $r>0$, additionally require $a\le g^2$ and the existence of two orthogonal Latin squares of order $v$.
+\end{enumerate}
+
+(5) Let $a,b,q$ be integers, $2\le a\le b\le q$. Set $g=\gcd(b,q)$, $u=b/g$, $v=q/g$. If $v=1$ or $2$, a QMOA with parameters $(a,b,q,q,q)$ exists. If $v\ge3$, $g\ge a^2$, and an index-one $\OA(g^2,5,g,2)$ exists, then this QMOA exists if and only if
+\[u^2+v^2-auv\le1.\]
+In particular, for $v\ge3$, $g\ge a^2$ and $g\notin\{6,10\}$, this inequality remains necessary and sufficient.
+
+(6) Let $q\ge4$ be an integer. If any of the following four conditions holds, a QMOA with parameters $(2,q-1,q,q,q)$ exists:
+\begin{enumerate}
+\item $q\in\{4,27,33\}$;
+\item $4\mid q$ and $q\ge12$;
+\item $q\ge39$ is odd composite and $q\ne49$;
+\item $q=hm$ for positive integers $h,m$, $h$ even, $m\ge3$ odd, and there exist three mutually orthogonal Latin squares of order $h$.
+\end{enumerate}
+In particular, the conclusion holds if $q=2r$, where $r$ is odd composite and $r\notin\{9,15,25\}$.
+\begin{proof}
+(1) We first describe the known cases. The cases $(a,b,q)=(2,2,4),(2,4,4)$ are covered by Shi et al. \rref{27}, discussion preceding Corollary 11 in the authors' version. If $q=ab\ne6$, then $a\mid q$, $q\ge a^2$, and $q\ge4$. Taking $s=q,s_1=a$ in Chen et al. \rref{42}, Corollary 1(ii), gives a one-dimensional pure distance-three quantum code, hence a two-uniform state on $(a,b,q,q,q)$ (see the explanation after Definition 2.5). When $q=6$, split one party of the four-party two-uniform state of Rather et al. \rref{26} into parties $a,b$.
+
+(a) By $q^2\le abq$, the necessary condition is $t\le a$. For $t=1$ use Lemma 2.6; for $t=a$ use the known case $q=ab$. For the remaining cases $t\ge3$ or $t=2,a\ge4$, since $a\le b\le b^2$, choose $a$ vectors with the appropriate partial trace conditions on $(b,b,b,b)$ and $(1,t,t,t)$ by Lemmas 2.5 and 3.2, and apply Lemma 2.7. The final case $t=2,a=3$ is given by Lemma E.4 of \rref{44}.
+
+(b) If $g=1$, then $a=b=2,q=3$. If the required two-uniform state exists, the reduction on the first three parties is $P/9$ for a rank-nine orthogonal projection $P$. Let $\sigma=(I_{12}-P)/3$. Its single- and two-party reductions are maximally mixed, and $\Tr\sigma^2=1/3$. Substitution into (3) gives
+\[0\le1-\left(\frac12+\frac12+\frac13\right)+\left(\frac14+\frac16+\frac16\right)-\frac13=-\frac1{12},\]
+a contradiction. Now suppose $g\ge2$. For $a=2$, apply Lemma E.1 of the English archive \rref{44}; for $g=2$, $a=3$ follows by taking $r=3,c=2$ in Lemma E.3, and $a=4$ is given by Lemma E.5. Suppose $g\ge3,a\ge3$. Since $a\le2g\le g^2$, take $a$ vectors on $(g,g,g,g)$ and $(2,3,3,3)$ by Lemmas 2.5 and 3.2, respectively, and apply Lemma 2.7.
+
+(c) By the known cases above, it suffices to consider $q<ab$. If $q$ is odd or divisible by four, apply Lemma E.2 of \rref{44}. Otherwise write $q=2r$ with $r$ odd. Since $q\mid ab$, at least one of $a,b$ is even. If both are even, $r\mid(a/2)(b/2)$. When $r=1$, $a=b=q=2$, so use the five-qubit cycle graph state. When $r\ge3$, take the partywise tensor product of the five-qubit cycle graph state and the state on $(a/2,b/2,r,r,r)$ provided by Lemma E.2 of \rref{44}. If exactly one is even, denote the odd and even numbers by $u,v$, respectively. Put $d=\gcd(v,q)$, $g=q/d$. Since $q\mid uv$, $g\mid u$; $g$ is odd and $d$ even. Write $u=g\alpha$, $v=d\beta$. From $u,v\le q=dg$, we have $1\le\alpha\le d$, $1\le\beta\le g$. Consider
+\[(\alpha,d,d,d,d),\qquad(g,\beta,g,g,g).\]
+The second tuple is obtained by Lemma 2.6 (allowing one-dimensional factors), using a one-dimensional state when $g=1$. The first is also obtained by that lemma except when $d=2,\alpha=1$. Tensor the two states partywise and exchange the first two parties if necessary. Since $\alpha$ is odd, $d=2$ forces $\alpha=1$. Then $u=r\ge3$, $v=2\beta$; since $q<ab$, $\beta\ge2$, so Lemma E.3 of \rref{44} applies.
+
+(2) Substituting $ahb,ahq$ in (24) and canceling $(ah)^2$ yields the necessary condition. Put $b_0=hb,q_0=hq$. The hypothesis is equivalent to $b_0^2+q_0^2-ab_0q_0\le\gcd(b_0,q_0)^2$. By Lemma 3.1 take a state $\tau$ on $(a,b_0,q_0)$ with maximally mixed single-party reductions on the last two parties. If $q_0=2$, then $a=b=q=2,h=1$, so use Lemma 2.6. Otherwise take a four-party $q_0$-dimensional two-uniform state by Lemma 2.5 and split the third party into three parties by its isometry $V:\C^{q_0}\to(\C^{q_0})^{\otimes3}$. By (10), the reduction of $B_0$ and any new party is $I/(b_0q_0)$; by (9) and the maximally mixed third-party reduction of $\tau$, any two new parties have reduction $I/q_0^2$. Thus the resulting state $\phi$ has maximally mixed reductions on every pair of its last four parties, of dimensions $n_B=b_0$, $n_C=n_D=n_E=q_0$. Next, using the six-party $a$-dimensional three-uniform state of Lemma 2.3, split the first party via the isometry into five $a$-dimensional factors $A',B_1,C_1,D_1,E_1$, then merge $J_1$ with the corresponding old party $J_0$ ($J=B,C,D,E$). By (10) with $k=3$, the merged two-party reductions are
+\[\rho_{A'J}=I_{A'J}/(a^2n_J),\quad\rho_{JK}=I_{JK}/(a^2n_Jn_K)\quad(J\ne K).\]
+This yields the two-uniform state on $(a,ab_0,aq_0,aq_0,aq_0)$.
+(3) First derive the second conclusion from the first. By (24), if $q>b$, then $q-b\le\gcd(b,q)$, while $\gcd(b,q)\mid(q-b)$; hence $q-b=\gcd(b,q)\mid b$. Conversely, for $q=b$ or $q=2b$ use Lemma 2.6 or Theorem 3(1)(a), respectively. In the remaining cases put $s=q-b=\gcd(b,q)\ge2$, $n=b/s\ge2$, giving the first conclusion.
+
+We now prove the first conclusion. For $n=2$, use Theorem 3(1)(b). Suppose $n\ge3$. If $s$ is even, since $(n+1)^2+n^2-2n(n+1)=\gcd(n,n+1)^2=1$, take $a=2,b=n,q=n+1,h=s/2$ in Theorem 3(2). Only odd $s\ge3$ remains. Take the tripartite state given by Bryan et al. \rref{18}, Eq. (2.10):
+\[\tau=\frac1{\sqrt{n+1}}\sum_{k=0}^n\left(\sqrt{\frac{n-k}n}\ket{0,k}+\sqrt{\frac{k}n}\ket{1,k-1}\right)\ket k_L,\]
+omitting out-of-range terms whose coefficients are zero. Its three single-party reductions are $I_2/2$, $I_n/n$, and $I_{n+1}/(n+1)$. Let $j=(n-1)/2$ and define in the basis of $B_0$
+\[J_z\ket k=(j-k)\ket k,\quad J_-\ket k=\sqrt{(k+1)(n-1-k)}\ket{k+1},\quad J_+=J_-^\dagger.\]
+Let $Z=\operatorname{diag}(1,-1)$. Directly tracing out $L$ gives
+\[\rho_{AB_0}-\frac{I_{2n}}{2n}=\frac{Z\otimes J_z+\ket0\bra1\otimes J_-+\ket1\bra0\otimes J_+}{n(n+1)}.\]
+Split $L$ into the last three parties via the isometry of a four-party $(n+1)$-dimensional two-uniform state. By (10) and (9), the resulting state has all nine two-party reductions except $AB_0$ maximally mixed. Section E.2 of \rref{44} gives a partition of an orthonormal basis of $B_0$ into at most six classes; their span projections $P_\nu$ satisfy $P_\nu J_zP_\nu=P_\nu J_\pm P_\nu=0$. Substituting in the preceding formula gives
+\[\sum_\nu(I\otimes P_\nu)\rho_{AB_0}(I\otimes P_\nu)=I_{2n}/(2n).\]
+As $6\le s^2$, apply Lemma 3.3 to obtain a two-uniform state on $(2,ns,(n+1)s,(n+1)s,(n+1)s)$.
+
+(4)(a) This follows immediately from Lemmas 2.5, 3.2 and 2.7.
+
+(b) If $r=0$, then $v=as$ and $s\le a$, so Theorem 3(1)(a) applies. Suppose $r>0$. Take two orthogonal Latin squares $L,T$ of order $v$, partitioning the symbols of $T$ into $s$ groups of size $a$ and $r$ singleton groups. Since $s+r\le a$, give different labels $\ell\in\Z_a$ to the groups, and label the symbols within each $a$-element group by $k\in\Z_a$. Write $\ell_{xy}$ for the group label of $T(x,y)$, and let
+\[h_{xy}=\frac1{\sqrt a}\sum_{u\in[a]}z_{u,xy}\ket{u,u+\ell_{xy}},\quad\psi=\frac1v\sum_{x,y\in[v]}h_{xy}\ket{x,y,L(x,y)},\]
+where the second coordinate is taken modulo $a$, and
+\[z_{u,xy}=\begin{cases}\omega_a^{ku},&T(x,y)\text{ belongs to an }a\text{-element group},\\\omega_v^{xu},&T(x,y)\text{ belongs to a singleton group}.\end{cases}\]
+Denote the first two parties by $A,B_0$. Any two of the last three columns determine $(x,y)$, each symbol in each column occurs exactly $v$ times, and every $h_{xy}$ is maximally entangled. Thus the six reductions involving $A$ or $B_0$ and a last-three party are all maximally mixed. If two terms have one identical coordinate in their last three columns, then by the Latin-square property of $T$ and orthogonality of $L,T$, their $T$ symbols differ. Vectors $h$ from different groups have disjoint supports; those from distinct symbols of one $a$-element group are orthogonal by Fourier orthogonality; two such terms cannot occur in one singleton group. Thus the two-party reductions of the last three parties are also maximally mixed.
+
+For $\rho_{AB_0}=v^{-2}\sum_{x,y}\proj{h_{xy}}$, sum over $k$ in each $a$-element group and over $x$ in each singleton group (a fixed $T$ symbol occurs exactly once in every row). Character orthogonality eliminates all off-diagonal entries. Apply a Fourier transformation on $B_0$ to obtain $\widetilde\psi$. Since $\rho_{AB_0}$ is diagonal and $\rho_A=I_a/a$,
+\[(I\otimes\bra b)\widetilde\rho_{AB_0}(I\otimes\ket b)=\rho_A/a=I_a/a^2.\]
+The remaining nine two-party reductions are still maximally mixed. Since $a\le g^2$, applying Lemma 3.3 with the computational basis projections $P_b=\proj b$ (take $s=g,n=a,c=v$) gives the conclusion.
+
+(5) When $v=1,2$, since $\gcd(u,v)=1$ and $u\le v$, we have $u=1$; apply Lemma 2.6 and Theorem 3(1)(a), respectively. Assume $v\ge3$. Dividing (24) by $g^2$ gives necessity. Conversely, choose a pure state on $(a,u,v)$ with maximally mixed reductions on the last two parties using Lemma 3.1, then apply the first step of (2), using an isometry on the $v$-dimensional party, to get a state on $(a,u,v,v,v)$ whose last four parties have maximally mixed reductions on every pair. Apply Lemma 3.4. Three mutually orthogonal Latin squares of order $g$ are equivalent to the required orthogonal array. For $g\in\{4,5,7,8,9,11,13\}$ use the finite-field construction; for $g=12$ or $g>14$ see \rref{2}, Propositions 3 and 4; for $g=14$ see \rref{9}. Since $a\ge2$, the claimed condition $g\ge a^2$, $g\notin\{6,10\}$ suffices.
+
+(6) For $q=4$, use Theorem 2(1). We now construct the remaining parameters. Let $G$ be an abelian group of order $q\ge5$ with $\beta$ and $\beta-I$ automorphisms. Take a permutation $\lambda_0,\ldots,\lambda_{q-1}$ of $G$, pairing the $j$th consecutive edge (endpoints $\lambda_{j-1},\lambda_j$) with the $(q-j)$th edge. Suppose the four endpoints of each pair of distinct edges lie in a coset of a subgroup $H_j$ such that $H_j+\beta H_j$ is proper. Let $b=q-1$ and take an orthonormal basis $e_1,\ldots,e_b$ on party $B$. For $j<q-j$, choose a nontrivial character $\chi_j$ trivial on $H_j+\beta H_j$, and define
+\[u_j(x)=\frac{e_j+\chi_j(x)e_{q-j}}{\sqrt2},\quad u_{q-j}(x)=\frac{e_j-\chi_j(x)e_{q-j}}{\sqrt2}.\]
+If there is a central edge take $u_{q/2}=e_{q/2}$, and set $u_0=u_q=0$. Choose a character $\theta_i$ so that every nonzero entry of $\theta_i(x)u_i(x)u_{i+1}(x)^\dagger$ is a constant multiple of a nontrivial character. As each $u_j$ has at most two nonzero coordinates, at most four characters are excluded, so this is possible for $q\ge5$. Put
+\begin{equation}\Psi=\frac1{q\sqrt b}\sum_{i=0}^b\sum_{x\in G}\left(\sqrt i\,\theta_i(x)\ket0u_i(x)+\sqrt{b-i}\ket1u_{i+1}(x)\right)\ket{x,x+\lambda_i,x+\beta\lambda_i}.\tag{26}\end{equation}
+Write the coordinates of the last three parties as $p_R(i,x)=x+\gamma_R\lambda_i$, with $(\gamma_C,\gamma_D,\gamma_E)=(0,I,\beta)$, and the vector in parentheses as $w(i,x)$. Any two party coordinates uniquely determine $(i,x)$. Fix coordinate $y$ in one of the parties $R$ and put $x_i=y-\gamma_R\lambda_i$. By the pairing condition, $\chi_j(x_{j-1})=\chi_j(x_j)$ and characters take the same values on the paired indices. Thus the two occurrences of index $j$ give the same basis vector $v_j(y)$, and $\{v_j(y):1\le j\le b\}$ is an orthonormal basis. Hence
+\[w_i^y=\sqrt i\,\theta_i(x_i)\ket0v_i(y)+\sqrt{b-i}\ket1v_{i+1}(y),\qquad\langle w_{i'}^y,w_i^y\rangle=b\delta_{ii'}.\]
+Tracing out $AB$ and one of the last three parties yields maximally mixed reductions $I/q^2$ on the last three pairs, using this orthogonality and the bijection for any two columns. When retaining $AR$ or $BR$, the other two parties determine $(i,x)$, yielding
+\begin{align*}\rho_{AR}&=\frac{\sum_y\sum_{i=0}^b(i\proj0+(b-i)\proj1)\otimes\proj y}{q^2b}=\frac{I_{AR}}{2q},\\
+\rho_{BR}&=\frac{\sum_y\sum_{j=1}^b q\proj{v_j(y)}\otimes\proj y}{q^2b}=\frac{I_{BR}}{bq}.\end{align*}
+When retaining $AB$, write $E_j=q^{-1}\sum_x\proj{u_j(x)}$. By character orthogonality $E_j=E_{q-j}=(\proj{e_j}+\proj{e_{q-j}})/2$ (the central term is $\proj{e_{q/2}}$). Hence $\sum_jjE_j=\sum_j(q-j)E_j=qI_B/2$. The choice of $\theta_i$ eliminates all cross terms across $A$, yielding $\rho_{AB}=I_{AB}/(2b)$. Thus (26) gives a two-uniform state.
+
+Section E.3 of \rref{44} gives permutations satisfying the pairing conditions: they apply to the product of three odd integers at least three and to $q=2^e$ ($e\ge4$). For $q=hm$, $h$ even and $m\ge3$ odd, if there exist three mutually orthogonal Latin squares of order $h$, the corresponding five-column orthogonal array yields a state satisfying all two-party reduction conditions (see (S.30) and partial trace computations in Section E.3 of \rref{44}). We check each parameter branch. The case $q=27$ is included in the product of three odd factors; $q=4,33$ are obtained from Theorem 2(1) and Section B.2 of \rref{44}, respectively. If $4\mid q$ and $q\ge12$, write $q=2^em$ with $m$ odd. When $m=1$, $e\ge4$; when $m\ge3$, three orthogonal Latin squares over finite fields ensure that $h=2^e$ satisfies condition (4). If $q\ge39$ is odd composite and $q\ne49$, the case of at least three odd prime factors (counted with multiplicity) has been established. Otherwise write $q=pr$, with odd primes $3\le p\le r$. If $p=3$, then $r\ge13$; if $p\ge5$ and $r<11$, only $q=25,35,49$ are possible, all excluded. Thus $r\ge11$. Take $h=r,m=p$, and apply Section B.1 of \rref{44}. Let $q=2r$ where $r$ is odd composite and $r\notin\{9,15,25\}$. If $r$ has exactly two prime factors (with multiplicity), the larger prime $p\ge7$, so take $h=2p,m=r/p$. Otherwise choose $h$ to be twice the product of two odd prime factors and $m=2r/h$. Both cases give $h\ge14,m\ge3$. By \rref{9,2}, condition (4) holds.
+\end{proof}
+See \rref{30} for the isometry construction. Parts (1)--(4) do not require the existence of five-column orthogonal arrays; the constructions in (5),(6) involving orthogonal arrays assume their existence. For $a=2,g\ge2$, Theorem 3(3) has already given a more general necessary and sufficient condition. If $v\ge3,g\ge a^2,a\mid g$, sufficiency follows directly from Theorem 3(2), taking $h=1,b'=gu/a,q'=gv/a$, since $a\le b'\le q'$ and $\gcd(b',q')=g/a$.
+
+\stsec{Theorem 4}
+(1) Let $Q,x,y,z,m$ be positive integers, $Q\ge2,1\le x\le y\le z,m\ge2$. A QMOA with parameters $(m,Qx,Qy,Qz,Qxyz)$ exists if and only if
+\[z^2\le m\le Q^2,\]
+where $m\in\{2,4\}$ is additionally required if $Q=2$.
+
+(2) Let $Q\ge3,a\ge2,h\ge1,2\le t,u\le ah$ be integers. Set $s=a^2h$, $S=tsu$, and let $m\ge2$ be an integer. If
+\[a^3h^2\le m\le aQ^2,\quad a\mid m,\]
+a QMOA with parameters $(m,aQt,Qs,Qu,QS)$ exists. When $a\mid m$, the two bounds are necessary and sufficient. Furthermore, if $a=r^2$ for an integer $r\ge2$ and $r\mid u$, the two bounds are necessary and sufficient without requiring $a\mid m$.
+\begin{proof}
+(1) The Schmidt rank bounds $Qz\cdot Qxyz\le mQx\cdot Qy$ and $mQxyz\le Q^3xyz$ give $z^2\le m\le Q^2$. If $z=1$, then $x=y=1$, so Lemma 2.6 applies directly; in particular $Q=2,m=3$ is impossible. If $Q=2,z\ge2$, necessity forces $z=2,m=4$, and $x,y\in\{1,2\}$; all three level tuples satisfy the exponent condition of Theorem 1. Assume $Q\ge3,z\ge2$. As $m\le Q^2$, choose $m$ four-party two-uniform states $G_j$, $j\in[m]$, satisfying (6). For $u=x,y,z$, let
+\[B_{u,j}=\frac1u\sum_{r,t\in[u]}\omega_u^{rt}\omega_m^{j(r+ut)}\ket{r,t},\quad j\in[m].\]
+Their coefficient matrices are normalized Fourier matrices multiplied on the left and right by diagonal unitaries and divided by $\sqrt u$, so they are maximally entangled. Since $r+ut$ ranges over $[u^2]$ and $m\ge u^2$, summing over $j$ gives
+\[\frac1m\sum_{j\in[m]}\proj{B_{u,j}}=\frac{I_{u^2}}{u^2}.\]
+Merge the three second factors of $B_{x,j}\otimes B_{y,j}\otimes B_{z,j}$ into party $L$, obtaining a state $\xi_j$ on $(x,y,z,xyz)$. By the single-party reductions of each $B_{u,j}$, all single-party reductions of $\xi_j$ and any two of its first three parties are maximally mixed. Retain one of the first three parties (of dimension $u$) and $L$; if the other dimensions are $v,w$, then
+\[\frac1m\sum_j(\proj{\xi_j})_{uL}=\frac{I_{u^2}}{u^2}\otimes\frac{I_{vw}}{vw}=\frac{I_{uL}}{u^2vw}.\]
+Thus Lemma 2.7 and (17) give the desired two-uniform state.
+
+(2) By the Schmidt rank bounds for the third and fifth, and the first and fifth parties, respectively, $sS\le matu$ and $m\le aQ^2$, i.e. $a^3h^2\le m\le aQ^2$. If $a=r^2$ and $r\mid u$, in Theorem 4(1) take $Q_0=rQ$ and multipliers $rt,u/r,s/r$ (the first two ordered). From $t,u\le ah$, $s/r$ is the largest, with square $a^3h^2$. The resulting dimensions $(m,aQt,Qu,Qs,QS)$, after reordering, establish the final assertion.
+
+Suppose $a\mid m$, write $M=m/a$. Then $sh\le M\le Q^2$ and $t^2,u^2\le sh$. Choose $M$ two-uniform states $G_j$ on four $Q$-dimensional parties satisfying (6). Let four other parties be $B'=(p,i)$, $C'=x$, $D'=k$, $E'=E_tE_sE_u$, of dimensions $at,s,u,S$, respectively. Define unitary matrices
+\[(U_x)_{p\ell}=a^{-1/2}\omega_a^{p\ell}\omega_s^{x(p+a\ell)},\quad
+(W_j(d,H))_{vr}=d^{-1/2}\omega_d^{vr}\omega_M^{j[v+d(r\bmod H)]},\]
+where $p,\ell\in[a]$, $x\in[s]$, $v,r\in[d]$, and $(d,H)=(t,t),(s,h),(u,u)$. Both arise from normalized Fourier matrices by multiplication by diagonal unitaries on the left and right. Put
+\begin{align*}\xi_{j\ell}&=S^{-1/2}\sum_{i\in[t],\,x\in[s],\,k\in[u]}(U_x\ket\ell)\ket{i,x,k}\otimes(W_j(t,t)\ket i\otimes W_j(s,h)\ket x\otimes W_j(u,u)\ket k)_{E'},\\
+\Psi&=m^{-1/2}\sum_{j\in[M],\,\ell\in[a]}\ket{j,\ell}G_j\xi_{j\ell}.\end{align*}
+Merge the two groups of four parties by corresponding positions to get the required dimensions. Normalization of $G_j$ and $\xi_{j\ell}$ and the orthonormal basis of the first party imply $\|\Psi\|=1$.
+
+Verify (4). For $j\ne j'$ the cross terms vanish by the single-party cross partial trace identities for $G_j$. For fixed $j$, using orthogonality of the columns of $W_j$, when retaining $B'$ the trace over $E'$ forces the two triples $(i,x,k)$ to coincide, and
+\[\frac1s\sum_{x\in[s]}U_x\ket\ell\bra{\ell'}U_x^\dagger=\delta_{\ell\ell'}I_a/a,\]
+since the $a^2$ frequencies $p+a\ell$ are distinct modulo $s$. For $C'$ or $D'$, tracing out $E'$ and using orthogonality of the columns of $U_x$ gives a factor $\delta_{\ell\ell'}$. For $E'$, tracing out $B',C',D'$ yields the same factor, and then use completeness of the columns of the three $W_j$. Thus for fixed $j$, any single-party cross partial trace of $\xi_{j\ell}$ is $\delta_{\ell\ell'}I/d$ with $d$ the corresponding party dimension, establishing (4).
+
+Verify (5). Since $G_j$ is two-uniform, only the averaged two-party reductions of $\xi_{j\ell}$ need checking. Retaining any pair of $B',C',D'$, orthogonality of the columns of $E'$ and averaging over $\ell$ give maximally mixed reductions. Retaining $B'E'$ or $D'E'$, average over $\ell$, using $\sum_\ell U_x\proj\ell U_x^\dagger=I_a$. Summing over the two traced-out indices and using unitarity of $W_j$ yields maximally mixed states on the corresponding two factors of $E'$. The remaining two-party factor is
+\[\frac1M\sum_{j\in[M]}\proj{\beta_{d,j}}=\frac{I_{d^2}}{d^2},\quad\ket{\beta_{d,j}}=d^{-1/2}\sum_{r\in[d]}\ket rW_j(d,d)\ket r,\]
+where $d=t$ or $u$. As $M\ge d^2$, the values $v+dr$ are distinct modulo $M$. Summing over $j$ eliminates all cross terms for $(v,r)\ne(v',r')$; all diagonal entries equal $1/d^2$.
+Finally retain $C'E'$. Tracing out $B',D'$ and averaging over $\ell$ gives a factor $a^{-1}\Tr(U_{x'}^\dagger U_x)$; summing over $i,k$ gives $I_{E_tE_u}/(tu)$. In averaging over $j$, since $M\ge sh$, the corresponding matrix entry can be nonzero only when
+\[v+s(x\bmod h)=v'+s(x'\bmod h).\]
+This requires $v=v'$ and $x\equiv x'\pmod h$. If $x\ne x'$, then
+\[a^{-1}\Tr(U_{x'}^\dagger U_x)=a^{-2}\sum_{r=0}^{a^2-1}\omega_s^{(x-x')r}=0\]
+since $s=a^2h$. Thus the averaged reduction on $C'E'$ is maximally mixed. Apply Lemma 2.2.
+\end{proof}
+
+\stsec{Theorem 5}
+(1) Let $Q,s,t,m$ be positive integers, $2\le s\le t$. A necessary condition for the existence of a QMOA with parameters $(m,Q,Q,sQ,tQ)$ is
+\[st\le m\le\frac{sQ^2}t.\]
+If $Q$ is odd or divisible by four and $(st)^2\mid Q$, the condition is also sufficient. If $t=sh^2$ and $h\mid Q$ ($h$ a positive integer), the necessary condition is also sufficient.
+
+(2)(a) Let $Q,d,s,t$ be positive integers with $d\mid Q$, $s\ge2$, $2\le t\le d$. Put $u=Q/d$. Choose $(b,L)=(1,u^2)$ ($u\ne2$) or $(2,2v^2)$ ($u=2v$, $v$ odd). Suppose nonnegative integers $h,c$ satisfy $h+c\le L$ and:
+\begin{enumerate}
+\item[(i)] If $h>0$, then $s^2\le dt$.
+\item[(ii)] If $c>0$, then $c\ge s$ and there is an integer $1\le r<s$ such that $rs\le dt$.
+\end{enumerate}
+If $m=bd(sh+rc)>0$ (when $c=0$ let $rc=0$), a QMOA with parameters $(m,Q,Q,sQ,tQ)$ exists. In particular, if $2\le s\le t$ and $t\mid Q$, let $U=sQ^2/t$. The conclusion holds at $m=U$.
+
+(b) Let $Q,s,t$ be positive integers with $2\le s\le t\le Q$, $t\mid Q$. Set $u=Q/t$, $U=sQ^2/t$, and choose $(b,L)$ as in (a), with $d=t$. A QMOA with parameters $(m,Q,Q,sQ,tQ)$ exists if either of the following holds:
+\begin{enumerate}
+\item[(i)] $m=U$, or $L\ge(s-1)(2s-1)$ and $m=btj$ for an integer $s\le j\le sL-s$;
+\item[(ii)] $s=2$, $u\equiv2\pmod4$, and $m$ is a positive multiple of $2t$ with $2t\le m\le U$.
+\end{enumerate}
+Each two-uniform state in (2)(b) can be obtained by performing a rank-$m$ orthogonal projection on the first party of a two-uniform pure state of dimensions $(U,Q,Q,sQ,tQ)$ and normalizing, where $U=sQ^2/t$. The pure state used for the projection may depend on $m$.
+\begin{proof}
+(1) Necessity follows from the Schmidt rank bounds for the two parties of dimensions $sQ,tQ$ and $m,tQ$, respectively. If $t=sh^2$, $h\mid Q$, let $Q_0=Q/h$ and take $(x,y,z)=(h,h,sh)$. Then
+\[(Q_0x,Q_0y,Q_0z,Q_0xyz)=(Q,Q,sQ,tQ),\quad z^2=st,\quad Q_0^2=sQ^2/t.\]
+If the two bounds are compatible, $Q_0^2\ge s^2h^2\ge4$; when $Q_0=2$ necessarily $s=2,h=1,m=4$. Hence the square-ratio case follows directly from Theorem 4(1); in particular $s=t$ does not require $s^4\mid Q$. We prove the remaining case where $Q$ is odd or divisible by four and $M^2\mid Q$, with $M=st$.
+
+Assume $s<t$, since $s=t$ was proved by Theorem 4(1). Let $F=\prod_{p\mid Q}\F_{p^{e_p}}$, $e_p=v_p(Q)$. For $p\mid M$, take an element $z_p$ of degree $e_p$, write $d_p=v_p(M)$, and put
+\[B_p=\langle1,z_p,\ldots,z_p^{d_p-1}\rangle_{\F_p},\quad\zeta_p=z_p^{d_p}.\]
+Since $M^2\mid Q$, $e_p\ge2d_p$, so $B_p\cap\zeta_p B_p=\{0\}$. Decompose $B_p$ as a direct sum $A_{1,p}\oplus A_{2,p}$ of dimensions $v_p(s),v_p(t)$ respectively. Let $A_i=\prod_{p\mid M}A_{i,p}$ and $A=A_1\times A_2$; define the embedding $\iota:A\to F$ by adding components (with other prime components zero). Then $|A_1|=s,|A_2|=t$.
+
+By Lemma 4.5 of \rref{44}, choose four-party two-uniform states $g_{\gamma,h}$ ($\gamma,h\in F$), whose cross partial traces on at most one party satisfy (4). For fixed $\gamma$ and $h-h'\in\iota(A)$, the two-party cross partial trace $K_{\gamma,T}(h-h')$ depends only on $\gamma,T,h-h'$; see (S.37)--(S.38) of \rref{44}. Denote the parties by $X_1,X_2,Y_1,Y_2$, merging added factors of dimensions $s,t$ into $Y_1,Y_2$, respectively. Let $b$ denote a coset representative for $F/\iota(A)$. For each $(\gamma,b)$ select some labels $e=(\gamma,b,\ell)$, translations $a_\ell\in A$, and equal-modulus unit vectors $w_e\in\C^M$. If $m$ labels are selected, construct
+\[\ket\Psi=\frac1{\sqrt m}\sum_e\sum_{v\in A}(w_e)_v\ket e\otimes g_{\gamma,b+\iota(v-a_\ell)}\otimes\ket v.\]
+Within each $(\gamma,b)$, if translations on each added coordinate are distinct, or the $w_e$ arise from one equal-modulus vector via Weyl operators on the two parties with labels $(a_{\ell,i},\lambda_{\ell,i})$ distinct as $\ell$ varies on each party, Lemma 4.4 of \rref{44} gives maximally mixed two-party reductions containing the first party. Here the Weyl operators are $Z_\lambda X_a$, with $X_a\ket v=\ket{v+a}$, $Z_\lambda\ket v=\lambda(v)\ket v$, and $\lambda$ a character of the additive group. Let $G_\gamma=\sum_{e:\gamma(e)=\gamma}\proj{w_e}$. The diagonal blocks of the remaining two-party reductions are determined by equal modulus. For any retained pair $T$ and $v\ne v'$ agreeing on the traced-out added coordinates, it suffices to have
+\[\sum_\gamma(G_\gamma)_{vv'}K_{\gamma,T}(\iota(v-v'))=0.\]
+In particular, this condition holds when each $G_\gamma$ is a scalar identity matrix.
+
+Put $P=Ms^2$, $N=Q^2/M^2$, $N_0=M^2-s$, $B=Q/t$. For each $\gamma$, partition the $Q/M$ cosets into $Q/M^2$ groups of $M$ cosets. Choose $s$ distinct characters $\lambda_x$ on $A_2$ indexed by $x\in A_1$, and take $w_0(x,y)=M^{-1/2}\lambda_x(y)$. Modulate $w_0$ on the $M$ cosets of each group by all $M$ characters of $A$, giving an orthonormal basis. Inject the $s^2$ Weyl labels of $A_1$ into those of $A_2$, using the same injection in each coset. By unitarity, the projection sum for each Weyl label is $I_M$. Hence each group contains $P$ labels and has projection sum $s^2I_M$; there are $N$ groups.
+
+By Lemma 4.7 of \rref{44}, for each $0\le r\le P$ we can remove $r$ appropriately chosen labels from a group with $\gamma=0$, and use $N_c\le N_0$ complete correction groups of distinct nonzero $\gamma$ to cancel the off-diagonal terms introduced by deletion while preserving the single-party cross partial trace condition. From (S.41)--(S.44), in the odd case $4L_s\le s+3$, since $L_s=\lceil\log_2((s+1)/2)\rceil$, $s\ge2^{L_s}+1$ and $2^{L_s}+4\ge4L_s$. Since $N\ge M^2>N_0$, take a further $N_0-N_c+j$ unused groups, $0\le j<N-N_0$, to give
+\[m=(N_0+j+1)P-r.\]
+
+On the other hand, for fixed $\gamma$, choose $s$ translations differing in each of the two added coordinates in every coset, giving $B$ labels. For any $M\le r\le B$, use the first $M$ columns of a Fourier matrix of order $r$ (renormalizing each row) as $w_e$, so $G_\gamma=(r/M)I_M$. For $g$ different $\gamma$, take all $sB$ labels (all Weyl groups of that $\gamma$), and for each of the remaining $Q-g$ labels $\gamma$ use this Fourier construction or no label. Since $B\ge Ms\ge2M$, with $h$ nonempty label classes we can obtain totals $hM,\ldots,hB$, $h=1,\ldots,Q-g$. As $(h+1)M\le hB+1$, the intervals join. Thus
+\[gsB+M\le m\le gsB+(Q-g)B,\quad0\le g\le Q-s.\]
+When $g<Q-s$, $(Q-g)B\ge(s+1)B\ge sB+M$. Moreover, $Q\ge M^2$ and $B\ge Ms$ give $(Q-s)sB\ge(M^2-s)Ms^2=N_0P$. These intervals cover from $M$ to the lower endpoint of the preceding construction, proving (1).
+
+(2)(a) Take a six-party $d$-dimensional wheel graph state (Lemma 2.3), labeling the outer vertices $0$ to $4$ consecutively and the center $5$. Project vertex $1$ in the computational basis onto rank $t$ and normalize. Merge vertices $0,1$ into $E$ and denote vertices $5,3,4,2$ by $A_0,B,C,D_0$. Two parties containing $E$ correspond to three old parties; for those not containing $E$, first retain those two parties and vertex $1$. Three-uniformity implies that after projection at vertex $1$ and normalization, every two-party reduction is maximally mixed. The resulting two-uniform state $\Omega$ can be expanded along $E$ as
+\[\ket\Omega=g^{-1/2}\sum_{e\in[g]}\ket e_E\ket{\phi_e},\quad g=dt.\]
+By (S.46)--(S.47) of \rref{44}, each $\phi_e$ has maximally mixed reduction on $A_0D_0$, and single-party cross partial traces $\delta_{ee'}I_d/d$. For $1\le r\le s$, $rs\le g$, let $V_e^{(r)}$ be the $s\times r$ isometry with $(i,j)$ entry $s^{-1/2}\omega_s^{ij}\omega_g^{(i+sj)e}$ ($i\in[s],j\in[r]$). Set
+\[\ket{\xi_e^{(r)}}=r^{-1/2}\sum_j\ket j_R V_e^{(r)}\ket j_{D_1},\quad\ket{\Theta_r}=g^{-1/2}\sum_e\ket e_E\ket{\phi_e}\ket{\xi_e^{(r)}}.\]
+Merge factors as $(A_0R,B,C,D_0D_1,E)$, for level tuple $(rd,d,d,sd,td)$. Since the values $i+sj$ are distinct modulo $g$, $g^{-1}\sum_e\proj{\xi_e^{(r)}}=I_{rs}/(rs)$. From (S.46)--(S.51) and their subsequent partial trace calculations, all reductions containing the first party are maximally mixed. Among others, only reductions on $D_0D_1$ with $B,C,E$ may contain off-diagonal entries of $V_e^{(r)}(V_e^{(r)})^\dagger/r$. If $r=s$, this matrix is $I_s/s$. If $r<s$, apply $Z_l=\operatorname{diag}(\omega_c^{il})_{i\in[s]}$ on $D_1$ for $l\in[c]$; since $c\ge s$, their average also yields $I_s/s$.
+
+Choose $(b,L)$ as in (a). By (S.53) of \rref{44}, take $L$ two-uniform states $\kappa_l$ on $(b,u,u,u,u)$ whose cross partial traces on the first party $F$ and any other party $J$ are $\delta_{ll'}I_{bu}/(bu)$. The first choice $b=1,L=u^2$ follows from Lemma 2.5 (use a one-dimensional state when $u=1$). The second choice $b=2,L=2v^2$ follows from two projections of the binary wheel graph state and four-party $v$-dimensional two-uniform states (use a one-dimensional state when $v=1$). Both satisfy $bL=u^2$.
+
+Take $h$ copies of $\Theta_s$ and $c$ phase-transformed states $\Theta_r$ as above, denoted by $\Theta_{r_l}^{(l)}$ (omit a class of size zero). Form partywise tensor products with distinct $\kappa_l$, taking an orthogonal direct sum on the first party with embeddings $\iota_l$. Define
+\[\ket\Psi=\sum_{l=1}^{h+c}\sqrt{\frac{bd r_l}{m}}(\iota_l\otimes I)(\ket{\Theta_{r_l}^{(l)}}\otimes\ket{\kappa_l}),\quad m=bd(sh+rc).\]
+When retaining the first party, the cross partial traces of $\kappa_l$ eliminate cross terms between groups; each group has maximally mixed reduction and weight proportional to its dimension. When tracing out the first party, orthogonality eliminates cross terms between distinct groups; the first $h$ groups are two-uniform, and after equal-weight averaging of the last $c$ groups all two-party reductions are maximally mixed. Thus $\Psi$ is two-uniform. In particular, choosing $d=t,h=L,c=0$ gives $m=btsL=sQ^2/t$.
+
+(b) Take $d=t$. For (i), if $j$ is a multiple of $s$, take $h=j/s,c=0$; if $j=sh_0+a$ with $1\le a<s$, take $h=h_0-1,c=s+a,r=1$. When $s\le j\le sL-(s-1)(2s-1)$,
+\[s(h+c)=j+s(s-1)+(s-1)a\le sL.\]
+Alternatively, take $s\le c\le L$, $h=L-c$, $r=s-1$ to obtain $j=sL-c$, covering $(s-1)L\le j\le sL-s$. Since $L\ge(s-1)(2s-1)$, the intervals join. Replace each $V_e^{(r_l)}$ by $V_e^{(s)}$, retain the phase within each group and complete to $L$ groups, producing a two-uniform state with first-party dimension $U=btsL$. In each group project $R$ onto the first $r_l$ basis vectors and project unused groups to zero. After projection the squared norm of each group is $btr_l/U$, which after normalization gives the state of (a). For $m=U$, take the identity projection.
+
+For (ii), select the second choice $(b,L)$ of (a): $u=2v$, $v$ odd, $b=2$, $L=2v^2$. When $v\ge3$, (i) has already given $4t,6t,\ldots,U-4t,U$; for $v=1$, the full-group construction gives $4t,U$. The other two ranks follow from (S.56) of \rref{44}. Recombine the two projection branches of the wheel graph state at party $T$ used in constructing the $\kappa_l$, writing the first party as $A_vTFA_0R$ where $A_v$ is a label factor of dimension $v^2$. Choose the rank-$2t$ projection
+\[P=\proj{a_0}_{A_v}\otimes\proj{\Phi_2}_{RT}\otimes I_{A_0F},\quad\ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2.\]
+Using $\bra{\Phi_2}_{RT}(\ket{\Phi_2}_{RD_1}\ket x_T)=\ket x_{D_1}/2$, move party $T$ of the six-party wheel graph state $\Gamma_2$ to $D_1$, and apply the unitary $V_e^{(2)}$. Merge $D_1,D_2$; the five resulting parties are $F,B_2,C_2,D_1D_2,E_2$, and denote the resulting state by $\Gamma_e$. Any two parties involve at most three qubits prior to merging, so by three-uniformity of the wheel graph state, $\Gamma_e$ is two-uniform. The normalized state is
+\[g^{-1/2}\sum_e\ket e_E\ket{\phi_e}\otimes\ket{\Gamma_e}\otimes\ket{\tau_{a_0}},\]
+where $\tau_{a_0}$ is a fixed four-party $v$-dimensional two-uniform state (if $v=1$ use a one-dimensional state), the first party is $A_0F$, and the other merged parties remain unchanged. Let $S_0,S_2,S_v$ be the factors of any two parties $S$ contained in $\Omega,\Gamma_e,\tau_{a_0}$, respectively. If $S$ does not contain $E$, tracing out $E$ eliminates cross terms of different $e$, so the reduction is $(g^{-1}\sum_e\rho_{S_0}(\phi_e))\otimes\mu_{S_2}\otimes\mu_{S_v}=\mu_S$. If $S$ contains $E$, (S.47) eliminates cross terms of different $e$; for each diagonal term the other party is maximally mixed, again giving $\mu_S$. The projection probability is $2t/U$, so by the complementary projection property in (7), we also obtain $U-2t$. Proposition 2.1 gives the result.
+\end{proof}
+
+For the projection construction in (2)(b), when $m<U$, (7) and the necessary condition in (1) yield $st\le m\le U-st$. In particular, if $b=1$ and $L\ge(s-1)(2s-1)$, then (2)(b)(i) gives exactly all feasible multiples of $t$ obtained by projection from the upper bound $U$ (including $U$ itself). This restriction applies only to the projection construction above and is not a nonexistence condition for QMOAs in general.
+
+Theorem 4(2) also overlaps this theorem: if there $u=at$, $t\mid ah$, $t<ah$, let $Q'=Qu$, $s'=s/u$, $t'=ts$. The last four parties become $(Q',Q',s'Q',t'Q')$, with $s't'=a^3h^2$, $s'(Q')^2/t'=aQ^2$. However $t'/s'=at^2$ need not be a square, so it need not satisfy the square-ratio condition in (1).
+
+Under the following prime-component conditions, the corresponding results of Theorem 4(1) and this theorem follow directly from Feng et al. \rref{29}, Theorem 16 and Corollary 18 of the authors' version. If the prime divisors of all levels exceed ten, then for each prime divisor $p$ the corresponding exponent conditions are respectively
+\[2\max\{v_p(x),v_p(y),v_p(z)\}\le v_p(m)\le2v_p(Q),\]
+\[v_p(s)+v_p(t)\le v_p(m),\quad v_p(m)+|v_p(t)-v_p(s)|\le2v_p(Q).\]
+These are equivalent, respectively, to the sum of the largest two exponents of the corresponding prime component not exceeding the sum of the remaining exponents. When the exponent conditions hold, each nontrivial component has at least four parties. Apply Corollary 18 of that work primewise (there are at most five parties after removing one-dimensional ones, so $p>10$ still meets its prime condition), then take the tensor product. Our constructions do not require these inequalities to hold primewise. For example, Theorem 4(1) with $Q=3,x=y=1,z=2,m=5$ gives the two-uniform state on $(5,3,3,6,6)$, but the prime-five component fails these conditions.
+
+We next give the projection construction needed when the last two party levels have a common divisor.
+
+\stsec{Lemma 3.5} Let $Q,u_1,u_2,u_3,h_1,h_2,h_3,u,v$ be positive integers with $u_i\mid Q$, $\gcd(u_1,u_2,u_3)=1$. If $Q=2$ and any $u_i=2$, additionally require $u,v\ge2$. Write $M=u_1u_2u_3$. Then on
+\[(u_1h_1,u_2h_2,u_3h_3,Qu,Qv)\]
+there exists an orthogonal projection $P$ of rank $R_0=Q^2h_1h_2h_3uv/M$ such that every two-party reduction of $P/R_0$ is maximally mixed.
+\begin{proof}
+As $u_i\mid Q$ and $\gcd(u_1,u_2,u_3)=1$, for each prime $p$, at least one of the three exponents $v_p(u_i)$ is zero and the two others are at most $v_p(Q)$. Thus $M\mid Q^2$. If $M=1$ (including $Q=1$), take the identity projection of the entire space. Suppose $M>1$.
+
+When $Q\ge3$, for each prime $p\mid Q$, increase the three exponents $v_p(u_i)$ to values not exceeding $v_p(Q)$ so their sum is $2v_p(Q)$ (the original sum is at most this value, with total capacity $3v_p(Q)$). Thus choose $u_i\mid U_i\mid Q$ with $U_1U_2U_3=Q^2$. First construct two-uniform states on $(U_1,U_2,U_3,Q,Q)$. If $U_i=Q$ for some $i$, the product of the other two is $Q$; split a party of the four-party $Q$-dimensional two-uniform state (including $Q=6$ by \rref{26}). Otherwise, put $x=Q/U_3,y=Q/U_2,z=Q/U_1$. Then $(U_1,U_2,U_3)=(xy,xz,yz)$, $xyz=Q$, and $x,y,z\ge2$. If some factor is at least three, say $z\ge3$, split a four-party $xy$-dimensional two-uniform state into $(xy,x,y,xy,xy)$ and tensor it partywise with the four-party state on $(1,z,z,z,z)$. If $x=y=z=2$, take two six-qubit wheel graph states, distribute the qubits as $(1,1,1,2,1)$ and $(1,1,1,1,2)$, respectively, then merge corresponding parties. Any two parties occupy at most three qubits in each original state, so the resulting state is two-uniform.
+
+Since the reduction of the above state on the last two parties is $I/Q^2$, the corresponding Schmidt coefficients are all $1/Q$. Split each of the first three parties into factors of dimensions $u_i$ and $U_i/u_i$, denoting the basis indices of the two groups by $x\in[M]$ and $\ell\in[Q^2/M]$. Then the state can be written as
+\[Q^{-1}\sum_{x,\ell}\ket{x,\ell}\ket{F_{x,\ell}},\]
+where $F_{x,\ell}$ are orthonormal vectors. Tracing out the three $U_i/u_i$-dimensional factors gives
+\[\rho=\frac{M}{Q^2}\sum_\ell\proj{\gamma_\ell},\qquad\gamma_\ell=M^{-1/2}\sum_x\ket x\ket{F_{x,\ell}}.\]
+By orthogonality of $F_{x,\ell}$, the $\gamma_\ell$ are orthonormal. Hence $\rho$ is a normalized projection of rank $Q^2/M$. The reduction on any two retained factors follows by partial tracing the maximally mixed reduction on the corresponding original two parties, and remains maximally mixed. Tensor with maximally mixed states of dimensions $h_1,h_2,h_3,u,v$ on corresponding parties to obtain the desired normalized projection of rank $R_0$.
+
+Finally assume $Q=2$, $M>1$. Then $M=2$ or $4$, and $u,v\ge2$. Take the four-qubit state
+\[\varphi=\frac12\sum_{b,c=0}^1\ket{b,c,b,b\oplus c}_{I_1I_2O_1O_2}.\]
+Its single-party reductions are $I_2/2$. Among the six two-party reductions only
+\[\rho_{I_1O_1}=\tfrac14(I_4+Z\otimes Z),\quad\rho_{I_2O_2}=\tfrac14(I_4+X\otimes X)\]
+differ from $I_4/4$, with Pauli matrices $X,Z$. Attach factors $J_1,J_2$ of dimensions $u,v$ to $O_1,O_2$ respectively, put $U_j=\exp(-\pi\mathrm{i}jX/v)$, $W_i=\exp(-\pi\mathrm{i}iZ/u)$, and take
+\[\rho_*=(uv)^{-1}\sum_{i\in[u],j\in[v]}\proj{\varphi_{ij}}\otimes\proj{i}_{J_1}\otimes\proj{j}_{J_2},\quad \varphi_{ij}=(I_{I_1I_2}\otimes U_j\otimes W_i)\varphi.\]
+Merge $O_1J_1,O_2J_2$. The input pair, output pair, and crossed pairs $I_1,O_2J_2$ and $I_2,O_1J_1$ are maximally mixed. For the other two pairs use respectively
+\[v^{-1}\sum_{j\in[v]}U_jZU_j^\dagger=0,\quad u^{-1}\sum_{i\in[u]}W_iXW_i^\dagger=0\]
+(the sums of the sine and cosine over a full rotation vanish), so their reductions are also maximally mixed. For $M=4$, retain both input qubits; $\rho_*$ is a normalized projection of rank $uv$. For $M=2$, trace out one input qubit. The nonzero spectrum of each orthogonal $(i,j)$ block is $(1/2,1/2)$, so the resulting normalized projection has rank $2uv$. Place the input factors at the positions specified by $u_i$, filling one-dimensional factors, then tensor partywise with maximally mixed states of dimensions $h_1,h_2,h_3$ to obtain the desired normalized projection of rank $R_0$.
+\end{proof}
+
+\stsec{Theorem 6} Let $a,b,c,d,e$ be integers with $2\le a\le b\le c<d\le e$. Write $N=abcde$, $L=\gcd(d,e)$, and
+\[g_1=\gcd(a,L),\quad g_2=\gcd(b,L),\quad g_3=\gcd(c,L),\quad G=g_1g_2g_3.\]
+Set $s=\gcd(g_1,g_2,g_3)$, $Q=L/s$, $u_i=g_i/s$ ($i=1,2,3$), and
+\[(h_1,h_2,h_3,u,v)=(a/g_1,b/g_2,c/g_3,d/L,e/L).\]
+A QMOA with parameters $(a,b,c,d,e)$ exists if one of the following conditions holds:
+\begin{enumerate}
+\item[(a)] $N\le G^2$.
+\item[(b)] Perform the following operation on $(h_1,h_2,h_3,u,v)$: at step $j$ extract factors $r_j,r_j,z_j$ from three different positions and divide the integers in those positions by the corresponding factors, where $r_j\ge2$, $2\le z_j\le r_j^2$. Perform a total of $\ell\ge1$ operations and write the five remaining integers as $(h'_1,h'_2,h'_3,u',v')$. If $Q=2$ and some $u_i=2$, additionally require $u',v'\ge2$. Also require
+\[N\le G^2\prod_{j=1}^\ell z_j.\]
+\end{enumerate}
+In particular, if $a,b,c$ all divide $d,e$ and $abc\ge de$, condition (a) holds automatically.
+\begin{proof}
+In the notation of the theorem, $u_i\mid Q$, $\gcd(u_1,u_2,u_3)=1$, and
+\[(a,b,c,d,e)=s(u_1h_1,u_2h_2,u_3h_3,Qu,Qv).\]
+Put $M=u_1u_2u_3$, $H=h_1h_2h_3uv$. Then $G=s^3M$, $N=s^5MQ^2H$, and therefore $Q^2H/M=sN/G^2$.
+
+In (a), take $\ell=0$, with unchanged residual factors and empty product one. If $Q=2$ and some $u_i=2$, then $L=g_i\le c<d\le e$, so $u',v'\ge2$. In (b), the additional condition for $Q=2$ follows by hypothesis. In both cases
+\[h'_1h'_2h'_3u'v'=\frac{H}{\prod_{j=1}^\ell r_j^2z_j}.\]
+By Lemma 3.5, choose on $(u_1h'_1,u_2h'_2,u_3h'_3,Qu',Qv')$ an orthogonal projection $P'$ of rank $Q^2h'_1h'_2h'_3u'v'/M$ whose normalized two-party reductions are all maximally mixed. For each extracted tuple $(r_j,r_j,z_j)$, abbreviate it as $(r,r,z)$. Take a Bell orthonormal basis $\{\beta_k:k\in[r^2]\}$ on $r\times r$ (each vector maximally entangled), and put
+\[f_k=z^{-1/2}\sum_{x\in[z]}\omega_{r^2}^{kx}\ket x,\quad P_j=\sum_{k\in[r^2]}\ket{\beta_k\otimes f_k}\bra{\beta_k\otimes f_k}.\]
+Since the $\beta_k$ are orthonormal and $f_k$ are unit vectors, $P_j$ is an orthogonal projection of rank $r^2$, with reduction of $P_j/r^2$ on the first two parties equal to $I_{r^2}/r^2$. Moreover $z\le r^2$ gives $\sum_k\proj{f_k}=r^2I_z/z$, so the other two paired reductions are both $I_r/r\otimes I_z/z$.
+
+Take the tensor product of $P'$ and all $P_j$ according to the original positions. The resulting projection $P$ satisfies
+\[\rank P=\rank P'\prod_{j=1}^\ell r_j^2=\frac{sN}{G^2\prod_{j=1}^\ell z_j}\le s.\]
+Any two merged parties correspond to at most two factors in each projection, hence every two-party reduction of $P/\rank P$ is maximally mixed. Let $R_0=\rank P$ and choose an orthonormal basis $\{\gamma_k:k\in[R_0]\}$ of the image space. By Lemma 2.3, the six-party $s$-dimensional three-uniform state gives an isometry $V:\C^s\to(\C^s)^{\otimes5}$; if $s=1$, take the one-dimensional identity. Since $R_0\le s$, define
+\[\Psi=R_0^{-1/2}\sum_{k\in[R_0]}V\ket k\otimes\gamma_k.\]
+Merge the corresponding factors of the two sets of five parties, yielding exactly dimensions $(a,b,c,d,e)$. For any two parties $T$, let $T_1,T_2$ be the corresponding factors in the two groups. By (10),
+\[\rho_T(\Psi)=\frac{I_{T_1}}{s^2}\otimes(P/R_0)_{T_2}=\frac{I_T}{\dim\Hh_T}.\]
+Thus $\Psi$ is the desired two-uniform state. If $a,b,c$ all divide $d,e$, then $G=abc$, so $abc\ge de$ gives $N\le G^2$.
+\end{proof}
+
+For example, take $(a,b,c,d,e)=(6t,9t,10t,15t,15t)$, $t\ge20$. Then $(g_1,g_2,g_3)=(3t,3t,5t)$, $G=45t^3$ and the residual factors are $(2,3,2,1,1)$. In part (b), take $(r_1,z_1)=(2,3)$. Since $N/G^2=60/t\le3$, the corresponding QMOA exists.
+
+If $2\le s\le t$, $st\le m<sQ$ and $m\mid\gcd(sQ,tQ)$, part (a) of this theorem also applies to $(m,Q,Q,sQ,tQ)$ after sorting the first three levels. For example, $(7,7,7,14,21)$ is not a direct application of the square-ratio or divisibility condition of Theorem 5(1). On the other hand, $(863,36,36,72,108)$ given by Theorem 5 has $G=1$ after sorting, and every nonempty extraction of factors has $\prod_jz_j<N$. Hence neither condition of this theorem holds.
+
+\stsec{Corollary 1} Let $Q,s,t$ be positive integers with $Q\ge2$, $1\le s\le t$. A QMOA with parameters $(Q,Q,Q,Qs,Qt)$ exists if and only if $st\le Q$.
+\begin{proof}
+Necessity is the Schmidt rank bound for the last two parties. If $s=1$, put $Qt$ in the first party. As $t\le Q$, $Qt\le Q^2$ (for $Q=2$, $Qt\in\{2,4\}$); Lemma 2.6 applies. If $s\ge2$, the first three dimensions $Q$ each divide $Qs,Qt$, and $Q^3\ge Q^2st$, so Theorem 6 applies.
+\end{proof}
+Pang, Zhang, and Zhang \rref{21}, Theorem 1, gave a method for constructing QMOAs on $(d,d,d,n,n)$ using corresponding irredundant mixed orthogonal arrays; when the required array exists this reference applies directly.
+
+\section{Existence of six- and seven-party QMOAs of strength two}
+\stsec{Theorem 7} Let $q,a,b,R$ be integers, $q,a,b\ge2$, $R\ge1$. For existence of
+\[\QMOA(R,6;(a,b,q,q,q,q),2),\]
+the following hold.
+\begin{enumerate}
+\item[(i)] If $2\le a\le b$ and either $ab\le q^2$ or $q\ge3$, $q\not\equiv2\pmod4$, $b\le q^2$, the QMOA exists.
+\item[(ii)] If $a=2$, $q\not\equiv2\pmod4$, and some prime $p$ satisfies $p^2\mid q$, existence holds if and only if $2\le b\le2q^2$.
+\item[(iii)] If $a=2$ and $q\ge3$ is odd, the QMOA exists for all $2\le b\le(3q^2-q)/2$.
+\item[(iv)] For the following two classes, the listed conditions are necessary and sufficient for existence:
+\begin{center}
+\begin{tabular}{ll}\toprule Levels&$m$\\\midrule
+$(m,12,16,16,16,16)$&$2\le m\le3072$\\
+$(m,15,25,25,25,25)$&$2\le m\le9375$\\\bottomrule\end{tabular}
+\end{center}
+\end{enumerate}
+\begin{proof}
+Denote the first two parties by $A,B$, and the last four by $X_1,\ldots,X_4$. The Schmidt rank bound on $BX_i$ gives $b\le aq^2$. For $a=2$ this proves necessity in (ii) (another necessary condition is $ab\le q^4$).
+
+(i) If $ab\le q^2$, choose a two-uniform state on $(ab,q,q,q,q)$ by Lemma 2.6 and split its $ab$-dimensional party into $a,b$; when $q=2$, necessarily $ab=4$. Assume $ab>q^2$. Then $q\ge3,q\not\equiv2\pmod4$ and $a,b\le q^2$. By Lemma 2.4, take the four-party two-uniform orthonormal basis $\{G_\ell\}$ and two additive groups $U,V$. Since $|U|=|V|=q^2$, choose $a$ distinct elements $w_i$ of $V$ and $b$ distinct elements $z_j$ of $U$. Write $D_s(\ell,\ell')=\Tr_{X_s^c}\ket{G_\ell}\bra{G_{\ell'}}$, where the complement is taken in the last four parties. Put
+\[\Psi=\frac1{\sqrt{ab}}\sum_{i\in[a],j\in[b]}\ket{i,j}_{AB}G_{w_i+z_j}.\]
+By the direct sum $U\oplus V$, the $w_i+z_j$ are distinct, so $\rho_{AB}=I_{AB}/(ab)$. By Lemma 2.4,
+\begin{align*}\rho_{AX_s}&=\frac1{ab}\sum_{i,i',j}\ket i\bra{i'}\otimes D_s(w_i+z_j,w_{i'}+z_j)=\frac{I_{AX_s}}{aq},\\
+\rho_{BX_s}&=\frac1{ab}\sum_{i,j,j'}\ket j\bra{j'}\otimes D_s(w_i+z_j,w_i+z_{j'})=\frac{I_{BX_s}}{bq}.\end{align*}
+The remaining two-party reductions are averages of the corresponding reductions of $G_{w_i+z_j}$, hence $\Psi$ is two-uniform.
+
+(ii), (iii) By (i), the range $2\le b\le q^2$ already holds, so only $b>q^2$ needs consideration. Use the ring $\mathcal R$, character $\chi$, adjacency matrix $\Gamma$, subgroup $W=\{(x,y,x,y):x,y\in\mathcal R\}$, $E_s=\{ue_s-v\Gamma e_s:u,v\in\mathcal R\}$, and graph states of Lemma 2.4, with $e_s$ the $s$th coordinate vector. Put $g=(0,0,0,1)$, $h=(0,1,\delta,0)$, $\delta\in\mathcal R\setminus\{0\}$. Choose a label set $L$ from $W\cup(g+W)$; for each $\ell\in L$ select a unit-modulus complex number $\eta_\ell$. Choose any $b$ distinct labels $\ell_j\in L$ and construct
+\begin{equation}\Psi=\frac1{\sqrt{2b}}\sum_{j\in[b]}(\ket{0,j}G_{\ell_j}+\eta_{\ell_j}\ket{1,j}G_{\ell_j+h}).\tag{28}\end{equation}
+Label cosets of $W$ by $(\ell_3-\ell_1,\ell_4-\ell_2)$. The sets $L,L+h$ lie respectively in cosets labeled $(0,0),(0,1)$ and $(\delta,-1),(\delta,0)$. Since $\delta\ne0$, the two groups are disjoint; the $2b$ graph states are orthogonal, so $\rho_{AB}=I_{AB}/(2b)$. In a field component with $\delta\ne0$, each of the first and last coordinate pairs of $h$ has exactly one nonzero coordinate, so $h\notin E_s$ for every $s$. By $D_s(\ell_j,\ell_j+h)=0$ and two-uniformity of graph states, $\rho_{AX_s}=I_{AX_s}/(2q)$, $\rho_{X_sX_t}=I_{X_sX_t}/q^2$ ($s\ne t$).
+
+The $(j,k)$ matrix block of $\rho_{BX_s}$ is
+\begin{equation}\frac1{2b}[D_s(\ell_j,\ell_k)+\eta_{\ell_j}\overline{\eta_{\ell_k}}D_s(\ell_j+h,\ell_k+h)].\tag{29}\end{equation}
+When $j=k$ it is $I_{X_s}/(bq)$; when $j\ne k$ and the labels are in the same coset, it vanishes by $W\cap E_s=\{0\}$. For labels in different cosets assume without loss of generality $\ell_j-\ell_k=(a_0,b_0,a_0,b_0+1)\in g+W$. Comparing components in (15) gives all possible nonzero cross partial traces:
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$s$&$(a_0,b_0)$&$v$&$\chi(h_sv)$\\\hline
+1&$(1,0)$&$-1$&$1$\\
+2&$(0,-1)$&$0$&$1$\\
+3&$(-1,-1)$&$1$&$\chi(\delta)$\\
+4&$(0,0)$&$0$&$1$
+\end{tabular}
+\end{center}
+Here $t,t-1$ are units. By (16) it suffices to satisfy $\eta_{\ell_j}\overline{\eta_{\ell_k}}\chi(h_sv)=-1$ for every row. The reverse blocks are conjugate transposes and also vanish.
+
+For (ii), in the field component with $e_p=v_p(q)\ge2$, the kernel of a nontrivial additive character contains $p^{e_p-1}>1$ elements. Take a nonzero element of this kernel and zeros in the other components to obtain $\delta\ne0$, $\chi(\delta)=1$. Set $L=W\cup(g+W)$ and phases $\eta_\ell$ equal to $1$ and $-1$ in the respective cosets to meet the cancellation condition. Since $|L|=2q^2$, the choice of any $b$ distinct labels proves (ii).
+
+For (iii), if some prime square divides $q$, part (ii) applies. Otherwise $q$ is odd and squarefree; by the Chinese remainder theorem identify $\mathcal R$ with $\Z_q$, take $\chi(x)=\omega_q^x$, $\delta=1$, $\zeta=\omega_q$. Write $q=2k+1$ and take
+\[L=W\cup\{(2i,y,2i,y+1):i\in[k],y\in\Z_q\}.\]
+In $W$, set $\eta_{(x,y,x,y)}=f(x)$ ($x$ represented in $[q]$), where
+\[f(x)=\begin{cases}\zeta^{\lceil x/2\rceil},&0\le x\le q-2,\\1,&x=q-1.\end{cases}\]
+In $g+W$, put $\eta_{(2i,y,2i,y+1)}=-\zeta^i$. If a cross partial trace can be nonzero, the first coordinates of the corresponding label in $W$ are $2i-1,2i,2i+1,2i$ modulo $q$, respectively, by the table. Since
+\[f(2i-1)=f(2i)=\zeta^i,\quad f(2i+1)=\zeta^{i+1}\quad(\text{indices modulo }q),\]
+where $0\le i\le k-1$; in particular, when $i=0$, $f(-1)=f(q-1)=1$. Thus all four rows meet the cancellation condition. It follows that $\rho_{BX_s}=I_{BX_s}/(bq)$ and (28) is two-uniform. The total number of labels is $q^2+kq=(3q^2-q)/2$. In particular, for $q=3$ take $t=2$. The twelve labels and their phases are
+\begin{center}\begin{tabular}{ccc|c}
+\multicolumn{3}{c|}{$\ell$}&$\eta_\ell$\\\hline
+$(0,0,0,0)$&$(0,1,0,1)$&$(0,2,0,2)$&$1$\\
+$(1,0,1,0)$&$(1,1,1,1)$&$(1,2,1,2)$&$\zeta$\\
+$(2,0,2,0)$&$(2,1,2,1)$&$(2,2,2,2)$&$1$\\
+$(0,0,0,1)$&$(0,1,0,2)$&$(0,2,0,0)$&$-1$
+\end{tabular}\end{center}
+where $\zeta=\omega_3$. Choosing any $b$ distinct labels proves $2\le b\le12$.
+
+(iv) Take $s=4$ or $5$, $q=s^2$, $a=3s$. By the necessary condition $m\le aq^2$, it suffices to construct $aq^2$ two-uniform vectors on $(a,q,q,q,q)$ satisfying (4). In the quadratic extension $\F_q/\F_s$, take a basis $e_1,e_2$ and choose $f_1,f_2$ via the relative trace pairing such that
+\[\Tr_{\F_q/\F_s}(f_ie_j)=\begin{cases}1,&i\ne j,\\0,&i=j.\end{cases}\]
+Choose three distinct elements $y_0,y_1,y_2\in\F_s$, and put
+\[u_{x,k}=e_1x+e_2y_k,\quad v_{z,j}=f_1z+f_2y_j\quad(x,z\in\F_s,\ j,k\in[3]).\]
+Each set contains $a$ distinct elements. Use these $v_{z,j}$ to label the $a$ basis vectors of $A$. Write $\chi_s$ for the standard nontrivial additive character of $\F_s$. By transitivity of field traces, $\chi_q=\chi_s\circ\Tr_{\F_q/\F_s}$ is precisely the standard additive character of the graph states above. Take two matrices of order $a$:
+\[H_{(z,j),(x,k)}=\chi_s(z(x-y_k))\omega_3^{jk},\quad
+\widetilde H_{(z,j),(x,k)}=H_{(z,j),(x,k)}\chi_q(v_{z,j}u_{x,k}).\]
+By the trace pairing,
+\[\widetilde H_{(z,j),(x,k)}=\chi_s((z+y_j)x)\omega_3^{jk}.\]
+Every entry of both matrices has modulus one, and their row inner products are $a\delta_{(z,j),(z',j')}$. For $H$, first sum over $x$ to eliminate different $z$ rows and then over $k$; for $\widetilde H$, replace row label $(z,j)$ by $(z+y_j,j)$ and the calculation is identical. Hence the columns of both matrices are also orthogonal.
+
+Use the graph states, $W,g,E_i$, and (16) of (ii). Abbreviate $v=v_{z,j}$ and $u=u_{x,k}$, write the corresponding entry as $H_{v,u}$, and let $h_v=(0,v,v,0)$. For $w\in W$ and every $u$ above, define
+\[\phi_{w,u}=a^{-1/2}\sum_vH_{v,u}\ket v_A G_{w+ug+h_v}.\]
+There are $aq^2$ vectors. The $W$-coset of each graph-state label is determined by $(v,u-v)$, so the graph states belonging to different triples $(w,u,v)$ are distinct. Hence
+\[(\ket{\phi_{w,u}}\bra{\phi_{w',u'}})_A=\delta_{ww'}\delta_{uu'}I_A/a.\]
+When $v\ne v'$, each of the two coordinate pairs of $h_v-h_{v'}$ has precisely one nonzero coordinate. Since the cross-cut block entries are all nonzero, this difference lies in no $E_i$. Equation (15) and the two-uniformity of the graph states give maximally mixed reductions of each $\phi_{w,u}$ on $AX_i$ and $X_iX_j$. When retaining $X_i$, write $\ell=w+ug$, $\ell'=w'+u'g$. If $\ell=\ell'$, the reduction is $I_{X_i}/q$; if $\ell\ne\ell'$ and $u=u'$, then $\ell-\ell'\in W\setminus\{0\}$ so the cross partial trace is zero. Assume $u\ne u'$ and let $b=u-u'$. If $\ell-\ell'\notin E_i$, all cross terms vanish. Otherwise, using the four rows in (ii), with difference $1$ replaced by $b$ and all coordinate differences and shifts multiplied by $b$, the factor from the common shift $h_v$ is $\chi_q(vb)$ for $i=3$ and $1$ in the other three cases. Thus
+\[(\ket{\phi_{w,u}}\bra{\phi_{w',u'}})_{X_i}=\frac{D_i(\ell,\ell')}a\begin{cases}\sum_v\widetilde H_{v,u}\overline{\widetilde H_{v,u'}},&i=3,\\\sum_v H_{v,u}\overline{H_{v,u'}},&i\ne3,\end{cases}=0.\]
+This cancellation follows precisely from column orthogonality of the two matrices. By Lemma 2.2, choose any $m$ constructed vectors to get the range $2\le m\le aq^2=3s^5$. Choosing $s=4,5$ gives both complete ranges listed.
+\end{proof}
+
+The divisibility subfamilies of (i) follow from equal-frequency replacement by Pang et al. \rref{23}, Theorem 3.7(2) of the authors' version, and the constructions of Feng et al. \rref{29}, Theorem 15 of the authors' version, and Chen et al. \rref{42}, Theorem 4(ii), Corollary 3. The case $(2,2,4,4,4,4)$ is also in Bajalan et al. \rref{37}, Example 6.10. Goyeneche et al. \rref{13}, Eq. (31), already gave $(2,3,3,3,3,3)$. When every dimension is a positive integer power of the same prime $p>15$, Feng et al. \rref{29}, Corollary 18 of the authors' version, also cover the corresponding parameters in (i). Merging two parties of the seven-party three-uniform state of Shi et al. \rref{39}, Theorem 1, gives $(q^2,q,q,q,q,q)$ for $q\ge3$.
+
+\stsec{Theorem 8} Let $q,d,m,R$ be positive integers with $q\ge3,d,m\ge2$. For the existence of
+\[\QMOA(R,7;(m,d,d,q,q,q,q),2),\]
+we have:
+\begin{enumerate}
+\item[(1)] If $q\not\equiv2\pmod4$ and $2\le d<q$, the necessary and sufficient condition is $2\le m\le d^2q^2$.
+\item[(2)] If $md^2\le q^2$, the array exists.
+\end{enumerate}
+\begin{proof}
+Denote the first party by $M$ and the remaining six by $A,B,X_1,\ldots,X_4$, where $A,B$ both have level $d$. Retaining $M,X_i$ gives the Schmidt rank bound $mq\le d^2q^3$, i.e. $m\le d^2q^2$. If $md^2\le q^2$, split the $md^2$-dimensional party of the state of Lemma 2.6 into three parties of dimensions $m,d,d$ to obtain (2). We prove sufficiency of (1).
+
+By Lemma 2.4 take a two-uniform orthonormal basis $\{G_{u+v}:u\in U,v\in V\}$ on four $q$-dimensional subsystems. Since $d^2\le q^2=|U|$, choose $d^2$ distinct elements $a_0,\ldots,a_{d^2-1}$ in $U$. On $A,B$ take the Bell orthonormal basis of Definition 2.7, denoted by $\beta_0,\ldots,\beta_{d^2-1}$. For $\ell\in[d^2],v\in V$, define
+\begin{equation}\phi_{\ell,v}=\frac1d\sum_{j\in[d^2]}\omega_{d^2}^{\ell j}\beta_j\otimes G_{a_j+v}.\tag{30}\end{equation}
+Put $f_{j,v}=\beta_j\otimes G_{a_j+v}$. For any party $T$ among the six,
+\[\Tr_{T^c}\ket{f_{j,v}}\bra{f_{j',v'}}=\delta_{jj'}\delta_{vv'}I_T/d_T.\]
+When retaining $A$ or $B$, use graph-state orthogonality; when retaining $X_s$, first use orthogonality of $\beta_j$ and then vanishing single-party cross partial traces between distinct indices in $V$. Equation (30) is a unitary basis transformation on the $d^2$ vectors for each $v$, so the $d^2q^2$ vectors $\phi_{\ell,v}$ still satisfy (4).
+
+Retain any two of the six parties. By graph-state orthogonality,
+\[\rho_{AB}(\phi_{\ell,v})=\frac1{d^2}\sum_j\proj{\beta_j}=\mu_{AB}.\]
+When retaining $AX_s$ or $BX_s$, by $a_j\in U$ and Lemma 2.4, single-party cross partial traces of different $j$ terms vanish; the same-$j$ terms are tensor products of maximally mixed states. When retaining $X_sX_t$ ($s\ne t$), orthogonality of $\beta_j$ eliminates cross terms and every graph state is two-uniform. Thus all $\phi_{\ell,v}$ are two-uniform. Choose any $m$ such vectors to obtain the required two-uniform state by Lemma 2.2.
+\end{proof}
+
+Chen et al. \rref{42}, Theorem 4(ii) and Corollary 3, cover the case $md^2\mid q$ with corresponding orthogonal arrays existing. If $q\ge7$ is a prime power and $m,d\mid q$, apply the equal-frequency replacement of Pang et al. \rref{23} to three columns of $\OA(q^2,7,q,2)$, obtaining the required IrMOA (the other four columns ensure distance at least three). Feng et al. \rref{29} cover the branch $m,d\mid q$, $\gcd(q,6!)=1$, and the branch where all levels are positive integer powers of the same prime $p>21$ satisfying the bound of this theorem. Our theorem does not require $d\mid q$.
+
+\section{Existence of seven-party QMOAs of strength three}
+\stsec{Lemma 5.1} Let $s\ge4$ be an integer all of whose maximal prime-power factors are at least four. On six $s$-dimensional subsystems there exist $s^2$ three-uniform states satisfying (4) for $k=3$. For $s=4,8$, one may choose the graph-state vector families $g_{a,b}$ of the following proof.
+\begin{proof}
+First suppose $s\ge6$ is a prime power. Choose six distinct elements $x_i$ of $\F_s$ and set $C_j=\{(f(x_1),\ldots,f(x_6)):\deg f<j\}$. Choose coset representatives $a$ of $C_4/C_3$ and all additive characters $\chi$ of $C_3/C_2$. Define
+\[g_{a,\chi}=s^{-3/2}\sum_{v\in C_3}\chi(v+C_2)\ket{a+v}.\]
+Any three coordinates uniquely determine a polynomial of degree less than three, so every vector is three-uniform. When retaining two coordinates, the other four uniquely determine an element of $C_4$, so cross partial traces of distinct cosets vanish. In the same coset, projection of $C_2$ onto the retained pair is surjective, so every element of $C_3/C_2$ occurs exactly once per fiber; summing products of distinct characters yields zero. Hence (4) holds, and the number of constructed vectors is $s^2$.
+
+Let $d=p^e$ be a prime power. Use the additive character $\chi(x)=\exp(2\pi i\Tr_{\F_d/\F_p}(x)/p)$, with absolute field trace $\Tr_{\F_d/\F_p}$. Use the graph-state basis of Definition 2.10. Let $U$ have columns $u_1,\ldots,u_r\in\F_d^6$, and write $g_\gamma=G_{U\gamma}$ ($\gamma\in\F_d^r$). Only $r=1,2$ are needed below. By (13), when retaining $T$, nonzero entries of the cross partial trace must satisfy
+\[\Gamma_{T^c,T}(x-x')+U_{T^c}(\gamma-\gamma')=0.\]
+Thus if
+\begin{equation}\rank[\Gamma_{T^c,T}\ U_{T^c}]=2+r\quad(|T|=2),\tag{31}\end{equation}
+then $x=x'$ and $\gamma=\gamma'$; the diagonal entries in (13) give
+\[(\ket{g_\gamma}\bra{g_{\gamma'}})_T=\delta_{\gamma,\gamma'}I_T/d^2.\]
+For $|T|=3$, if
+\begin{equation}\det\Gamma_{T^c,T}\ne0,\tag{32}\end{equation}
+then all graph states are three-uniform. Even if this determinant vanishes, if
+\begin{equation}\rank\begin{bmatrix}\Gamma_{T^c,T}\\U_T^{\mathsf T}\end{bmatrix}=3\quad(|T|=3),\tag{33}\end{equation}
+then the averaged three-party reduction remains maximally mixed. Indeed, from (14), the expectation of a Weyl operator $X_sZ_t$ supported on $T$ in $G_{U\gamma}$ can be nonzero only if $t=\Gamma s$; averaging over $\gamma$ additionally requires $U_T^{\mathsf T}s_T=0$. By $t_{T^c}=0$, $\Gamma_{T^c,T}s_T=0$, so (33) forces $s=t=0$. Weyl operators form an orthogonal basis, proving the claim.
+
+Take $r=2,U=[u\ v],\gamma=(a,b)^{\mathsf T}$, and abbreviate $g_{a,b}=G_{au+bv}$. For $d=4$, write $\F_4=\F_2(\omega)$, $\omega^2+\omega+1=0$, and take
+\[\Gamma=\begin{pmatrix}0&B\\B^{\mathsf T}&0\end{pmatrix},\quad B=\begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix},\]
+\[u=(1,0,1,1,0,\omega),\quad v=(\omega^2,1,0,0,1,\omega).\]
+For $d=8$, use $\F_8=\F_2[\alpha]/(\alpha^3+\alpha+1)$, encoding polynomial coefficients as binary integers. Take
+\[ B=\begin{pmatrix}6&7&2\\5&2&7\\1&3&4\end{pmatrix},\quad \Gamma=\begin{pmatrix}0&B\\B^{\mathsf T}&0\end{pmatrix},\quad u=(1,1,1,0,0,0),\quad v=(0,0,0,1,1,1).\]
+For $d=4,8$, the determinants of the 20 instances of (32) and 15 instances of (31) are all nonzero, as checked by the archived verification program.
+
+When $d=5$, take
+\[\Gamma=\begin{pmatrix}0&2&0&4&4&1\\2&0&4&0&1&4\\0&4&0&2&4&0\\4&0&2&0&2&4\\4&1&4&2&0&0\\1&4&0&4&0&0\end{pmatrix},\quad
+u=(2,2,4,4,0,4),\quad v=(1,0,3,2,2,3).\]
+Verification of (32) and (31) for all triples and pairs respectively gives nonzero determinants. Existence of the vector family over the field of order five also follows from the paired-measurement method of Hontarenko and Życzkowski \rref{40}, Theorem S5 of the authors' version: perform computational-basis and Fourier-basis measurements respectively on a pair of opposite-index subsystems of their eight-party five-dimensional AME state. The resulting six-party states are three-uniform. Since the eight-party state is a stabilizer state and four-uniform, projection of the stabilizer labels onto the two measured parties is surjective (otherwise the symplectic orthogonal space would contain a nonzero stabilizer label supported on those two parties). Hence all 25 measurement outcomes are related by local Weyl operators and are three-uniform. Furthermore, four-uniformity of the eight-party state ensures that the 25 normalized vectors satisfy (4) for $k=3$. Thus the field-five case is not counted separately as a new result; the matrix is retained to unify subsequent constructions and exact verification.
+
+Finally factor $s$ into prime powers. For factors $4,8,5$, use the graph-state families above, and for the other prime-power factors use the preceding polynomial construction. Tensor corresponding subsystems over the factors to get $s^2$ six-party $s$-dimensional three-uniform states $h_\gamma$ with
+\[(\ket{h_\gamma}\bra{h_{\gamma'}})_T=\delta_{\gamma\gamma'}I_T/s^2\quad(|T|=2).\]
+\end{proof}
+From these vector families and Lemma 2.2, when all maximal prime-power factors of $s$ are at least four, one obtains three-uniform states on $(m,s,s,s,s,s,s)$ for $2\le m\le s^2$. We retain only the vector properties needed for subsequent projections, not listing this as a separate existence theorem. The ternary cases $m=3,9$ are in \rref{39} and \rref{8}, Corollary 3.6, respectively. Concrete constructions of six- and ten-dimensional vector families appear in Sections C.1 and D of the archive \rref{44}; corresponding secondary existence parameters appear in Section G.4 of the English archive \rref{44}.
+
+\stsec{Theorem 9}
+(1) Let $q\ge4$ be an integer such that $v_3(q)\ne1$. Then for every positive integer $R$,
+\[\QMOA(R,7;(m,4q,4q,4q,8q,8q,8q),3)\]
+exists if and only if $8\le m\le8q^2$.
+
+(2) Let $q\ge4$ be an integer such that $v_3(q)=1$. If
+\[8\le m\le8q^2,\qquad8q^2-m\notin\{1,2,3,4,5,7,10,11,13,19\},\]
+then for every positive integer $R$,
+\[\QMOA(R,7;(m,4q,4q,4q,8q,8q,8q),3)\]
+exists.
+\begin{proof}
+First establish the common necessary condition for both parts. Retaining respectively the three $8q$-dimensional parties, and the first party together with two $8q$-dimensional parties, yields by (2)
+\[(8q)^3\le m(4q)^3,\quad m(8q)^2\le(4q)^3(8q),\]
+i.e. $8\le m\le8q^2$. We prove sufficiency below. Using the six-party vector families of Lemma 5.1, control the first-party level by phases and orthogonal projections of different ranks.
+\paragraph{Phase construction.}
+Attach an extra two-dimensional factor to each of the last three parties of the six-party three-uniform vector family. First use phases to eliminate cross terms, then use orthogonal projections of different ranks for parameters near the upper bound.
+
+Let $d=4$ or $8$. Put $A=\F_4$ ($d=4$) or $A=\operatorname{span}_{\F_2}\{1,\alpha\}$ ($d=8$), writing $\xi=\omega$ or $\alpha$, respectively. Fix $a_0+A$ and $b$, and suppose there are $L$ six-party three-uniform states $h_\gamma$ whose cross partial traces satisfy (4) for $k=3$. Add one two-dimensional factor to each of the last three subsystems. For $x=(x_1,x_2,x_3)\in\F_2^3$, define
+\[\pi(x)=(x_1+x_3)+\xi(x_2+x_3),\quad p(x)=x_1+x_2+x_3\pmod2.\]
+As $\ker\pi=\{000,111\}$ and $p(111)=1$, the map $x\mapsto(\pi(x),p(x))$ is a bijection. For $|w(x)|=1$, put
+\[f_{\gamma,w}=8^{-1/2}\sum_{x\in\F_2^3}w(x)g_{a_0+\pi(x),b}\otimes h_\gamma\otimes\ket x.\]
+Merge corresponding factors of the same position into a subsystem. Orthogonality of the computational basis of the auxiliary qubits ensures normalization of every $f_{\gamma,w}$. When retaining two parties, by the cross partial trace property (31), only terms with $\pi(x)=\pi(x')$ may be nonzero; at least one auxiliary qubit is traced out, so $x=x'$. Hence the two-party reductions of each vector are maximally mixed. The two-party cross partial traces between vectors with distinct $\gamma$, distinct $b$, or distinct cosets $a_0+A$ are zero.
+
+For two phases of the same $\gamma$, two-party cross partial traces contain only terms $x=x'$. For three-party reductions, the reduction of $h_\gamma$ is independent of $\gamma$. Thus if the phases satisfy
+\[\sum_{(\gamma,w)}w(x)\overline{w(x')}=0\quad(x\ne x'),\]
+the off-diagonal contributions to the averaged three-party reductions vanish; the remaining $x=x'$ terms give maximally mixed states by three-uniformity of the graph states and the uniform distribution of the auxiliary qubits. This criterion allows the following three choices.
+
+(1) Choose $8\le r\le L$ distinct $\gamma_j$ ($0\le j<r$) and any bijection $\beta:\F_2^3\to\{0,\ldots,7\}$; define $w_j(x)=\omega_r^{j\beta(x)}$. Summing roots of unity eliminates all $x\ne x'$ terms, giving $r$ vectors.
+
+(2) Choose $4\le r\le L$ distinct $\gamma_j$, and for a bijection $\lambda:A\to\{0,1,2,3\}$ define two phases
+\[w_j^+(x)=\omega_r^{j\lambda(\pi(x))},\quad w_j^-(x)=(-1)^{p(x)}w_j^+(x).\]
+Summing over the two phases first eliminates terms with $p(x)\ne p(x')$, and summing over $j$ then eliminates the other $x\ne x'$ terms. For the two vectors at the same $\gamma_j$, the relative phase in the two-party cross partial trace is $(-1)^{p(x)}$; summation over any traced-out auxiliary bit gives zero, yielding $2r$ vectors.
+
+(3) On disjoint sets of indices, combine nine single vectors from (1) and $r$ pairs from (2) ($4\le r\le L-9$), yielding $9+2r$ vectors. Hence for $L\ge16$ one can choose $0,8,10,\ldots,2L$ or $9,11,\ldots,2L-9$ vectors; the odd numbers $9\le m\le L$ follow from (1) and the odd numbers $17\le m\le2L-9$ from (3), with adjacent ranges. For $L=9$, the counts $0,8,9,10,12,14,16,18$ are attained. Every nonempty family satisfies the conditions of Lemma 2.2.
+
+If each $h_\gamma$ is replaced by a vector group of the same size, with maximally mixed averaged three-party reduction in each group and the two-party cross partial trace condition for all vectors, use the same phase within each group. Replacing each three-party reduction in the preceding proof by the corresponding group average gives the same number of groups.
+
+\paragraph{Rank-eight projection and its corrections.}
+Use the six-party graph states and additive subgroup $A$ of order four in the phase construction. Fix one coset product $(a_0+A)\times(b_0+A)$, and label its 16 graph states by $\F_2^4$. Let $V\ket h=g_{a_0+h_0+\xi h_1,\ b_0+h_2+\xi h_3}$ where $h=h_0+2h_1+4h_2+8h_3$. Orthogonality of the graph-state basis implies that $V$ is an isometry. The graph-state label difference relative to the coset representative is
+\[\ell(h)=(h_0+\xi h_1)u+(h_2+\xi h_3)v.\]
+Add three auxiliary qubits to the last three physical subsystems. The logical space is $\mathcal K=(\C^2)^{\otimes7}$. The first four qubits correspond to graph-state labels and the last three to the auxiliary qubits of the last three physical subsystems, respectively. In integer encoding the low bits correspond to earlier qubits. Use the Hermitian Pauli operators of Section 2 with labels $p=x+2^7z$, where $x,z$ are encoded in binary, and write $[a,w]$ for the binary symplectic pairing between labels.
+
+For three-party reductions, retain $T$ ($|T|=3$). The Weyl operator $X_sZ_t$ in the graph-state component is supported on $T$. By (14), its compression $V^\dagger X_sZ_t V$ to the selected graph-state space can be nonzero only when $t+\Gamma s=\ell(h)$. Since $t_{T^c}=s_{T^c}=0$ and the cut matrix is invertible,
+\begin{equation}s_T=\Gamma_{T^c,T}^{-1}\ell(h)_{T^c},\qquad z_j=\Tr_{\F_d/\F_2}(s\cdot\ell(e_j)).\tag{34}\end{equation}
+The factor of the phase in (14) varying with graph-state label $j$ is $\chi(s\cdot\ell(j))$, so the compressed operator equals $X_hZ_z$ times a unit-modulus factor independent of the basis label. Combine these labels with arbitrary Pauli labels of the auxiliary qubits in $T$ and take the union over all 20 choices of $T$, yielding $\mathcal E_d$. The identity label is produced only by the physical identity operator, since $h=0$ forces $s=t=0$. On each physical subsystem take tensor products of Weyl or Pauli operators of the factors as an operator basis. If the operator on the factor corresponding to $h_\gamma$ is nonidentity, its expectation is zero by three-uniformity. Otherwise, the scalar factor of the graph-state compression in a fixed coset is independent of $\gamma$. Write $Q_\gamma$ for the projection in each logical space. By orthogonality of the operator basis, a sufficient condition for maximally mixed averaged three-party reductions is
+\begin{equation}\Tr\left(\sum_\gamma Q_\gamma P_e\right)=0\quad(e\in\mathcal E_d\setminus\{0\}).\tag{35}\end{equation}
+
+For cross partial traces, when retaining any two physical subsystems, the graph-state cross partial trace equals the Kronecker symbol on the logical label times the normalized identity. Thus for vectors within the same $h_\gamma$ and coset, the two-party cross partial trace condition is equivalent to the cross partial traces of their orthonormal logical basis on at most two auxiliary qubits being the normalized identity times the Kronecker symbol. If an orthogonal projection $Q$ satisfies
+\begin{equation}QEQ=0\tag{36}\end{equation}
+for every nonidentity Pauli operator $E$ supported on at most two auxiliary qubits, any orthonormal basis of its image obeys this condition. Subspaces continue to satisfy (36), as do unitary transformations acting only on the four logical qubits. Cross partial traces for distinct $h_\gamma$ or distinct cosets vanish by the preceding six-party partial trace formulas. We use the orthogonal projections and error-detection criterion of (12).
+
+Section F.1 of \rref{44} gives two sets $S_d$ ($d=4,8$) of four stabilizer generators with complete correction-projection data. The generators commute pairwise and are linearly independent, so the projection $\Pi_d$ onto their common $+1$ eigenspace has rank eight. Denote the binary span of generator labels by $\langle S_d\rangle$. Exact verification yields $\langle S_d\rangle\cap\mathcal E_d=\{0\}$, so $\Pi_d$ satisfies (35). Every nonidentity error on at most two auxiliary qubits anticommutes with at least one generator, so (36) also holds.
+
+Extend $S_d$ separately to seven independent commuting generators $F_d$ (see Section F.1 of \rref{44}). Decompose the image of $\Pi_d$ into eight common one-dimensional eigenspaces, remove any $r$ of them ($0\le r\le7$), and denote the sum of removed projections by $D_r$. Set
+\[\mathcal V_d=(\langle F_d\rangle\cap\mathcal E_d)\setminus\{0\},\quad c_w=\Tr(D_rP_w).\]
+The Pauli expansion of $D_r$ is supported on $\langle F_d\rangle$, with $|c_w|\le r\le7$. Thus we need only restore the expectations changed by deletion on $\mathcal V_d$. The 15 rows of data in Section F.1 of \rref{44} give stabilizer generators and rotation labels $a$ for the rank-eight correction projections, with one or two target labels $w$ per row. All rotations act on the four logical qubits only. Let $U_a(\theta)=\exp(i\theta P_a/2)$ and choose $\cos\theta=c_w/8$ for the corresponding target $w$. Since $[a,w]=1$,
+\[U_a(\theta)P_wU_a(\theta)^\dagger=\cos\theta P_w+i\sin\theta P_aP_w.\]
+The nonzero intersection of the generator span of each row with $\mathcal E_d$ is exactly its target set, and the Pauli expectation of $Q$ on each target generator is eight. All new labels produced by rotations lie outside $\mathcal E_d$, so the rotated expectation is $8\cos\theta=c_w$ and the other, nontarget expectations on $\mathcal E_d$ remain zero. In the last row for the field of order four, each of the two rotations anticommutes with its own target and commutes with the other, and the new labels produced by the second rotation from the entire possible support after the first rotation still lie outside $\mathcal E_4$. Thus the two targets acquire the required expectations respectively.
+
+The generators of each correction projection are independent and pairwise commuting, and detect all 36 nonidentity errors on at most two auxiliary qubits; their target sets are mutually disjoint and exactly cover $\mathcal V_d$. The archive program exactly checks the rotation supports and these conditions; see Section F.1 of \rref{44} for the data and verification counts. Place $\Pi_d-D_r$ and the 15 rotated rank-eight projections on 16 distinct $h_\gamma$ in the same coset, respectively. Then (35) holds and each projection satisfies (36). Taking orthonormal bases of their images and combining them gives $128-r$ vectors fulfilling Lemma 2.2. If the common eigenvectors have weights $c_i$ (where $i\in\F_2^3$ corresponds to eigenvalues $(-1)^{i_j}$ of the last three generators), the last three expansion coefficients $b$ of $w\in\mathcal V_d$ are nonzero, so the corresponding expectation is $\pm\sum_i c_i(-1)^{b\cdot i}$ (the sign is independent of $i$). In the verification table each nonzero $b$ occurs at most four times. More generally, put $R_0=\sum_i c_i\proj{\psi_i}$, with $\psi_i$ the eight common eigenvectors above. If the $j$th correction projection has weight $C_j>0$ and for every target $w$ of that row $|\Tr(R_0P_w)|\le8C_j$, take
+\[\cos\theta_w=-\Tr(R_0P_w)/(8C_j).\]
+Then the sum of $R_0$ and the 15 weighted correction projections has vanishing trace against every nonzero $\mathcal E_d$ label. If the weights arise from another vector family satisfying Lemma 2.2, they can be realized by partywise tensor products; the two-party cross partial traces and averaged three-party reductions are verified respectively by the two conditions in Section 2.
+
+(1) When $v_2(q)\ne1$, take $d=4,s=q$; when $v_2(q)=1$, take $d=8,s=q/2$. Thus $ds=4q$, $s\ge4$. Since neither $v_2(s)$ nor $v_3(s)$ equals one, all maximal prime-power factors of $s$ are at least four. We constructed six-party $d$-dimensional graph states $g_{a,b}$ ($a,b\in\F_d$) and $s$-dimensional three-uniform states $h_\gamma$ ($1\le\gamma\le L=s^2$), both families satisfying (4) for $k=3$. Choose the additive subgroup $A$ of order four as above, and group $(a,b)$ into coset products $(a_0+A)\times(b_0+A)$. Each contains 16 graph-state labels and corresponds to a 16-dimensional graph-state space for each $h_\gamma$; after adding a two-dimensional factor to each of the last three parties, the logical dimension is $16\cdot2^3=128$. There are $d^2L/16=q^2$ such spaces.
+
+Partition by $a_0+A$ and individual $b$ into $K=d^2/4$ groups. The phase construction allows $0,8,10,\ldots,2L$ or $9,11,\ldots,2L-9$ vectors in each group, with zero two-party cross partial traces between different groups. For $L\ge16$, choosing $j$ nonempty even-sized groups gives all even values in $[8j,2Lj]$ ($1\le j\le K$), and $2Lj+2\ge8(j+1)$. Adding one odd-sized group gives all odd values in $[9+8j,2L-9+2Lj]$ ($0\le j<K$), and $2L-9+2Lj+2\ge9+8(j+1)$. Thus the ranges of each parity join. Since $2KL=8q^2$, only four deficits $r=8q^2-m=1,3,5,7$ remain. For these integers, take 16 distinct $h_\gamma$ within the same coset. The projection construction gives $128-r$ vectors satisfying the two-party cross partial trace and averaged three-party reduction conditions. In each of the remaining $q^2-16$ spaces take a full rank-eight projection, giving $128-r+8(q^2-16)=8q^2-r$ vectors; two-party cross partial traces between spaces vanish. Apply Lemma 2.2 and Proposition 2.1.
+
+(2) First choose three-uniform states on $(c,3,3,3,3,3,3)$ with $c=1,3,9$, omitting the first party for $c=1$. The first two are the known six- and seven-party ternary AME states \rref{27,39}. The third construction is in Section C.1 of \rref{44}. By Lemma 2.2, expand these three classes of states into $c$ six-party vectors.
+
+(i) Let $q=3t$ where $t\ge4$, $3\nmid t$. Apply the decomposition and graph-state spaces of part (1) to $t$: if $v_2(t)\ne1$, take $d=4,s=t$; otherwise take $d=8,s=t/2$. Now $L=s^2\ge16$, with $t^2$ logical spaces of dimension 128. Within one $(a_0+A)\times(b_0+A)$, choose 16 distinct $h_\gamma$. For each $b\in b_0+A$, the phase construction obtains $n$ vectors by using $C(n)$ different $h_\gamma$, where
+\[C(n)=\begin{cases}0,&n=0,\\n/2,&n=8,10,\ldots,32,\\n,&n=9,11,13,15,\\(n+9)/2,&n=17,19,21,23.\end{cases}\]
+Take $n$ only in this specified domain $\mathcal D$. Use disjoint subsets of the 16 labels for $n_1,n_3,n_9$ vectors, taking tensor products with the preceding vector families with $c=1,3,9$, respectively. This gives $n_1+3n_3+9n_9$ vectors satisfying Lemma 2.2: within the same class, the two-party cross partial traces and averaged three-party partial traces follow by tensor products; between different classes, distinct $h_\gamma$ ensure zero two-party cross partial traces. Different $b$ are also distinguished by graph-state labels. Put
+\[\mathcal B=\{n_1+3n_3+9n_9:n_i\in\mathcal D,C(n_1)+C(n_3)+C(n_9)\le16\},\quad\mathcal S=\mathcal B+\mathcal B+\mathcal B+\mathcal B.\]
+Combining the four families for $b$ attains every positive integer in $\mathcal S$. By the integer sum calculation in \rref{44}, Section 6.3.1, $[8,948]\cap\Z\subseteq\mathcal S$. Each of the remaining $t^2-16$ graph-state spaces can increase the count by 72 vectors, so
+\[[8+72j,948+72j]\cap\Z\quad(0\le j\le t^2-16)\]
+can be attained. The intervals join, covering $8\le m\le8q^2-204$.
+
+For $0\le D<204$, use the projections and corrections of the projection construction. In a single coset take 16 distinct $h_\gamma$, with $L\ge16$. Let $\psi_0,\ldots,\psi_7$ be the common eigenbasis of the standard rank-eight projection $\Pi_d$. Form partywise tensor products of the six-party vectors induced by the corresponding isometry on $\psi_i$ and $c_i$ six-party ternary vectors, for $c_i\in\{0,1,3,9\}$; if $c_i=0$ use no vectors. The two-party cross partial traces between different $i$ vanish, so each ternary vector family may be chosen independently for each $i$. The three-party partial trace sum corresponds to the logical operator
+\[R_0=\sum_{i=0}^7c_i\proj{\psi_i},\quad D_0=72-\Tr R_0=\sum_{i=0}^7(9-c_i).\]
+Following the weighted correction method of the projection construction, in each of the remaining 15 spaces take a correction projection of weight $C_j$ and tensor partywise with $C_j$ ternary vectors. Because $|\Tr(R_0P_w)|\le72$, we may always take $C_j=9$. If every target in the row obeys $|\Tr(R_0P_w)|\le24$, we may take $C_j=3$. The corrected vectors satisfy both conditions of Lemma 2.2.
+
+Put $S=\sum_i c_i$, identifying $i$ with an element of $\F_2^3$ via the three binary labels of the common eigenbasis. For $w\in\mathcal V_d$, $\Tr(R_0P_w)$ equals a nontrivial Walsh coefficient $\widehat c(b)=\sum_i c_i(-1)^{b\cdot i}$ or its negative. By orthogonality,
+\[\sum_{b\ne0}|\widehat c(b)|^2=8\sum_i c_i^2-S^2\le72S-S^2\le1296.\]
+Thus at most two coefficients have modulus greater than 24. In the target labels of the projection construction, each such coefficient corresponds to at most four correction spaces. Consequently at least seven spaces allow $C_j=3$. In the other $t^2-16$ spaces take the tensor product of a rank-eight projection and nine ternary vectors. If $k$ correction spaces use $C_j=3$, the number of vectors is $8q^2-D$, where
+\[D=D_0+48k,\quad0\le k\le7.\]
+The exact verification of \rref{44}, Section 6.3.2, shows that for $0\le D<204$, except for the ten listed deficits of the theorem, we can write $D=D_0+48k$ where $D_0$ is a sum of at most eight terms from $\{6,8,9\}$ and $0\le k\le3$. Since $9-c_i\in\{0,6,8,9\}$, choose $c_i$ to realize $D_0$, then take $k$ permitted correction spaces. Apply Lemma 2.2 to obtain the conclusion in this case.
+
+(ii) Let $q=6$. Section D of \rref{44} gives 23 six-party six-dimensional three-uniform states and nine groups each containing three vectors, satisfying the corresponding two-party cross partial trace and averaged three-party reduction conditions. Taking $d=4,s=6$, apply the phase construction for each $b\in\F_4$ and merge the four groups, to realize $[8,200]\cap\Z$ and $202,204,206,208,210,216$. For $d=8$, use the correction projections on four cosets and configure projections according to ternary graph-state labels (Sections F.2, C.2 and C.3 of \rref{44}) to obtain the remaining proved parameters. Section 6.3.3 of \rref{44} gives the union of all integer sets. Of $8\le m\le288$, only
+\[269,275,277,278,281,283,284,285,286,287\]
+are not attained by these constructions, for a total of 271 established parameters, of which 138 are even. This agrees with (2) at $q=6$.
+\end{proof}
+
+Some fixed-base power parameters of (1) also follow from Feng et al. \rref{29}, Theorem 7 and Lemmas 9 and 10 of the authors' version. For example, let $q=2^e$, $m=2^f$, where $e\ge2$, $3\le f\le2e+3$. The exponents of the seven levels are $f$, three copies of $e+2$, and three copies of $e+3$. The sum of any three exponents is no larger than the sum of the other four. Choose seven pairwise coprime monic polynomials of the corresponding degrees: when $e\ge3$, there are at least four monic irreducible polynomials of each degree at least five; if $f=3$ or $4$, additionally use $X^f$. For $e=2$, the two fixed degrees are four and five, with at least three and six monic irreducible polynomials, respectively. If $f=4$, use $X^4$ for the fourth degree-four polynomial; if $f=3$, use $X^3$; otherwise choose distinct irreducible polynomials directly. The Chinese remainder theorem and the code construction of \rref{29} give the required IrMOA. Our results do not require $m$ to be a power of the same base.
+
+When $q=6$ and $m>48$, if a strength-three IrMOA with the same levels exists, its row count $N$ must satisfy $48^2\operatorname{lcm}(m,48)\mid N$, and since any four columns determine a row, $N\le24^3\cdot48$. Hence necessarily $\operatorname{lcm}(m,48)\le288$. Many parameters in the theorem do not satisfy this condition.
+\section{Conclusions and future directions}
+We investigated the existence of five-, six-, and seven-party QMOAs. Unlike the approach of directly converting irredundant mixed orthogonal arrays into uniform states, we used the Schmidt expansion to separate the partial trace requirements into cross partial trace conditions when retaining the additional subsystem, and averaged reduction conditions when not retaining that subsystem. The former ensures that any $k$-party reduction involving the additional subsystem is maximally mixed; the latter ensures the same for any $k$-party reduction not involving it. The two conditions can be realized separately using orthogonal vector families, tensor products, and orthogonal projections, without needing each vector involved in the construction to be uniform at the same strength. Thus the level of one subsystem can be adjusted while meeting necessary rank bounds, mitigating the integer divisibility requirements of classical equal-frequency arrays.
+
+For five parties, beginning with fixed-base powers and equal levels in the last three columns, we used four-party two-uniform states, isometries, and orthogonal projections to treat level combinations lacking simple divisibility relations. In particular, we established an existence criterion governed by common divisors. Our results indicate that common factors between different levels provide directly usable four-party structures, while residual factors must be coordinated through averaged reductions. For parameters of product form, necessary conditions give upper and lower bounds for the first-party level. Under appropriate hypotheses, our constructions reach these bounds and realize every integer between them. These results do not constitute a complete classification of arbitrary five levels; when common factors are too small or levels lack appropriate factorizations, the current constructions still have limitations.
+
+The strength-two results for six and seven parties show that orthogonality relations of graph-state bases can be combined with non-prime-power levels so that some heterogeneous parameters attain the Schmidt rank bound. In particular, in the six-party case, two levels can vary under the conditions of Theorem 7; in the seven-party case, the two equal-dimensional factors need not divide the common level of the other four parties. Unlike merely splitting one large-dimensional subsystem, using zero single-party cross partial traces between distinct labels enlarges the possible range of the first level while preserving two-party reductions. This produces new complete parameter ranges rather than simply adding individual cases obtainable by tensor products.
+
+The strength-three seven-party case requires both two-party cross partial traces and averaged three-party reductions. We controlled the first-party level through six-party vector families, graph-state spaces, and orthogonal projections of various ranks; when the prime-power components satisfy Theorem 9(1), every integer permitted by the necessary conditions is attainable. For levels containing a single factor of the prime three, our current method still relies on a combination of ternary vector families and correction projections. In particular, for $q=6$, existence is established for 271 of the 281 integers permitted by the necessary condition; the remaining ten are not covered by our constructions. This gap only reflects the range of applicability of our constructions and does not imply any nonexistence assertion.
+
+Further research can proceed in three directions. First, classification for arbitrary five-party level tuples still requires combining the common-divisor criterion with other necessary conditions, especially for nondivisible parameters with small common divisors satisfying the Schmidt rank bound. Second, for six- and seven-party strength-two arrays, when the common level is twice an odd integer, one should investigate whether larger vector families with the required cross partial traces can be constructed, generalizing the present graph-state-basis approach. Finally, for seven-party strength-three parameters containing a single factor of the prime three, the projection rank conditions near the upper bound of the first level should be investigated further, focusing on exceptional deficits in Theorem 9(2) and whether the current correction-projection arrangement can be avoided. These questions will help determine when necessary rank bounds are sufficient and delimit the applicability of cross partial trace and projection methods in constructions of heterogeneous uniform states.
+
+\paragraph{Data and code availability.} Detailed constructions, exact verification programs and execution records are available in the public English archive \rref{44} (version 1.1.0). References in the main text to A--G, Sections 4.6 and 6.3, and equations with prefix S correspond to the original numbering in that archive.
+
+\begin{thebibliography}{44}
+\bibitem{b1} R. C. Bose, S. S. Shrikhande, and E. T. Parker. Further results on the construction of mutually orthogonal Latin squares and the falsity of Euler's conjecture. \emph{Canad. J. Math.}, 12 (1960), 189--203. \href{https://doi.org/10.4153/CJM-1960-016-5}{doi:10.4153/CJM-1960-016-5}.
+\bibitem{b2} A. E. Brouwer. Mutually orthogonal Latin squares. Report ZN 81/78, Mathematisch Centrum, Amsterdam, 1978. Institutional report.
+\bibitem{b3} E. M. Rains. Quantum codes of minimum distance two. \emph{IEEE Trans. Inform. Theory}, 45 (1999), 266--271. arXiv:quant-ph/9704043.
+\bibitem{b4} A. S. Hedayat, N. J. A. Sloane, and J. Stufken. \emph{Orthogonal Arrays: Theory and Applications}. Springer, New York, 1999. doi:10.1007/978-1-4612-1478-6.
+\bibitem{b5} C. Krattenthaler. Advanced determinant calculus. \emph{Sém. Lothar. Combin.}, 42 (1999), Article B42q. arXiv:math/9902004.
+\bibitem{b6} S. Y. Looi, L. Yu, V. Gheorghiu, and R. B. Griffiths. Quantum-error-correcting codes using qudit graph states. \emph{Phys. Rev. A}, 78 (2008), 042303. doi:10.1103/PhysRevA.78.042303.
+\bibitem{b7} A. Cross, G. Smith, J. A. Smolin, and B. Zeng. Codeword stabilized quantum codes. \emph{IEEE Trans. Inform. Theory}, 55 (2009), 433--438. doi:10.1109/TIT.2008.2008136.
+\bibitem{b8} L. Jin, S. Ling, J. Luo, and C. Xing. Application of classical Hermitian self-orthogonal MDS codes to quantum MDS codes. \emph{IEEE Trans. Inform. Theory}, 56 (2010), 4735--4740. doi:10.1109/TIT.2010.2054174.
+\bibitem{b9} D. T. Todorov. Four mutually orthogonal Latin squares of order 14. \emph{J. Combin. Des.}, 20 (2012), 363--367. doi:10.1002/jcd.21298.
+\bibitem{b10} G. Chen, L. Ji, and J. Lei. The existence of mixed orthogonal arrays with four and five factors of strength two. \emph{J. Combin. Des.}, 22 (2014), 323--342. doi:10.1002/jcd.21350.
+\bibitem{b11} D. Goyeneche and K. Życzkowski. Genuinely multipartite entangled states and orthogonal arrays. \emph{Phys. Rev. A}, 90 (2014), 022316. doi:10.1103/PhysRevA.90.022316.
+\bibitem{b12} M. Grassl and M. Rötteler. Quantum MDS codes over small fields. \emph{Proc. IEEE Int. Symp. Inf. Theory} (2015), 1104--1108. doi:10.1109/ISIT.2015.7282626. Author version: arXiv:1502.05267.
+\bibitem{b13} D. Goyeneche, J. Bielawski, and K. Życzkowski. Multipartite entanglement in heterogeneous systems. \emph{Phys. Rev. A}, 94 (2016), 012346. doi:10.1103/PhysRevA.94.012346.
+\bibitem{b14} J. Watrous. \emph{The Theory of Quantum Information}. Cambridge University Press, Cambridge, 2018. doi:10.1017/9781316848142.
+\bibitem{b15} D. Goyeneche, Z. Raissi, S. Di Martino, and K. Życzkowski. Entanglement and quantum combinatorial designs. \emph{Phys. Rev. A}, 97 (2018), 062326. doi:10.1103/PhysRevA.97.062326.
+\bibitem{b16} F. Huber, C. Eltschka, J. Siewert, and O. Gühne. Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity. \emph{J. Phys. A: Math. Theor.}, 51 (2018), 175301. doi:10.1088/1751-8121/aaade5.
+\bibitem{b17} C.-K. Li, Y.-T. Poon, and X. Wang. Ranks of quantum states with prescribed reduced states. \emph{Electron. J. Linear Algebra}, 34 (2018), 331--342.
+\bibitem{b18} J. Bryan, S. Leutheusser, Z. Reichstein, and M. Van Raamsdonk. Locally maximally entangled states of multipart quantum systems. \emph{Quantum}, 3 (2019), 115. doi:10.22331/q-2019-01-06-115.
+\bibitem{b19} S.-Q. Pang, X. Zhang, X. Lin, and Q.-J. Zhang. Two and three-uniform states from irredundant orthogonal arrays. \emph{npj Quantum Information}, 5 (2019), 52. doi:10.1038/s41534-019-0165-8.
+\bibitem{b20} F. Huber and M. Grassl. Quantum codes of maximal distance and highly entangled subspaces. \emph{Quantum}, 4 (2020), 284. doi:10.22331/q-2020-06-18-284.
+\bibitem{b21} S. Pang, R. Zhang, and X. Zhang. Quantum frequency arrangements, quantum mixed orthogonal arrays and entangled states. \emph{IEICE Trans. Fundamentals}, E103-A (2020), 1674--1678. doi:10.1587/transfun.2020EAL2007.
+\bibitem{b22} Y. Shen and L. Chen. Absolutely maximally entangled states in tripartite heterogeneous systems. \emph{Quantum Inf. Process.}, 20 (2021), 111. doi:10.1007/s11128-021-03034-y. Author version: arXiv:2001.08821.
+\bibitem{b23} S. Pang, X. Zhang, S.-M. Fei, and Z.-J. Zheng. Quantum $k$-uniform states for heterogeneous systems from irredundant mixed orthogonal arrays. \emph{Quantum Inf. Process.}, 20 (2021), 156. doi:10.1007/s11128-021-03040-0. Author version: arXiv:2104.14745.
+\bibitem{b24} H. Derksen and V. Makam. Maximum likelihood estimation for matrix normal models via quiver representations. \emph{SIAM J. Appl. Algebra Geom.}, 5 (2021), 338--365. doi:10.1137/20M1369348. Author version: arXiv:2007.10206.
+\bibitem{b25} Y. Zang, P. Facchi, and Z. Tian. Quantum combinatorial designs and $k$-uniform states. \emph{J. Phys. A: Math. Theor.}, 54 (2021), 505204. doi:10.1088/1751-8121/ac3705.
+\bibitem{b26} S. A. Rather, A. Burchardt, W. Bruzda, G. Rajchel-Mieldzioć, A. Lakshminarayan, and K. Życzkowski. Thirty-six entangled officers of Euler: Quantum solution to a classically impossible problem. \emph{Phys. Rev. Lett.}, 128 (2022), 080507. doi:10.1103/PhysRevLett.128.080507.
+\bibitem{b27} F. Shi, Y. Shen, L. Chen, and X. Zhang. $k$-Uniform states in heterogeneous systems. \emph{IEEE Trans. Inform. Theory}, 68 (2022), 3115--3129. doi:10.1109/TIT.2022.3147810. Author version: arXiv:2006.04086.
+\bibitem{b28} Y. Zang, Z. Tian, S.-M. Fei, and H.-J. Zuo. Quantum $k$-uniform states from quantum orthogonal arrays. \emph{Int. J. Theor. Phys.}, 62 (2023), 73. doi:10.1007/s10773-023-05316-w. Author version: arXiv:2303.15001.
+\bibitem{b29} K. Feng, L. Jin, C. Xing, and C. Yuan. Constructions of $k$-uniform states in heterogeneous systems. \emph{IEEE Trans. Inform. Theory}, 69 (2023), 5845--5856. doi:10.1109/TIT.2023.3282221. Author version: arXiv:2305.12769.
+\bibitem{b30} K. V. Antipin. On generating $r$-uniform subspaces with the isometric mapping method. \emph{Mod. Phys. Lett. A}, 39 (2024), 2350185. doi:10.1142/S0217732323501857. arXiv:2301.03120v1 (2023).
+\bibitem{b31} W. Bruzda and K. Życzkowski. Two-unitary complex Hadamard matrices of order 36. \emph{Special Matrices}, 12 (2024), 20240010. doi:10.1515/spma-2024-0010.
+\bibitem{b32} S. Pang, C. Zhang, M. Chen, and M. Zhang. Near MDS and near quantum MDS codes via orthogonal arrays. \emph{Quantum Sci. Technol.}, 9 (2024), 025018. doi:10.1088/2058-9565/ad332b. Author version: arXiv:2308.00406.
+\bibitem{b33} Z. Raissi, E. Barnes, and S. E. Economou. Deterministic generation of qudit photonic graph states from quantum emitters. \emph{PRX Quantum}, 5 (2024), 020346. doi:10.1103/PRXQuantum.5.020346.
+\bibitem{b34} S. A. Rather. Construction of perfect tensors using biunimodular vectors. \emph{Quantum}, 8 (2024), 1528. doi:10.22331/q-2024-11-20-1528.
+\bibitem{b35} F. Shi, Y. Ning, Q. Zhao, and X. Zhang. Bounds on $k$-uniform quantum states. \emph{IEEE Trans. Inform. Theory}, 71 (2025), 413--425. doi:10.1109/TIT.2024.3481042.
+\bibitem{b36} Y. Zhang, Y. Zhang, M. Lv, and H. Cao. The maximal cardinality of quantum Latin squares and quantum Latin cubes. \emph{J. Combin. Des.}, 34 (2026), 169--183. doi:10.1002/jcd.70002.
+\bibitem{b37} M. Bajalan, P. Boyvalenkov, and F. Özbudak. Some structural properties of mixed orthogonal arrays and their irredundancy. arXiv:2603.18568 (2026).
+\bibitem{b38} D. González-Lociga and S. Ball. Mixed-dimensional quantum MacWilliams identity: Bounds for codes and absolutely maximally entangled states in heterogeneous systems. \emph{Phys. Rev. A}, 114 (2026), 022464. doi:10.1103/fyq2-mpmm. Author version: arXiv:2604.25790.
+\bibitem{b39} F. Shi, X. Zhang, Q. Zhao, and L. Li. Complete existence classification of seven-partite absolutely maximally entangled states. arXiv:2608.01011 (2026).
+\bibitem{b40} M. Hontarenko and K. Życzkowski. Absolutely maximally entangled states for odd prime power local dimension. arXiv:2609.11796v2 (2026).
+\bibitem{b41} X. Shan, G. Chen, and X. Sun. On the existence of mixed orthogonal arrays of strength two with six factors. arXiv:2610.22775 (2026).
+\bibitem{b42} M. Chen, S. Pang, R. Yan, and Y. Zhu. $m$-QMDS codes over mixed alphabets via orthogonal arrays. \emph{AIMS Mathematics}, 11 (2026), 35855--35886. doi:10.3934/math.20261390. Preprint (2024): arXiv:2406.10629.
+\bibitem{b43} Y. Zhang, M. Lv, and H. Cao. On the possible cardinalities of quantum Latin squares. \emph{J. Combin. Des.} (2026), Early View, 1--21. doi:10.1002/jcd.70049.
+\bibitem{b44} X. Ge, Y. Zang, and Z. Tian. Detailed constructions and exact verification for five-, six-, and seven-party quantum mixed orthogonal arrays. Zenodo (2027), v1.1.0. \url{https://doi.org/10.5281/zenodo.25861293}.
+\end{thebibliography}
+\end{document}
