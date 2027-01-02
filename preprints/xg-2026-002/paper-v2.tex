@@ -1,0 +1,761 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% WinEdt: UTF-8; XeLaTeX twice (or until references stabilize).
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,longtable,array,geometry,xcolor,calc,hyperref,enumitem,fancyvrb}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\latinfont{Latin Modern Roman}
+
+
+\geometry{left=24mm,right=24mm,top=25mm,bottom=25mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.2em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.09}
+\raggedbottom
+\hypersetup{colorlinks=true,allcolors=black,breaklinks=true,pdftitle={Constructions, Equivalence Classification and Structural Properties of Butson Hadamard Matrices},pdfauthor={Xi Ge and Zihong Tian}}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\refname}{References}
+\renewcommand{\tablename}{Table}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prelemma}[theorem]{Lemma}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{rem}[theorem]{Remark}
+\newcommand{\claimhead}[2]{\par\refstepcounter{theorem}\label{#2}\noindent\textbf{#1~\thetheorem}\quad}
+\newcommand{\CBH}{\operatorname{CBH}}
+\newcommand{\CB}{\operatorname{CBH}}
+\newcommand{\BH}{\operatorname{BH}}
+\newcommand{\GH}{\operatorname{GH}}
+\newcommand{\EA}{\operatorname{EA}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nrm}{\mathcal N}
+\newcommand{\meantr}{\mathcal T}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\SzoName}{{\latinfont Szöll{\latinfont ő}si}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\finish}{\hfill$\square$\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\PA}{\operatorname{PAut}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\au}{\operatorname{aug}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\muf}{\mu_{10}}
+\newcommand{\fth}{\F_{13}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ch}{\chi}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\half}{\tfrac12}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{navy}{HTML}{000000}
+\definecolor{teal}{HTML}{000000}
+\definecolor{graytext}{HTML}{000000}
+\newcommand{\manualthm}[1]{\par\noindent\textbf{#1}\quad}
+\newcommand{\manualproof}{\par\noindent\textbf{Proof}\quad}
+
+\providecommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\providecommand{\lbl}[1]{\textbf{#1}}
+\providecommand{\C}{\mathbb C}
+\providecommand{\oo}{\mathcal O}
+\providecommand{\DA}{\mathcal A}
+\providecommand{\DB}{\mathcal B}
+\providecommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\providecommand{\dlt}{\Delta}
+\def\suppDOI{10.5281/zenodo.25889108}
+\begin{document}
+\begin{center}{\LARGE\bfseries Constructions, Equivalence Classification and Structural Properties of Butson Hadamard Matrices}\par\vspace{.75em} {\large Xi Ge and Zihong Tian}\par\vspace{1em}\end{center}
+\begin{abstract}
+Write $\BH(n,h)$ for the set of Butson Hadamard matrices with entries that are $h$-th roots of unity, satisfy $HH^*=nI_n$ and have order $n$. We use difference multiplicities of circulant matrices to construct $\BH(58,10)$ and $\BH(30,26)$, the latter settling the $p=13$ case of the conjecture of Czifra, Matolcsi and \SzoName{} in version 1 of their public preprint. We prove that the specified construction family of order 30 has exactly 1040 monomial equivalence classes. For $\BH(2p+4,2p)$ we exclude, when $p=11,17,19,23$, two circulant submatrices of order $p$ with common circulant row indices and disjoint column sets; when $p=17,19$, we exclude transitive symmetry of symmetric diagonal blocks satisfying the real Gram matrix and corresponding block orthogonality conditions. If $\BH(38,34)$ exists, its monomial automorphism quotient has order dividing 12. We also give a recursive construction preserving the phase number, with an arbitrary initial matrix and a fixed set of mutually orthogonal Latin squares. Exact verification programs accompany the finite enumeration results.
+\end{abstract}
+\noindent\textbf{Keywords:} Butson Hadamard matrix; circulant matrix; equivalence classification; structural necessary conditions; mutually orthogonal Latin squares
+\section{Introduction}
+Hadamard matrices are important objects in combinatorial design theory, with applications to coding theory and the design of statistical experiments \cite{Tadej2006}. A square matrix $H$ of order $n$ with entries $1$ or $-1$ satisfying $HH^{\mathsf T}=nI_n$ is called a Hadamard matrix. Allowing complex entries on the unit circle yields complex Hadamard matrices, namely complex matrices of order $n$ satisfying $|H_{ij}|=1$ and $HH^*=nI_n$, where $H^*$ denotes conjugate transpose and $I_n$ denotes the identity matrix. Complex Hadamard matrices are closely related to the construction of mutually unbiased bases and unitary error bases in quantum information theory, with applications to quantum teleportation and dense coding \cite{Werner2001,Tadej2006}. Butson \cite{Butson} studied complex Hadamard matrices whose entries are roots of unity. Let $n,h$ be positive integers. A complex Hadamard matrix of order $n$ whose entries all lie in $\mu_h=\{z\in\mathbb C:z^h=1\}$ is a Butson Hadamard matrix, denoted $H\in\BH(n,h)$. The case $h=2$ is an ordinary real Hadamard matrix. The vanishing sums of roots of unity for a composite phase number are generally more complicated than the uniform exponent-difference conditions for a prime phase number \cite{LL}. Determining admissible orders, constructions and equivalence classes for a prescribed phase number is therefore a fundamental problem.
+
+Circulant matrices are an important tool for constructing Butson Hadamard matrices. Egan \cite{Egan20} used the autocorrelation properties of complementary sequences in block constructions of combinatorial matrices, thereby providing a way to combine several smaller circulant matrices into a matrix of larger order. Czifra, Matolcsi and \SzoName{} \cite{CMS} derived necessary existence conditions using positive definite functions on finite groups and constructed $\BH(18,14)$; they also used cyclotomic classes to obtain $\BH(34,10)$, $\BH(62,6)$, $\BH(82,6)$ and $\BH(146,6)$ with a two-circulant block structure. In version 1 of their public preprint they conjectured that, for every prime $p$, there exists $\BH(2p+4,2p)$. However, that preprint does not settle the case $p=13$, and the construction of ten-phase matrices given there does not include $\BH(58,10)$. Our comparison of this conjecture and its known parameters is based on that public version. In equivalence classification, Lampio, {\latinfont Östergård} and \SzoName{} \cite{Orderly} used orderly generation to determine the numbers of monomial equivalence classes of $\BH(21,3)$, $\BH(16,4)$ and $\BH(14,6)$ as 72, 1786763 and 167776, respectively. {\latinfont Östergård} \cite{Oster2022} subsequently considered classification under different equivalence relations. These classifications do not include the family of circulant block constructions of order 30 and phase 26, so corresponding construction and equivalence tests remain to be developed. On the other hand, entrywise power projections can reveal structural restrictions of the original matrix. In their preprint, Bruzda, Czifra, Nagy and \SzoName{} \cite{PowerProj} studied power projections and Gram structures of $3p$-phase matrices, proving the nonexistence of $\BH(17,15)$ and $\BH(16,15)$ through eigenvalue analysis and finite-field methods. For the conjectured $2p$-phase family, however, restrictions on circulant submatrices, the permutation groups of diagonal blocks and monomial automorphism groups are still needed to narrow the construction search for unresolved parameters. Concerning order enlargement, Fender \cite{Fender} gave recursive constructions using matrix pairs satisfying special identities; constructions of $\BH(q^t(q+1),h)$ ($t\ge0$) are known when $q$ is an odd prime power and $4\mid h$, or when $q\equiv3\pmod4$ and $2\mid h$. {\latinfont Djoković} \cite{Djokovic17} extended Scarpis's construction of real Hadamard matrices to the corresponding odd prime powers. The square-order constructions of Schmidt, Wong and Xiang \cite{SWX} can also be combined with one-step order enlargement and Kronecker products to obtain some matrices of the same orders. Farouk and Wang \cite{FaroukWang22} used Latin squares to construct matrices of order $m(m-1)$ from existing real Hadamard matrices. Sargent, Lee and Rushall \cite{ScarpisCH} extended the Scarpis method to complex Hadamard matrices, and Adda \cite{Adda2025} used Latin squares satisfying orthogonality conditions to enlarge the order from $\BH(q+1,h)$ to $\BH(q(q+1),h)$. These one-step enlargement methods do not directly give arbitrarily many recursive steps starting with an arbitrary $\BH(q+1,h)$ and retaining the same set of orthogonal Latin squares.
+
+Using difference multiplicities of circulant matrices, we establish two types of block construction and prove existence of $\BH(58,10)$ and $\BH(30,26)$, the latter settling the $p=13$ case of the above conjecture. Through normalization of function pairs, explicit equivalence transformations and integer invariants, we show that a specified order-30 construction family has exactly 1040 monomial equivalence classes, so $\BH(30,26)$ has at least 1040 classes overall. We further study structural necessary conditions for $\BH(2p+4,2p)$: for $p\in\{11,17,19,23\}$, we exclude the occurrence of two circulant submatrices of order $p$ with common circulant row indices and disjoint column sets; for $p=17,19$, we establish restrictions on transitivity for symmetric diagonal blocks satisfying the real Gram matrix and associated block orthogonality conditions; if $\BH(38,34)$ exists, its monomial automorphism quotient group has order dividing 12. Finally, we prove that if there exist $q-1$ mutually orthogonal Latin squares of order $q$ and $\BH(q+1,h)$ exists, then for every nonnegative integer $t$ there exists
+\[
+\BH(q^t(q+1),h).
+\]
+This method uses the same set of orthogonal Latin squares throughout and permits independent choices of cores for individual row blocks. For cases already covered by Fender or directly deducible from known square-order constructions and one-step order enlargement, we provide only a new recursive method and do not count them as new existence results.
+
+Section 2 introduces notation and preliminaries. Section 3 gives the two types of circulant block constructions, the specific existence results and equivalence classification. Section 4 studies structural necessary conditions. Section 5 develops recursive constructions and their applications. Section 6 concludes with directions for future work.
+\section{Notation and Preliminaries}
+Let $n,h$ be positive integers. Write $\zeta_h=\exp(2\pi\mathrm i/h)$, and let $\mu_h=\{\zeta_h^j:0\le j<h\}$ denote the multiplicative group of $h$-th roots of unity and $\Phi_h(X)$ the $h$-th cyclotomic polynomial. We write $\Z_n$ for the additive cyclic group modulo $n$ and $\F_q$ for the finite field with $q$ elements. The imaginary unit is $\mathrm i$ and $\F_q^\times$ denotes the multiplicative group of nonzero elements. For a matrix $A$, write $A^*$, $A^{\mathsf T}$ and $\bar A$ for its conjugate transpose, transpose and entrywise conjugate, respectively. Let $I_n$ and $J_n$ be the identity and all-one matrices of order $n$, and let $\mathbf1_n$ be the all-one column vector of length $n$. The Kronecker product and direct sum of matrices are denoted by $\otimes$ and $\oplus$. For a proposition $P$, let $[P]$ be its indicator function; for a set $S$, write $\mathbf1_S(x)=[x\in S]$. Translations and negations of sets modulo $n$ are taken in $\Z_n$. Multisets allow repeated elements, and equality of multisets means equality of the respective multiplicities.
+
+\subsection{Butson Hadamard Matrices and Equivalence}
+\begin{definition}[{\cite{Butson}}]\label{def:BH}
+We use the definition of $\BH(n,h)$ in the introduction. Here $n$ is the order and $h$ the order of the allowed roots of unity (the phase number; the individual roots need not all occur). The case $h=2$ corresponds to ordinary real Hadamard matrices.
+\end{definition}
+
+\begin{definition}[{\cite{ScarpisCH,Oster2022}}]\label{def:normalize}
+Two $\BH(n,h)$ matrices are monomially equivalent, or simply equivalent, if one can be transformed into the other by permutations of rows and columns and multiplication of rows and columns by elements of $\mu_h$. The equivalence relation in this paper does not additionally permit an automorphism of the coefficient group applied simultaneously or transposition. A Butson Hadamard matrix whose first row and first column consist entirely of ones is called normalized.
+\end{definition}
+
+\begin{definition}[{\cite{SzoThesis}}]\label{def:mono}
+A square matrix having exactly one nonzero entry in every row and column is called a monomial matrix. If its nonzero entries belong to $\mu_h$, it is unitary; left multiplication by such a matrix amounts to permuting rows and multiplying individual rows by $h$-th roots of unity.
+\end{definition}
+
+The submatrix obtained by deleting the first row and column of a normalized matrix is called its core. If $A=A^{\mathsf T}$, the matrix $A$ is symmetric; if $AA^*=A^*A$, the matrix $A$ is normal. The matrix $AA^*$ is the Gram matrix of its row vectors. A self-adjoint matrix $K$ is positive semidefinite if $x^*Kx\ge0$ for every column vector $x$.
+
+The rank of a matrix is the dimension of its image and is denoted by $\operatorname{rank}$; the operator norm is the matrix norm induced by the Euclidean norm.
+
+\subsection{Circulant Matrices and Finite Fields}
+\begin{definition}[{\cite{Gray}}]\label{def:circ}
+A matrix $A$ of order $n$ is circulant if its entries have the form $A_{ij}=a(j-i)$ ($i,j\in\Z_n$), where $a\colon\Z_n\to\mathbb C$. In this case $A$ is generated by its first-row function $a$. Its periodic autocorrelation is defined by
+\[
+R_a(t)=\sum_{x\in\Z_n}a(x+t)\overline{a(x)}\quad(t\in\Z_n).
+\]
+Suppose that on the same ordered set of $n$ rows, two disjoint ordered sets of $n$ columns form circulant matrices $A_{ij}=a(j-i)$ and $B_{ik}=b(k-i)$, respectively. We say that the two blocks have common circulant row indices. Their column indices may be chosen independently, whereas the row indices $i\in\Z_n$ must coincide.
+\end{definition}
+
+\begin{definition}[{\cite{Lidl}}]\label{def:chars}
+The additive and multiplicative characters of a finite field $\F_q$ are homomorphisms from the groups $(\F_q,+)$ and $(\F_q^\times,\cdot)$, respectively, to the multiplicative group of the unit circle. The character identically equal to one is trivial. If $q=p^e$, where $p$ is prime, every value of an additive character is a $p$-th root of unity.
+\end{definition}
+
+For an odd prime $p$, let $\omega=\zeta_p$. The vectors $e_s=(\omega^{si})_{i\in\F_p}$ ($s\in\F_p$) form an orthogonal Fourier basis. Circulant matrices are diagonalized in this basis; the Fourier support of a vector is the set of indices of its nonzero coefficients in this basis. We denote the image of a matrix by $\operatorname{im}$.
+
+\begin{definition}
+For a function $w\colon\Z_n\to\Z_h$, its difference multiplicities are
+$D_w(t,z)=\#\{j\in\Z_n:w(j+t)-w(j)=z\}$. For a prime modulus $p$ we also regard it as a function on $\F_p$. For an exponent matrix $(a_{ij})$, the exponent-difference multiplicity of two rows $i,j$ is $\#\{l:a_{il}-a_{jl}=z\}$; when each entry also has a sign $\epsilon_{il}\in\{1,-1\}$, weighting the count by $\epsilon_{il}\epsilon_{jl}$ gives the signed difference multiplicity. An equivalence invariant is a quantity preserved under the operations described in Definition \ref{def:normalize}.
+\end{definition}
+\subsection{Group Actions and Monomial Automorphisms}
+\begin{definition}
+Let a finite group $G$ act on a set $X$. The action is transitive if for every $x,y\in X$ there exists $g\in G$ such that $gx=y$. The set of all images of an element is its orbit, and the subgroup fixing that element is its point stabilizer. An action is faithful if only the identity fixes every point; it is regular if it is transitive and all point stabilizers are trivial. Burnside's lemma gives the number of orbits as the average of the numbers of fixed points of the group elements. The normalizer of a subgroup $K$ in $G$ is $N_G(K)=\{g\in G:gKg^{-1}=K\}$. For a prime $\ell$, a Sylow $\ell$-subgroup has order the largest power of $\ell$ dividing $|G|$. If a group $K$ acts on $G$ by automorphisms, the corresponding semidirect product is denoted by $G\rtimes K$. We shall use Cauchy's theorem, the Sylow theorems and the orbit--stabilizer formula.
+\end{definition}
+
+\begin{definition}\label{def:signaut}
+For an odd prime $p$, every element of $\mu_{2p}$ has a unique form $\epsilon\omega^a$, where $\epsilon\in\{1,-1\}$ and $a\in\F_p$. The corresponding sign matrix and exponent matrix consist respectively of the values $\epsilon,a$; the Hamming distance between two sign vectors is the number of positions in which they differ. For a square matrix $A$, its simultaneous row and column permutation group consists of permutation matrices $P$ satisfying $PAP^{\mathsf T}=A$. For $H\in\BH(n,h)$, a pair of monomial matrices $(U,V)$ (with nonzero entries in $\mu_h$) satisfying $UHV^*=H$ is a monomial automorphism. These pairs form a group under componentwise multiplication, denoted by $\Aut(H)$. Since $(\lambda I_n)H(\lambda I_n)^*=H$ for every $\lambda\in\mu_h$ and scalar matrices commute with every matrix,
+\[
+Z_h=\{(\lambda I_n,\lambda I_n):\lambda\in\mu_h\}
+\]
+is a central subgroup of $\Aut(H)$. The quotient $\Aut(H)/Z_h$ is called the monomial automorphism quotient group of $H$. Thus two automorphisms $(U,V)$ and $(U',V')$ belong to the same coset if and only if there exists $\lambda\in\mu_h$ with $U'=\lambda U$ and $V'=\lambda V$. Since $|Z_h|=h$, the quotient has order $|\Aut(H)|/h$.
+\end{definition}
+Let $\Z[\omega]$ denote the ring of cyclotomic integers generated by the integers and $\omega$. An algebraic integer is a root of a monic integer polynomial, and a rational algebraic integer is an integer. A Galois automorphism $\omega\mapsto\omega^v$ ($v\in\F_p^\times$) commutes with conjugation. It preserves matrix orthogonality identities and circulant structure but need not be a monomial equivalence transformation. The Frobenius map of a finite field of characteristic $\ell$ is $x\mapsto x^\ell$. In characteristic two, an alternating matrix is a symmetric matrix with zero diagonal and has even rank. An affine function $h\colon\F_p\to\F_p$ has the form $h(i)=ai+b$ ($a,b\in\F_p$). The direction determined by two points of a function graph is given, when nonvertical, by the slope $(h(i)-h(j))/(i-j)$.
+
+\subsection{Complex Conference Matrices, Orthogonal Latin Squares and Generalized Hadamard Matrices}
+\begin{definition}[{\cite{Dita11,EtTaoui23}}]\label{def:conf}
+A complex matrix $C$ of order $r$ with zero diagonal and all off-diagonal entries of modulus one satisfying $CC^*=(r-1)I_r$ is called a complex conference matrix $C$. We use only those whose off-diagonal entries lie in the prescribed root group $\mu_h$.
+\end{definition}
+
+\begin{definition}
+Let $S$ be a set of $q$ symbols. A square matrix $L$ of size $q\times q$ is a Latin square $L$ of order $q$ if each row and each column contains every element of $S$ exactly once. Two Latin squares of the same order are orthogonal if superposition gives each of the $q^2$ ordered symbol pairs exactly once. A set of $q-1$ mutually orthogonal Latin squares of order $q$ is complete.
+\end{definition}
+For a prime power $q$, use the symbol set $\F_q$. The squares $L_r(z,b)=b+rz$ ($r\in\F_q^\times$) form a complete set; orthogonality follows from the uniqueness of solutions of two linear equations with different slopes.
+
+\begin{definition}[{\cite{Jungnickel,Dawson,DD92}}]\label{def:GH}
+Let $\EA(q)=(\F_q,+)$. A group-valued matrix $E$ of order $kq$ is a generalized Hadamard matrix $E$, denoted by $\GH(kq;\EA(q))$, if the componentwise differences of any two distinct rows contain every element of $\F_q$ exactly $k$ times.
+\end{definition}
+If $q=p^e$, applying a nontrivial additive character to the entries of $\GH(kq;\EA(q))$ gives $\BH(kq,p)$. The converse need not hold.
+
+\subsection{Preliminary Results}
+For an odd prime $p$, we have $\Phi_p(X)=1+X+\cdots+X^{p-1}$. If integers $c_0,\ldots,c_{p-1}$ satisfy $\sum_z c_z\omega^z=0$, the degree of the minimal polynomial implies that all $c_z$ are equal. In particular, two exponent-multiplicity arrays giving the same root sum and the same coefficient sum agree entrywise. We will use this repeatedly to compare signed and unsigned difference multiplicities.
+
+\begin{prelemma}[{\cite{ScarpisCH,SzoThesis}}]\label{pre:closure}
+Let $H\in\BH(n,h)$. Then $H$ is equivalent to a normalized matrix. Every complete row other than the first (including its first entry) and every complete column other than the first (including its first entry) of a normalized matrix has sum zero. If $K\in\BH(m,h)$, then $H\otimes K\in\BH(nm,h)$; if $h\mid h'$, then $H\in\BH(n,h')$.
+\end{prelemma}
+These properties follow respectively from normalization by row and column operations, the multiplication formula for Kronecker products, and $\mu_h\subseteq\mu_{h'}$ (see \cite{SzoThesis}).
+
+\begin{prelemma}[{\cite{Gray}}]\label{pre:circ}
+Any two circulant matrices of the same order and their conjugate transposes commute. If $A_{ij}=a(j-i)$, then $(AA^*)_{ij}=R_a(j-i)$, where $R_a$ is as in Definition \ref{def:circ}.
+\end{prelemma}
+Commutativity follows because all circulant matrices are polynomials in the same cyclic shift permutation matrix. The second identity follows by the substitution $x=k-j$.
+
+\begin{prelemma}[{\cite{Lidl}}]\label{pre:chars}
+The sum of any nontrivial additive or multiplicative character of a finite field over its domain group is zero. The group $\F_q^\times$ is cyclic of order $q-1$, so for every $d\mid q-1$ there exists a multiplicative character of order $d$.
+\end{prelemma}
+
+\begin{prelemma}[{\cite{EtTaoui23}}]\label{pre:confchar}
+Let $\chi$ be a nontrivial multiplicative character of $\F_q^\times$, extended by $\chi(0)=0$. For any $b\in\F_q^\times$ we have
+\[
+\sum_{a\in\F_q}\chi(a)\overline{\chi(a+b)}=-1.
+\]
+\end{prelemma}
+The summand vanishes when $a=-b$; for any other $a$ it equals $\chi(a/(a+b))$. The map $a\mapsto a/(a+b)$ is a bijection from $\F_q\setminus\{-b\}$ to $\F_q\setminus\{1\}$; hence Lemma \ref{pre:chars} and $\chi(0)=0$ give $-\chi(1)=-1$.
+\begin{prelemma}[{\cite{SWX}}]\label{pre:square}
+Suppose $h$ has at least two distinct prime divisors, with $p_1,p_2$ the two smallest. If $\ell$ is a prime satisfying $\ell\ge(p_1-1)(p_2-1)-1$, then there exists $\BH(\ell^2,h)$.
+\end{prelemma}
+This is the direct specialization of the existence result for invariant matrices over elementary abelian groups in \cite{SWX} to the group $\EA(\ell^2)$.
+
+\section{Existence and Equivalence Classification}
+\subsection{\texorpdfstring{$\BH(58,10)$}{BH(58,10)}}
+Two-circulant block constructions can be found in \cite{Egan20,Egan23,CMS}. By taking the second generating row to be the entrywise cube of the first, we can express orthogonality conditions as intersection numbers of sets.
+\begin{lemma}\label{r16:df}
+Let $n$ be odd. Partition $\Z_n\setminus\{0\}$ into five sets $S_1,S_3,S_5,S_7,S_9$ closed under negation; empty sets are allowed. Set $a(0)=0$ and, whenever $x\in S_r$, set $a(x)=r$. Put $\zeta=\exp(2\pi i/10)$ and define
+\[
+A_{ij}=\zeta^{a(j-i)},\qquad B_{ij}=\zeta^{3a(j-i)},\qquad
+H=\begin{pmatrix}A&B\\-B^*&A^*\end{pmatrix}.
+\]
+Write $m(t)=\sum_r|S_r\cap(S_r-t)|$. Then $H\in\BH(2n,10)$ if and only if
+\begin{equation}\label{eq:df}
+m(t)=\frac{n-4}{5}+2\mathbf1_{S_5}(t)\quad(t\ne0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since circulant matrices and their conjugate transposes commute pairwise, the off-diagonal blocks of $HH^*$ vanish and its two diagonal blocks are both $AA^*+BB^*$. When $t\ne0$, the corresponding autocorrelation sum is
+$\sum_x(\zeta^{a(x+t)-a(x)}+\zeta^{3(a(x+t)-a(x))})$.
+By $a(-x)=a(x)$, the change of variable $x\mapsto-x-t$ sends exponent differences to their negatives, so we may sum their real parts. For the differences $d=0$, nonzero even numbers, 5, and all other odd numbers modulo 10, respectively, $\operatorname{Re}(\zeta^d+\zeta^{3d})$ equals $2,-1/2,-2,1/2$. When $d$ is nonzero and even, $\{d,3d,-d,-3d\}$ modulo 10 gives the four nonzero even residues; the corresponding roots sum to $-1$, whose half gives $-1/2$. Adding 5 to the exponent reverses both signs.
+
+Among the $n-2$ terms for $x\ne0,-t$, exactly $m(t)$ differences vanish and the remainder are nonzero even numbers. The other two differences are $\pm a(t)$. Thus the autocorrelation sum equals
+\[
+2m(t)-\frac{n-2-m(t)}2+1-5\mathbf1_{S_5}(t)
+=\frac{5m(t)-n+4-10\mathbf1_{S_5}(t)}2.
+\]
+The zero-shift sum is $2n$, which proves the claim.
+\end{proof}
+\begin{theorem}\label{thm:58}
+There exists $\BH(58,10)$.
+\end{theorem}
+\begin{proof}
+Take $n=29$ and let
+\begin{align*}
+S_1&=\pm\{1,3,8,11\},& S_3&=\pm\{2,14\},&
+S_5&=\pm\{4,10\},\\
+S_7&=\pm\{5,6\},& S_9&=\pm\{7,9,12,13\}.
+\end{align*}
+Multiplication by 12 interchanges $S_1,S_9$ and $S_3,S_7$, preserves $S_5$ and satisfies $12^2=-1\pmod{29}$. Representatives of the seven nonzero orbits are $1,2,3,4,6,8,16$; direct counting yields the corresponding total difference multiplicities $5,5,5,7,5,5,5$ (Table S1 of the supplement \cite{R17Supp}). Only the orbit represented by $t=4$ lies in $S_5$, and since $m(12t)=m(t)$, identity \eqref{eq:df} holds for all nonzero shifts. Lemma \ref{r16:df} gives the required matrix.
+\end{proof}
+
+\subsection{\texorpdfstring{$\BH(30,26)$}{BH(30,26)}}
+The order-18, phase-14 matrix described in version 1 of the public preprint \cite{CMS} contains circulant blocks of order seven with a four-row, four-column border. In our construction the correlation identity of two circulant blocks compensates for the border and allows one of the generating-row functions to be non-even.
+\begin{lemma}\label{lem:boundary}
+Let $p\ge11$ be an odd prime, $\omega=\zeta_p$, and $g\colon\F_p\to\F_p$ an even function satisfying $g(0)=0$. Suppose $j\mapsto g(j)+j$ is a permutation (by evenness so is $g(j)-j$), and $f\colon\F_p\to\F_p$ satisfies
+\begin{equation}\label{eq:fgdiff}
+D_f(t,z)+D_g(t,z)=2+2[z=g(t)]+2[z=-g(t)]-2[z=t]-2[z=-t]
+\end{equation}
+for all $t\ne0$ and $z\in\F_p$.
+Define three circulant matrices of order $p$ by
+\[
+F_{ij}=\omega^{f(j-i)},\qquad G_{ij}=\omega^{g(j-i)},\qquad D=G-2I_p.
+\]
+Let $V=(e_1,e_{-1})$ be the $p\times2$ matrix with $e_a=(\omega^{ai})_{i\in\F_p}$, and $U=V^{\mathsf T}$ the $2\times p$ matrix. Set
+\[
+P=\bmat{0&1\\1&0},\quad X=I_2+P,\quad Y=I_2-P,\qquad
+A=\bmat{X&U\\V&F},\quad B=\bmat{Y&-U\\-V&-D}.
+\]
+Then $H=\bmat{A&B\\B^*&-A^*}\in\BH(2p+4,2p)$.
+\end{lemma}
+\begin{proof}
+We have $V^*V=pI_2$, and $Q=VV^*/p$ is the orthogonal projection onto $\operatorname{im}V$. Both mappings $g(j)\pm j$ are permutations, since $g(-j)=g(j)$, so $Ge_s=e_s\sum_j\omega^{g(j)+sj}=0$ ($s=1,-1$). By normality of $G$ we get $G^*V=0$, and thus $DV=D^*V=-2V$. Multiplying \eqref{eq:fgdiff} by $\omega^z$ and summing over $z$ gives, at nonzero shift $t$, the entry of $FF^*+GG^*$ equal to $2(\omega^{g(t)}+\omega^{-g(t)})-2(\omega^t+\omega^{-t})$. Using $DD^*=GG^*-2(G+G^*)+4I_p$ and evenness of $g$, the off-diagonal entries of $FF^*+DD^*$ are $-2(\omega^t+\omega^{-t})$ and its diagonal entries are $2p$, that is,
+\begin{equation}\label{eq:boundarygram}
+FF^*+DD^*=(2p+4)I_p-2pQ.
+\end{equation}
+On $\operatorname{im}V$, both the right-hand side and $DD^*$ restrict to $4I$, hence $FF^*V=0$. Since $FF^*$ is positive semidefinite, $F^*V=0$; because $F$ is a normal circulant matrix, $FV=0$. From $V^*=PU$ we get $UF=UF^*=0$ and $UD=UD^*=-2U$.
+
+By $XY=YX=0$ and commutativity of circulant matrices, the four blocks of $AB-BA$ are respectively $0$, $U(F-D)-2U=0$, $2V-(F-D)V=0$ and $DF-FD=0$. Using $UU^*=V^*V=pI_2$ and $X^2+Y^2=4I_2$, the diagonal blocks of $AA^*+BB^*$ are $(2p+4)I_2$ and $2VV^*+FF^*+DD^*$, and the upper-right block is $2PV^*+U(F^*+D^*)=0$. Similarly $A^*A+B^*B$ has the same diagonal blocks (since $U^*U=VV^*$ and $F,D$ are normal), and its upper-right block is $2PU+V^*(F+D)=0$. By \eqref{eq:boundarygram}, both Gram sums equal $(2p+4)I_{p+2}$. Hence $HH^*=(2p+4)I_{2p+4}$, and every entry belongs to $\mu_{2p}$.
+\end{proof}
+
+\begin{theorem}\label{BH-auto-8}
+There exists $\BH(30,26)$.
+\end{theorem}
+\begin{proof}
+Take $p=13$. Let $f,g\colon\F_{13}\to\F_{13}$ be even functions with $f(0)=g(0)=0$ and other values given by the following table:
+\[
+\begin{array}{c|rrrrrr}
+j&1&2&3&4&5&6\\\hline
+f(j)&3&5&9&1&6&2\\
+g(j)&6&12&5&2&4&10
+\end{array}
+\]
+In the order $j=0,1,\ldots,12$, the values of $g(j)+j$ are
+\[
+(0,7,1,8,6,9,3,4,12,11,2,10,5),
+\]
+and hence form a permutation. By evenness, $D_f(t,z)+D_g(t,z)$ is invariant under independently negating $t,z$. Direct counting verifies \eqref{eq:fgdiff} for $1\le t\le6,\ 0\le z\le6$ (Table S2 of the supplement \cite{R17Supp}); the same identity for the remaining $t,z$ follows by the stated symmetries. Thus the matrix $H$ constructed in Lemma \ref{lem:boundary} has order $2p+4=30$, entries in $\mu_{26}$ and $HH^*=30I_{30}$.
+\end{proof}
+This settles the $p=13$ case of the conjecture in version 1 of the public preprint \cite{CMS}.
+
+We classify only the family of order-30 matrices specified in Lemma \ref{lem:boundary}, including its prescribed border completion, not every matrix of order 30 containing two circulant submatrices. See \cite{Orderly} for known classification methods for small parameters and \cite{Oster2022} for the distinction between equivalence relations. We use exhaustive function enumeration, realizable monomial equivalence transformations and integer invariants.
+\begin{theorem}\label{thm:1040}
+For $p=13$, fix $g(0)=0$, take $g$ even, require $j\mapsto g(j)+j$ to be a permutation, and set $f(0)=f(1)=0$. There are exactly 24 ordered function pairs satisfying \eqref{eq:fgdiff}. Replacing each $f(j)$ by $f(j+t)+c$ ($t,c\in\F_{13}$) yields 4056 distinct function pairs, which construct matrices via Lemma \ref{lem:boundary}. These matrices fall into exactly 1040 equivalence classes under Definition \ref{def:normalize}. Consequently, $\BH(30,26)$ has at least 1040 equivalence classes.
+\end{theorem}
+\begin{proof}
+Let $m=(p-1)/2$. Successively assign $g(i)=g(-i)=a$ ($1\le i\le m$), requiring all $a+i,a-i$ to be nonzero and pairwise distinct; this is equivalent to the required permutation condition. For each completed $g$, subtract $D_g(t,z)$ from the right-hand side of \eqref{eq:fgdiff} and denote the resulting integer array by $R(t,z)$. A negative entry excludes this $g$. By $D_w(-t,z)=D_w(t,-z)$, it suffices to initialize the array for $1\le t\le m$ and fill the remaining entries by symmetry. For each retained $g$, first set $f(0)=f(1)=0$, subtract one from each of $R(1,0)$ and $R(p-1,0)$, and discard the branch if a negative entry occurs. Then successively set $f(i)=x$ beginning at $i=2$. For each already assigned $j<i$, subtract one from $R(i-j,x-f(j))$ and $R(j-i,f(j)-x)$, backtracking whenever a negative entry occurs. Every ordered pair of distinct positions is counted once, and for each nonzero $t$ the target multiplicity sum is $p$. Therefore every residual vanishes upon complete assignment; conversely no solution is pruned. Two independent integer enumerations both yield 24 normalized function pairs (Table S3, branch $p=13,k=0$, in the supplement \cite{R17Supp}).
+
+We show next that this normalization omits no solution and uniquely recovers its translation orbit. The permutation condition excludes $g(1)=\pm1$. By evenness, the involution $j\mapsto-j-1$ sends $g(j+1)-g(j)$ to its negative, and its unique fixed point gives a zero difference, so $D_g(1,0)$ is odd. The right-hand side of \eqref{eq:fgdiff} is even; hence $D_f(1,0)$ is a positive odd number, and some adjacent positions $t,t+1$ satisfy $f(t)=f(t+1)$. Replacing $f(j)$ by $f(j+t)-f(t)$ does not change any difference multiplicity, so every solution can be normalized to $f(0)=f(1)=0$. Among the 24 normalized solutions found by the exhaustive enumeration, $g(1)=6,7$ each occurs 12 times; the program asserts $g(1)\ne0,\pm1$ for every solution. Since normalization does not change $g$, this conclusion applies to every solution. For $t=1,z=0$ the right-hand side really is 2, so the two positive odd numbers $D_f(1,0),D_g(1,0)$ are both one. Thus the adjacent equal-value positions are unique, as are the translation and additive-constant normalization. Each normalized solution yields $13^2$ distinct function pairs, and different normalized solutions have disjoint recovery sets, giving 4056 in total. Each pair produces a matrix satisfying Lemma \ref{lem:boundary}, whose generating rows for $F,D$ uniquely determine the pair, so the matrices are also distinct.
+
+Define $f^-(j)=f(-j)$. The two transformations
+\[
+(g,f)\longmapsto(g,f^-),\qquad (g,f)\longmapsto(-g,-f^-)
+\]
+preserve the construction family and are realized by row and column equivalence operations. First, $D_{f^-}(t,z)=D_f(t,-z)$, while the right-hand side of \eqref{eq:fgdiff} and $D_g$ are symmetric in $z$. The function $-g$ remains even and $-g(j)+j$ is a permutation, so both transformations preserve all the conditions on the functions. Let $R$ be the permutation matrix negating the field indices, $M=\operatorname{diag}(P,R)$ and $M_0=\operatorname{diag}(P,I_p)$ (where $P$ is as in Lemma \ref{lem:boundary}). The first transformation is realized by $\operatorname{diag}(M,M)H\operatorname{diag}(M,M)^{\mathsf T}$. For the second, interchange the two large block rows and columns, multiply the first large block row and the second large block column by $-1$, obtaining $\bmat{A^*&B^*\\B&-A}$; then simultaneously permute rows and columns via $\operatorname{diag}(M_0,M_0)$. By $V^*=PU$ and $U^*=VP$ the border is restored, while the generating-row functions become $-g,-f^-$. The two involutions commute and generate a group of order four; all operations used are monomial equivalences. The two elements that change the sign of $g$ have no fixed points (since $g$ is not identically zero, which can also be checked by the enumeration); there are 104 function pairs with $f=f^-$. Burnside's lemma gives $(4056+104)/4=1040$ orbits, so there are at most 1040 classes.
+
+To prove inequivalence, let $\xi=\zeta_{26}$. For distinct rows $i,j$ define the exponent-difference multiplicity and its cyclic autocorrelation by
+\[
+b_{ij}(z)=\#\{l:H_{il}\bar H_{jl}=\xi^z\},\quad
+q_{ij}(k)=\sum_{z\in\Z_{26}}b_{ij}(z)b_{ij}(z+k)\quad(0\le k\le13).
+\]
+Let $q_{ii}$ be the zero vector. Multiplying a row by a root of unity cyclically shifts $b_{ij}$, while column multiplications by roots of unity cancel in the quotient. Column permutations preserve the difference multiplicities, and $q_{ij}=q_{ji}$. For each $i$, sort the $30$ vectors $(q_{ij}(k))_{k=0}^{13}$ lexicographically; then lexicographically sort the $30$ resulting lists. This yields an invariant under Definition \ref{def:normalize}. Section S2 of the supplement \cite{R17Supp} gives two integer checks: the 4056 matrices yield 1040 distinct lists, of which 52 occur twice and 988 occur four times. Each distinct list represents a different equivalence class. Combining this with the upper bound gives exactly 1040 classes.
+\end{proof}
+An example in which $f$ is not even is
+\[
+\begin{aligned}
+(g(1),\ldots,g(6))&=(6,1,5,2,9,3),\\
+(f(0),\ldots,f(12))&=(0,0,4,0,7,10,12,5,2,0,11,6,8).
+\end{aligned}
+\]
+$g(0)=0$, with the remaining entries determined by evenness.
+
+\section{Structural Necessary Conditions for \texorpdfstring{$\BH(2p+4,2p)$}{BH(2p+4,2p)}}
+Section 3 constructs the case $p=13$ using difference multiplicities. In this section we derive structural restrictions from orthogonality: first determining the sign matrix and symmetric block form, then studying circulant submatrices and transitivity of diagonal blocks, and finally restricting the automorphism group of matrices of order 38. The following results do not concern unrestricted nonexistence.
+\subsection{Sign matrices and symmetric block forms}
+Reference \cite{PowerProj} studies power projections and Gram structures of $3p$-phase matrices. Let $p\ge11$ be an odd prime, $m=p+2$, $N=2m$ and $\omega=\zeta_p$, and write the entries as $\epsilon_{ij}\omega^{a_{ij}}$ according to Definition \ref{def:signaut}.
+
+\begin{lemma}\label{lem:sign}
+If $H\in\BH(N,2p)$, its sign matrix can be transformed by equivalence operations into one of the following:
+\begin{equation}\label{eq:signforms}
+J_N-2I_N,\qquad
+\begin{pmatrix}J_m-2I_m&J_m\\J_m&2I_m-J_m\end{pmatrix}.
+\end{equation}
+For any two distinct rows $i,j$ in the same group, the exponent-difference multiplicities satisfy
+\begin{equation}\label{eq:signcounts}
+D_{ij}(z)=2+2[z=\alpha]+2[z=\beta],
+\end{equation}
+where $\alpha,\beta$ are the exponent differences at the two corresponding columns where the row signs disagree. The same conclusion holds for columns.
+\end{lemma}
+\begin{proof}
+The inner product of distinct rows is zero, so the signed multiplicities grouped by exponent differences are constant (by $\Phi_p(X)=1+X+\cdots+X^{p-1}$). The sign-row inner product is $0$ or $\pm2p$, since it is an even multiple of $p$ and its absolute value does not exceed $N$. Group rows according to the parity of their number of negative signs. Within a group the sign-row distance is 2 or $N-2$, and between groups it is $m$. Individual row negations can make each other row in a group have distance 2 from a fixed row. Any pair then has distance at most 4, hence exactly 2.
+For a group containing at least five rows, the two-element sets of positions differing from the fixed row intersect pairwise; four or more distinct pairwise intersecting two-element sets have a common point. Indeed, if $\{a,b\},\{a,c\}$ intersect and another set omits $a$, it must equal $\{b,c\}$; no fourth distinct two-element set intersects all three. Negating the reference row at that common point produces a common sign vector, and each row differs from it at a distinct single position.
+If there is only one group, column negations make the common vector all ones, and row and column permutations yield the first form. If both groups are nonempty and one has at most four rows, normalize the larger group's common vector to all ones. Each sign row $b$ in the smaller group is orthogonal to every row in the larger group, hence $\sum_l b_l=2b_i$ holds at all negation positions $i$ of the larger group. At least $N-4$ positions have the same sign, whereas the same equation requires at most $m+1$ such positions, a contradiction.
+If both groups have at least five rows, let their common sign vectors be the all-one vector and $b$, with negation position sets $I,K$. For $i\in I,j\in K$ and $i\ne j$, orthogonality gives $\sum_l b_l=2(b_i+b_j)$, so $b$ is constant separately on $I,K$. If the sets intersect, these constants coincide, and orthogonality of the two corresponding rows at the intersection requires $\sum_l b_l=0$, a contradiction. Thus $I,K$ are disjoint. The total number of rows is $N$ and negation positions are distinct within each group, so $I,K$ partition all positions. If the constants coincide, $b$ is constant and $\sum_l b_l=2(b_i+b_j)$ requires $N=4$, a contradiction. Thus the constants are opposite, and the same equality $\sum_l b_l=0$ gives equal group sizes. Permutations within groups and whole-group negations yield the second form. For two normalized rows in the same group the sign product has exactly two negative entries, and the signed multiplicities are all 2 (their sum is $2p$), giving \eqref{eq:signcounts}. Transposition establishes the column assertion. In the second form the upper and lower $m$ rows are called the two groups; the $m$ columns corresponding to their diagonal positions are called their corresponding columns. The first form has one group.
+\end{proof}
+
+\begin{lemma}\label{lem:sym}
+In the first sign form, multiplying rows and columns by $p$-th roots of unity can make the exponent matrix symmetric. In the second form, it can be transformed into
+\[
+H=\begin{pmatrix}A&B\\B^*&-A_2\end{pmatrix},
+\quad A=A^{\mathsf T},\quad A_2=A_2^{\mathsf T},\quad AB=BA_2^*,
+\]
+and $AA^*,A_2A_2^*,BB^*,B^*B$ are all real matrices.
+\end{lemma}
+\begin{proof}
+First make the diagonal exponents zero, and let $R_i$ denote the exponent sum of row $i$. For distinct rows $i,j$ in the same group, multiplying \eqref{eq:signcounts} by $z$ and summing in $\F_p$ gives $R_i-R_j=2(a_{ij}-a_{ji})$. Subtracting exponent $R_i/4$ from row $i$ and adding it to column $i$ gives $a'_{ij}-a'_{ji}=a_{ij}-a_{ji}-(R_i-R_j)/2=0$ within the group, while preserving zero diagonal exponents. Since $N\equiv4\pmod p$, the new row sum
+\[
+R_i'=R_i-NR_i/4+\sum_j R_j/4=\sum_j R_j/4
+\]
+in $\F_p$ is independent of $i$.
+For the second form denote the four exponent blocks by $a,b,c,d$ and their row sums by $a_i,b_i,c_j,d_j$, and write $a_i+b_i=L$ and $c_j+d_j=M$. For rows from different groups all signed exponent-difference multiplicities are zero. Taking the first moment and using the total row sums gives
+\[
+a_i-b_i-c_j+d_j+2(b_{ij}+c_{ji})=0,qquad
+b_{ij}+c_{ji}=b_i+c_j-(L+M)/2.
+\]
+Simultaneously add exponent $-b_i/2$ to upper-group rows and corresponding columns, and $-c_j/2+(L+M)/4$ to lower-group rows and corresponding columns, so that the off-diagonal blocks become conjugate transposes while preserving the symmetry of the diagonal blocks. From $HH^*=H^*H=NI_N$, the upper-right block gives $AB=BA_2^*$; comparison of upper-left and lower-right diagonal blocks gives $AA^*=A^*A$ and $A_2A_2^*=A_2^*A_2$, respectively. Symmetric matrices satisfy $A^*A=\overline{AA^*}$, so $AA^*,A_2A_2^*$ are real, and consequently $BB^*,B^*B$ are real as well.
+\end{proof}
+
+\subsection{Restrictions on circulant submatrices}
+\begin{lemma}[Consequence of \cite{Directions}]\label{lem:sparse}
+Let $p\ge11$ be prime and $h\colon\F_p\to\F_p$. If the Fourier support of the vector $(\omega^{h(i)})_{i\in\F_p}$ has size at most five, then $h$ is affine.
+\end{lemma}
+\begin{proof}
+At least $p-5$ values of $s$ satisfy $\sum_i\omega^{h(i)-si}=0$. By $\Phi_p(X)=1+X+\cdots+X^{p-1}$ the exponents of these $p$ terms each occur once, so $i\mapsto h(i)-si$ is a permutation. Equivalently, no line joining distinct points of the graph $\{(i,h(i)):i\in\F_p\}$ has slope $s$. Thus the graph determines at most five slopes. Translate the point set to contain the origin, preserving its directions. Reference \cite{Directions} with $q=p$ shows that $p$ noncollinear points over a prime field determine at least $(p+3)/2$ directions. The graph has no vertical direction and $(p+3)/2>5$, so its points are collinear. Hence $h(i)=ai+b$.
+\end{proof}
+
+\begin{lemma}\label{lem:circnormal}
+Let $p\ge11$ be an odd prime. Suppose $H\in\BH(2p+4,2p)$ contains two circulant matrices of order $p$ on a common ordered set of $p$ rows and two disjoint ordered sets of $p$ columns, with a common cyclic row indexing. Then equivalence operations put the complete matrix into the sign form of Lemma \ref{lem:sign}, with the selected rows represented by $[D\ F\ U]$, where
+\[
+D=G-2I_p,\quad G_{ij}=\omega^{g(j-i)},\quad F_{ij}=\omega^{f(j-i)},\quad g(0)=0,\quad g(-i)=g(i).
+\]
+The selected rows lie in the first group, the columns of $D$ are their corresponding columns, and each of the four columns of $U$ is a nonzero scalar multiple of a Fourier basis vector. Their four slopes sum to zero, where the slope is the index $s$ of $e_s$.
+\end{lemma}
+\begin{proof}
+For each nonzero shift $t$, some two rows separated by $t$ are in the same group, since otherwise groups alternate on a cycle of odd length. The sign distance $d(t)$ in the two circulant blocks is independent of the initial row. The full same-group distance is 2 or $N-2$, hence $d(t)\le2$ or $d(t)\ge2p-2$. The full between-group distance is $p+2$, which after deleting four columns lies in $[p-2,p+2]$, disjoint from both ranges. Thus all $p$ selected rows belong to one group. Let $v$ be the concatenated sign generating rows of the two circulant blocks, and $\tau_t$ simultaneously shift both blocks cyclically. Let $\delta(t)\in\{1,-1\}$ be such that $\tau_t v$ and $\delta(t)v$ have distance at most 2. This sign is unique. Since shifting preserves distance, $\tau_{t+u}v$ and $\delta(t)\delta(u)v$ have distance at most 4; if the sign differed from $\delta(t+u)$, that distance would be at least $2p-2>4$. Therefore $\delta$ is a homomorphism from $\Z_p$ to $\{1,-1\}$ and is identically 1. The sign distance within the two circulant blocks is at most 2. The full distance between selected rows is at most 6, and the same-group distance is 2 or $N-2$, so it is exactly 2.
+
+Every nonconstant sign generating row has distance at least 2 from any nonzero shift (otherwise the sequence is constant); hence at most one circulant block has nonconstant signs. If both are constant, Lemma \ref{lem:sign} implies that the distinct negation positions of the same-group rows lie among four columns, contradicting $p>4$. Every nonzero shift of the unique nonconstant block has distance 2, so each column of $U$ has constant signs on the selected rows. If that block has $r$ negative entries, summing distances over nonzero shifts gives $2r(p-r)=2(p-1)$, hence $r=1$ or $p-1$. A global negation, cyclic column shift and interchange of blocks place the unique negative sign on the main diagonal. The selected rows already have pairwise distance 2, so normalization in Lemma \ref{lem:sign} can only apply a common row-sign multiplier to them. In each column the majority sign of the selected rows uniquely determines the column-sign multiplier normalizing the common vector to all ones. Thus the two circulant blocks and the positive signs of the four columns can be retained in the sign normal form of the complete matrix, merely by adjusting the corresponding columns of the selected rows and remaining indices consistently. Multiply all $p$ columns of the nonconstant block by a common $p$-th root to make the diagonal exponents zero. With the notation $F,G,D$ of Lemma \ref{lem:boundary}, the selected row matrix becomes
+\[
+[D\ F\ U],\qquad D=G-2I_p,\quad G_{ij}=\omega^{g(j-i)},\quad
+F_{ij}=\omega^{f(j-i)},\qquad g(0)=0.
+\]
+If the selected rows originally belong to the second group, interchange the groups and negate whole row and column groups to restore the form of Lemma \ref{lem:sign}. The selected rows lie in the first group (the first sign form has only one group), and their corresponding columns are the columns of $D$. Since $UU^*=NI_p-DD^*-FF^*$ is circulant with rank at most 4, its image is spanned by at most four Fourier basis vectors. By $\operatorname{im}U=\operatorname{im}(UU^*)$, Lemma \ref{lem:sparse} shows that each column of $U$ is a scalar multiple of $e_s$. We call this index $s$ its slope.
+
+Take the first moment in \eqref{eq:signcounts} and compare rows $i,i+t$. The row exponent sums of the two circulant blocks are each constant, so if the four column slopes sum to $L$, then $-tL=2(g(t)-g(-t))$. Take $\lambda=-L/4$. Add exponent $\lambda i$ to each selected row $i$ and subtract exponent $\lambda j$ from column $j$ of the two circulant blocks. Then $g(t)$ is replaced by $g(t)-\lambda t$ and becomes even; $f$ undergoes the same linear adjustment, all four slopes increase by $\lambda$, and their sum is zero. The operation preserves signs and circulant structure.
+
+\end{proof}
+\begin{lemma}\label{lem:circborder}
+Let $p\in\{11,13,17,19,23\}$ and suppose the normalization conditions of Lemma \ref{lem:circnormal} hold. Then the complete matrix has the second sign form, the corresponding columns of the two remaining upper-group rows both lie in $U$, and multiplication by a nonzero exponent makes the four slopes of $U$ equal to $1,1,-1,-1$.
+\end{lemma}
+\begin{proof}
+In the second sign form there are two unselected upper-group rows. First show that their corresponding columns both lie in $U$. Denote the exponents of these two columns on the selected rows by $h_1(i),h_2(i)$. Before the first symmetrization in Lemma \ref{lem:sym}, multiply only unselected rows by suitable $p$-th roots to make their diagonal exponents zero. The selected rows already have zero diagonal exponents and equal row sums (the four boundary slopes sum to zero), so the first symmetrization adds a common exponent to these rows and subtracts it from corresponding columns, preserving $D$. Each other column changes on the selected rows only by a constant, preserving its inter-row differences and slope. Put $j=i+t$, $u=h_1(i)-h_1(j)$, $v=h_2(i)-h_2(j)$ and $C_t=(DD^*)_{ij}\in\mathbb R$. The upper-group row sums are constant, as are the row sums of $D$, so the difference between the row adjustments in the second symmetrization is $(u+v)/2$. Since $AA^*$ is real,
+\[
+\omega^{(u+v)/2}(C_t+\omega^u+\omega^v)\in\mathbb R.
+\]
+If $u+v\ne0$, put $w=(u+v)/2$. Then $\omega^u+\omega^v=\omega^w(\omega^{(u-v)/2}+\omega^{-(u-v)/2})$. Subtract the conjugate of the preceding equation and divide by $\omega^{(u+v)/2}-\omega^{-(u+v)/2}$ (nonzero when $w\ne0$). Using $(\omega^{2w}-\omega^{-2w})/(\omega^w-\omega^{-w})=\omega^w+\omega^{-w}$, we obtain
+$C_t=-(\omega^u+\omega^{-u}+\omega^v+\omega^{-v})$.
+For fixed $t$ all pairs having nonzero sum yield the same four-element multiset $M_t=\{u,-u,v,-v\}$ (equal sums of equally many roots have equal multiplicities).
+If at least one column is in $F$, then $h_1+h_2$ cannot be constant. If one column is in $F$ and one in $U$, the latter has affine exponents, so constant sum forces $f$ to be affine. If both lie in $F$, a constant sum gives $f(x+d)=c-f(x)$, with $d\ne0$, hence $f(x+2d)=f(x)$; since $p$ is an odd prime, $f$ is constant. Both cases give $F_{ij}=\omega^{a(j-i)+b}$, an outer product of two vectors with unimodular entries and hence operator norm $p>\sqrt N$, contradicting that it is a submatrix of $H$.
+Fix any nonzero $t$. If all $i$ satisfy $u+v=0$, then $h_1+h_2$ is invariant under addition of $t$; as $p$ is prime, this function is constant. Thus some $i$ gives $u+v\ne0$. If both columns lie in $F$, then $u,v$ are entries of the same difference sequence a fixed nonzero distance apart; if one is outside $M_t$, the other must be its negative and also outside $M_t$. Traversing all $p$ positions along this distance contradicts the existence of a pair with nonzero sum. Hence the difference sequence takes at most four values. If only one column is in $F$, the difference of the other is constant, so the former difference sequence takes at most five values. Yet orthogonality of the selected rows gives $C_t+(FF^*)_{ij}+\sum_s\omega^{-st}=0$ (where $s$ runs through the four column slopes with multiplicity), showing that the difference multiplicities of $F$ are one at every field element, plus $M_t$, minus the four boundary exponents. There are at least $p-4>5$ distinct values, a contradiction. Therefore both columns are in $U$.
+
+Let $\sigma_s,\tau_s$ be the eigenvalues of $D,F$ on $e_s$, and let $k_s$ be the multiplicity of slope $s$. Row orthogonality yields
+\begin{equation}\label{eq:spectrum}
+|\sigma_s|^2+|\tau_s|^2=N-pk_s.
+\end{equation}
+Thus $k_s\le2$. When $k_s=0$, we prove $\tau_s\ne0$. Otherwise $\sigma_s\bar\sigma_s=N$. Write $\sigma_s=\sum_{a=0}^{p-1}c_a\omega^a$, where the coefficient sum is $p-2$, and all coefficients other than $c_0\ge-1$ are nonnegative. For $p=11,13,17,19,23$ take respectively $(\ell,b)=(2,5),(2,6),(2,4),(2,9),(5,11)$; then $\ell\mid N$ and $\ell^b\equiv-1\pmod p$. Evaluating at every primitive $p$-th root in an algebraic closure of characteristic $\ell$ identifies conjugation with the $\ell^b$-th power of Frobenius, so the image of $\sigma_s$ is zero. Since $\ell\ne p$ the primitive roots are distinct; the coefficient polynomial, of degree at most $p-1$, must be a scalar multiple of $1+X+\cdots+X^{p-1}$. Hence all $c_a$ are equal modulo $\ell$. In the first four cases take $c$ representing the common residue class and use $\sum_a\omega^a=0$ to obtain $\sigma_s=\sum_a(c_a-c)\omega^a\in2\Z[\omega]$. This makes $N/4$ a rational algebraic integer, but $N\equiv2\pmod4$, a contradiction. In the last case $23c_a\equiv21\pmod5$, i.e. $c_a\equiv2\pmod5$. As $c_0\ge-1$ and the remaining $c_a\ge0$, each $c_a\ge2$, contradicting the coefficient sum 21.
+
+No two columns of the boundary block $U$ belonging to the same corresponding-column group can have the same slope. Otherwise their exponent difference on the $p$ selected rows is constant with multiplicity at least $p\ge11$, contradicting the column-difference multiplicity bound 6 from Lemma \ref{lem:sign}. Choose a column of $U$ whose corresponding row lies in the same group as the selected rows, with slope $a$ (all four qualify in the first sign form; two qualify in the second form as shown above). As before, make other diagonal exponents zero using only unselected rows, then perform the first symmetrization in Lemma \ref{lem:sym}. The selected rows have equal row sums, so $D$ is preserved and the slopes of columns in $U$ are unchanged. By symmetry the exponents of the unselected same-group row on the corresponding columns of $D$ equal those of the associated column of $U$, so give a scalar multiple of $e_a$. The adjusted $F$ on selected rows is $F\Lambda$, where $\Lambda$ is diagonal with nonzero entries in $\mu_p$ (the common phase of selected rows is also absorbed into $\Lambda$). Multiplying the conjugate transpose of the corresponding row vector by $\Lambda$ absorbs these column phases and retains the original circulant matrix $F$ for the inner product. The row has all positive signs on corresponding columns of $F$ (in the first sign form its negative position is in $U$). Denote the conjugate transpose with the column phases absorbed by $y$; its entries belong to $\mu_p$. Orthogonality to the $p$ selected rows gives
+\[
+cDe_{-a}+Fy+\sum_{s\in E} c_se_s=0,
+\]
+Here $E$ is the multiset of four slopes and $c,c_s$ are nonzero; $c_s$ is indexed by individual columns rather than combined by common slopes, so the sum of coefficients of repeated slopes may be zero. Since $\tau_s\ne0$ when $k_s=0$, the Fourier support of $y$ lies in $E\cup\{-a\}$. Lemma \ref{lem:sparse} implies that $y$ is a scalar multiple of a single $e_s$. If the four slopes are distinct, the first two terms cancel at most two of them, a contradiction. If they are $a,a,b,c$ with the three values distinct, take slope $a$ belonging to a corresponding column in the same group (the two columns of equal slope belong to different groups). To cancel $b,c$, one needs $-a=b$ or $-a=c$, contradicting $2a+b+c=0$. Thus the four slopes are $a,a,-a,-a$ with $a\ne0$. Applying the Galois automorphism $\omega\mapsto\omega^{a^{-1}}$, which commutes with conjugation and preserves signs, orthogonality and circulant structure (no monomial equivalence claim is needed here), gives $E=\{1,1,-1,-1\}$. The first sign form is now impossible because all its four columns belong to the same group.
+
+\end{proof}
+\begin{theorem}\label{thm:twocirc}
+If $p\in\{11,17,19,23\}$, no matrix $\BH(2p+4,2p)$, after any equivalence transformation, can simultaneously contain two circulant submatrices of order $p$ on the same selected ordered $p$ rows and two disjoint ordered $p$ columns with a common cyclic row indexing.
+\end{theorem}
+\begin{proof}
+Suppose such two circulant submatrices exist with a common cyclic row indexing. Use the notation of Lemmas \ref{lem:circnormal} and \ref{lem:circborder}. Then $D=G-2I_p$. For a nonzero shift $t$, the four slopes are twice each of $1,-1$, so the corresponding entry of $UU^*$ is $2(\omega^t+\omega^{-t})$. Comparing coefficients of roots of unity in $DD^*+FF^*+UU^*=NI_p$ and using evenness of $g$ gives
+\[
+D_g(t,z)+D_f(t,z)-2[z=g(t)]-2[z=-g(t)]+2[z=t]+2[z=-t]
+\]
+independently of $z$. Summing over $z$ yields $2p$, so every term equals 2, namely \eqref{eq:fgdiff} in Section 3. The permutation conditions of Lemma \ref{lem:boundary} are only assumptions for a sufficient construction; here we use only necessary conditions without assuming $g(j)+j$ is a permutation. For $z\in\F_p$ let $G_z,F_z$ be the multiplicities of values of $g(j)+j,f(j)+j$ and put $s_z=G_z-2[z=0]$. On $e_1$ the eigenvalues of the circulant matrices are $\sum_z s_z\omega^z$ and $\sum_z F_z\omega^z$; Equation \eqref{eq:spectrum} at $s=1$ gives a sum of squared absolute values equal to 4. Let $c_z$ be the exponent-difference coefficients of $|\sigma_1|^2+|\tau_1|^2$, so $c_0=\sum_z(s_z^2+F_z^2)$. By $\sum_z c_z\omega^z=4$ all $c_z-4[z=0]$ are equal, and their sum is $(p-2)^2+p^2-4=2p(p-2)$. Thus $c_0=2(p-2)+4=2p$, hence
+\[
+\sum_z(s_z-1)^2+\sum_z(F_z-1)^2=4.
+\]
+The first group's deviations sum to $-2$ and the second group's to zero. The nonzero deviations of the first group can only be $(-2)$, $(-1,-1)$ or $(1,-1,-1,-1)$. The last possibility exhausts the squared sum 4, hence each $F_z=1$. Translate the positive deviation to zero to get $|1-\omega^a-\omega^b-\omega^c|^2=4$ for distinct nonzero $a,b,c$. Expanding the squared modulus, the nonconstant terms are the root sum of the three pairs of directed differences minus the root sum of $\pm a,\pm b,\pm c$; the coefficient sum is zero. Comparing multiplicities gives the multiset equality
+\[
+\{\pm(a-b),\pm(b-c),\pm(c-a)\}=\{\pm a,\pm b,\pm c\}.
+\]
+The three directed differences sum to zero, so there are signs with $\pm a\pm b\pm c=0$. If $a+b=c$ or a permutation holds, then $b-c=-a$ and $c-a=-b$. Removing $\pm a,\pm b$ from both multisets gives $a-b=\pm c$, a contradiction since $a,b\ne0$ and $p$ is odd. If $a+b+c=0$, equality of the sums of squares on either side gives $a^2+b^2+c^2=0$, so the three are roots of $X^3-abc$. Its discriminant $-27(abc)^2$ equals $(abc)^2$ by the multiset equality, contradicting $p\ge11$.
+Also $g(0)=0$ yields $G_0\ge1$, hence $s_0-1=G_0-3\ge-2$, and $s_z-1=G_z-1\ge-1$ for $z\ne0$. Excluding the branch with a positive deviation, the first group has deviations only $(-2)$ or $(-1,-1)$, so $G_z\le1$ for $z\ne0$ and $G_0\in\{1,2,3\}$. Let $k=G_0-1$. By evenness, the set $L=\{x\ne0:g(x)=x\}$ has size $k$. If $L=\{x,y\}$, evenness of $g$ and the fact that $p$ is an odd prime imply $y\ne-x$. Set $t=x-y$; then $D_g(t,t)>0$, and \eqref{eq:fgdiff} forces $t$ or $-t$ to belong to $L$, so $x=2y$ or $y=2x$. Apply $w(j)\mapsto c^{-1}w(cj)$ with $c\in\F_p^\times$ simultaneously to both functions. The difference multiplicities satisfy $D_{w'}(t,z)=D_w(ct,cz)$ and $g'(t)=c^{-1}g(ct)$, so \eqref{eq:fgdiff} is invariant and $L$ becomes $c^{-1}L$. According to $k=0,1,2$ these can respectively be normalized to $\varnothing,\{1\},\{1,2\}$.
+
+Using the enumeration method of Theorem \ref{thm:1040}, successively assign $g(i)=g(-i)$, normalize by fixing $g(i)=i$ for $1\le i\le k$, and require $g(i)\pm i$ to be nonzero at remaining positions. All nonzero values are distinct. As before $D_g(1,0)$ is odd, and the right-hand side of \eqref{eq:fgdiff} is even, so $D_f(1,0)$ is a positive odd integer and can be normalized by translation and addition of constants to $f(0)=f(1)=0$. Next check each residual multiplicity and enumerate $f$ by backtracking. Supplementary material \cite{R17Supp}, Table S3, records all branch counts from two independent integer enumerations. All branches for $p=11,17,19,23$ are infeasible, contradicting the assumed circulant blocks.
+\end{proof}
+
+When $p=13$, all 24 normalized function pairs are in the branch $k=0$ (supplementary material \cite{R17Supp}, Table S3), and Theorem \ref{thm:1040} gives an existence construction.
+
+\subsection{Transitivity restrictions on diagonal blocks}
+\begin{lemma}\label{lem:transcounts}
+Let $p=17$ or 19, $m=p+2$, and let $A$ be a symmetric matrix of order $m$ with diagonal entries $-1$ and off-diagonal entries in $\mu_p$, such that $AA^*$ is real. If the simultaneous row and column permutation group of $A$ is transitive, and there exists a matrix $B$ of order $m$ with all entries in $\mu_p$ satisfying $AA^*+BB^*=2mI_m$, then the number $r$ of off-diagonal zero exponents in each row belongs to $\{0,2,4\}$, each nonzero exponent occurs zero or two times, and any distinct rows agree in exponents in at most five positions of $A$.
+\end{lemma}
+\begin{proof}
+By transitivity and the common diagonal entry $-1$, the exponent matrix $(a_{ij})$ satisfies $a_{ii}=0$. For distinct rows $i,j$, denote the numbers of columns with equal exponents in the two blocks by $d_A(i,j),d_B(i,j)$, respectively. Let $r$ count the off-diagonal zero exponents in each row and $k_c$ the occurrences of nonzero exponent $c$. Since the undirected graph of each exponent is regular and $m$ is odd, $r,k_c$ are even. For the combined signed difference multiplicities of distinct rows in the two blocks, the cyclotomic polynomial $\Phi_p$ divides the generating polynomial, so its coefficients are equal. The sum of coefficients is $(m-4)+m=2p$, hence each is 2. Exactly two negative contributions occur in $A$, with exponent differences $a_{ij}$ and $-a_{ij}$; converting from signed to unsigned multiplicities gives
+\begin{equation}\label{eq:zeroab}
+d_A(i,j)+d_B(i,j)=2+4[a_{ij}=0].
+\end{equation}
+Both $AA^*$ and $BB^*$ are real, so the signed difference multiplicities are symmetric about zero (compare with their conjugates and use that the difference of coefficient sums is zero). The exponent differences at negative positions in $A$ are $\pm a_{ij}$, so the unsigned difference multiplicities of both blocks are also symmetric about zero. Each block has odd length $m$ and nonzero differences $z,-z$ occur in pairs, so $d_A,d_B$ are odd; hence $d_A\le1+4[a_{ij}=0]$. By symmetry and transitivity, the multiplicities of each exponent in each column equal those in corresponding rows. For a fixed row $i$, count columnwise the positions where its exponents agree with other rows. Zero occurs $r+1$ times, each contributing $r$; a nonzero value $c$ occurs $k_c$ times, each contributing $k_c-1$. Summing the preceding bound over distinct rows gives
+\[
+r(r+1)+\sum_{c\ne0}k_c(k_c-1)\le m-1+4r,\qquad
+r(r-4)+\sum_{c\ne0}k_c(k_c-2)\le0.
+\]
+By evenness, $r\in\{0,2,4\}$ and each $k_c\in\{0,2\}$ (if $k_c\ge4$, its contribution is at least 8, which cannot be offset by $r(r-4)\ge-4$). Any two rows agree in at most five positions of $A$.
+\end{proof}
+\begin{theorem}\label{thm:transitive}
+Let $p=17$ or 19 and $m=p+2$. Let $A$ be a symmetric matrix of order $m$ with diagonal entries in $-\mu_p$ and other entries in $\mu_p$, and with $AA^*$ real. If a matrix $B$ of order $m$ with all entries in $\mu_p$ exists such that
+\[
+AA^*+BB^*=2mI_m,
+\]
+then the simultaneous row and column permutation group of $A$ is not transitive. In particular $A$ cannot be circulant.
+\end{theorem}
+\begin{proof}
+Suppose the simultaneous row and column permutation group $\Gamma$ is transitive. Then all diagonal entries are equal and multiplication by a suitable common $p$-th root sets them to $-1$, preserving transitivity and the Gram matrix. Write $(a_{ij})$ for the exponent matrix, so $a_{ii}=0$. Lemma \ref{lem:transcounts} gives $r\in\{0,2,4\}$ for the number of off-diagonal zero exponents in each row, every nonzero exponent occurs zero or two times, and the zero-difference multiplicity between different rows is at most 5. Equation \eqref{eq:zeroab} also applies to the matrices $A,B$ here.
+
+To obtain a regular subgroup, select a point and three pairs of its neighbors corresponding to different nonzero exponents (there are at least $(m-1-4)/2\ge7$ such pairs). The point stabilizer preserves each pair and acts faithfully on these six points; otherwise an element fixing six points and moving another point would produce agreement of that point and its image in six columns, a contradiction. Thus the point stabilizer embeds in $C_2^3$ (where $C_2$ is the cyclic group of order two), with $|\Gamma|=m2^e$ and $0\le e\le3$.
+If $m=19$, Cauchy's theorem supplies a subgroup of order 19. If $m=21$, the number of Sylow 7-subgroups divides $3\cdot2^e$ and is 1 modulo 7, so is 1 or 8. Their normalizer therefore has order divisible by 3, and Cauchy's theorem gives a subgroup $Q_3$ of order 3 in the normalizer. The selected Sylow 7-subgroup $Q_7$ is normal in its normalizer and $Q_7\cap Q_3=\{1\}$, so $Q_7Q_3$ is a subgroup of order 21. The odd-order subgroups have trivial point stabilizers, hence act regularly on the $m$ points. Indexing by the corresponding group $G$ gives
+\[
+a_{ij}=g(i^{-1}j),\quad g(1_G)=0,\quad g(x)=g(x^{-1}).
+\]
+where $1_G$ is the identity element. If $G$ is nonabelian, then $m=21$ and $G=\F_7\rtimes C_3$, with multiplication $(u,j)(v,k)=(u+2^jv,j+k)$ (second coordinate modulo 3); this is because the subgroup of order 7 is normal and the nontrivial conjugation action of order 3 can be chosen to be multiplication by 2. Otherwise $G$ is cyclic.
+
+First suppose $G$ is nonabelian.
+Write $F(u)=g((u,1))$. There are no inverse pairs in that layer, so each nonzero exponent occurs at most once there. If $g(x)=g(y)$ and $x\ne y^{\pm1}$, set $t=xy^{-1}$. Since $G$ has odd order, each element has a unique square root (if $|G|=m$ and $x^2=a$, then $x=a^{(m+1)/2}$), so $tz=z^{-1}$ is equivalent to $z^2=t^{-1}$ and has a unique solution. This $z$ differs from $y$, so rows $1_G,t^{-1}$ agree in at least two positions. By Lemma \ref{lem:transcounts}, $d_B$ is a positive odd integer, so \eqref{eq:zeroab} gives $d_A(1_G,t^{-1})\le1+4[g(t)=0]$ (using $g(t^{-1})=g(t)$). Since $d_A\ge2$, this implies $g(t)=0$. Replacing $y$ by $y^{-1}$ similarly gives $g(xy)=0$. If the first layer has two distinct zero positions $x,y$, then $x,y,x^{-1},y^{-1}$ and the element $xy^{-1}$ in layer zero are five distinct nonidentity zero positions, contradicting $r\le4$. Hence $F$ is injective.
+Denote the zero, first and second layers by $\{(u,0)\}$, $\{(u,1)\}$ and $\{(u,2)\}$, respectively, where $u\in\F_7$. For translation by $(t,0)$ in layer zero, the difference multiplicities in layers one and two are respectively $D_F(t,z)$ and $D_F(-2t,z)$ (the difference argument is in $\F_7$ and the function values in $\F_{19}$); the difference multiplicities of layer zero are symmetric, since $g(u,0)=g(-u,0)$. From $(u,1)^{-1}=(-4u,2)$ we get $g((v,2))=F(-2v)$, proving the two layer difference formulas above. Using symmetry of the total difference multiplicities and $D_F(-t,z)=D_F(t,-z)$ gives
+\[
+D_F(t,z)-D_F(-t,z)\text{ is equal at }t=1,2,4.
+\]
+An affine transformation of values makes $F(0)=0,F(1)=1$ without affecting this condition. Two independent programs enumerate all $17\cdot16\cdot15\cdot14\cdot13=742560$ injections on the remaining five positions, and find none satisfying the condition (supplementary material \cite{R17Supp}, Section S3).
+
+Next suppose $G$ is cyclic.
+Let $G=\Z_m$ and $Z=\{i:g(i)=0\}$. Then $Z=-Z$. By the zero-difference argument above, for $x,y\in Z$ with $x\ne\pm y$ one has $x\pm y\in Z$. If $|Z|=5$, for any nonzero $x\in Z$ choose $y\in Z\setminus\{0,\pm x\}$; then $x+y,x-y$ are neither equal nor opposite, and the closure property yields $2x\in Z$. Since $Z=-Z$, the closure property and $2x\in Z$ cover all sums of two elements (including opposite elements and zero), making $Z$ a subgroup of order 5, contrary to $5\nmid m$. Thus $s=|Z|\in\{1,3\}$. Set $d=(m-1)/2$. The nonzero entries of $g(1),\ldots,g(d)$ are distinct; denote their set by $L$. For $t\ne0$, nonnegative difference multiplicities of $B$ yield
+\begin{equation}\label{eq:gtbound}
+D_g(t,z)\le 2+2[z=g(t)]+2[z=-g(t)].
+\end{equation}
+Set $\eta=\zeta_m$, apply the cyclotomic field automorphism $\omega\mapsto\omega^v$ to the matrix equality, and calculate the eigenvalues of the circulant matrix to obtain
+\begin{equation}\label{eq:fourbound}
+\left|-1+\sum_{j=1}^d\omega^{vg(j)}(\eta^{uj}+\eta^{-uj})\right|^2\le2m
+\quad(0\le u\le d,\ 1\le v\le(p-1)/2).
+\end{equation}
+Here positive semidefiniteness follows from $AA^*+BB^*=2mI_m$ and the fact that automorphisms commute with conjugation.
+
+When enumerating $L$, multiply all values simultaneously by nonzero field elements and retain the smallest binary encoding $\sum_{x\in L}2^x$ in each orbit. First check \eqref{eq:fourbound} with $u=0$. When $s=1$, multiplying arguments by units of $\Z_m$ makes $g(1)$ the smallest among the values at unit positions; when $s=3$, the unique pair of nonzero zero positions can be normalized to $\pm a$, with $a\mid m,1\le a\le d$, since the unit group acts transitively on elements having the same greatest common divisor with $m$.
+Write $|x|_n=\min(x\bmod n,(-x)\bmod n)$. Each pair of distinct positive-half positions $i,j$ ($1\le i<j\le d$) contributes a pair of exponent differences $\pm |g(i)-g(j)|_p$ at shifts $j-i,|i+j|_m$. In addition, each fixed nonzero shift has one zero difference at the midpoint and two terms $\pm g(t)$ involving position zero. By \eqref{eq:gtbound}, the cumulative count of position pairs for a positive difference is at most $2+[z=|g(t)|_p]$. Branches that have reached three occurrences must satisfy $|g(t)|_p=z$. During backtracking, if a shift reaches three occurrences and $g(t)$ is assigned, check this equality; otherwise record the required absolute difference and check it upon assignment. Backtrack immediately if the cumulative count exceeds three. For unassigned $g(t)$ only the necessary condition is recorded, without assigning a value in advance; if one shift requires two distinct nonzero absolute differences there is already a contradiction. Restore multiplicities and recorded constraints at each backtrack. Every test is necessary and each distinct permutation of every normalized set is traversed, so no feasible permutation is lost. After backtracking with these rules, eliminate impossible spectra using \eqref{eq:fourbound}. Let $x,y$ be integer approximations to the real and imaginary parts of an eigenvalue scaled by $10^6$. The error of each trigonometric term is strictly below $2\cdot10^{-6}$, so the accumulated integer errors in both parts are at most $2m$. A candidate is excluded only when
+\[
+\max(0,|x|-2m)^2+\max(0,|y|-2m)^2>2m\cdot10^{12}
+\]
+holds, so rounding cannot cause false exclusions. Supplementary material \cite{R17Supp}, Section S3, gives the error-bound proof and two independent verifications. The final entries of all four branches in Table S4 are zero. The cyclic case is also impossible, proving the theorem.
+\end{proof}
+
+\subsection{Monomial automorphism quotient group of \texorpdfstring{$\BH(38,34)$}{BH(38,34)}}
+We now consider the monomial automorphism quotient group of Definition \ref{def:signaut}.
+
+\begin{lemma}\label{lem:rank2}
+Let $\omega=\zeta_{17}$ and $R=\Z[\omega]$, and let $K$ be a matrix of order $r$ over $R$ satisfying $KK^*=38I_r$. After evaluating at any primitive seventeenth root in an algebraic closure of characteristic two, the rank of $K$ is $r/2$.
+\end{lemma}
+\begin{proof}
+Since $K$ is square and $KK^*=38I_r$, also $K^*K=38I_r$. First work over $R/2R$. By $KK^*\equiv0$, $\operatorname{im}K^*\subseteq\ker K$. Conversely, if $[x]$ is in the kernel (brackets denote residue classes modulo 2), lift it to $x\in R^r$. Then $Kx=2y$ with $y\in R^r$. Left multiplication by $K^*$ gives $38x=2K^*y$, i.e. $19x=K^*y$; reducing modulo 2 places $[x]$ in the image. As $\Phi_{17}$ has no repeated root modulo 2, $R/2R$ is a direct product of finite fields, and the image-kernel equality holds in every component (a kernel vector in one component can be extended by zeros and lifted). Since $2^4\equiv-1\pmod{17}$, conjugation in each field component is the fourth iterate of the Frobenius automorphism, namely $u\mapsto u^{2^4}$, so $K,K^*$ have equal rank. Rank-nullity gives $2\operatorname{rank}K=r$.
+\end{proof}
+
+\begin{theorem}\label{thm:aut38}
+If $\BH(38,34)$ exists, the order of its monomial automorphism quotient group divides 12. If the sign matrix can be put into the first form of Lemma \ref{lem:sign}, the order is at most 2.
+\end{theorem}
+\begin{proof}
+Take $p=17$ and denote the quotient group by $\mathcal G$. First we represent the subgroup preserving groups faithfully as a simultaneous row and column permutation group, then restrict its elements of odd prime order and order two, and finally derive further restrictions using symmetry of the first sign form. On the sign matrix, row and column permutations and root multiplications act as permutations and negations. Since row length 38 is even, row negation leaves the parity of negative signs unchanged, while column negation either changes or preserves the parity of all rows simultaneously. Thus $\mathcal G$ preserves the parity groups or exchanges them. Write $\mathcal G_0$ for the subgroup preserving each group, of index at most 2; in the first form it equals $\mathcal G$.
+The sign inner product of two same-group rows is 34, so within the same group all row-sign multipliers of an automorphism preserving groups are equal. The two columns where their signs disagree are precisely the two corresponding columns. Let row and column permutations be $\pi,\rho$; then $\rho\{i,j\}=\{\pi(i),\pi(j)\}$. Each group contains at least three positions, so intersecting two row pairs sharing position $i$ gives $\rho(i)=\pi(i)$. After removing the common permutation, that permutation leaves the sign matrix invariant. The product of row and column sign multipliers is then 1 everywhere, so both are a common sign and can be removed in the quotient group.
+We further show that $\mathcal G_0$ is faithfully represented by a permutation group. In the first form, use the symmetric form of Lemma \ref{lem:sym}. Row and column exponent adjustments are $u_i+v_j$; the diagonal and symmetry give $u_i+v_i=0$ and $u_i+v_j=u_j+v_i$, so all adjustments are zero. In the second form, $BB^*,B^*B$ are real, so difference multiplicities of any two rows and columns of $B$ are symmetric about zero. Thus $B$ has constant row exponent sums and constant column exponent sums; similarly for $B^*$. For row $i$ of $B$ the exponent sum is invariant under permutation and addition, so $19u_i+\sum_{j\text{ in lower group}}v_j=0$; likewise for columns. Repeat the argument for $B^*$. Since $19\not\equiv0\pmod{17}$, the row and column multiplier exponents are each constant within each group. The total exponent sum of each block is invariant, and $19^2$ is nonzero in $\F_{17}$, so the constant added to each block is zero. Therefore in both forms exponent changes after removing the common permutation vanish, and row and column multipliers leave only automorphisms of the form $(\lambda I_n,\lambda I_n)$, the identity in the quotient. Mapping elements of $\mathcal G_0$ to their common permutations gives an injective group homomorphism whose permutations preserve the matrix itself. We may therefore regard $\mathcal G_0$ as a faithful permutation group acting simultaneously on the matrix.
+
+First consider elements of odd prime order. Suppose an element has odd prime order $\ell$. If two points within a group are fixed, the differences between their rows are constant on each column orbit of length $\ell$. Removing the two corresponding fixed columns, \eqref{eq:signcounts} gives multiplicities $2+[z=\alpha]+[z=\beta]$, where $\alpha,\beta$ are exponent differences of the removed columns, so each is at most 4. A nontrivial permutation has at least one long orbit, so $\ell\ge5$ is impossible. If $\ell=3$, an exponent difference on a 3-orbit must be $\alpha$ or $\beta$, since other differences have multiplicity only 2. Distinct 3-orbits cannot share an exponent difference, since that would have multiplicity at least 6. There are at most two 3-orbits, leaving at least 32 fixed column indices. Take two rows within any 3-orbit (necessarily in the same group). Their exponents agree at every fixed column, violating the multiplicity bound 6 in \eqref{eq:signcounts}. Thus each group has at most one fixed point.
+
+The first form has a single group of 38 points, with $\mathcal G=\mathcal G_0$. Orbits of a nontrivial permutation of prime order have length 1 or $\ell$, and at most one fixed point exists, so $38\equiv0$ or $1\pmod\ell$. Since $\ell$ is odd prime, it can only be 19 or 37. If $\ell=19$, choose the principal submatrix $A$ of one long orbit and the column block $B$ from the other orbit. Simultaneous permutation on the principal block makes $A$ circulant, $A$ is symmetric and normal, and hence $AA^*=\overline{AA^*}$ is real, violating Theorem \ref{thm:transitive}. If $\ell=37$, the fixed row has exponent $c$ on the long orbit, while the principal circulant block of that orbit has even exponent function $g$ with $g(0)=0$. Comparing any row of the long orbit with the fixed row gives differences $g(j)-c$ and the single term $c$, with endpoints $\pm c$. If $c\ne0$, the endpoint differences $\pm c$ imply via \eqref{eq:signcounts} that multiplicity is 4 at $-c$. The fixed-column difference is $c\ne-c$, so this multiplicity equals the number of zeros of $g$. An even function with $g(0)=0$ has an odd number of zeros, a contradiction. If $c=0$, it has exactly five zeros. For shifts with $g(t)\ne0$, the fixed column and cyclic midpoint already contribute two zero differences, permitting no further ones. Denote $Z=\{x:g(x)=0\}$; then $Z=-Z$ and $0\in Z$. If $x,y\in Z$ and $x\ne\pm y$, set $t=x-y$. If $g(t)\ne0$, comparing two orbit rows separated by $t$ gives a further zero difference at $g(y)=g(y+t)$ besides the fixed column and cyclic midpoint (as $x\ne-y$ it is not the midpoint), a contradiction. Therefore $x-y\in Z$; substituting $-y$ for $y$ also gives $x+y\in Z$. For any $x\in Z\setminus\{0\}$, choose $y\in Z\setminus\{0,\pm x\}$. Then $x+y,x-y\in Z$ and the two elements are neither equal nor opposite, so $2x\in Z$. All sums of two elements are thus covered and $Z$ is a subgroup of order 5, contradicting $5\nmid37$.
+
+In the second form, each group has 19 points and at most one fixed point; thus $19\equiv0$ or $1\pmod\ell$, so only $\ell=19,3$ are possible. If $\ell=19$, each group consists of one long orbit and both diagonal blocks are circulant, violating Theorem \ref{thm:transitive}. Let $P_3$ be a nontrivial Sylow 3-subgroup. Orbit sizes on each 19-point group are powers of 3, so the number of fixed points is 1 modulo 3 and there is at least one common fixed point. A nontrivial subgroup cannot have two common fixed points, since its elements of order three would fix both. A nontrivial stabilizer of any other point would contain an element of order three, again contradicting the at-most-one fixed point per group. If $i,j$ lie in one long $P_3$-orbit, choose $u\in P_3$ with $ui=j$. Let $u$ have odd order $d$, and let the midpoint column be $u^{(d+1)/2}i$. By invariance under simultaneous permutations and the symmetry of the diagonal block, rows $i$ and $ui$ have identical exponents in this column. Including the two globally fixed columns gives at least three zero differences. The endpoint differences are opposite (diagonal exponents within an orbit are equal), so \eqref{eq:signcounts} forces both to be zero. Applying this argument to all pairs in that orbit gives principal-block exponents equal to the common diagonal exponent. Hence two orbit rows agree in all $|P_3|$ orbit columns and the two common fixed columns; \eqref{eq:signcounts} gives $|P_3|+2\le6$. As $|P_3|$ is a power of 3 greater than one, $|P_3|=3$.
+
+Next consider involutions. Let an involution of $\mathcal G_0$ have $r$ transpositions and $b=38-2r$ fixed points. Choose the standard orthonormal basis $(e_i-e_{i'})/\sqrt2$ of the antisymmetric subspace (where $i,i'$ are transposed points). The restricted matrix has entries $H_{ij}-H_{ij'}$ and satisfies $KK^*=38I_r$. Lemma \ref{lem:rank2} shows $r$ is even and $b\equiv2\pmod4$. The two transposed rows agree at every fixed column, so $b\le6$. If $b=6$, \eqref{eq:signcounts} forces zero differences at both nonfixed endpoints as well, giving at least eight zero differences, a contradiction. Therefore $b=2$. In the second form each group has one fixed point. A nontrivial Sylow 2-subgroup has orbits of size a power of two on each 19-point group and hence has a common fixed point. A nontrivial stabilizer contains an involution, and every involution fixes precisely one point in each group, so each group has a unique common fixed point and all other point stabilizers are trivial. These 18 points are partitioned into regular orbits, so the subgroup order divides 18, and is at most 2. Thus for the second form $|\mathcal G_0|\mid6$, hence $|\mathcal G|\mid12$.
+
+Finally consider further restrictions on the first sign form. Still write $R=\Z[\zeta_{17}]$ (Lemma \ref{lem:rank2}), and denote by $E$ the image of $H$ in any field component of $R/2R$. It is symmetric with all diagonal entries 1. From $x^{\mathsf T}Ex=(\mathbf1^{\mathsf T}x)^2$, $\mathbf1$ belongs to the image of $E$ (the image is the orthogonal complement of the kernel for the bilinear form), so $E^*\mathbf1=0$. This holds in every component; since $H$ is symmetric and conjugation preserves components, $E\mathbf1=0$ also holds in every component. Therefore $H\mathbf1\in2R^{38}$ and we can define $w=H\mathbf1/2\in R^{38}$. By $H\overline w=19\mathbf1$, in each field component $E\overline w=\mathbf1$. The matrix $E+J=E(I+\overline w\mathbf1^{\mathsf T})$ is alternating (symmetric with zero diagonal), hence has even rank; Lemma \ref{lem:rank2} gives rank 19 for $E$. If $I+\overline w\mathbf1^{\mathsf T}$ were invertible, $E+J$ would also have rank 19, a contradiction. Thus $I+\overline w\mathbf1^{\mathsf T}$ is singular. By $\det(I+uv^{\mathsf T})=1+v^{\mathsf T}u$ in characteristic two, $\mathbf1^{\mathsf T}w=1$ holds in that component.
+By $\mathbf1^{\mathsf T}w=-19+\sum_{i<j}\omega^{a_{ij}}$, the upper-triangular entry sum is zero in every component; thus the numbers of occurrences of each exponent agree modulo 2. Their total is 703, so each is odd. Now $\mathcal G=\mathcal G_0$ is a 2-group acting on unordered edges of each exponent. Each such edge set has odd size, so at least one edge is stabilized by the whole group. If the group has order $q\ge4$, at least $q/2-1$ nonidentity elements fix each stable edge pointwise. Some power of each nonidentity element is an involution, so it fixes at most one edge pointwise (an involution has only two fixed points). Counting the 17 exponents separately gives $17(q/2-1)\le q-1$, a contradiction. Therefore the group has order at most 2.
+\end{proof}
+
+\section{Recursive constructions and applications}
+This section uses complex conference matrices and orthogonal Latin squares to enlarge the orders of existing matrices without changing the phase number, and gives applications to matrices with 26 phases.
+\subsection{Increasing the order using complex conference matrices}
+Doubling by complex conference matrices is described in \cite{Dita11}; for generalized tensor products and related block constructions see \cite{Dita04,Egan23}. We rearrange the sparse blocks generated by conference matrices into monomial-matrix blocks as an auxiliary method for increasing the order at fixed phase number.
+
+\begin{lemma}\label{thm:conference-rec}
+Let $n,h$ be positive even integers and $r\ge2$. If there exists a conference matrix $C$ of order $r$ with off-diagonal entries in $\mu_h$, and $\BH(n,h)$ exists, then $\BH(rn,h)$ exists. Its $r$ diagonal blocks can be independently prescribed as arbitrary $\BH(n,h)$.
+\end{lemma}
+\begin{proof}
+Partition the $n$ positions into $n/2$ pairs. For each pair $a$ choose a conference matrix $C_a$ satisfying the conditions; the $C_a$ need not be distinct. Put
+\[
+L_a=\begin{pmatrix}I_r&C_a\\-C_a^*&I_r\end{pmatrix}.
+\]
+A conference matrix is square, hence $C_a C_a^*=C_a^*C_a=(r-1)I_r$, and therefore
+\[
+ L_aL_a^*=\begin{pmatrix}I_r+C_a C_a^*&-C_a+C_a\\-C_a^*+C_a^*&I_r+C_a^*C_a\end{pmatrix}=rI_{2r}.
+\]Apply the same row and column reordering to $\bigoplus_a L_a$, ordering first by block index, then by position pair and position within the pair, to obtain the matrix $W$ with $r\times r$ blocks of order $n$. Specifically,
+\[
+W_{ii}=I_n,\qquad
+W_{ij}=\bigoplus_{a=1}^{n/2}
+\begin{pmatrix}0&(C_a)_{ij}\\-\overline{(C_a)_{ji}}&0\end{pmatrix}\quad(i\ne j).
+\]
+Since $h$ is even, each $W_{ij}$ is a monomial matrix with nonzero entries in $\mu_h$, and $WW^*=rI_{rn}$. Take prescribed inputs $H_j\in\BH(n,h)$ ($1\le j\le r$), and put
+\[
+K=W\operatorname{diag}(H_1,\ldots,H_r).
+\]
+Every entry of $K_{ij}=W_{ij}H_j$ belongs to $\mu_h$, since $W_{ij}$ only permutes rows of the corresponding matrix and multiplies them by roots of unity. Also $K_{ii}=H_i$ and $KK^*=nWW^*=rnI_{rn}$, giving the result.
+\end{proof}
+\begin{corollary}\label{cor:conf-field}
+Let $q$ be a prime power, $n,h$ positive even integers, and $\gcd(q-1,h)>1$. If $\BH(n,h)$ exists, then $\BH(n(q+1),h)$ exists.
+\end{corollary}
+\begin{proof}
+Take a divisor $d>1$ of $\gcd(q-1,h)$ and a multiplicative character $\chi$ of order $d$ on $\F_q^\times$, with $\chi(0)=0$. Following \cite{EtTaoui23} and indexing by $\F_q\cup\{\infty\}$, put
+\[
+C_{xy}=\chi(y-x),\quad C_{\infty,y}=C_{x,\infty}=1,\quad C_{\infty,\infty}=0
+\qquad(x,y\in\F_q).
+\]
+Lemmas \ref{pre:chars} and \ref{pre:confchar} respectively ensure orthogonality of the infinity row to finite rows and inner product $1-1=0$ of distinct finite rows. Each row has exactly $q$ nonzero entries, so $CC^*=qI_{q+1}$, with off-diagonal entries in $\mu_d\subseteq\mu_h$. Such conference matrices also appear in \cite{Berman78} (taking $t=2$ and $r_\lambda=q-1$). Apply Lemma \ref{thm:conference-rec} to obtain the conclusion.
+\end{proof}
+For $n=2$ the existence of the order is already included in the doubling method of \cite{Dita11}. The block multiplication in Lemma \ref{thm:conference-rec} follows the generalized weighing matrix method of \cite{Egan23} and explicitly permits independent choices of conference matrices and diagonal blocks.
+
+\begin{corollary}\label{cor:fixed26}\label{cor:26-square}
+\begin{enumerate}[label=(\arabic*)]
+\item Let $s$ be a nonnegative integer and choose integers $a_1,\ldots,a_s\ge1$. Write $R=\prod_{i=1}^s(2^{12a_i}+1)$ (the empty product is 1). Then both $\BH(2R,26)$ and $\BH(30R,26)$ exist.
+\item Take a positive integer $a$ and $M=2^{12a}+1$. For nonnegative integers $b,k$, if $b\ge1$ or $k$ is even, then $\BH(2^bM^k,26)$ exists.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) Since $2^{12}\equiv1\pmod{13}$, each $2^{12a_i}-1$ has the common factor 13 with 26. Starting from $\BH(2,26)$ or $\BH(30,26)$ of Theorem \ref{BH-auto-8}, respectively, apply Corollary \ref{cor:conf-field} successively with $q=2^{12a_i}$. All intermediate orders are even and the phase number remains 26.
+
+(2) If $b\ge1$, set $s=k$ and $a_i=a$ in the first assertion to obtain $\BH(2M^k,26)$, then apply Lemma \ref{pre:closure} by taking the Kronecker product with $b-1$ real Hadamard matrices of order two.
+
+If $b=0$ and $k$ is even, let $\ell$ be any prime divisor of $M$. Write $v_2(t)$ for the 2-adic valuation of a positive integer $t$, i.e. $2^{v_2(t)}\mid t$ and $2^{v_2(t)+1}\nmid t$. By $2^{12a}\equiv-1\pmod\ell$, the 2-adic valuation of the multiplicative order of $2$ modulo $\ell$ is $v_2(12a)+1\ge3$, so $\ell\equiv1\pmod8$ and hence $\ell\ge17$. For $h=26$ the lower bound of Lemma \ref{pre:square} is $(2-1)(13-1)-1=11$, so $\BH(\ell^2,26)$ exists. Apply this known result to every prime divisor of $M$ and take Kronecker products according to its even multiplicity in $M^k$ to obtain $\BH(M^k,26)$. If $k=0$, take a matrix of order one.
+\end{proof}
+Taking $s=1,a_1=1$ yields $\BH(8194,26)$ (known doubling method) and $\BH(122910,26)$ (using the order-30 input). The construction in Corollary (2) applies existing conference matrix doubling and square-order results. For a prime $p$ with $p+1$ a prime power, setting $q=p+1,n=2,h=2p$ yields $\BH(2p+4,2p)$, also an application of the known doubling method.
+
+\subsection{Recursion using orthogonal Latin squares}
+{\latinfont Djoković}\cite{Djokovic17}, and Sargent, Lee and Rushall \cite{ScarpisCH} extended Scarpis's construction for real and complex matrices, respectively. Adda \cite{Adda2025} uses $q-1$ Latin squares of order $q$ such that any two rows, one from each of two distinct squares, agree in exactly one column. This is equivalent to orthogonality after exchanging row indices and symbols, and permits independent choices of the outer and core matrices. For recursion of group-valued matrices see \cite{DeLauney86,LampioThesis,ZDLZ}. Fender \cite{Fender} starts with a pair $(Y,X)$ of unimodular matrices of order $n$ satisfying $YX^*=XY^*$ and $qYY^*+XX^*=(q+1)nI_n$, and constructs matrices of order $nq^t(q+1)$ for odd prime powers $q$. Fender, Kharaghani and Suda \cite{FKS18} recursively construct matrix pairs using skew-Hadamard cores. Farouk and Wang \cite{FaroukWang22} recur by $U_{t+1}=U_t(U_t-1)$ when the corresponding Latin-square condition is satisfied at every step. Below we need only a fixed set of orthogonal Latin squares of order $q$ and arbitrary $\BH(q+1,h)$, without an auxiliary matrix pair, the equal-frequency condition for group-valued differences, or square-order input.
+
+Let $S$ be a set of size $q$ with a distinguished element $0$. Let $L_r$ ($r\in S\setminus\{0\}$) be a set of mutually orthogonal Latin squares of order $q$, and define
+\[
+\pi_{0,z}(b)=b,\qquad \pi_{r,z}(b)=L_r(z,b)\quad(r\ne0).
+\]
+For fixed $r,z$, $\pi_{r,z}$ is a permutation on $S$. If $r\ne r'$, then
+\begin{equation}\label{eq:pair-perm}
+(z,b)\longmapsto (\pi_{r,z}(b),\pi_{r',z}(b))
+\end{equation}
+is a bijection on $S^2$: when both indices are nonzero this follows from orthogonality; when one index is zero, first determine $b$ and then determine $z$ using the column permutation in the other Latin square. If $S=\F_q$, one may take $\pi_{r,z}(b)=b+rz$.
+
+Choose a normalized input matrix $H_0=\bmat{1&\mathbf1^{\mathsf T}\\\mathbf1&C}\in\BH(q+1,h)$ with core $C$ of order $q$, where $\mathbf1=\mathbf1_q$ and $J=J_q$. By Lemma \ref{pre:closure},
+\begin{equation}\label{eq:core}
+C\mathbf1=C^*\mathbf1=-\mathbf1,\qquad CC^*=(q+1)I_q-J.
+\end{equation}
+For $x,y\in S^n$ recursively define the coordinates $z=Z_n(x,y)$ and the permutation
+\[
+P_n(x,y)=\pi_{x_n,z_n}\circ\cdots\circ\pi_{x_1,z_1}.
+\]
+Here $S^0$ contains only the empty tuple, $Z_0=()$, $P_0=\mathrm{id}_S$ and $Z_1(x,y)=(y_1)$. When $n\ge2$, denote the prefixes obtained by deleting the last two coordinates by $\widehat x,\widehat y$ and put
+\begin{equation}\label{eq:Zrec}
+Z_n(x,y)=(y_n,\ Z_{n-2}(\widehat x,\widehat y),\ P_{n-2}(\widehat x,\widehat y)(y_{n-1})).
+\end{equation}
+With $x$ fixed, $y\mapsto Z_n(x,y)$ is bijective: recover $\widehat y$ recursively from the middle $n-2$ entries, recover $y_{n-1}$ from the last entry by inverse permutation, and read $y_n$ from the first entry.
+
+Put $F_0=A_0=(1)$. For $n\ge1$ define $A_n=F_{n-1}\otimes J$. Recursively define the matrices of order $q^{n+1}$ ($n\ge0$)
+\begin{equation}\label{eq:Frec}
+(F_{n+1})_{(x,a),(y,b)}=(A_n)_{x,y}C_{a,P_n(x,y)(b)}
+\qquad(x,y\in S^n,\ a,b\in S).
+\end{equation}
+In particular $F_1=C$ and $A_1=J$, and every entry is in $\mu_h$. For example $Z_2=(y_2,y_1)$, $P_2=\pi_{x_2,y_1}\circ\pi_{x_1,y_2}$, $(F_2)_{(x,a),(y,b)}=C_{a,\pi_{x,y}(b)}$ and $A_2=C\otimes J$. For $n\ge2$ the definitions imply
+\begin{equation}\label{eq:Arec}
+(A_n)_{x,y}=(A_{n-2})_{\widehat x,\widehat y}C_{x_{n-1},z_n}.
+\end{equation}
+
+\begin{lemma}\label{lem:coord}
+Suppose $x,x'\in S^n$ first differ at coordinate $k$. Put $z=Z_n(x,y)$ and $z'=Z_n(x',y)$. Using $z$ as the variable, one has $z'_j=z_j$ ($1\le j\le k$), while the remaining $z'_j$ and
+$W=(A_n)_{x,y}\overline{(A_n)_{x',y}}$
+depend only on $z_{k+1},\ldots,z_n$. Fix all coordinates of $z$ except $z_k$ and let $(z_k,b)$ range over $S^2$. Then
+\[
+(P_n(x,y)(b),P_n(x',y)(b))
+\]
+ranges over $S^2$ exactly once.
+\end{lemma}
+\begin{proof}
+Use induction on $n$. When $n=1$ both row coordinates equal $y_1$ and $W=1$. Suppose $n\ge2$. If $k\ge n-1$, the two prefixes coincide and \eqref{eq:Zrec} gives $z'=z$; the prefix factors in \eqref{eq:Arec} coincide, so $W$ depends at most on $z_n$ when $k=n-1$, and is 1 when $k=n$.
+If $k\le n-2$, apply the induction hypothesis to the prefixes, whose coordinates correspond to $z_2,\ldots,z_{n-1}$. Thus $z'_j=z_j$ for $j\le k+1$ ($z'_1=y_n=z_1$); the remaining middle coordinates and the conjugate product of the prefix factors depend only on $z_{k+2},\ldots,z_{n-1}$. Write $R=P_{n-2}(\widehat x,\widehat y)$ and $R'=P_{n-2}(\widehat x',\widehat y)$. Then $z'_n=R'R^{-1}(z_n)$. Since the first $k-1$ permutations applied in $R,R'$ coincide, they cancel in $R'R^{-1}$. The coordinates used by the remaining permutations lie in $z_{k+1},\ldots,z_{n-1}$, and their corresponding $z'_j$ do not depend on the first $k$ coordinates. Hence $z'_n$ and $W$ from \eqref{eq:Arec} depend only on $z_{k+1},\ldots,z_n$.
+Finally fix all coordinates except $z_k$. The permutations before step $k$ in both $P_n$ are identical and fixed, and their composition sends $b$ to $c$. Step $k$ maps $(z_k,c)$ bijectively onto $S^2$ by \eqref{eq:pair-perm}; after step $k$ the two sides apply fixed permutations separately. This proves the required enumeration of ordered pairs.
+\end{proof}
+
+\begin{theorem}\label{thm:scarpis-two}
+Let $q\ge2$ and $h\ge1$ be integers. If there exist $q-1$ mutually orthogonal Latin squares of order $q$, and $\BH(q+1,h)$ exists, then for every integer $t\ge0$ there exists
+\[
+\BH(q^t(q+1),h).
+\]
+In particular the conclusion holds if $q$ is a prime power and $\BH(q+1,h)$ exists. The input need only be an ordinary Butson-type Hadamard matrix.
+\end{theorem}
+\begin{proof}
+Define $G_n=F_nF_n^*$. First prove
+\begin{equation}\label{eq:Grec}
+G_{n+1}=q^n(q+1)I_{q^{n+1}}-G_n\otimes J\qquad(n\ge0).
+\end{equation}
+For $n=0$ this is \eqref{eq:core}. Suppose $n\ge1$ and the preceding step holds. Consider rows $(x,a),(x',a')$ of $F_{n+1}$. If $x=x'$, then using $|(A_n)_{x,y}|=1$ and the permutation $P_n$, their inner product is
+$q^n(CC^*)_{a,a'}=q^n(q+1)[a=a']-q^n$. Since $(G_n)_{x,x}=q^n$, this agrees with \eqref{eq:Grec}.
+If $x\ne x'$, apply Lemma \ref{lem:coord}, replacing $y$ by $z$ and fixing all coordinates except $z_k$. Now $W$ is independent of $z_k,b$. By bijectivity of the two core column indices and the row sum $-1$,
+\[
+\sum_{u,v\in S}C_{a,u}\overline{C_{a',v}}=1.
+\]
+Thus this fixed group of coordinates contributes $W$ to the inner product, whereas its contribution to $\sum_y W$ is $qW$. The resulting inner product is
+\[
+q^{-1}(A_nA_n^*)_{x,x'}
+=(G_{n-1}\otimes J)_{x,x'}=-(G_n)_{x,x'}.
+\]
+The last equality uses the induction hypothesis and $x\ne x'$, so \eqref{eq:Grec} holds for all rows.
+
+Write $T_n=I_{q^n}\otimes\mathbf1$. By summing \eqref{eq:Frec} over $b$ and using $A_{n+1}=F_n\otimes J$, we obtain
+\[
+F_{n+1}T_n=-T_nA_n,\qquad A_{n+1}=T_nF_nT_n^*.
+\]
+Inducting from $F_0A_0^*=(1)$ using
+$F_{n+1}A_{n+1}^*=-T_n A_nF_n^* T_n^*$, gives
+\begin{equation}\label{eq:crossrec}
+F_nA_n^*=A_nF_n^*=(-1)^n J_{q^n}.
+\end{equation}
+For $t\ge1$, take
+\[
+H_t=\begin{pmatrix}A_t&F_tT_t^*\\T_tF_t&F_{t+1}\end{pmatrix}.
+\]
+Its order is $q^t+q^{t+1}$, and $T_t$ merely duplicates columns or rows, so all entries remain in $\mu_h$. By \eqref{eq:crossrec}, the upper-right block of $H_tH_t^*$ is
+\[
+(A_tF_t^*-F_tA_t^*)T_t^*=0.
+\]
+Using $T_t^*T_t=qI_{q^t}$ and \eqref{eq:Grec}, the two diagonal blocks respectively equal
+\begin{align*}
+A_tA_t^*+qG_t&=q(G_{t-1}\otimes J+G_t)=q^t(q+1)I_{q^t},\\
+T_tG_tT_t^*+G_{t+1}&=G_t\otimes J+G_{t+1}=q^t(q+1)I_{q^{t+1}}.
+\end{align*}
+Therefore $H_tH_t^*=q^t(q+1)I_{q^t(q+1)}$. For $t=0$ simply take $H_0$.
+\end{proof}
+The above recursion also permits independent selection of the core $C^{(n,x)}$ of a normalized $\BH(q+1,h)$ for each $n\ge0$ and $x\in S^n$. Replace $C$ in \eqref{eq:Frec} with $C^{(n,x)}$, and in \eqref{eq:Arec} use
+$C^{(n-2,\widehat x)}_{x_{n-1},z_n}$ ($n\ge2$). Since the cores are independent of column indices, the independence of $W$ from the first $k$ coordinates in the auxiliary lemma is unchanged. Within a row block the same core is used, preserving the row inner product given by \eqref{eq:core}. The two cores in different row blocks may differ, but each has row sum $-1$, so the bijective sum remains 1. Thus the proofs of \eqref{eq:Grec} and \eqref{eq:crossrec} are unchanged, ultimately yielding matrices with the same parameters.
+
+For odd prime powers $q$, Fender \cite{Fender} takes the order-one matrix pair $([1],[1])$ as initial conditions and recursively obtains $\BH(q^t(q+1),4)$ ($t\ge0$); when $q\equiv3\pmod4$, real Hadamard matrices of the same orders also follow. By Lemma \ref{pre:closure}, this already covers all corresponding parameters with $4\mid h$ and all those with $q\equiv3\pmod4$ and $2\mid h$. These overlapping parameters are not counted as new existence results.
+
+If $q$ is an odd prime power and $\BH(q^2,h)$ is already known to exist, the known one-step order expansion \cite{ScarpisCH} gives $\BH(q(q+1),h)$ from $\BH(q+1,h)$. For $t=2a$, take the Kronecker product of the initial matrix with $a$ copies of $\BH(q^2,h)$. For $t=2a+1$, take the Kronecker product of the one-step expansion with $a$ copies of $\BH(q^2,h)$. This gives the required orders. In particular, if $h$ contains two distinct prime divisors $p_1,p_2$ and $q\ge(p_1-1)(p_2-1)-1$, reference \cite{SWX} already provides the required square-order matrix, so these parameters are not independent new existence results.
+
+Taking $q=29,h=26$, Theorem \ref{thm:scarpis-two} gives $\BH(30\cdot29^t,26)$ ($t\ge0$). Reference \cite{SWX} already gives $\BH(29^2,26)$, and the one-step expansion of \cite{ScarpisCH,Adda2025} applied to the order-30 matrix constructed here yields order 870. Hence this family also follows from the Kronecker products of the initial matrix and one-step expansion with square-order matrices and is not counted as an independent new existence result.
+
+\section{Conclusions and outlook}
+This paper converts the orthogonality of circulant matrices into integer difference-multiplicity conditions and connects explicit constructions, equivalence classification, and structural restrictions. Difference multiplicities verify the orthogonality of generating rows and also serve as integer constraints for enumerating generating-row functions. For the order-30 construction family, translation normalization of functions and monomial equivalence operations provide an upper bound for the number of equivalence classes, and integer invariants determine the lower bound. The resulting number 1040 is the exact classification count for the specified construction family. Further research can address alternative boundary completions, constructions without common cyclic row indexing, and equivalence classification of all $\BH(30,26)$.
+
+For $\BH(2p+4,2p)$, linear relations among roots of unity yield restrictions on sign matrices and signed difference multiplicities. Combining circulant structure, Gram matrices and permutation-group properties excludes several special matrix forms. The excluded double-circulant structure requires common cyclic row indexing and does not imply general nonexistence. General existence of $\BH(26,22)$, $\BH(38,34)$, $\BH(42,38)$ and $\BH(50,46)$ remains undecided here. Nontransitive diagonal blocks in both sign forms can be investigated, using row and column orthogonality and difference-multiplicity restrictions to narrow the search; the restrictions on automorphism groups of order-38 matrices can guide studies of small and trivial quotient groups.
+
+The recursive construction permits successive order expansions with a fixed set of orthogonal Latin squares, independently choosing the core matrix in each row block. Besides existence, this method therefore offers a way to study different matrix structures for the same parameters. Section 5 explicitly distinguishes the recursive method from existence parameters covered by earlier constructions. Future work may study equivalence among matrices generated by different cores and sets of Latin squares, seek initial matrices extending known existence ranges, and use the structural necessary conditions to constrain candidate constructions.
+
+\section*{Data and code availability}
+The English supplementary material (V1.0.0) is archived on Zenodo \cite{R17Supp}, containing complete matrices, difference-multiplicity tables, representatives and member indices of 1040 equivalence classes, verification programs, error estimates, rerun logs and a SHA-256 manifest. All verification programs for the archived version have been rerun and passed. The numbering of the archived supplement is retained: its Theorems 4.1, 4.2 and 4.3 correspond to Theorems \ref{thm:58}, \ref{BH-auto-8} and \ref{thm:1040} of this paper, and its Theorems 6.6, 6.8 and 6.10 correspond to Theorems \ref{thm:twocirc}, \ref{thm:transitive} and \ref{thm:aut38}. The complex conference matrix and orthogonal Latin square constructions are given in Lemma \ref{thm:conference-rec} and Theorem \ref{thm:scarpis-two} of this paper.
+
+\begingroup\footnotesize\linespread{1.0}\selectfont\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Butson} A. T. Butson, Generalized Hadamard matrices, Proc. Amer. Math. Soc. 13 (1962), 894--898. DOI: 10.2307/2034082.
+\bibitem{Berman78} G. Berman, Families of generalized weighing matrices, Canad. J. Math. 30 (1978), 1016--1028. DOI: 10.4153/CJM-1978-086-8.
+\bibitem{Jungnickel} D. Jungnickel, On difference matrices, resolvable transversal designs and generalized Hadamard matrices, Math. Z. 167 (1979), 49--60. DOI: 10.1007/BF01215243.
+\bibitem{Dawson} J. E. Dawson, A construction for generalized Hadamard matrices GH$(4q,EA(q))$, J. Statist. Plann. Inference 11 (1985), 103--110. DOI: 10.1016/0378-3758(85)90030-8.
+\bibitem{DeLauney86} W. de Launey, A survey of generalised Hadamard matrices and difference matrices $D(k,\lambda;G)$ with large $k$, Utilitas Math. 30 (1986), 5--29.
+\bibitem{DD92} W. de Launey and J. E. Dawson, A note on the construction of GH$(4tq;EA(q))$ for $t=1,2$, Australas. J. Combin. 6 (1992), 177--186.
+\bibitem{Lidl} R. Lidl and H. Niederreiter, Finite Fields, 2nd ed., Encyclopedia of Mathematics and its Applications 20, Cambridge University Press, 1997.
+\bibitem{Directions} A. Blokhuis, S. Ball, A. E. Brouwer, L. Storme and T. {\latinfont Szőnyi}, On the number of slopes of the graph of a function defined on a finite field, J. Combin. Theory Ser. A 86 (1999), 187--196. DOI: 10.1006/jcta.1998.2915.
+\bibitem{LL} T. Y. Lam and K. H. Leung, On vanishing sums of roots of unity, J. Algebra 224 (2000), 91--109. DOI: 10.1006/jabr.1999.8089.
+\bibitem{Werner2001} R. F. Werner, All teleportation and dense coding schemes, J. Phys. A: Math. Gen. 34 (2001), 7081--7094. DOI: 10.1088/0305-4470/34/35/332.
+\bibitem{ZDLZ} Y. Zhang, L. Duan, Y. Lu and Z. Zheng, Construction of generalized Hadamard matrices $D(r^m(r+1),r^m(r+1);p)$, J. Statist. Plann. Inference 104 (2002), 239--258. DOI: 10.1016/S0378-3758(01)00249-X.
+\bibitem{Dita04} {\latinfont P. Diţă}, Some results on the parametrization of complex Hadamard matrices, J. Phys. A: Math. Gen. 37 (2004), 5355--5374. DOI: 10.1088/0305-4470/37/20/008; arXiv:quant-ph/0212036v2.
+\bibitem{Gray} R. M. Gray, Toeplitz and circulant matrices: A review, Found. Trends Commun. Inf. Theory 2 (2006), 155--239. DOI: 10.1561/0100000006.
+\bibitem{Tadej2006} W. Tadej and K. {\latinfont Życzkowski}, A concise guide to complex Hadamard matrices, Open Syst. Inf. Dyn. 13 (2006), 133--177. DOI: 10.1007/s11080-006-8220-2.
+\bibitem{SzoThesis} F. \SzoName{}, Construction, classification and parametrization of complex Hadamard matrices, Ph.D. thesis, Central European University, 2011.
+\bibitem{Dita11} {\latinfont P. Diţă}, Circulant conference matrices for new complex Hadamard matrices, preprint, arXiv:1107.1338 (2011).
+\bibitem{LampioThesis} P. H. J. Lampio, Classification of difference matrices and complex Hadamard matrices, Ph.D. thesis, Aalto University, Aalto University publication series Doctoral Dissertations 177/2015, 2015. \url{https://urn.fi/URN:ISBN:978-952-60-6471-0}.
+\bibitem{Fender} K. Fender, Recursively-Constructed Unit Hadamard Matrices: Their Excess and a Resulting Family of BIBDs, Honours thesis, University of Lethbridge, 2016. \href{https://www.ulethbridge.ca/sites/default/files/docs/Spring\%202016\%20-\%20Kai\%20Fender\%20-\%20Honours\%20Thesis.pdf}{Full text}.
+\bibitem{Djokovic17} {\latinfont D. Ž. Djoković}, Generalization of Scarpis' theorem on Hadamard matrices, Linear Multilinear Algebra 65(10) (2017), 1985--1987. DOI: 10.1080/03081087.2016.1265062.
+\bibitem{FKS18} K. Fender, H. Kharaghani and S. Suda, On a class of quaternary complex Hadamard matrices, Discrete Math. 341 (2018), 421--426. DOI: 10.1016/j.disc.2017.09.009.
+\bibitem{Egan20} R. Egan, Generalizing pairs of complementary sequences and a construction of combinatorial structures, Discrete Math. 343 (2020), 111795. DOI: 10.1016/j.disc.2019.111795.
+\bibitem{Orderly} P. H. J. Lampio, P. R. J. Östergård and F. \SzoName{}, Orderly generation of Butson Hadamard matrices, Math. Comp. 89 (2020), 313--331. DOI: 10.1090/mcom/3453.
+\bibitem{SWX} B. Schmidt, D. Q. Wong and Q. Xiang, Constructions of Butson Hadamard matrices invariant under Abelian $p$-groups, J. Combin. Theory Ser. A 181 (2021), 105433. DOI: 10.1016/j.jcta.2021.105433.
+\bibitem{FaroukWang22} A. Farouk and Q.-W. Wang, Construction of new Hadamard matrices using known Hadamard matrices, Filomat 36(6) (2022), 2025--2042. DOI: 10.2298/FIL2206025F.
+\bibitem{Oster2022} {\latinfont P. R. J. Östergård}, Equivalence of Butson-type Hadamard matrices, J. Algebraic Combin. 56 (2022), 271--277. DOI: 10.1007/s10801-021-01109-8.
+\bibitem{EtTaoui23} B. Et-Taoui, A note on complex conference matrices, Finite Fields Appl. 91 (2023), 102251. DOI: 10.1016/j.ffa.2023.102251.
+\bibitem{ScarpisCH} M. Sargent, K. Lee and J. Rushall, On Generalizing the Method of Scarpis to Complex Hadamard Matrices, J. Combin. Math. Combin. Comput. 119 (2024), 105--111. DOI: 10.61091/jcmcc119-11.
+\bibitem{Egan23} R. Egan, A survey of complex generalized weighing matrices and a construction of quantum error-correcting codes, Discrete Math. 348 (2025), 114201. DOI: 10.1016/j.disc.2024.114201; arXiv:2309.07522v2 (2023).
+\bibitem{Adda2025} F. Adda, Construction of Butson matrices using Fourier matrices as input, preprint, arXiv:2504.15980v1 (2025-04-22). DOI: 10.48550/arXiv.2504.15980.
+\bibitem{CMS} D. Czifra, M. Matolcsi and F. \SzoName{}, A nonexistence criterion and new constructions for Butson Hadamard matrices, J. Algebraic Combin. 64 (2026), article 29. DOI: 10.1007/s10801-026-01584-x; arXiv:2511.11230v1 (2025-11-14).
+\bibitem{PowerProj} W. Bruzda, D. Czifra, I. Nagy and F. \SzoName{}, Power projections, Gram structures, and finite-field lifting of Butson Hadamard matrices, preprint, arXiv:2611.24322 (2026-11-18).
+
+\bibitem{R17Supp} X. Ge and Z. Tian, Supplementary material for the constructions, equivalence classification and structural properties of Butson Hadamard matrices, version V1.0.0, Zenodo (2027). DOI: \href{https://doi.org/\suppDOI}{\suppDOI}.
+
+\end{thebibliography}\endgroup
+\end{document}
