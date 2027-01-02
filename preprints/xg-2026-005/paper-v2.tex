@@ -1,0 +1,1258 @@
+% English translation of the V63 Chinese final manuscript; all mathematical content and the single concept DOI retained.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,geometry,enumitem,needspace,fontspec,unicode-math,hyperref,fancyhdr}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\newfontfamily\latinfont{Latin Modern Roman}
+
+% English line breaking
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\linespread{1.11}
+\hypersetup{hidelinks,bookmarksnumbered=true,pdftitle={Existence of uniform states in heterogeneous multipartite quantum systems}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Existence of uniform states in heterogeneous multipartite quantum systems}
+\fancyfoot[C]{\small\thepage}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{construction}[lemma]{Lemma}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\refname}{References}
+
+\renewcommand{\tablename}{Table}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\dy}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\proj}[1]{\dy{#1}{#1}}
+
+\usepackage{calc}
+
+
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\braket}[2]{\langle #1\mid #2\rangle}
+\providecommand{\id}{\mathbb I}
+\providecommand{\spanF}{\operatorname{span}}
+\providecommand{\T}{\mathbb T}
+\providecommand{\W}{\mathcal W}
+\providecommand{\Ls}{L_*}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\e}{\mathrm e}
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Existence of uniform states in heterogeneous multipartite quantum systems\par}
+\vspace{6pt}
+{\large Xi Ge\quad Yajuan Zang\quad Zihong Tian\,(corresponding author)\par}
+\vspace{4pt}{\small Hebei Normal University\par}
+\end{center}
+
+\noindent\textbf{Abstract.}\quad
+Uniform states are an important class of pure states in the study of multipartite quantum entanglement. We investigate the possible values of the first local dimension $m$ when all other local dimensions are fixed. Using polynomial residues over finite fields and complex phases, we determine necessary and sufficient conditions for the existence of $k$-uniform states in systems with several heterogeneous local dimensions, under specified hypotheses, without requiring the heterogeneous local dimensions to divide the common local dimension. For example, for local dimensions $(m,6,9,27^{[n]})$, if $k\ge2$ and $2k\le n\le10$, the necessary and sufficient condition is $2\le m\le54\cdot27^{n-2k+2}$, where $q^{[n]}$ denotes $n$ subsystems of local dimension $q$. Using sums of rank-one projections, we prove under specified divisibility and counting conditions that a $k$-uniform state with local dimensions $(m,q^{[k]},qs_1,\ldots,qs_k)$ exists if and only if $M\le m\le q^2s^2/M$, where $M=\prod_i s_i$ and $s=\min_i s_i$. For local dimensions $(m,q^{[n]})$, when $q>2$, $q\equiv2\pmod4$ and $n\ge5$ is odd, a 2-uniform state exists if and only if $2\le m\le q^{n-2}$. When $q=2$ and $n=11,13,15,17$, changing the basis of a known eleven-qubit graph code and applying a recursion yields $2\le m\le13\cdot2^{n-6}$, extending the range of known wheel-graph constructions. We also give isometric constructions preserving uniformity.
+
+\noindent\textbf{Keywords:} uniform states; quantum entanglement; heterogeneous quantum systems; quantum mixed orthogonal arrays
+
+\section{Introduction}
+Quantum entanglement is an important resource in quantum information theory, with applications in quantum secret sharing, quantum error correction and quantum information masking \cite{Helwig2012,goy2014,shili2021}. A pure state of $N$ parties is called $k$-uniform if the reduction to any $k$ subsystems is maximally mixed. In a homogeneous system a $\lfloor N/2\rfloor$-uniform state is also called an absolutely maximally entangled (AME) state. When local dimensions differ, the existence of uniform states is further constrained by relations among the dimensions. Determining the existence of uniform states in heterogeneous multipartite systems is therefore important. Hereafter $q^{[n]}$ denotes $n$ repetitions of the local dimension $q$.
+
+In 2007, Smolin, Smith and Wehner constructed odd-length nonadditive quantum codes of distance two \cite{Smolin07}; in 2008, Looi, Yu, Gheorghiu and Griffiths used graph states to construct nonbinary quantum codes, obtaining distance-two codes of dimension $q^{n-2}$ when the local dimension is odd or the code length is even, in the corresponding cases \cite{Looi08}. In 2010, Jin, Ling, Luo and Xing constructed distance-three quantum MDS codes from Hermitian self-orthogonal MDS codes \cite{Jin10}. In 2014, Goyeneche and Życzkowski related orthogonal arrays to uniform states \cite{goy2014}; in 2016, Goyeneche, Bielawski and Życzkowski constructed heterogeneous 2-uniform states from irredundant mixed orthogonal arrays \cite{goy}; in 2018, Goyeneche, Raissi, Di Martino and Życzkowski introduced quantum orthogonal arrays (QOAs) \cite{goy2018}. In 2019, Li and Wang used irredundant orthogonal arrays to prove the existence of homogeneous 2-uniform states with at least four parties and prime-power local dimension greater than two \cite{LiWang19}; Rigby, Olivier and Jarvis constructed and released distance-two graph codes of dimension 100 on nine qubits and dimension 416 on eleven qubits \cite{Rigby19}. In particular, in 2020, Pang, R. Zhang and X. Zhang introduced quantum mixed orthogonal arrays (QMOAs) and related their existence to heterogeneous $k$-uniform states \cite{pang}. In 2021, Pang, X. Zhang, Fei and Zheng constructed irredundant mixed orthogonal arrays through difference schemes and orthogonal partitions, obtaining heterogeneous 2- and 3-uniform states and infinite families of general strength \cite{pang2021}; Shi, Li, Chen and X. Zhang used linear codes to prove that for prime powers $q\ge2k-1$, homogeneous $k$-uniform states exist for $2k\le N\le q+1$, and that when $q\ge4k-2$ the construction applies to every $N\ge2k$ \cite{shili2021}; Zang, Facchi and Tian investigated the relationship between quantum combinatorial designs and uniform states \cite{zang2021}. In 2022, Shi, Shen, Chen and X. Zhang used mixed orthogonal arrays and difference matrices to prove the existence of 2-uniform states with dimensions $(2,q^{[n]})$ ($q\ge2,n\ge5$) and constructed heterogeneous 3-uniform states \cite{shi}. In 2023, Feng, Jin, Xing and Yuan used algebraic-geometric codes and finite-field matrices decomposed by prime components to construct heterogeneous uniform states of general strength \cite{feng}; Zang, Tian, Fei and Zuo used QOAs to construct homogeneous 2- and 3-uniform states in prime-power dimensions \cite{zang2023}. In 2024, Antipin constructed uniform subspaces using isometries \cite{Antipin24}. In 2025, Shi, Ning, Zhao and X. Zhang investigated existence bounds for uniform states \cite{shibounds}. In 2026, Bajalan, Boyvalenkov and Özbudak studied the relationship between linear irredundant mixed orthogonal arrays and linear codes \cite{bajalan26}; Shi, X. Zhang, Zhao and L. Li proved the existence of seven-party AME states for every $q\ge3$ \cite{shiame2026}; González-Lociga and Ball established a mixed-dimensional quantum MacWilliams identity and studied existence bounds for heterogeneous systems \cite{GonzalezBall26}; Hontarenko and Życzkowski constructed stabilizer AME states for $2\le N\le2q$ when $q\ge3$ is an odd prime power \cite{hont}; Chen, Pang, Yan and Zhu constructed mixed-alphabet quantum codes using orthogonal partitions \cite{chen2026} (their preprint first appeared in 2024). However, existing divisibility-based constructions cover only subfamilies satisfying the corresponding divisibility conditions, and constructions separated by prime component also require each component to satisfy the respective dimensional conditions. Even if a heterogeneous system satisfies the necessary Schmidt-rank condition (see Section 2), these hypotheses need not hold. For 2-uniform states on $(m,q^{[n]})$, existing constructions for $m=2$ and some larger $m$ do not directly determine the entire integer range; the dimension of a known distance-two graph code alone does not guarantee an orthonormal basis of individually 2-uniform vectors. We address how to construct uniform states without requiring heterogeneous dimensions to divide the common local dimension, when the Schmidt-rank bound can be attained, and how to extend the existence ranges using known uniform states and quantum codes.
+
+Using the existence relation between uniform states and QMOAs, we study the first local dimension $m$ with the remaining local dimensions fixed. By using polynomial residues and complex phases to control partial traces, we derive under specified conditions the necessary and sufficient condition for the existence of $k$-uniform states on $(m,a_1,\ldots,a_\ell,q^{[n]})$, where $m$ runs over all integers from $2$ to $q^{n-2k+2}\prod_i a_i$; in particular, we determine the complete range for $(m,6,9,27^{[n]})$. Next, using sums of rank-one projections under the conditions of Theorem~\ref{th:lowcap}, we realize every integer from $M$ to $q^2s^2/M$ for $m$ in $(m,q^{[k]},qs_1,\ldots,qs_k)$, where $M=\prod_i s_i$ and $s=\min_i s_i$. For 2-uniform states, we complete the range on $(m,q^{[n]})$ when $q>2$, $q\equiv2\pmod4$ and $n\ge5$ is odd. By changing the basis of a known eleven-qubit graph code and applying a recursion, we extend the range of wheel-graph constructions for $n=11,13,15,17$ to $m=416,1664,6656,26624$, respectively. We also give isometric constructions preserving uniformity. Table~\ref{tab:main} summarizes the main results. Known subfamilies are identified after the corresponding theorems and are not counted as independent new results.
+
+\begin{table}[htbp]
+\centering
+\caption{Existence of uniform states in heterogeneous multipartite quantum systems}\label{tab:main}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\textwidth}c>{\raggedright\arraybackslash}p{.47\textwidth}c@{}}
+\toprule
+Local dimensions &$k$& Results and improvements & Theorem\\
+\midrule
+$(m,a_1,\ldots,a_\ell,q^{[n]})$ &$k$& Exists if and only if $2\le m\le q^{n-2k+2}\prod_i a_i$ under the first set of polynomial conditions & \ref{th:multia}\\
+$(m,q^{[k]},qs_1,\ldots,qs_k)$ &$k$& Schmidt-rank bound attained: under (A) or (B), exists if and only if $M\le m\le q^2s^2/M$ & \ref{th:lowcap}\\
+$(m,q^{[n]})$ &2& $q>2$, $q\equiv2\pmod4$, odd $n\ge5$: exists if and only if $2\le m\le q^{n-2}$ & \ref{thm:main}(i)\\
+$(m,2^{[n]})$ &2& For $n=11,13,15,17$: exists for $2\le m\le13\cdot2^{n-6}$ & \ref{thm:main}(ii)\\
+$(a,bq^r,d_3,\ldots,d_N)$ &$k$& If $r\ge k-1$ and either $q\ge3$ or $r$ is even, obtain a state with dimensions $(aq,bq,q^{[r]},d_3,\ldots,d_N)$ & \ref{th:rec}\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+Note: each line requires all hypotheses of the corresponding theorem. The table lists only results or improvements proved here; known subfamilies and their sources are discussed after the relevant theorem and in Section D of the English supplementary material (availability details at the end). They are not counted as independent new results. $M=\prod_i s_i$ and $s=\min_i s_i$.
+\end{minipage}
+\end{table}
+
+Section 2 introduces notation and preliminaries, Section 3 provides construction methods, Section 4 proves the main results, and Section 5 discusses the conclusions and open questions. Detailed constructions, exact verification and further comparisons with the literature are given in the English supplementary material A--D, whose availability is described at the end.
+
+\section{Notation and preliminaries}
+Write $[N]=\{1,2,\ldots,N\}$. Let $d_1,\ldots,d_N\ge2$ be integers, and use $q^{[n]}$ as in the introduction.
+
+\begin{definition}\label{def:system}\cite{goy,shi}
+The Hilbert space of a quantum system consisting of $N$ subsystems is
+\[
+ \mathcal H(d_1,\ldots,d_N)=\bigotimes_{j=1}^N\mathcal H_j,
+ \qquad \mathcal H_j=\C^{d_j}.
+\]
+If $d_1=\cdots=d_N$, the system is homogeneous; otherwise it is heterogeneous. A pure state in this Hilbert space is represented by a unit vector
+\[
+ \ket\psi=\sum_{i_1,\ldots,i_N}c_{i_1,\ldots,i_N}
+ \ket{i_1,\ldots,i_N},\qquad
+ \sum_{i_1,\ldots,i_N}|c_{i_1,\ldots,i_N}|^2=1
+\]
+where $\{\ket{i_j}:0\le i_j<d_j\}$ is the computational basis of subsystem $j$.
+\end{definition}
+We abbreviate $\mathcal H(d_1,\ldots,d_N)$ as $\mathcal H$. Write $\bra\psi=\ket\psi^\dagger$, let $\braket\phi\psi$ denote the inner product, and let $X^\dagger$ denote the conjugate transpose of a matrix $X$, $X^{\mathsf T}$ its transpose, and $\overline X$ its entrywise complex conjugate. For a unit vector $\ket\psi$, $\proj\psi$ is a rank-one orthogonal projection. The orthogonal projection $P$ onto a subspace satisfies $P^2=P=P^\dagger$. A linear map satisfying $V^\dagger V=I$ is called an isometry; if the domain and codomain have the same dimension, $V$ is unitary \cite{NielsenChuang}. A unitary of the form $U_1\otimes\cdots\otimes U_N$ on a fixed multipartite system is called a local unitary. Our recursive construction implements an isometry by adjoining maximally entangled states, applying unitaries and regrouping subsystems; it is not a local-unitary equivalence on a fixed system. A pure state is called equal-modulus in a given orthonormal product basis if all its expansion coefficients have the same modulus.
+
+For $T\subseteq[N]$, write
+\[
+ \mathcal H_T=\bigotimes_{j\in T}\mathcal H_j,\qquad
+ d_T=\prod_{j\in T}d_j,\qquad T^c=[N]\mathbin{\backslash}T.
+\]
+Let $I_T$ be the identity on $\mathcal H_T$, and set $D=d_{[N]}$. The space corresponding to the empty set is $\C$, and $d_{\varnothing}=1$. In the constructions we may temporarily include a one-dimensional tensor factor $\C^1$; it does not affect the reductions on the other subsystems and is omitted from the final local-dimension tuple.
+
+\begin{definition}\label{def:density}\cite{NielsenChuang,goy2014,shi}
+The density matrix $\rho$ of a quantum state is an operator satisfying $\rho\ge0$ (positive semidefinite) and $\Tr\rho=1$, where $\Tr X=\sum_i X_{ii}$ denotes the trace of $X$. The density matrix of a pure state $\ket\psi$ is $\rho=\proj\psi$.
+For an operator $X$ on $\mathcal H$, denote its partial trace over $T^c$ by $X_T=\Tr_{T^c}(X)$. If $\{\ket b\}$ is an orthonormal basis of $\mathcal H_{T^c}$, then
+\[
+ X_T=\sum_b (I_T\otimes\bra b)X(I_T\otimes\ket b),
+\]
+where the subsystems are ordered as $T,T^c$. The reduced density matrix of subsystem $T$ is $\rho_T$, and $I_T/d_T$ is its maximally mixed state.
+\end{definition}
+In particular, $(\dy{g}{h})_T$ is the partial trace of $\dy{g}{h}$ over $T^c$.
+
+\begin{definition}\label{def:uniform}\cite{goy2014,shi}
+Let $1\le k\le N$ and let $\ket\psi\in\mathcal H$ be a unit vector. If, for every $T\subseteq[N]$ with $|T|=k$,
+\[
+ (\proj{\psi})_T=\frac{I_T}{d_T},
+\]
+then $\psi$ is called a $k$-uniform state.
+\end{definition}
+For $k=2$, we call the state 2-uniform. In a homogeneous $N$-party system, a $\lfloor N/2\rfloor$-uniform state is called an absolutely maximally entangled (AME) state \cite{Helwig2012,goy2014}. By the properties of the partial trace, a $k$-uniform state is also $j$-uniform ($1\le j\le k$).
+
+For the bipartition $T,T^c$, the Schmidt decomposition of a pure state has the form $\sum_{j=1}^r\sqrt{\lambda_j}\ket{u_j}\ket{v_j}$, where the two sets of vectors are orthonormal, $\lambda_j>0$ and $\sum_j\lambda_j=1$. The Schmidt rank $r$ equals the rank of either reduced density matrix and is bounded by the smaller dimension of the two parts \cite{NielsenChuang}. If both parts have dimension $q$ and $\lambda_j=1/q$ for all indices, the state is maximally entangled. If a $k$-uniform state exists, the Schmidt rank gives the necessary condition \cite{feng,shibounds}
+\begin{equation}\label{eq:schmidt}
+ \prod_{j\in T}d_j\le\prod_{j\in T^c}d_j\qquad(|T|=k).
+\end{equation}
+
+Let $\F_q$ be the finite field with $q$ elements ($q$ a prime power), $\Z_q$ the ring of integers modulo $q$, and $\omega_q=e^{2\pi\mathrm i/q}$. For a prime $p$ and a positive integer $q$, let $v_p(q)$ be the exponent of $p$ in the prime factorisation of $q$. In $q=\prod_{p\mid q}p^{v_p(q)}$, we call $p^{v_p(q)}$ a maximal prime-power factor of $q$. When $q=p^e$, the field trace is
+\[
+ \Tr_{\F_q/\F_p}(x)=\sum_{j=0}^{e-1}x^{p^j}.
+\]
+
+For the finite-field notation above, see \cite{LidlNiederreiter}.
+
+\begin{definition}\label{def:linearcode}
+The Hamming distance between two words of equal length is the number of coordinates at which they differ. The minimum distance of a linear code over a finite field is the minimum nonzero weight (number of nonzero coordinates) of its words; $[n,h,d]_q$ denotes a linear code over an alphabet of size $q$ with length $n$, dimension $h$ and minimum distance $d$. A linear code attaining the Singleton bound $d=n-h+1$ is called a maximum distance separable (MDS) code \cite{Jin10,feng}. The Hermitian inner product on $\F_{q^2}^n$ is defined by $\langle x,y\rangle_H=\sum_i x_i y_i^q$; a code contained in its Hermitian dual is called Hermitian self-orthogonal. An extended Reed--Solomon code consists of evaluations of polynomials of degree less than $h$ at finite-field points, with the coefficient of $X^{h-1}$ optionally taken at the point at infinity \cite{feng}.
+\end{definition}
+
+\begin{definition}\label{def:moa}\cite{pang2021,shi}
+Let $A$ be an $R\times N$ array in which column $j$ takes values from a set of size $d_j$. If every possible ordered $k$-tuple occurs equally often in any $k$ columns, then $A$ is a mixed orthogonal array of strength $k$, denoted by $\operatorname{MOA}(R,N;(d_1,\ldots,d_N),k)$. If $d_1=\cdots=d_N=q$, it is an orthogonal array, denoted by $\operatorname{OA}(R,N,q,k)$.
+The common number of occurrences $R/\prod_{j\in T}d_j$ ($|T|=k$) is the index of that set of columns; for equal local dimensions, the index is $R/q^k$. If deleting any $k$ columns leaves $R$ distinct rows, the mixed orthogonal array is irredundant (IrMOA).
+\end{definition}
+In a difference matrix, written with column vectors, the coordinatewise differences of any two columns run uniformly through the corresponding finite group. An orthogonal partition divides the rows of an array into sets that are themselves orthogonal arrays of the required strength \cite{shi,chen2026}. By \cite{pang2021,shi}, the normalised sum of computational basis vectors corresponding to the rows of an IrMOA is a $k$-uniform state. A Latin square of order $q$ is a square array of size $q\times q$ in which each symbol appears exactly once per row and column. Two Latin squares are orthogonal if every ordered pair of symbols occurs exactly once upon superposition. Two orthogonal Latin squares give an $\operatorname{OA}(q^2,4,q,2)$, hence a four-party 2-uniform state of local dimension $q$ \cite{bose,pang2021}.
+
+\begin{definition}\label{def:qmoa}\cite{pang}
+Let $R$ be a positive integer, $1\le k\le N$, and let $\ket{\phi_1},\ldots,\ket{\phi_R}$ be $R$ normalized state vectors on $\mathcal H(d_1,\ldots,d_N)$, each with a chosen phase. If, for all $T\subseteq[N]$ and $|T|=k$,
+\[
+ d_T\sum_{i,j=1}^R(\dy{\phi_i}{\phi_j})_T=RI_T,
+\]
+then the collection is called a quantum mixed orthogonal array of strength $k$, denoted by $\operatorname{QMOA}(R,N;(d_1,\ldots,d_N),k)$.
+\end{definition}
+We adopt the double-sum definition in \cite[Definition 9]{pang}, which does not require the row vectors to be pairwise orthogonal or distinct. Since the sum includes cross terms, relative phases of the row vectors form part of the array data; specifying the rays alone is insufficient. Even when all $d_j$ are equal, this definition must be distinguished from the QOA definition of Goyeneche et al. \cite[Definition 8]{goy2018}, which takes a single sum of the row-state density matrices. By \cite[Theorem 4]{pang}, $\ket\psi=R^{-1/2}\sum_j\ket{\phi_j}$ is a $k$-uniform state.
+Conversely, given a $k$-uniform state $\ket\psi$, choose complex numbers $z_j$ of modulus one such that $\sum_j z_j=\sqrt R$ and set $\ket{\phi_j}=z_j\ket\psi$.
+If $R$ is even, take equal numbers of $e^{\pm\mathrm i\theta}$, where $\cos\theta=R^{-1/2}$; if $R>1$ is odd, take one $1$ and the remaining numbers in conjugate pairs $e^{\pm\mathrm i\theta}$, where $\cos\theta=(\sqrt R+1)^{-1}$; if $R=1$, take $z_1=1$. Definition~\ref{def:qmoa} then gives the corresponding QMOA. Under this definition, the existence of the two objects is equivalent for every positive integer $R$. We henceforth study uniform states.
+
+A monic polynomial has leading coefficient one; $F\bmod P$ denotes the remainder of $F$ on division by a nonzero polynomial $P$. Residue coordinates modulo pairwise coprime monic polynomials may be specified independently by the Chinese remainder theorem. An additive character of a finite additive group $G$ is a group homomorphism from $G$ to the complex unit circle; the set of these characters is denoted by $\widehat G$. The sum of a nontrivial character over $G$ is zero. Let $\chi$ denote the standard nondegenerate additive character of a finite field or a cyclic ring (that is, $x\mapsto\chi(ax)$ is trivial only when $a=0$). The Fourier basis consists of vectors $|G|^{-1/2}\sum_x\chi(bx)\ket x$ as $b$ runs through $G$; its coefficient matrix is the Fourier matrix \cite{LidlNiederreiter,NielsenChuang}.
+
+\begin{definition}\label{def:weyl}
+In a space whose computational basis is indexed by a finite field or cyclic ring $G$, the Weyl operators are generated by \cite{Chen08,Looi08}
+\[
+ X(a)\ket{x}=\ket{x+a},\qquad Z(b)\ket{x}=\chi(bx)\ket{x},
+\]
+where $a,b,x\in G$ and $\chi$ is the nondegenerate character above, satisfying
+$\sum_{x\in G}\chi(cx)=|G|\delta_{c,0}$ (where $\delta$ is the Kronecker symbol). For $G=\F_{p^e}$, one may take $\chi(x)=\omega_p^{\Tr_{\F_{p^e}/\F_p}(x)}$, and for $G=\Z_q$, take $\chi(x)=\omega_q^x$. If $q=2$, these are the usual Pauli operators $I,X,Z,Y=\mathrm iXZ$, up to overall phases. The Weyl operators form an orthogonal basis of the matrix space of one subsystem; their tensor products form an orthogonal basis of the multipartite matrix space. For a general finite additive group we also write $X_a\ket x=\ket{x+a}$ and $Z_\lambda\ket x=\lambda(x)\ket x$ ($\lambda\in\widehat G$). The inner product is $\Tr(A^\dagger B)$.
+\end{definition}
+
+\begin{definition}\label{def:bellunitary}
+On two $q$-dimensional subsystems, the vectors
+\[
+ \ket{\beta_{p,g}}=q^{-1/2}\sum_{x\in\Z_q}\omega_q^{px}\ket{x+g,x},
+ \qquad p,g\in\Z_q,
+\]
+form the generalised Bell basis, and each is maximally entangled \cite{NielsenChuang,Rather24,bruzda}. Let $H$ be a matrix of order $q^2$, written as a four-index tensor $H_{bc,jx}$. If the matrices obtained by arranging its indices according to the three bipartitions $bc\mid jx$, $bj\mid cx$ and $bx\mid cj$ are all unitary, then $H$ is called a 2-unitary matrix. The normalised vector $q^{-1}\sum_{b,c,j,x}H_{bc,jx}\ket{b,c,j,x}$ is a four-party 2-uniform state, and conversely \cite{Rather24,bruzda}.
+\end{definition}
+
+\begin{definition}\label{def:qcode}\cite{Chen08,Looi08,Cross09}
+Let $P$ be the orthogonal projection onto a $K$-dimensional subspace of $n$ subsystems with local dimension $q$. The weight of a multipartite Weyl operator is the number of its nonidentity tensor factors. If every Weyl operator $E$ of weight less than $d$ satisfies that $PEP$ is a scalar multiple of $P$, then the subspace is a quantum error-correcting code of distance at least $d$, denoted by $((n,K,d))_q$. If furthermore, for all such nonidentity $E$, one has $PEP=0$, then this code is called pure.
+\end{definition}
+\begin{definition}\label{def:stabilizer}\cite{Chen08,Looi08}
+For prime-power local dimension $q=p^e$, let $S$ be a group generated by pairwise commuting Weyl operators with suitable phases. If the common fixed space of $S$ has dimension one, its unit vector (up to an overall phase) is a pure stabilizer state, and $S$ is its stabilizer group.
+\end{definition}
+Modulo global phase, the Weyl label space $L\subseteq\F_q^{2n}$ of an $n$-party stabilizer group is an additive subspace. The commutation phases of Weyl operators are determined by the nondegenerate symplectic trace pairing
+\[
+ \langle(a,b),(a',b')\rangle_s
+ =\Tr_{\F_q/\F_p}\!\left(\sum_{i=1}^n(b_i a'_i-b'_i a_i)\right).
+\]
+Pairwise commutativity gives $L\subseteq L^\perp$. If the common fixed subspace has dimension $K$, its orthogonal projection is $|S|^{-1}\sum_{U\in S}U$; taking the trace gives $K=q^n/|S|$. A Weyl operator with nonidentity label has trace zero; the nonzero common fixed subspace ensures that $S$ contains no nontrivial scalar operator, hence $|S|=|L|$. In particular, for a stabilizer pure state $|L|=q^n$, and nondegeneracy of the pairing gives $L=L^\perp$. A general stabilizer code requires only $L\subseteq L^\perp$. Theorem~\ref{th:herm} below uses self-duality of stabilizer pure states.
+
+When $q$ is a prime power and $K=q^\kappa$ ($\kappa$ a nonnegative integer), we also use the notation $[[n,\kappa,d]]_q$. A quantum error-correcting code attaining the quantum Singleton bound $K\le q^{n-2d+2}$, namely $K=q^{n-2d+2}$, is called a quantum MDS code \cite{Grassl15,Antipin24}.
+A subspace is called a $k$-uniform subspace if every unit vector in it is $k$-uniform \cite{Antipin24}. The span of an orthogonal family of $k$-uniform states need not be a $k$-uniform subspace. We therefore verify partial-trace conditions both for individual states and for operators between distinct states.
+
+\begin{definition}\label{def:graphstate}
+Over a finite field or cyclic ring $G$, a graph state is represented by a symmetric adjacency matrix $\Gamma\in G^{N\times N}$ with zero diagonal, whose entry $\Gamma_{ij}$ is the weight of the edge between vertices $i,j$ (and zero if there is no edge). Using $G^N$ as computational-basis labels, the graph state is an equal-modulus state with quadratic phase $\chi(\sum_{i<j}\Gamma_{ij}x_ix_j)$; applying phase Weyl operators to the subsystems gives a graph-state basis. A quantum code spanned by a subset of this basis is called a graph code \cite{Chen08,Looi08,Cross09}; the explicit formula is given in Lemma~\ref{lem:graph}.
+\end{definition}
+
+
+
+\begin{lemma}\label{lem:conditional}
+Let $1\le k\le N$, let $m$ be a positive integer, let $g_1,\ldots,g_m$ be unit vectors on $\mathcal H(d_1,\ldots,d_N)$, and let $\{\ket j:1\le j\le m\}$ be the standard orthonormal basis of $\mathbb C^m$. Define
+\[
+ \Psi=\frac1{\sqrt m}\sum_{j=1}^{m}\ket j\otimes g_j .
+\]
+where the one-dimensional factor is omitted when $m=1$. A necessary and sufficient condition for $\Psi$ to be $k$-uniform is
+\begin{align}
+ (\dy{g_j}{g_l})_T&=\delta_{jl}I_T/d_T
+ &&(|T|=k-1,\ 1\le j,l\le m),\label{eq:cross}\\
+ \frac1m\sum_{j=1}^m(\proj{g_j})_S&=I_S/d_S
+ &&(|S|=k).\label{eq:avg}
+\end{align}
+In particular, if each $g_j$ is $k$-uniform and satisfies equation~\eqref{eq:cross}, then $\Psi$ is $k$-uniform. If all $g_j$ are equal-modulus in the same product basis, then $\Psi$ is equal-modulus in the corresponding product basis.
+\end{lemma}
+\begin{proof}
+Denote the additional subsystem by $A$. The orthogonality of $\ket j$ implies that $\Psi$ is a unit vector. For $|T|=k-1$,
+\[
+ (\proj{\Psi})_{AT}=\frac1m\sum_{j,l=1}^m\dy{j}{l}\otimes(\dy{g_j}{g_l})_T.
+\]
+This equals $I_A\otimes I_T/(md_T)$ if and only if equation~\eqref{eq:cross} holds.
+For $|S|=k$,
+\[
+ (\proj{\Psi})_S=\frac1m\sum_{j=1}^m(\proj{g_j})_S,
+\]
+Thus it is maximally mixed if and only if equation~\eqref{eq:avg} holds. The two cases exhaust all sets of $k$ subsystems. If all $g_j$ are equal-modulus in the same product basis, their expansion shows that $\Psi$ is likewise equal-modulus in the corresponding product basis.
+\end{proof}
+
+Take two families whose individual states are $k$-uniform and satisfy equation~\eqref{eq:cross}, and form tensor products over corresponding subsystems. Each resulting state is $k$-uniform, and each partial trace of a rank-one operator is the tensor product of the corresponding partial traces from the two families. Thus the numbers of states multiply. Whenever we refer to 2-uniform states satisfying equation~\eqref{eq:cross} below, we take $k=2$.
+
+\section{Construction methods}
+\begin{lemma}\label{lem:mds}
+Let $q$ be a prime power, and let $P_1,\ldots,P_N\in\F_q[X]$ be pairwise coprime monic polynomials with $\deg P_i=e_i\ge1$. Write $L=\sum_i e_i$. Let $s,t$ be integers satisfying $0\le t\le s$, $1\le s$ and $2s\le L$. On $\bigotimes_{i=1}^N\C^{q^{e_i}}$ there exist $q^{L-2t}$ unit vectors with the following properties.
+\begin{enumerate}[label=(\roman*)]
+ \item If $\sum_{i\in T}e_i\le s$, the reduced state of each vector on $T$ is maximally mixed.
+ \item If $\sum_{i\in T}e_i\le t$, any two distinct vectors $g,h$ satisfy $(\dy{g}{h})_T=0$.
+ \item All coefficients of each vector in the same product basis have equal modulus.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Following the quantum-code construction ideas of Calderbank, Shor and Steane \cite{calderbank96,steane96}, we use polynomial residues and coset superpositions to construct the required vector family. Use the elements of $\F_q[X]/(P_i)$ to label the computational basis of subsystem $i$. Let
+\[
+ C_h=\{(f\bmod P_1,\ldots,f\bmod P_N):\deg f<h\},\qquad 0\le h\le L,
+\]
+where $C_0=\{0\}$, and all polynomials are over $\F_q[X]$.
+Write $e(T)=\sum_{i\in T}e_i$, and let $\pi_T$ denote projection onto the coordinates in $T$. By the Chinese remainder theorem,
+\[
+ \dim_{\F_q}\pi_T(C_h)=\min\{h,e(T)\},\qquad \dim C_h=h.
+\]
+Set $B=C_t$, $A=C_s$ and $A'=C_{L-t}$. Choose coset representatives $a$ of $A'/A$. Let $p$ be the characteristic of $q$, and fix an additive isomorphism $\ell$ from $A/B$ to $\F_p^b$, where $b=(s-t)\log_p q$. For each $a$ and $v\in\F_p^b$, define
+\[
+ g_{a,v}=q^{-s/2}\sum_{x\in A}\omega_p^{v\cdot\ell(x+B)}\ket{a+x}.
+\]
+These vectors are normalised, and their number is $q^{L-t-s}q^{s-t}=q^{L-2t}$.
+
+If $e(T)\le s$, then $e(T^c)\ge s$; hence $\pi_{T^c}$ is injective on $A$, so only terms with $x=x'$ survive the partial trace over $T^c$. Since $\pi_T(A)$ is the entire coordinate space on $T$, every basis label occurs exactly $q^{s-e(T)}$ times. Thus
+\[
+ (\proj{g_{a,v}})_T=q^{-e(T)}I_T.
+\]
+If $e(T)\le t$, then $\pi_{T^c}$ is injective on $A'$. Consequently, only terms with $a+x=a'+x'$ can contribute to the partial trace of the rank-one operator formed from two vectors. If $a\ne a'$, its partial trace vanishes. If $a=a'$ but $v\ne v'$, put $K_T=\ker(\pi_T|_A)$. Since $\pi_T(B)=\pi_T(A)$, we have $A=B+K_T$. Thus, as $y\in K_T$ varies, $\ell(y+B)$ takes each value in $\F_p^b$ equally often. By the roots-of-unity summation identity $\sum_{j=0}^{m-1}\omega_m^{hj}=m\,\mathbf1_{h\equiv0\pmod m}$ and its analogue for finite abelian groups,
+\[
+ \sum_{y\in K_T}\omega_p^{(v-v')\cdot\ell(y+B)}=0.
+\]
+Thus the coefficients sum to zero on every coset $x_0+K_T$, so the partial trace vanishes.
+
+Finally, choose a basis over $\F_q$ in every residue space, representing $A$ as an $s$-dimensional subspace of $\F_q^L$. Its generator matrix has rank $s$, so choose $s$ linearly independent columns such that projection onto these coordinates is bijective on $A$. Apply the normalized Fourier transform to the remaining $L-s$ scalar coordinates. For each choice of information coordinates, there is exactly one vector in the coset $a+A$; therefore the modulus of every transformed coefficient is $q^{-s/2}q^{-(L-s)/2}=q^{-L/2}$. These transforms are all local to their respective subsystems and leave the above partial-trace conditions unchanged.
+\end{proof}
+
+
+\begin{lemma}\label{lem:cauchy}
+Let $q$ be a prime power and let $k\ge2$ and $\nu\ge0$ be integers with $2k+\nu\le q$. On $2k+\nu$ factors of dimension $q$ there is an equal-modulus family of $k$-uniform vectors $g_{\gamma,h}$. If $\nu=0$, $\gamma,h$ each range over $\F_q$. If $\nu>0$, $\gamma$ ranges over $\F_q^2$ and $h$ ranges over $\F_q^\nu$. Vectors $g,g'$ with distinct indices satisfy $(\dy{g}{g'})_T=0$ ($|T|\le k-1$). For fixed $\gamma$, $(\dy{g_{\gamma,h}}{g_{\gamma,h'}})_T$ ($|T|\le k$) depends only on $h-h'$. If $\nu>0$ and $h\ne h'$, the partial trace vanishes.
+\end{lemma}
+
+
+\begin{proof}
+Fix $2k+\nu$ distinct field elements $a_1,\ldots,a_k,b_1,\ldots,b_{k+\nu}$, and put $C_{ij}=(a_i-b_j)^{-1}$. Let $p$ be the characteristic of $\F_q$ and write $\chi(z)=\omega_p^{\Tr_{\F_q/\F_p}(z)}$. For $\alpha\in\F_q$ and a polynomial $f$ of degree at most $\nu$, take
+\begin{equation}\label{eq:cauchy}
+ g_{\alpha,f}=q^{-(2k+\nu)/2}\sum_{x,y}
+ \chi\left(x^{\mathsf T}Cy+\alpha\sum_i x_i+\sum_j f(b_j)y_j\right)
+ \ket{x,y}.
+\end{equation}
+where $x\in\F_q^k$ and $y\in\F_q^{k+\nu}$, so $\|g_{\alpha,f}\|^2=q^{-(2k+\nu)}q^{2k+\nu}=1$. Choose $I\subseteq[k]$, $J\subseteq[k+\nu]$ and $|I|+|J|\le k$, retaining the corresponding $x$ columns and $y$ columns. Write $\Delta x_i=x_i-x'_i$, $\Delta y_j=y_j-y'_j$, $\Delta\alpha=\alpha-\alpha'$ and $\Delta f=f-f'$. Substitute equation~\eqref{eq:cauchy} into the partial-trace formula and use the computational-basis inner products for the traced-out coordinates to identify the corresponding variables. The matrix element of the retained part is
+\[
+\begin{aligned}
+ q^{-|I|-|J|}\chi(\Lambda)
+ &\prod_{i\notin I}\left(q^{-1}\sum_{u\in\F_q}\chi\left(u\left(\Delta\alpha+\sum_{j\in J}C_{ij}\Delta y_j\right)\right)\right)\\
+ {}\cdot&\prod_{j\notin J}\left(q^{-1}\sum_{v\in\F_q}\chi\left(v\left(\Delta f(b_j)+\sum_{i\in I}C_{ij}\Delta x_i\right)\right)\right),
+\end{aligned}
+\]
+where
+\[
+\begin{aligned}
+ \Lambda={}&\sum_{i\in I,j\in J}C_{ij}(x_iy_j-x'_iy'_j)
+ +\sum_{i\in I}(\alpha x_i-\alpha'x'_i)\\
+ &+\sum_{j\in J}(f(b_j)y_j-f'(b_j)y'_j).
+\end{aligned}
+\]
+By the roots-of-unity summation identity,
+$q^{-1}\sum_{u\in\F_q}\chi(au)=1_{a=0}$, 
+Hence the resulting matrix entry is nonzero if and only if both of the following conditions hold.
+\begin{align*}
+ \Delta\alpha+\sum_{j\in J}\frac{\Delta y_j}{a_i-b_j}&=0
+                         &&(i\notin I),\\
+ \Delta f(b_j)+\sum_{i\in I}\frac{\Delta x_i}{a_i-b_j}&=0
+                         &&(j\notin J).
+\end{align*}
+\smallskip
+When $|I|+|J|<k$, let
+\[
+ F_1(X)=\Delta\alpha\prod_{j\in J}(X-b_j)
+       +\sum_{j\in J}\Delta y_j\prod_{l\in J\mathbin{\backslash}\{j\}}(X-b_l).
+\]
+The first condition gives $F_1(a_i)=0$ for every $i\notin I$. Since $\deg F_1\le |J|$ and $k-|I|>|J|$, we must have $F_1=0$. Substituting $X=b_j$ gives $\Delta y_j=0$ and hence $\Delta\alpha=0$. Similarly, let
+\[
+ F_2(X)=\Delta f(X)\prod_{i\in I}(a_i-X)
+       +\sum_{i\in I}\Delta x_i\prod_{l\in I\mathbin{\backslash}\{i\}}(a_l-X).
+\]
+The second condition implies that $F_2$ has $k+\nu-|J|$ distinct roots, whereas $\deg F_2\le\nu+|I|<k+\nu-|J|$. Thus $F_2=0$; substituting $X=a_i$ gives $\Delta x_i=0$ and hence $\Delta f=0$. Therefore the partial trace vanishes for distinct indices; for identical indices the matrix element is $q^{-|I|-|J|}$ times the Kronecker deltas for the retained coordinates.
+
+When $|I|+|J|=k$, $\alpha=\alpha'$ and $[X^\nu]f=[X^\nu]f'$, the degrees of the above polynomials $F_1,F_2$ are at most $|J|-1,\nu+|I|-1$, respectively (a negative degree bound means that the corresponding polynomial is zero). Their numbers of roots are $|J|,\nu+|I|$, respectively, so again $F_1=F_2=0$, i.e., $\Delta x=\Delta y=0$ and $f=f'$. In particular, the reduced matrix of any one vector on any $k$ parties is $I_{q^k}/q^k$. If $\nu>0$, put $\gamma=(\alpha,[X^\nu]f)$ and let $h$ be the vector of the remaining $\nu$ coefficients. Then for the same $\gamma$ the partial trace is zero when $h\ne h'$ and the normalized identity when $h=h'$, so it depends only on $h-h'$.
+
+\smallskip
+When $\nu=0$, instead use $\alpha=h$ and $f=\gamma+h$. For index sets $U,V$ of equal cardinality, we have
+\begin{equation}\label{eq:cauchy-id}
+ {\bf1}^{\mathsf T} C_{U,V}^{-1}{\bf1}=\sum_{i\in U}a_i-\sum_{j\in V}b_j .
+\end{equation}
+Indeed, if $v=C_{U,V}^{-1}{\bf1}$, then
+$1-\sum_{j\in V} v_j/(z-b_j)=\prod_{i\in U}(z-a_i)/\prod_{j\in V}(z-b_j)$.
+This follows by comparing the coefficient of $z^{-1}$ at infinity. The same root argument gives invertibility, with the sum for an empty matrix interpreted as zero. Let
+$\kappa=\sum_{i=1}^k a_i-\sum_{j=1}^k b_j$. For fixed $\gamma$ with exactly $k$ retained parties, the two square Cauchy submatrices act on $\Delta x,\Delta y$, respectively. By equation~\eqref{eq:cauchy-id},
+\begin{equation}\label{eq:k-move}
+ \sum_{i\in I}\Delta x_i+\sum_{j\in J}\Delta y_j=-\kappa(h-h'),
+ \qquad
+ \sum_{j\in J}\Delta y_j=-(h-h')\left(\sum_{i\notin I}a_i-\sum_{j\in J}b_j\right).
+\end{equation}
+Simultaneously translating $h,h'$ by a value $z$ multiplies the partial-trace matrix element in equation~\eqref{eq:cauchy} by $\chi(-\kappa z(h-h'))$. Choose a modulus-one function $\theta$ satisfying
+$\theta(h+z)=\theta(h)\theta(z)\chi(\kappa hz)$.
+In odd characteristic take $\theta(h)=\chi(\kappa h^2/2)$. In characteristic two write $h=\sum_i h_i u_i$ in the binary basis $(u_i)$ and set
+$\chi(\kappa u_i u_j)=(-1)^{b_{ij}}$; take
+\[
+ \theta(h)=i^{\sum_i b_{ii}h_i}
+           (-1)^{\sum_{i<j}b_{ij}h_ih_j}.
+\]
+After adding the binary coordinates, the diagonal terms give the factor $(-1)^{b_{ii}h_i z_i}$ and the cross terms give $(-1)^{b_{ij}(h_i z_j+h_j z_i)}$, yielding the required identity. Set $g_{\gamma,h}=\theta(h)g_{h,\gamma+h}$; the partial trace is then invariant under simultaneous translation. For fewer than $k$ parties, take a further partial trace.
+
+When $\nu=0$, for $|T|=k$ write $K_{\gamma,T}(\delta)=(\dy{g_{\gamma,h}}{g_{\gamma,h'}})_T$, where $\delta=h-h'$. With $\delta$ fixed, equation~\eqref{eq:k-move} shows that changing $\gamma$ multiplies all potentially nonzero matrix elements by the same phase. Hence
+\begin{equation}\label{eq:gamma-phase}
+ K_{\gamma,T}(\delta)=
+ \chi\left(- (\gamma-\gamma')\delta\left(\sum_{i\notin I}a_i-\sum_{j\in J}b_j\right)\right)
+ K_{\gamma',T}(\delta).
+\end{equation}
+This identity is used in the proof of Theorem~\ref{th:lowcap}.
+\end{proof}
+
+
+\begin{lemma}\label{lem:graph}\cite{Chen08,Looi08,Cross09}
+Let $N\ge4$ be an integer and let $G$ be either a finite field $\F_q$ or a cyclic ring $\Z_q$; choose an additive character $\chi$ satisfying $\sum_{x\in G}\chi(ax)=q\delta_{a,0}$. Let $\Gamma\in G^{N\times N}$ be a symmetric zero-diagonal adjacency matrix, and $c\in G^N$. The graph state
+\begin{equation}\label{eq:graph}
+ \ket{G_c}=q^{-N/2}\sum_{x\in G^N}
+ \chi\left(\sum_{i<j}\Gamma_{ij}x_ix_j+c\cdot x\right)\ket x
+\end{equation}
+form an orthonormal basis. If, for every two-vertex set $T$, $\Gamma_{T^c,T}$ contains an invertible submatrix of order two, all $G_c$ are 2-uniform. Let $C\subset G^N$, and let $e_i$ be the $i$th standard basis vector. If for all $i\in[N]$ and $(s,t)\in G^2\setminus\{(0,0)\}$, $te_i-s\Gamma e_i\notin C-C$, then
+\begin{equation}\label{eq:graphcross}
+ (\dy{G_c}{G_{c'}})_{\{i\}}=\delta_{cc'}I_q/q
+ \quad(c,c'\in C).
+\end{equation}
+Under the second-order submatrix condition above, the graph-state basis of a distance-two graph code also satisfies this identity: by error detection, the within-code matrix of a nonidentity Weyl operator acting on a single subsystem is a scalar identity, and 2-uniformity makes this scalar zero. This identity remains true in every orthonormal basis of the code space.
+\end{lemma}
+This follows directly from the graph-state reduced-density-matrix formula and error-detection criterion in \cite{Chen08,Looi08,Cross09}. Both the finite-field and cyclic-ring cases use additive character sums: an off-diagonal entry of the partial trace can be nonzero only when $\Gamma_{T^c,T}(x_T-x_T')=0$; a Weyl operator acting on a single subsystem translates the graph-state label by $te_i-s\Gamma e_i$.
+
+
+In the isometric construction \cite{Lego22,Antipin24} we further require the states to satisfy \eqref{eq:cross}.
+\begin{lemma}\label{thm:three}
+Suppose $n_0\ge4$ and $q\ge2$. If on $n_0$ subsystems of dimension $q$ there exist $K$ 2-uniform states satisfying \eqref{eq:cross}, and on four subsystems $B,X_1,X_2,X_3$ of dimension $q$ there exist $L$ 2-uniform states satisfying the same conditions, then on $n_0+2$ subsystems of dimension $q$ there exist $KL$ 2-uniform states satisfying these conditions.
+\end{lemma}
+\begin{proof}
+Denote the original family by $\phi_e$ and the four-party family by
+$\eta_v=q^{-1/2}\sum_b\ket b_B\otimes V_v\ket b$, where $V_v:\C^q\to\mathcal H_X$ and $X=X_1X_2X_3$. By the one-subsystem partial-trace identity in equation~\eqref{eq:cross} and 2-uniformity,
+\begin{align}
+ V_w^\dagger V_v&=\delta_{vw}I_q,\label{eq:Vorth}\\
+ (V_vV_w^\dagger)_{X_i}&=\delta_{vw}I_q,\label{eq:Vcross}\\
+ (V_vV_v^\dagger)_{X_iX_j}&=I_{q^2}/q\quad(i\ne j).\label{eq:Vpair}
+\end{align}
+Choose any party $b$ of the original system, denote the remaining parties by $O$, and let
+$\phi'_{e,v}=(V_v\otimes I_O)\phi_e$.
+By the first identity, these $KL$ vectors are orthonormal. For every $J\in O$,
+\[
+ (\dy{\phi'_{e,v}}{\phi'_{f,w}})_J
+ =\delta_{vw}(\dy{\phi_e}{\phi_f})_J
+ =\delta_{vw}\delta_{ef}I_q/q.
+\]
+For $J=X_i$, the second identity gives
+\[
+ (\dy{\phi'_{e,v}}{\phi'_{f,w}})_{X_i}
+ =\delta_{ef}(V_vV_w^\dagger)_{X_i}/q
+ =\delta_{ef}\delta_{vw}I_q/q.
+\]
+Fix $e,v$ and consider any two parties. If both belong to $O$, the reduced state is unchanged. If one party $J$ belongs to $O$ and the other is $X_i$, the 2-uniformity of $\phi_e$ and the second identity give the reduction
+$I_J/q\otimes (V_vV_v^\dagger)_{X_i}/q=I_{q^2}/q^2$; 
+When both subsystems belong to $X$, the third identity gives the reduced state
+$(V_vV_v^\dagger)_{X_iX_j}/q=I_{q^2}/q^2$.
+Hence the constructed family satisfies the hypotheses of Lemma~\ref{lem:conditional}.
+\end{proof}
+
+\begin{lemma}\label{lem:gram}
+Let $k\ge2$ and $s_1,\ldots,s_k\ge2$ be integers, with $M=\prod_i s_i$. Suppose all maximal prime-power factors of $q$ are at least $2k$, and write $F$ for the direct product of the corresponding finite fields. Choose $2k$ distinct evaluation points in each field. Apply Lemma~\ref{lem:cauchy} in the case $\nu=0$ separately and take tensor products over corresponding subsystems to obtain $g_{\gamma,h}$, $\gamma,h\in F$. Denote the $2k$ factors of dimension $q$ by $X_1,\ldots,X_k,Y_1,\ldots,Y_k$. For a retained set of $|T|=k$, write
+\[
+ K_{\gamma,T}(h-h')=(\dy{g_{\gamma,h}}{g_{\gamma,h'}})_T.
+\]
+This follows because the partial trace of a rank-one operator associated with two vectors in the same family of Lemma~\ref{lem:cauchy} depends only on $h-h'$. In particular, $K_{\gamma,T}(0)=I/q^k$.
+
+Write $\mathcal P=\{p:p\text{ is prime},\ p\mid M\}$ and $D_p=v_p(M)$. For $p\in\mathcal P$, let
+\[
+ A_{i,p}=\F_p^{v_p(s_i)},\qquad
+ A_i=\prod_{p\in\mathcal P}A_{i,p},\qquad
+ A_p=\prod_{i=1}^k A_{i,p}.
+\]
+The zero-dimensional space contains only the zero element. Reorder the direct-product factors and identify
+$A=\prod_{i=1}^k A_i$ naturally with $\prod_{p\in\mathcal P}A_p$. Thus $|A_i|=s_i$, $|A_p|=p^{D_p}$ and $|A|=M$. For $a\in A_i$ and $\lambda\in\widehat A_i$ (the character group of $A_i$), write $X_a\ket v=\ket{v+a}$ and $Z_\lambda\ket v=\lambda(v)\ket v$; the Weyl operator is $Z_\lambda X_a$.
+Merge $Y_i$ with the factor whose basis is labelled by $A_i$ to form a subsystem of dimension $qs_i$. If $T$ is a collection of original $q$-dimensional factors, write $J(T)=\{i:Y_i\in T\}$; retaining $T$ in the merged system simultaneously retains the $A_i$ factors indexed by $J(T)$.
+
+
+Let $H\le(F,+)$ and let $\iota:A\to H$ be an additive isomorphism. For each $(\gamma,b)$, where $b$ is a coset representative of $F/H$, choose a family of equal-modulus unit vectors $w_e$ indexed by $e=(\gamma,b,\ell)$.
+Within a fixed $(\gamma,b)$, require $w_e=W_\ell w$, where $w$ is fixed and equal-modulus, $W_\ell=\bigotimes_i Z_{\lambda_{\ell,i}}X_{a_{\ell,i}}$, and for each $i$ the map $\ell\mapsto(a_{\ell,i},\lambda_{\ell,i})$ is injective. Set $a_\ell=(a_{\ell,i})_i$; the initial vectors and Weyl labels may depend on $(\gamma,b)$. Choose $m$ labels in total.
+Construct
+\begin{equation}\label{eq:ind-state}
+ \Psi=\frac1{\sqrt m}\sum_e\sum_{v\in A}(w_e)_v
+  \ket e\,g_{\gamma,b+\iota(v-a_\ell)}\ket v ,
+\end{equation}
+where the summation index $e$ ranges over the selected labels and $v$ ranges over $A$.
+Let $G_\gamma=\sum_{e:\gamma(e)=\gamma}\proj{w_e}$. If, for every $|T|=k$ and all $v\ne v'$ and $v_i=v_i'$ ($i\notin J(T)$),
+\begin{equation}\label{eq:gramcriterion}
+ \sum_\gamma (G_\gamma)_{vv'} K_{\gamma,T}(\iota(v-v'))=0,
+\end{equation}
+then the above vector is a $k$-uniform state on $\mathcal H(m,q^{[k]},qs_1,\ldots,qs_k)$.
+\end{lemma}
+\begin{proof}
+Set $f_e=\sum_{v\in A}(w_e)_v g_{\gamma,b+\iota(v-a_\ell)}\ket v$. Each $f_e$ is a unit vector, and \eqref{eq:ind-state} is $m^{-1/2}\sum_e\ket e f_e$. Choose a retained set $T$ of original $q$-dimensional factors and write $J=J(T)$ and $s_J=\prod_{i\in J}s_i$. In the merged system, retaining $T$ includes the corresponding $A_i$ factors; the partial-trace subscript $T$ has this meaning below.
+
+If $|T|=k-1$, by Lemma~\ref{lem:cauchy}, only terms satisfying $\gamma=\gamma'$, $b=b'$, $v_{J^c}=v'_{J^c}$ and $v-a_\ell=v'-a_{\ell'}$ in $(\dy{f_e}{f_{e'}})_T$ can be nonzero. If $\ell\ne\ell'$, choose $i\notin J$; then $a_{\ell,i}=a_{\ell',i}$, and injectivity of the coordinatewise Weyl labels gives $\lambda_{\ell,i}\ne\lambda_{\ell',i}$. The two vectors have the same $(\gamma,b)$ and the same initial equal-modulus vector, and their translated coordinates agree. Thus, fixing the remaining coordinates, the sum over $v_i$ yields the factor
+\[
+ M^{-1}\eta\sum_{v_i\in A_i}\lambda_{\ell,i}(v_i)\overline{\lambda_{\ell',i}(v_i)}=0
+\]
+(here $\eta$ and $v_i$ are independent of one another, and $|\eta|=1$). If $\ell=\ell'$, then $v=v'$. By $|(w_e)_v|^2=1/M$,
+\[
+ (\dy{f_e}{f_{e'}})_T
+ =\delta_{ee'}\frac{I_{q^{k-1}}}{Mq^{k-1}}\otimes\sum_{v\in A}\proj{v_J}
+ =\delta_{ee'} I_T/(q^{k-1}s_J).
+\]
+If $|T|=k$, fix $v,v'$ and $v_{J^c}=v'_{J^c}$. The matrix coefficient of this term in the average reduced state $m^{-1}\sum_e(\proj{f_e})_T$ is
+\begin{equation}\label{eq:ind-gram}
+ \frac1m\sum_\gamma (G_\gamma)_{vv'}K_{\gamma,T}(\iota(v-v')).
+\end{equation}
+If $v\ne v'$, equation~\eqref{eq:gramcriterion} makes it zero; if $v=v'$, equal modulus and $K_{\gamma,T}(0)=I_{q^k}/q^k$ give the value $I_{q^k}/(Mq^k)$. Hence the average reduced state is $I_T/(q^k s_J)$. By Lemma~\ref{lem:conditional}, $\Psi$ is $k$-uniform.
+\end{proof}
+
+In particular, if each $G_\gamma$ is a scalar identity, then \eqref{eq:gramcriterion} holds. If some groups have the same $K_{\gamma,T}$ at specified $\iota(v-v')$, one can sum these groups first in \eqref{eq:ind-gram} and then cancel the corresponding off-diagonal entries.
+\begin{lemma}\label{lem:unitary}
+Let $r\ge1$ and $q\ge2$ be integers, and suppose either $q\ge3$ or $r$ is even. There exists a unitary $U$ on $r+1$ subsystems of dimension $q$ such that, for any matrix $X$ of order $q$ and each output subsystem $j$,
+\begin{equation}\label{eq:recchannel}
+ \Tr_j\left[U(I_{q^r}/q^r\otimes X)U^\dagger\right]
+ =\Tr(X)I_{q^r}/q^r.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r=1,q\ge3$, use as $U$ the 2-unitary matrix associated with a bipartition of a four-party $q$-dimensional 2-uniform state, and express the state as
+\[
+ \ket\Omega=q^{-1}\sum_{x,v=0}^{q-1}\ket{x,v}_{AB}\otimes U\ket{x,v}_{CD}.
+\]
+For any output $j\in\{C,D\}$, denote the other output by $j'$. By 2-uniformity, $(\proj\Omega)_{Bj'}=I_{q^2}/q^2$. Comparing the $(v,v')$ blocks on $B$ gives
+\[
+ \Tr_j\!\left[U(I_q/q\otimes\dy{v}{v'})U^\dagger\right]
+ =\delta_{vv'}I_q/q.
+\]
+By the linear spanning property of matrix units, equation~\eqref{eq:recchannel} holds for arbitrary $X$. The four-party state exists by orthogonal Latin squares \cite{bose,pang2021} ($q\ne6$) or the 2-unitary matrix of dimension six \cite{bruzda} ($q=6$). For $r=2$, take the permutation on $\Z_q$
+\[
+ (x,y,v)\mapsto(x+v,y+v,x+y+v).
+\]
+whose inverse is given by $v=z_1+z_2-z_3$. If $v$ is fixed, any two outputs run uniformly through $\Z_q^2$; if $v\ne v'$, for fixed $x,y$ all three outputs differ, so tracing out any output gives zero. This proves equation~\eqref{eq:recchannel}. Apply this three-input permutation to any output of an existing $U$, adjoining two maximally mixed inputs, to obtain an operator with $r$ increased by two. If an unreplaced old output is traced out, equation~\eqref{eq:recchannel} already gives $\Tr(X)I/q^r$ on the remaining old outputs; adjoining two maximally mixed inputs and applying the permutation preserves this. If one of the three new outputs is traced out, the three-input permutation acts on the original output $Z$ as the map $Z\mapsto\Tr(Z)I_{q^2}/q^2$. The identity also holds for an operator entangled with other old outputs, by expansion in matrix units on that party. Thus the remaining old outputs are exactly the reduction obtained in the original equation by tracing out the replaced output. The tensor product of the two parts is $\Tr(X)I_{q^{r+2}}/q^{r+2}$. Hence the required identity holds for every specified $r$.
+\end{proof}
+Splitting a subsystem of local dimension $uv$ into two subsystems of dimensions $u,v$ preserves $k$-uniformity (cf. the splitting of absolutely maximally entangled states in Shen and Chen \cite[Lemma 10]{ShenChen21}). Indeed, a further partial trace of a maximally mixed reduction on at most $k$ old subsystems remains maximally mixed.
+
+
+\section{Main results}
+
+\begin{theorem}\label{th:mds}
+Let $k,N$ be positive integers, $k\ge2$ and $N\ge2k+1$. Let
+$d_i=\prod_{\lambda}q_\lambda^{e_{\lambda i}}\ge2$, $2\le i\le N$, 
+where $\lambda$ ranges over a finite index set, $q_\lambda$ is a prime power and $e_{\lambda i}$ is a nonnegative integer. Omit factors for which all exponents vanish, and write
+\[
+ L_\lambda=\sum_{i=2}^N e_{\lambda i},\qquad
+ s_\lambda=\sum_{j=1}^{k}e_{\lambda,(j)},\qquad
+ t_\lambda=\sum_{j=1}^{k-1}e_{\lambda,(j)},
+\]
+where $e_{\lambda,(1)}\ge\cdots\ge e_{\lambda,(N-1)}$ is the corresponding nonincreasing arrangement of exponents. Suppose that for every $\lambda$ the following conditions hold:
+\begin{enumerate}[label=(\roman*)]
+ \item $2s_\lambda\le L_\lambda$; 
+ \item There exist pairwise coprime monic polynomials $P_{\lambda i}\in\F_{q_\lambda}[X]$ with $\deg P_{\lambda i}=e_{\lambda i}$, where $i$ ranges over the indices with $e_{\lambda i}>0$.
+\end{enumerate}
+Then, for every integer satisfying
+\[
+ 2\le m\le K:=\prod_\lambda q_\lambda^{L_\lambda-2t_\lambda}
+\]
+$m$, there exists a
+\[
+ k\text{-uniform state on }\mathcal H(m,d_2,\ldots,d_N).
+\]
+If there exists $J\subseteq\{2,\ldots,N\}$ with $|J|=k-1$ such that $\sum_{i\in J}e_{\lambda i}=t_\lambda$ holds for every $\lambda$, the above uniform state exists if and only if $2\le m\le K$. In particular, if $q_\lambda\ge |\{i:e_{\lambda i}>0\}|$ at each level, condition (ii) holds.
+\end{theorem}
+\begin{proof}
+For each $\lambda$, by conditions (i) and (ii), use $q=q_\lambda$, $L=L_\lambda$, $s=s_\lambda$ and $t=t_\lambda$ in Lemma~\ref{lem:mds} to obtain $K_\lambda=q_\lambda^{L_\lambda-2t_\lambda}$ unit vectors $g_{\lambda,j}$, $1\le j\le K_\lambda$. Supplement the positions with zero exponent by one-dimensional factors. Write
+\[
+ \mathcal J=\prod_\lambda [K_\lambda],\qquad
+ g_{\boldsymbol j}=\bigotimes_\lambda g_{\lambda,j_\lambda}
+ \quad(\boldsymbol j\in\mathcal J).
+\]
+Merge the factors at position $i$ into one subsystem. If $2\le m\le K$, choose any $m$ distinct $\boldsymbol j\in\mathcal J$ and denote the resulting vectors by $g_1,\ldots,g_m$. We show that $g_1,\ldots,g_m$ satisfy the conditions of Lemma~\ref{lem:conditional}.
+
+Choose $T\subseteq\{2,\ldots,N\}$ and set $e_\lambda(T)=\sum_{i\in T}e_{\lambda i}$.
+If $|T|=k$, by $e_\lambda(T)\le s_\lambda$ and Lemma~\ref{lem:mds},
+\[
+ (\proj{g_{\boldsymbol j}})_T
+ =\bigotimes_\lambda \frac{I_{q_\lambda^{e_\lambda(T)}}}{q_\lambda^{e_\lambda(T)}}
+ =\frac{I_T}{d_T}.
+\]
+When $|T|\le k-1$, from $e_\lambda(T)\le t_\lambda$, we obtain
+\begin{align*}
+ (\dy{g_{\boldsymbol j}}{g_{\boldsymbol j'}})_T
+ &=\bigotimes_\lambda
+ \left(\delta_{j_\lambda,j'_\lambda}
+ \frac{I_{q_\lambda^{e_\lambda(T)}}}{q_\lambda^{e_\lambda(T)}}\right)
+ =\delta_{\boldsymbol j,\boldsymbol j'}I_T/d_T.
+\end{align*}
+Lemma~\ref{lem:conditional} gives the desired uniform state.
+If $q_\lambda\ge |\{i:e_{\lambda i}>0\}|$ holds for each $\lambda$, choose distinct $a_i$ in that field and let $P_{\lambda i}=(X-a_i)^{e_{\lambda i}}$, so that condition (ii) holds.
+
+Conversely, take $J$ as in the hypotheses. Retaining the first subsystem and the parties in $J$, equation~\eqref{eq:schmidt} gives
+\[
+ m\le\frac{\prod_{i=2}^N d_i}{(\prod_{i\in J}d_i)^2}
+ =\prod_\lambda q_\lambda^{L_\lambda-2t_\lambda}=K.
+\]
+Thus the necessary and sufficient condition is $2\le m\le K$.
+\end{proof}
+
+The coding and matrix constructions of Feng et al. \cite[preprint Theorem 7 and Corollary 18 and 21]{feng} already cover some prime-power dimension tuples (see Section D of the supplementary material). Our theorem allows $m$ to be any integer in the stated range, without requiring it to have the same prime factors as the other dimensions; the coprime-polynomial conditions also apply in small characteristic.
+
+
+Irreducible polynomials of degree greater than one also allow us to treat the case $q_\lambda<|\{i:e_{\lambda i}>0\}|$.
+
+For example, on $(m,5,7,11,35,55,77,385)$ take $k=2$. The three finite-field components have $(L,s,t)=(4,2,1)$, respectively. The $385$-dimensional subsystems attain $t$ in all three layers, so the first local dimension satisfies $2\le m\le148\,225$. Among these, the 26 parameters $m=5^i7^j11^l$ ($0\le i,j,l\le2$ and $m\ge2$) can all be obtained using the rational-function-field construction of Feng et al. \cite[preprint Theorem 7 and Lemma 9 and 10]{feng} followed by tensor products; see Section D of the supplementary material.
+
+As another example, consider 3-uniform states on $(m,9,9,9,27,27,27,27)$. In $\F_3[X]$ take the following three quadratic and four cubic polynomials:
+\begin{align*}
+ & X^2+1,\quad X^2+X+2,\quad X^2+2X+2,\\
+ & X^3+2X+1,\quad X^3+X^2+2,\quad X^3+2X+2,\quad X^3+2X^2+1 .
+\end{align*}
+Substitution of $0,1,2$ shows that no polynomial has a root, so all are irreducible and pairwise coprime. Here $(L,s,t)=(18,9,6)$, and any two $27$-dimensional parties attain $t$. The first local dimension satisfies $2\le m\le729$. The cases $m=3^j$ ($1\le j\le6$) all follow from the algebraic-geometric code constructions of Feng et al. \cite[preprint Theorem 7 and Lemma 8--10]{feng} (using an elliptic function field when $j=2$); see Section D of the supplementary material. We do not separately count these direct consequences of known theorems as new results.
+
+
+\begin{theorem}\label{th:herm}
+Let $k,q$ be positive integers, $k\ge2$ and $q\ge2$. Factor $q$ into the product of its maximal prime-power factors $q=\prod_\lambda q_\lambda$. Suppose that for every $q_\lambda$ at least one of the following two conditions holds:
+\[
+ q_\lambda\ge2k-1;\qquad
+ q_\lambda\text{ is odd and }k\le q_\lambda-1.
+\]
+Then, for an integer $m\ge2$,
+\[
+ \mathcal H(m,q^{[2k]})\text{ admits a }k\text{-uniform state}
+ \quad\Longleftrightarrow\quad 2\le m\le q^2.
+\]
+\end{theorem}
+\begin{proof}
+If such a uniform state exists, retaining the first subsystem and any $k-1$ parties of dimension $q$ in \eqref{eq:schmidt} gives $mq^{k-1}\le q^{k+1}$, and hence $m\le q^2$.
+
+To combine the distinct prime-power components, first let $q$ be one such prime power. By Lemma~\ref{lem:conditional} it suffices to construct $q^2$ unit vectors $g_j$ on $2k$ subsystems of dimension $q$, such that for $T\subseteq[2k]$,
+\[
+ (\proj{g_j})_T=I_T/q^k\quad(|T|=k),
+ \qquad
+ (\dy{g_j}{g_l})_T=\delta_{jl}I_T/q^{|T|}\quad(|T|\le k-1).
+\]
+According to the relation between $q$ and $k$, we distinguish the following two cases.
+
+\smallskip
+If $q\ge2k$, use the $q$ component in the proof of Theorem~\ref{th:mds}, namely the construction in Lemma~\ref{lem:mds} with $P_i$ distinct linear polynomials, $L=2k$, $s=k$ and $t=k-1$. Here we retain only the resulting $q^2$ vectors in order to combine them with the other components.
+
+\smallskip
+If $q\le2k-1$ and $q$ is odd, then $(q+1)/2\le k\le q-1$, hence $1\le q-k\le(q-1)/2$. By the paired-measurement construction of Hontarenko and Życzkowski \cite[Supplementary Theorem S5]{hont}, first measure $q-k-1$ pairs of oppositely labelled subsystems, producing a $2k+2$-party stabilizer absolutely maximally entangled state $\Omega$; the construction also permits measurement of an unused pair of oppositely labelled subsystems. Denote the last pair by $B$ and the remaining subsystems by $A$. Their work proves that on the two parties of $B$, measuring respectively in the computational and Fourier bases yields a $k$-uniform state for the specified measurement outcome. We now use the properties of stabilizer states to verify all measurement outcomes and the corresponding partial-trace identities; this prime-power subfamily follows from that known construction and the general deduction below.
+
+Let $L$ be the additive label space of the stabilizer operators of $\Omega$, obtained by representing them as Weyl labels up to overall phases. Take orthogonal complements with respect to the nondegenerate trace-symplectic pairing defined by the Weyl commutation phases, and let $\pi_B$ be the projection onto the Weyl label space of $B$. Since the reduction of $\Omega$ on $B$ is maximally mixed, every nonidentity Weyl operator supported on $B$ has zero expectation value. A stabilizer operator has expectation of modulus one, so $L$ contains no nonzero label supported only on $B$. Since the stabilizer label space is self-dual, $L=L^\perp$, we have
+\[
+ (\pi_BL)^\perp=\{w:(0,w)\in L\}=\{0\},
+\]
+Hence $\pi_BL$ is surjective. Any two basis vectors in the computational and Fourier bases can be interchanged, up to overall phase, by a local Weyl operator on $B$; it can be extended to a stabilizer operator of $\Omega$. Thus any two normalised postmeasurement states are locally unitarily equivalent. Since the state for the selected measurement outcome in the cited work is $k$-uniform, all $q^2$ outcomes yield $k$-uniform states.
+
+The reduction on the measured pair is $I/q^2$, so the probability of each outcome is $q^{-2}$. Label its product basis by $e\in[q^2]$ and express the normalized state before measurement as $q^{-1}\sum_e\ket e g_e$. For any retained set $J$ of $k-1$ unmeasured parties, the $(k+1)$-party reduction prior to measurement is $I_{q^2}\otimes I_J/q^{k+1}$, so
+\[
+ \frac1{q^2}\sum_{e,e'}\dy{e}{e'}\otimes
+ (\dy{g_e}{g_{e'}})_J
+ =\frac{I_{q^2}\otimes I_J}{q^{k+1}}.
+\]
+Comparing matrix blocks yields $(\dy{g_e}{g_{e'}})_J=\delta_{ee'}I_J/q^{k-1}$. The identity for fewer parties follows by taking a further partial trace. This verifies all hypotheses of Lemma~\ref{lem:conditional}.
+
+For general local dimension, apply these constructions to each prime-power factor $q_\lambda$. The tensor-product property following Lemma~\ref{lem:conditional} gives $\prod_\lambda q_\lambda^2=q^2$ distinct $k$-uniform states satisfying the required partial-trace condition. Choose any $m$ of them and apply Lemma~\ref{lem:conditional}.
+\end{proof}
+
+Known results include the following subfamilies: the endpoint $m=q^2$ for prime-power $q\ge2k-1$ of Feng et al. \cite[preprint Example 3]{feng}; the case $m=q$ with prime-power $q\ge2k$ of Shi et al. \cite[preprint Theorem 8]{shili2021} (also allowing tensor products over prime-power factors satisfying the conditions); and $m=q^2,q$ obtained by merging or measuring subsystems of a $2k+2$-party AME state in the odd prime-power branch of Hontarenko and Życzkowski \cite{hont}. When $k=2$, Chen et al. \cite[Theorem 1 and 2 and Corollary 3]{chen2026} already gave $m=q^2,2q$ under their decomposition condition, as well as $m\mid q$ ($q\ge4$ and $q\ne6,10$); Pang et al. \cite[author-version Theorem 3.6]{pangnear} treated $m=2$, even $q\ge4$ and $q\ne6$. The homogeneous prime-power subfamily $k=2,3$ is covered by \cite{LiWang19,zang2023}, and the homogeneous seven-party case by \cite{shiame2026}. The general divisibility subfamily $m\mid q$ is covered by \cite[Corollary 2(ii)]{chen2026} (all maximal prime-power factors at least $2k$) and \cite{pang2021,feng} ($\gcd(q,(2k)!)=1$); for prime-power $q\ge2k$ it is also obtainable by merging symbols of extended Reed--Solomon codes, as discussed after Theorem~\ref{th:multia}. Our theorem gives every integer $m$ in the stated range. Further intersections are discussed in Section D of the supplementary material.
+
+
+\begin{theorem}\label{th:overlap}
+Let $N,k$ be positive integers, with $N\ge2k+1$ and $k\ge2$. Let $\lambda$ range over a finite index set, let $I_\lambda\subseteq\{2,\ldots,N\}$ and let $q_\lambda$ be prime powers, with $2k\le|I_\lambda|\le q_\lambda$. Set $\nu_\lambda=|I_\lambda|-2k$ and define
+\[
+ V=\prod_\lambda V_\lambda,\qquad
+ V_\lambda=
+ \begin{cases}\F_{q_\lambda},&\nu_\lambda=0,\\
+ \F_{q_\lambda}^{\nu_\lambda},&\nu_\lambda>0,\end{cases}
+ \qquad
+ G=\prod_{\nu_\lambda=0}q_\lambda\prod_{\nu_\lambda>0}q_\lambda^2 .
+\]
+Let $s_i\ge1$ ($2\le i\le N$) be integers, with $d_i=s_i\prod_{\lambda:i\in I_\lambda} q_\lambda\ge2$, and write
+$\mathcal A=\prod_{i=2}^N\{0,\ldots,s_i-1\}$. Let $P,M,B,g,m$ be positive integers. Suppose that two maps
+\[
+ \alpha:\mathcal A\to\{0,\ldots,P-1\},\qquad
+ \beta:\mathcal A\to\{0,\ldots,M-1\},
+\]
+satisfies the following two conditions (where $d_H$ denotes the number of differing coordinates of two vectors):
+\[
+\begin{array}{ll}
+\alpha(u)\ne\alpha(u'),&1\le d_H(u,u')\le k-1,\\
+\beta(u)\ne\beta(u'),&1\le d_H(u,u')\le k.
+\end{array}
+\]If there is only one $I_\lambda$ and $\nu_\lambda>0$, the second condition can be weakened to: when $\alpha(u)=\alpha(u')$ and $1\le d_H(u,u')\le k$, $\beta(u)\ne\beta(u')$. If a subset of $P$ elements in $V$ has $B$ pairwise disjoint translates, then for each integer satisfying
+\begin{equation}\label{eq:overlap-int}
+ gM\le m\le gB,\qquad m\ge2,\qquad 1\le g\le G
+\end{equation}
+$g,m$, there exists a
+\[
+ k\text{-uniform state on }\mathcal H(m,d_2,\ldots,d_N).
+\]
+In particular, if $B\ge2M-1$, then such a uniform state exists for every integer $m\ge2$ in $[M,GB]$.
+\end{theorem}
+\begin{proof}
+For each $I_\lambda$ apply Lemma~\ref{lem:cauchy} (by the hypothesis $2k+\nu_\lambda\le q_\lambda$), insert one-dimensional factors at positions outside $I_\lambda$, and then take tensor products of corresponding subsystems. Denote the resulting vectors by $g_{\gamma,h}$, label the groups by $1\le\gamma\le G$ and the within-group labels by $h\in V$. Put $c_i=d_i/s_i$ and $c_T=\prod_{i\in T}c_i$. By Lemma~\ref{lem:cauchy},
+\[
+ (\dy{g_{\gamma,h}}{g_{\gamma',h'}})_T
+ =\delta_{\gamma,\gamma'}\delta_{h,h'}I_{c_T}/c_T,
+ \qquad |T|\le k-1.
+\]
+When $|T|=k$, write $(\dy{g_{\gamma,h}}{g_{\gamma,h'}})_T=K_{\gamma,T}(h-h')$, where $K_{\gamma,T}(0)=I_{c_T}/c_T$.
+
+By $0\le m-gM\le g(B-M)$, express $m-gM$ as the sum of $g$ integers between $0$ and $B-M$. Adding $M$ to each yields $M\le r_\gamma\le B$, $1\le\gamma\le g$ and $\sum_\gamma r_\gamma=m$. Let $A=\{a_0,\ldots,a_{P-1}\}$, with $v_0+A,\ldots,v_{B-1}+A$ pairwise disjoint. For $1\le\gamma\le g$ and $0\le j<r_\gamma$, define
+\[
+ f_{\gamma j}=\frac{1}{\sqrt{|\mathcal A|}}
+ \sum_{u\in\mathcal A}\omega_{r_\gamma}^{j\beta(u)}
+ g_{\gamma,v_j+a_{\alpha(u)}}\otimes\ket u .
+\]
+Merge the $i$th factor of dimension $s_i$ with the corresponding factor of dimension $c_i$. Each $f_{\gamma j}$ is a unit vector. Define
+\begin{equation}\label{eq:overlap-state}
+ \Psi=\frac1{\sqrt m}\sum_{\gamma,j}\ket{\gamma,j}\otimes f_{\gamma j}.
+\end{equation}
+We next verify the two conditions of Lemma~\ref{lem:conditional}.
+
+If $|T|=k-1$, expand the sum in the partial trace of the rank-one operator associated with two vectors. Only terms with $u_{T^c}=u'_{T^c}$, $\gamma=\gamma'$ and
+$v_j+a_{\alpha(u)}=v_{j'}+a_{\alpha(u')}$ can be nonzero. The disjointness of translates and the property of $\alpha$ yield $j=j'$, $\alpha(u)=\alpha(u')$ and $u=u'$. Hence
+\[
+ (\dy{f_{\gamma j}}{f_{\gamma'j'}})_T
+ =\delta_{\gamma,\gamma'}\delta_{j,j'} I_T/d_T.
+\]
+If $|T|=k$, sum the reduced states of the vectors. For $u_{T^c}=u'_{T^c}$, after fixing $\gamma$, the corresponding coefficient matrix is
+\[
+ K_{\gamma,T}(a_{\alpha(u)}-a_{\alpha(u')})
+ \sum_{j=0}^{r_\gamma-1}\omega_{r_\gamma}^{j(\beta(u)-\beta(u'))}.
+\]
+If $u\ne u'$, then $1\le d_H(u,u')\le k$. When $\beta(u)\ne\beta(u')$, the sum of roots of unity is zero by $r_\gamma\ge M$. Under the relaxed condition, if $\beta(u)=\beta(u')$, we must have $\alpha(u)\ne\alpha(u')$; Lemma~\ref{lem:cauchy} then makes the first factor zero. Thus in either case the off-diagonal coefficient matrix vanishes. If $u=u'$, its value is $r_\gamma I_{c_T}/c_T$. Therefore
+\[
+ \frac1m\sum_{\gamma,j}(\proj{f_{\gamma j}})_T
+ =\frac{I_{c_T}}{|\mathcal A|c_T}\otimes
+ \sum_{u\in\mathcal A}\proj{u_T}=\frac{I_T}{d_T}.
+\]
+By Lemma~\ref{lem:conditional}, $\Psi$ is $k$-uniform. If $B\ge2M-1$, then for $1\le g<G$ we have $gB+1\ge(g+1)M$, so the union of integer intervals $[gM,gB]$ is $[M,GB]$.
+
+\end{proof}
+
+\begin{corollary}\label{th:long}
+Let $k,\nu,N$ be positive integers, with $k\ge2$, $\nu\ge1$ and $N\ge2k+\nu+1$. Let $I\subseteq\{2,\ldots,N\}$ and $|I|=2k+\nu$. Let $s_i\ge1$ ($2\le i\le N$) be integers and let $d_i=q^{\mathbf1_{i\in I}}s_i\ge2$. If the prime power $r\ge\max(N-1,s_2,\ldots,s_N)$ and the prime $q\ge r^k+r^{k-1}$ satisfy the stated inequalities, then, for every integer $m$ satisfying the following inequality,
+$\mathcal H(m,d_2,\ldots,d_N)\text{ admits a }k\text{-uniform state}$:
+\begin{equation}\label{eq:long-int}
+ 2\le m\le q^{\nu+1}\left\lfloor q/r^{k-1}\right\rfloor .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take the prime power $r\ge\max(N-1,s_2,\ldots,s_N)$, embed each coordinate alphabet into $\F_r$ and choose distinct $z_i\in\F_r$. The maps
+\[
+ L_j(u)=\left(\sum_i z_i^b u_i\right)_{0\le b<j}
+\]
+distinguish any two vectors differing at one to $j$ positions, since the corresponding Vandermonde columns are linearly independent.
+Since $r\ge N-1\ge 2k+\nu$ and $q\ge r^k+r^{k-1}$, we may apply Theorem~\ref{th:overlap} in the case of a single set $I$, with $G=q^2$ and $V=\F_q^\nu$. Since $q$ is prime, when $P\le q$ choose $\{0,\ldots,P-1\}$ in the first coordinate and zeros in the others. Translate the first coordinate by $0,P,\ldots,(\lfloor q/P\rfloor-1)P$, respectively, and let the remaining coordinates run through their ranges. This gives
+\[
+ B=q^{\nu-1}\lfloor q/P\rfloor
+\]
+pairwise disjoint translates.
+
+First take an enumeration of $\alpha=L_k$ and $\beta=0$. Then $P=r^k$ and $M=1$. By the single-set case of Theorem~\ref{th:overlap}, the required uniform state exists for $2\le m\le q^2B_0$, where
+$B_0=q^{\nu-1}\lfloor q/r^k\rfloor$.
+
+Next take an enumeration of $\alpha=L_{k-1}$, with $\beta$ indexing the last component of $L_k$. Then $P=r^{k-1}$ and $M=r$. If $1\le d_H(u,u')\le k$ and $\alpha(u)=\alpha(u')$, the property of $L_k$ implies $\beta(u)\ne\beta(u')$. Similarly, the desired state exists for $gr\le m\le gB_1$ and $1\le g\le q^2$, where $B_1=q^{\nu-1}\lfloor q/r^{k-1}\rfloor$.
+
+By $q\ge r^k+r^{k-1}$, we have $B_1\ge r+1$, so if $r-1\le g<q^2$, then $gB_1+1\ge(g+1)r$. The union of the latter intervals therefore contains $[r(r-1),q^2B_1]$. As $B_0\ge1$ and $q^2B_0\ge r(r-1)$, the two sets of intervals meet, proving the result.
+\end{proof}
+
+\begin{theorem}\label{th:multia}
+Let $q=p^e$, let $p$ be prime, let $e,k,n,\ell,m$ be a positive integer, and suppose $k\ge2$, $n\ge2k$ and $m\ge2$. For $1\le i\le\ell$, let $a_i=p^{r_i}c_i\ge2$, $r_i$ be nonnegative integers, let $c_i$ be a positive integer coprime to $p$, and put $s_i=\lceil\log_p(c_i^2)\rceil$. Suppose $p^{r_i}c_i^2\le q$ for each $i$ and that there exist pairwise coprime monic polynomials $P_1,\ldots,P_n,Q_1,\ldots,Q_\ell$ in $\F_p[X]$ satisfying
+\[
+ \deg P_j=e,\qquad \deg Q_i=r_i+s_i,
+\]
+and each $Q_i$ has a monic factor of degree $r_i$. Then the necessary and sufficient condition for the existence of a $k$-uniform state on $\mathcal H(m,a_1,\ldots,a_\ell,q^{[n]})$ is
+\[
+ 2\le m\le q^{n-2k+2}\prod_{i=1}^{\ell}a_i.
+\]
+In another case, let $\ell=1$ and $1\le B\le c_1$ be integers, replacing the definitions of $p^{r_1}c_1^2\le q$ and $s_1$ in the first case by $p^{r_1}c_1B\le q$ and $s_1=\lceil\log_p(c_1B)\rceil$, respectively. If the remaining polynomial conditions hold, the stated $k$-uniform state exists when $2\le m\le p^{r_1}Bq^{n-2k+2}$.
+\end{theorem}
+\begin{proof}
+For the first case, retain the first subsystem and $k-1$ subsystems of dimension $q$. Equation~\eqref{eq:schmidt} gives $mq^{k-1}\le q^{n-k+1}\prod_i a_i$, the required upper bound. We now prove sufficiency in both cases. In the first case take $B_i=c_i$; in the second take $B_1=B$. We introduce complex phases on polynomial residue coordinates so that dimensions not powers of $p$ can also satisfy Lemma~\ref{lem:conditional}. Let $A_i$ be a monic factor of $Q_i$ of degree $r_i$, and set $D=ne+\sum_i r_i$ and $h=D-(k-1)e$. In both cases $r_i+s_i\le e$ and $h\ge ke$. Let $f$ range over polynomials in $\F_p[X]$ of degree less than $ke$, and let $y$ range over polynomials of degree less than $h$ whose coefficients of terms of degrees below $ke$ vanish. Write $F=f+y$.
+
+The residue $F\bmod Q_i$ can be uniquely expressed as
+\[
+ (F\bmod A_i)+A_i t_i(F),
+\]
+where $t_i(F)$ is a polynomial of degree less than $s_i$ (the first term is zero if $A_i=1$). Fix a bijection labelling these $t_i(F)$ by $0,\ldots,p^{s_i}-1$ and retain the notation $t_i(F)$ for the label. On $\C^{c_i}$ take the vectors
+\[
+ u_{t,b}^{(i)}=\frac1{\sqrt{c_i}}\sum_{x=0}^{c_i-1}
+ \exp\left(2\pi\mathrm{i}\left(\frac{(xB_i+b)t}{p^{s_i}}+
+ \frac{bx}{c_i}\right)\right)\ket{x},
+ \quad 0\le b<B_i.
+\]
+For fixed $t$ and $B_i\le c_i$, distinct $b$ give distinct Fourier basis vectors multiplied by modulus-one constants and a common diagonal unitary, so these vectors are orthonormal. Since $0\le xB_i+b<c_iB_i\le p^{s_i}$, the roots-of-unity sum gives
+\[
+ \frac1{p^{s_i}}\sum_t\dy{u_{t,b}^{(i)}}{u_{t,b'}^{(i)}}
+ =\delta_{bb'}I_{c_i}/c_i.
+\]
+When $s_i=0$, $c_i=B_i=1$, and the identity still holds.
+
+Let $z\in\F_p^e$ and $\chi_z(f)=\exp(2\pi\mathrm{i}\langle z,f_{\mathrm{top}}\rangle/p)$, where $f_{\mathrm{top}}$ is the coefficient vector of $X^{(k-1)e},\ldots,X^{ke-1}$. For each $y,z,\mathbf b=(b_i)_i$ define
+\[
+ g_{y,z,\mathbf b}=p^{-ke/2}
+ \sum_{\deg f<ke}\chi_z(f)
+ \bigotimes_{i=1}^{\ell}\Big(\ket{F\bmod A_i}\otimes u_{t_i(F),b_i}^{(i)}\Big)
+ \otimes\bigotimes_{j=1}^n\ket{F\bmod P_j}.
+\]
+where a modulus polynomial of degree zero corresponds to a one-dimensional factor. Since $n\ge2k$, the polynomial residue tuple distinguishes distinct $f$, so each vector is normalised.
+
+Retain any $k$ subsystems. At least $n-k\ge k$ of the $P_j$ are traced out, so for fixed $y$ only terms with $f=f'$ remain. The sum of the degrees of retained $P_j,Q_i$ is at most $ke$ because $r_i+s_i\le e$. By the Chinese remainder theorem, as $f$ varies, these residues range uniformly and independently over their respective residue spaces. Moreover, uniform traversal of $F\bmod Q_i$ is equivalent to uniform traversal of $(F\bmod A_i,t_i(F))$. Together with the averaging identity for $u_{t,b}^{(i)}$, this establishes that the $k$-party reduction of each $g_{y,z,\mathbf b}$ is maximally mixed.
+
+Next choose any $k-1$ retained subsystems and compute the partial trace of the rank-one operator associated with two vectors. The traced-out $P_j$ and $A_i$ are pairwise coprime (omitting those of degree zero), and their degrees sum to at least $D-(k-1)e=h$. Nonzero terms require equality of the corresponding residues. Since $\deg(F-F')<h$, we have $F=F'$, namely $f=f'$ and $y=y'$. Orthogonality of the traced-out vectors of dimension $c_i$ requires the corresponding $b_i=b_i'$. The total degree of the retained $P_j,Q_i$ is at most $(k-1)e$. After fixing $f_{\mathrm{top}}$, the remaining $(k-1)e$ coefficients vary freely; the Chinese remainder theorem implies that the corresponding residues still run uniformly and independently. Summation over $f_{\mathrm{top}}$ yields $\delta_{zz'}$, and summation over the residues of the retained $a_i$-dimensional subsystems yields $\delta_{b_i b_i'}I_{a_i}/a_i$. Hence the partial traces satisfy equation~\eqref{eq:cross} and the vectors meet all hypotheses of Lemma~\ref{lem:conditional}. The number of indices is
+\[
+ p^{h-ke}p^e\prod_i B_i
+ =q^{n-2k+2}\prod_i p^{r_i}B_i.
+\]
+Choose any $m$ of these vectors and apply Lemma~\ref{lem:conditional} to obtain the conclusion.
+\end{proof}
+
+Known divisibility-based constructions \cite[Theorem 3.7]{pang2021}\cite[preprint Theorem 15 and Remark 5]{feng} apply when $m\mid q$, $a_i\mid q$ and $\gcd(q,(n+\ell)!)=1$. If $q$ is a prime power and $n+\ell\le q$, one may directly use $\operatorname{OA}(q^k,n+\ell+1,q,k)$ corresponding to an extended Reed--Solomon code: replace $\ell+1$ columns respectively and in a balanced way by $m,a_1,\ldots,a_\ell$ levels, while leaving the remaining $n$ columns unchanged. The strength remains $k$; deleting any $k$ columns leaves at least $n-k\ge k$ original columns, so the array is irredundant. Here $\gcd(q,(n+\ell)!)=1$ is unnecessary.
+
+Chen et al. \cite[Corollary 2(ii) and 3]{chen2026} already treated the subfamily with $n=2k$, $m\prod_i a_i\mid q$ and all maximal prime-power factors at least $2k$, and also the subfamily with $k=2,n=4$, $m\prod_i a_i\mid q$, $q\ge4$ and $q\ne6,10$. If $n>2k$, $q\ge2n-2k$ and $\prod_i a_i\mid q$, their Theorem 4 also gives $2\le m\le q^{n-2k}$ (Section D of the supplementary material). In contrast, under the stated polynomial conditions, our theorem does not require $m$ or each $a_i$ to divide $q$; the first case gives a necessary and sufficient condition.
+
+
+\begin{corollary}\label{cor:27}
+When $2k\le n\le10$ and $k\ge2$, the necessary and sufficient condition for a $k$-uniform state on $\mathcal H(m,6,9,27^{[n]})$ is
+\[
+ 2\le m\le54\cdot27^{n-2k+2}.
+\]
+\end{corollary}
+\begin{proof}
+In $\F_3[X]$ take $Q_1=X^3$ and $A_1=X$, $Q_2=X^2+1$ and $A_2=Q_2$. There are $(3^3-3)/3=8$ monic irreducible polynomials of degree three. Including $(X-1)^3,(X-2)^3$ gives ten pairwise coprime cubic polynomials that are also coprime to $Q_1,Q_2$. Choose any $n$ of these as $P_j$. Here $(r_1,c_1,s_1)=(1,2,2)$, $(r_2,c_2,s_2)=(2,1,0)$, $3\cdot2^2\le27$ and $3^2\le27$; hence all hypotheses of Theorem~\ref{th:multia} hold.
+\end{proof}
+For example, when $k=3$, the first local dimensions corresponding to $n=6,7$ have upper bounds 39366 and 1062882, respectively. In these dimension tuples, the power of 2 occurs only in the dimension-six subsystem and possibly in the first subsystem. If one constructs $k$-uniform states separately at each prime component and then tensors the corresponding subsystems, in the component of 2 the product of the dimensions outside any $k$ parties containing all nontrivial subsystems is 1, violating \eqref{eq:schmidt}. Therefore the prime-by-prime construction of Feng et al. \cite{feng} cannot directly yield this corollary. Here we treat the factor $c_1=2$ through the complex phases of Theorem~\ref{th:multia}.
+
+Also take $p=5,e=2,n=8,k=4$, $a=15$ or 20, and $B=1$. Applying Theorem~\ref{th:multia} with $Q_1=X^2,A_1=X$ and eight distinct monic irreducible quadratic polynomials gives the sufficient condition $2\le m\le3125$. We do not claim that the Schmidt-rank bound is attained for these two heterogeneous dimensions.
+
+We now use Lemma~\ref{lem:gram} to study another class of heterogeneous uniform states attaining the Schmidt-rank bound.
+\Needspace{8\baselineskip}
+\begin{theorem}\label{th:indep}\label{th:lowcap}
+Let $k,s_1,\ldots,s_k,q,m$ be positive integers, with $k\ge2$, $s_1,\ldots,s_k\ge2$, $M=\prod_i s_i$ and $s=\min_i s_i$. Write $C(k,M)=\prod_{p\mid M}p^{\lceil\log_p(2k)\rceil-1}$. Suppose that every maximal prime-power factor of $q$ is at least $2k$ and that one of the following two sets of conditions holds.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item $M^2\mid q$, and
+\begin{equation}\label{eq:cap}
+ q^2\ge M^3 C(k,M)\left(1+12\left\lceil s^2/4\right\rceil(M^2-M)\right).
+\end{equation}
+\item $s\mid s_i$ holds for every $i$, $(M/s)^2\mid q$, for each $p\mid M$ we have $p^{v_p(q)}\ge2kp$, and
+\begin{equation}\label{eq:lowcap}
+ q\ge\max\left\{sM,\frac{M^2}{s^2}C_*,\frac{M}{s}\sqrt{(2M-1)C(k,M)}\right\},
+\end{equation}
+where $p_*$ is the smallest prime divisor of $M$ and $C_*=\prod_{p\mid M,\,p\ne p_*}p/(p-1)$.
+\end{enumerate}
+then the necessary and sufficient condition for the existence of a $k$-uniform state on $\mathcal H(m,q^{[k]},qs_1,\ldots,qs_k)$ is
+\[
+ M\le m\le q^2s^2/M.
+\]
+\end{theorem}
+\begin{proof}
+By \eqref{eq:schmidt}, retaining the $k$ subsystems of dimension $qs_1,\ldots,qs_k$ gives $q^k M\le mq^k$; retaining the first subsystem and the largest $k-1$ subsystems of dimension $qs_i$ gives $mq^{k-1}M/s\le q^{k+1}s$. Hence the necessary conditions are
+\begin{equation}\label{eq:exact}
+ M\le m\le q^2s^2/M.
+\end{equation}
+We prove sufficiency. First establish properties common to both cases. By Lemma~\ref{lem:gram} it suffices to select $m$ labels satisfying \eqref{eq:gramcriterion}. The proof has two steps: use collections of vectors with scalar-identity projection sum to realize an integer interval beginning at $M$, then delete any designated number of vectors from a complete collection and use the construction in Section C of the supplementary material to cancel the resulting off-diagonal entries, thereby realizing the remaining integers near the upper bound. It suffices for the two ranges to meet. We use the notation of Lemma~\ref{lem:gram}. For every $p\mid M$, write $e_p=v_p(q)$ and $d_p=\lceil\log_p(2k)\rceil$, and choose a generator $\xi_p$ of $\F_{p^{e_p}}$ whose degree over $\F_p$ is $e_p$. Put
+\[
+ W_p=\langle1,\xi_p,\ldots,\xi_p^{d_p-1}\rangle_{\F_p},
+\]
+and choose $2k$ distinct evaluation points in $W_p$; in the other fields choose any $2k$ distinct evaluation points. For $1\le h_p\le e_p$, write $H_p=\langle1,\xi_p,\ldots,\xi_p^{h_p-1}\rangle_{\F_p}$ and let $U_p$ be the orthogonal complement, under the field trace pairing, of the linear span of $H_pW_p$. In the other fields take $H_p=0$ and $U_p$ to be the entire field, and let $H,U$ be the corresponding direct product. Since the linear span of $H_pW_p$ is contained in the linear span of $1,\xi_p,\ldots,\xi_p^{h_p+d_p-2}$, of dimension at most $h_p+d_p-1$, nondegeneracy of the trace pairing gives
+\begin{equation}\label{eq:tracephasebound}
+ |U_p|\ge p^{e_p-h_p-d_p+1}.
+\end{equation}
+By equation~\eqref{eq:gamma-phase}, if $\gamma-\gamma'\in U$ and $\delta\in H$, then $K_{\gamma,T}(\delta)=K_{\gamma',T}(\delta)$. More generally, the same equality holds whenever $(\gamma-\gamma')\delta$ and $W_p$ are trace-orthogonal in each field. It holds simultaneously for all $|T|=k$.
+
+First prove the conclusion under condition (A).
+Let $D_p=v_p(M)$. The divisibility condition in (A) and the prime-power factor condition on $q$ give $e_p\ge\max(2D_p,d_p)$.
+In the above construction take $h_p=D_p$, obtaining $|H|=M$. Since each prime component of $A$ and $H$ is an $D_p$-dimensional linear space over $\F_p$, choose a linear isomorphism componentwise, and denote their direct product by $\iota:A\to H$. Write
+\[
+ B=q/M,\quad B_0=\frac{q^2}{M^2C(k,M)},\quad
+ N_0=12\lceil s^2/4\rceil(M^2-M).
+\]
+By equation~\eqref{eq:tracephasebound}, $|U|B\ge B_0$ and $|U|\le B$ (since $1\in W_p$). Equation~\eqref{eq:cap} becomes $B_0\ge M(N_0+1)$, so
+\[
+ B^2\ge B_0\ge M(N_0+1),\qquad B\ge2M-1,\qquad q\ge2s^2.
+\]
+Indeed, $B^2\ge M(N_0+1)\ge(2M-1)^2$ and $q\ge M^2\ge2s^2$.
+In the first construction, in each $A_i\times\widehat A_i$ choose any $s^2$ distinct Weyl labels and label them in order by $1,\ldots,s^2$. For each $(\gamma,b)$ (where $b$ is a coset representative of $F/H$), take the tensor product $W_\ell$ of Weyl operators sharing the same label at each party, $1\le\ell\le s^2$. By $|A_i\times\widehat A_i|=s_i^2\ge s^2$, this choice satisfies the injectivity condition of Lemma~\ref{lem:gram}. Write $G_\gamma=\sum_{e:\gamma(e)=\gamma}\proj{w_e}$, where $e$ is the label in \eqref{eq:ind-state} and $w_e$ is the corresponding equal-modulus unit vector. We show that $m$ such labels can be chosen to satisfy \eqref{eq:gramcriterion}, where $m$ runs over all integers in \eqref{eq:exact}.
+
+\smallskip
+First determine an integer interval beginning at $M$. Fix $\gamma$ and choose any $r$ distinct $H$ cosets, where $M\le r\le B$. Let $\beta:A\to\{0,\ldots,M-1\}$ be a bijection. In the $j$th coset choose one label ($0\le j<r$) and set
+\[
+ (w_j)_v=M^{-1/2}\omega_r^{j\beta(v)},\qquad v\in A.
+\]
+For each $v,v'\in A$,
+\[
+ (G_\gamma)_{vv'}=\frac1M\sum_{j=0}^{r-1}\omega_r^{j(\beta(v)-\beta(v'))}
+ =\frac rM\delta_{vv'},
+\]
+where the last equality follows from $|\beta(v)-\beta(v')|<r$. Thus equation~\eqref{eq:gramcriterion} holds and each group can contribute from $M$ to $B$ first-subsystem labels.
+
+On the other hand, by $M^2\mid q$, the $B$ cosets can be partitioned into $B/M$ sets, each consisting of exactly $M$ cosets. Choose any equal-modulus unit vector $w\in\C^A$. In the cosets of one set, respectively use the vectors
+$w^\chi=Z_\chi w$ ($\chi\in\widehat A$) before the Weyl transformations, selecting the same $s^2$ Weyl transformations above in each coset. By the roots-of-unity sum,
+\[
+ \left(\sum_{\chi\in\widehat A}\proj{w^\chi}\right)_{vv'}
+ =w_v\overline{w_{v'}}\sum_{\chi\in\widehat A}\chi(v-v')
+ =\delta_{vv'}.
+\]
+Thus the sum of projections of the $Ms^2$ vectors in each collection is
+\[
+ \sum_{\ell=1}^{s^2}\sum_{\chi\in\widehat A}\proj{W_\ell w^\chi}
+ =\sum_{\ell=1}^{s^2}W_\ell I_M W_\ell^*=s^2 I_M.
+\]
+Write $P=Ms^2$ for the number of vectors in each complete set and $F_0=s^2B$ for the number of vectors obtained by taking all vectors of an index.
+By $M\mid B$, all $q$ indices have altogether $q^2/M^2$ such sets.
+
+By $B\ge2M-1$, if one chooses $h$ nonempty groups from the remaining $q-g$ groups and selects from $M$ to $B$ labels in each group, the total number of labels runs through $[hM,hB]$. When $1\le h<q-g$, $hB+1\ge(h+1)M$, so these integer intervals meet and their union is $[M,(q-g)B]$. If one also chooses $g$ other groups and takes all vectors in each, the resulting number of labels includes
+\[
+ [gF_0+M,\ gF_0+(q-g)B]\qquad(0\le g\le q-s^2)
+\]
+which meet consecutively since $(q-g)B\ge(s^2+1)B\ge F_0+M-1$ when $g<q-s^2$. At least $[M,(q-s^2)F_0]$ is obtained.
+
+\smallskip
+
+Next consider projection sums after deleting any number of vectors from a complete collection. Let $b_*=\lceil s^2/4\rceil$. By \eqref{eq:cap}, in the cosets determined by indices in $U$, at least $|U|B/M\ge N_0+1$ disjoint collections can be selected, where $N_0=12b_*(M^2-M)$. Choose the initial vectors in one collection with index $\gamma=0$ as in Section C.2 of the supplementary material, and then delete any $r$ vectors ($0\le r\le P$). Their projection sum can be written as
+\[
+ (s^2-r/M)I_M-E,
+\]
+where $E$ is a zero-diagonal Hermitian matrix. Section C.2 of the supplementary material proves that we can select $N_0 P$ vectors in another $N_0$ collections whose projection sum is $N_0s^2I_M+E$ and which satisfy the coordinatewise Weyl-label injectivity condition of Lemma~\ref{lem:gram}. Since these indices all belong to $U$, \eqref{eq:gamma-phase} ensures that their corresponding $K_{\gamma,T}(\iota(v-v'))$ agree, so the sum of the two projection sums has all off-diagonal entries exactly zero.
+
+Finally determine the remaining range and check that the two ranges meet. Altogether the indices give $N_*=q^2/M^2$ collections. Reserve another $N_0$ collections, delete any $r\in[0,P]$ labels in one complete collection, and choose any $j\in[0,N_*-N_0-1]$ other complete collections, yielding
+\[
+ m=(N_0+j)P+(P-r).
+\]
+Thus all integers from $N_0 P$ to $N_*P=q^2s^2/M$ are covered. By $M(N_0+1)\le B_0\le |U|B\le N_*$ we have $N_0\le N_*/M$. Also $q\ge2s^2$ and $M\ge2$, so
+\[
+ (q-s^2)F_0\ge \frac12 N_*P\ge N_0P.
+\]
+Hence the two intervals meet and for every $M\le m\le q^2s^2/M$ we can select $m$ labels by these methods. Equation~\eqref{eq:gramcriterion} holds for the selected labels. By Lemma~\ref{lem:gram}, the uniform state exists.
+
+
+Next prove the result under condition (B).
+The necessary condition is unchanged, so we need only prove sufficiency. Let $D_p=v_p(M)$, $a_p=v_p(s)$, $\ell_p=D_p-a_p$, $d_p=\lceil\log_p(2k)\rceil$ and $t_p=v_p(q)$, and write $q=u\prod_{p\mid M}p^{t_p}$, where $\gcd(u,M)=1$. The divisibility and prime-power factor conditions in (B) give
+\[
+ t_p\ge\max(2\ell_p,d_p+1),\qquad
+ 2\ell_p\ge D_p.
+\]
+where the latter inequality follows from $D_p\ge k a_p$. Thus we can choose $H_p$ (of dimension $D_p$ or $\ell_p$) and $W_p$ in each field in the preceding construction. Equation~\eqref{eq:lowcap} also gives
+\[
+ q\ge sM,\quad \frac{qs^2}{M^2}\ge C_*,\quad
+ \frac{q^2s^2}{M^2 C(k,M)}\ge2M-1.
+\]
+We denote the coordinates of the $s_i$-dimensional factor by $x$, with $a$ the Weyl translation parameter.
+
+First prove existence for $M\le m\le q^2s/M$. Write each $A_{i,p}$ as the direct sum of a common component (the field $\F_{p^{a_p}}$ when $a_p>0$, and the zero space when $a_p=0$) and a remaining vector space. Let $\Delta$ be the diagonal subgroup of all the common components. We have $|\Delta|=s$, and every nonzero element is nonzero in every $s_i$-dimensional tensor factor. Choose a prime-componentwise linear surjection $\pi:A\to H'$ with kernel $\Delta$, where $H'_p$ is the span of the first $\ell_p$ powers of the generator, $H'=\prod_{p\mid M}H'_p$, and other field components are zero. For every $p\mid M$ let $U'_p$ be the orthogonal complement of the linear span of $W_pH'_p$ under the trace pairing; take the whole field in the fields corresponding to $u$. Let $U'$ be the direct product of these additive groups and group $\gamma$ according to the cosets of $F/U'$. If two indices $\gamma,\gamma'$ belong to the same coset, their difference belongs to $U'$ and when $\delta\in H'$,
+\[
+ K_{\gamma,T}(\delta)=K_{\gamma',T}(\delta).
+\]
+This is a direct application of \eqref{eq:gamma-phase} to $H',U'$ and holds simultaneously for all retained sets $T$. For each $\gamma$ use coset representatives $b$ of $F/H'$ as labels. The number of available $(\gamma,b)$ in each group is at least
+$B=u^2\prod_p p^{2t_p-2\ell_p-d_p+1}$, and the total number of available vectors in all groups is exactly $q^2s/M$: indeed, $|H'|=M/s$ so each $\gamma$ has $qs/M$ coset representatives, and $|U'|\ge u\prod_{p\mid M}p^{t_p-\ell_p-d_p+1}$ multiplied by the number of cosets per index gives precisely the stated lower bound. In each nonempty group choose $M\le r$ distinct $(\gamma,b)$; label the elements of $A$ by $0,\ldots,M-1$ via $\beta(x)$. Let $e$ run through all chosen $(\gamma,b)$. Let $j(e)$ be its label within the group, from $0$ to $r(e)-1$; let $r(e)$ be the number selected in that group, and let $m$ be the sum over the groups. Define
+\[
+ \Psi_{\rm low}=\frac1{\sqrt{mM}}
+ \sum_{e,x}\omega_{r(e)}^{j(e)\beta(x)}
+      \ket e\,g_{\gamma(e),b(e)+\pi(x)}\ket x.
+\]
+
+Write $f_e=M^{-1/2}\sum_x\omega_{r(e)}^{j(e)\beta(x)}g_{\gamma(e),b(e)+\pi(x)}\ket x$. Since $\ket x$ are pairwise orthogonal and each $g$ is normalised, $f_e$ is a unit vector. Choose $T$ and let $J=\{i:Y_i\in T\}$ and $s_J=\prod_{i\in J}s_i$. If $|T|=k-1$, Lemma~\ref{lem:cauchy} implies that only terms with $e=e'$, $\pi(x-x')=0$ and $x_{J^c}=x'_{J^c}$ can survive. Since $x-x'\in\Delta$ and $J^c\ne\varnothing$, we obtain $x=x'$. Therefore $(\dy{f_e}{f_{e'}})_T=\delta_{ee'}I_T/(q^{k-1}s_J)$, where the reduction on $T$ includes the corresponding $A_i$ factor.
+If $|T|=k$, take the representative $\gamma_C$ of this group. For $x,x'$ satisfying $x_{J^c}=x'_{J^c}$, equality of $K_{\gamma,T}$ within the group gives the following sum of matrix coefficients for group $C$ in which $r$ labels have been selected:
+\[
+ \frac1M K_{\gamma_C,T}(\pi(x-x'))
+ \sum_{j=0}^{r-1}\omega_r^{j(\beta(x)-\beta(x'))}
+ =\frac{r\delta_{xx'}}{Mq^k}I_{q^k}.
+\]
+Summing over all cosets and dividing by $m$ gives the average reduced state $I_T/(q^ks_J)$. Lemma~\ref{lem:conditional} then shows that $\Psi_{\rm low}$ is $k$-uniform.
+Let $b_1,\ldots,b_l$ be the respective numbers of selectable vectors in the groups. By the hypotheses and the preceding estimate, $b_i\ge2M-1$ for every group. Taking the first $j$ groups to be nonempty, the label counts run through $[jM,\sum_{i=1}^j b_i]$. When $j<l$, the inequality
+$\sum_{i=1}^j b_i+1\ge j(2M-1)+1\ge(j+1)M$, 
+so consecutive integer intervals meet. Thus the sum of the numbers of group labels runs through
+$[M,\sum_{i=1}^l b_i]=[M,q^2s/M]$.
+
+Next construct the other integer range which attains the upper bound. First describe the projection sum required after deleting terms. In Lemma C.1 of the supplementary material take $H_p$ to be the span of the first $D_p$ powers of the generator, with $H=\prod_{p\mid M}H_p$ (the other field components being zero). Choose a prime-componentwise linear isomorphism $\iota:A\to H$ and fix the equal-modulus orthonormal basis $(\psi_z)_{z\in A}$. Write $P_z=\proj{\psi_z}$ and $\chi(z,x)=\prod_p\omega_p^{\langle z_p,x_p\rangle_p}$, where $\langle\cdot,\cdot\rangle_p$ is the nondegenerate pairing of Section C.1 of the supplementary material. Let
+$D_a=\sum_z\chi(-a,z)P_z$. By equation (52) of the supplementary material, nonzero entries of $D_a$ can occur only where $x-x'=a$, and $P_z=M^{-1}\sum_a\chi(a,z)D_a$.
+For each index $\gamma$, partition the $q/M$ cosets of $H$ into $B_1=qs^2/M^2$ sets of $M/s^2$ cosets each, with $M$ selectable labels per set.
+The two types of projection sums given by that lemma are $I_M$ and $\sum_{z\in A}\bigl(\prod_{p\in J}p|\widehat f_p(\langle n_p,z_p\rangle_p)|^2\bigr)P_z$, respectively, where $J\subseteq\mathcal P$ is nonempty, $n_p\in A_p$ is a nonzero direction, and $\widehat f_p$ is the Fourier coefficient $\widehat f_p(t)=p^{-1}\sum_{j\in\F_p}f_p(j)\omega_p^{-tj}$ of a modulus-one function $f_p:\F_p\to\C$. Both constructions satisfy the coordinatewise Weyl-label injectivity condition. We use these two types of projection sums below without changing the array construction in \eqref{eq:ind-state}.
+
+In a complete $M$-vector collection with $\gamma=0$, delete the $r$ projections corresponding to labels in $\mathcal E\subseteq A$. For a nonempty set of primes $J$ and a one-dimensional subspace $\F_p n_p\subset A_p$ for each $p\in J$, put $L_0=\prod_{p\in J}\F_p n_p$ (the other components are zero) and set $\lambda_p(z)=\langle n_p,z_p\rangle_p$. Define
+\[
+ H_{L_0}(\tau)=\frac1M\sum_{z\in\mathcal E}
+ \prod_{p\in J}(p1_{\tau_p=\lambda_p(z)}-1).
+\]
+By Section C.3 of the supplementary material, the matrix corresponding to each $L_0$
+$\sum_x H_{L_0}((\lambda_p(x)))P_x$ sum to the deleted projections minus $(r/M)I_M$. Each of these matrices plus a scalar identity can be realised using $(p_0-1)\prod_{p\in J\setminus\{p_0\}}p$ complete sets of $M$ vectors, where $p_0=\min J$, and the off-diagonal entries of each projection sum correspond only to $x-x'\in L_0$. It therefore suffices to arrange these sets under indices giving the same partial traces as index zero.
+
+Finally, we show these projection sums can be realized simultaneously and compute the resulting integer interval. In the finite field corresponding to each $p\mid M$, choose $\epsilon_p\ne0$ with $\epsilon_p\in W_p^\perp$. For each nonzero $n\in A$ choose an index $\gamma(n)$ whose $p$ component is $\epsilon_p/\iota_p(n_p)$ (when $n_p\ne0$) or zero and whose components in the other finite fields are all zero. These indices are distinct. If every nonzero component of $n$ generates the corresponding one-dimensional subspace of $L_0$, then for every $v\in L_0$ and retained set $T$ of $k$ tensor factors of dimension $q$,
+$K_{\gamma(n),T}(\iota(v))=K_{0,T}(\iota(v))$, 
+since each $\gamma(n)_p\iota_p(v_p)$ is a prime-field multiple of $\epsilon_p$. The corresponding sets can therefore be chosen under these indices. Let $P'=\prod_{p\in J\setminus\{p_0\}}p$, where $p_0=\min J$. A direction $L_0$ has $\prod_{p\in J}(p-1)$ corresponding indices, exactly the number of vectors in that direction with every component nonzero. The ratio of the required number of sets to the number of indices is
+\[
+ \frac{(p_0-1)P'}{\prod_{p\in J}(p-1)}
+ =\prod_{p\in J\mathbin{\backslash}\{p_0\}}\frac p{p-1}\le C_*.
+\]
+At most $B_1$ pairwise disjoint collections may be chosen for each index and $B_1\ge C_*$, so the above allocation can be implemented. Vectors with all components nonzero in distinct directions are disjoint, and $n\mapsto\gamma(n)$ is injective, so the index sets corresponding to different directions are disjoint. Multiple collections may be allocated to the same index but their number is at most $B_1$. Index zero is reserved separately for deletion. Although the added collections may have different indices, they can still be combined direction by direction in \eqref{eq:ind-gram}: the spectrum of each collection's projection sum relative to the orthonormal basis $(\psi_z)$ depends only on $\lambda_p(z)$. Thus the character expansion using equation (52) of the supplementary material implies that nonzero matrix entries in the computational basis can occur only at $x-x'\in L_0$. The off-diagonal entries of a single collection may correspond to proper subspaces of $L_0$; only after summing and subtracting the scalar identity does one obtain the required matrix for that direction. For these entries, the partial traces at all allocated indices equal those at index zero. Thus, summing the projection sums of all collections in that direction gives, apart from the scalar identity term, the directional projection calculated above. Summing over all directions then cancels precisely every deleted off-diagonal entry. The scalar part, which has zero off-diagonal entries, does not require this identity. The desired partial-trace identity follows.
+
+For each nonempty $J\subseteq\mathcal P$ write $p_J=\min J$. The prime component $A_p$ has $(p^{D_p}-1)/(p-1)$ one-dimensional subspaces over $\F_p$; hence the number of directions with nonzero component set $J$ is $\prod_{p\in J}(p^{D_p}-1)/(p-1)$. Use a fixed $(p_J-1)\prod_{p\in J\mathbin{\backslash}\{p_J\}}p$ collections for each direction, retaining the corresponding collection even if its coefficient is zero. Thus one can choose the following fixed number of added collections:
+\[
+ N_0=\sum_{\varnothing\ne J\subseteq\mathcal P}
+ \left(\prod_{p\in J}\frac{p^{D_p}-1}{p-1}\right)
+ (p_J-1)\prod_{p\in J\mathbin{\backslash}\{p_J\}}p .
+\]
+This number does not depend on the number $r$ or the set of deleted projections. The ratio of the number of sets used for each direction to the number of vectors in that direction with all components nonzero is at most $C_*$, and these vectors partition $A\mathbin{\backslash}\{0\}$. Hence
+$N_0\le C_*(M-1)\le (qs^2/M^2)(M-1)$.
+Select $N_0$ sets in advance and one further set; remove $r$ vectors from the latter and determine the coefficients of the $N_0$ sets according to the deleted vectors. The other complete sets can be chosen arbitrarily. Write $N_*=qB_1$. Taking the $N_0$ additional sets, one set with $r$ entries deleted, and $j$ other complete sets gives
+\[
+ m=M(N_0+j+1)-r,\qquad 0\le r\le M,\quad 0\le j\le N_*-N_0-1.
+\]
+By the above bound $N_0\le B_1(M-1)<N_*$ ($q\ge sM$) on the number of sets, $j$ can be selected in the indicated range. For each fixed $j$, as $r$ ranges from $0$ to $M$, $m$ ranges over
+\[
+ [M(N_0+j),M(N_0+j+1)].
+\]
+As $j$ ranges from $0$ to $N_*-N_0-1$, the right endpoint of each interval equals the left endpoint of the next. Their union is therefore $[MN_0,MN_*]$.
+Moreover $MN_0\le qs^2(M-1)/M<qs^2\le q^2s/M$, so the two constructions together yield every integer $m$ satisfying $M\le m\le q^2s^2/M$.
+By Lemma~\ref{lem:gram}, the vector from the second construction is also $k$-uniform. Combining the two constructions proves existence.
+\end{proof}
+
+The constructions of Feng et al. \cite[preprint Theorem 7 and Corollary 18 and 21]{feng} apply to some parameters in \eqref{eq:exact}; see Section D of the supplementary material for the confirmed intersections. Under (A) or (B), Theorem~\ref{th:lowcap} realizes every integer $m$ in the interval without requiring each prime component to meet those existence conditions.
+
+
+The following table gives three examples, with local dimensions
+\[
+ (m,q^{[k]},qs_1,\ldots,qs_k).
+\]
+\begin{center}
+\small
+\begin{tabular}{r r l r r l}
+\toprule
+$k$ & $q$ & $(s_i)$ & Min. $m$ & Max. $m$ & $m$ from known constructions (see note)\\
+\midrule
+4&256&(2,2,2,4)&32&8192&$2^j,\ 5\le j\le13$\\
+4&729&(3,3,3,3)&81&59\,049&$3^j,\ 4\le j\le10$\\
+3&432&(2,2,6)&24&31\,104&$2^j3^l,\ 3\le j\le7,\ 1\le l\le5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Note: the last column lists 41 sets of parameters directly verifiable from the algebraic-geometric code constructions of Feng et al. \cite[preprint Theorem 7 and Lemma 8--10]{feng}, using a tensor product if necessary. These are neither all the examples explicitly listed in their paper nor an assertion that the remaining parameters are absent from the literature. See Section D of the supplementary material for the calculations. Theorem~\ref{th:lowcap} gives every integer between the minimum and maximum in the table. For example, in the first row $M=32$, $s=2$, $C(k,M)=4$ and $C_*=1$; $(M/s)^2=256\mid q$ and $q=256\ge\max\{64,256,16\sqrt{252}\}$, so condition (B) holds.
+
+\begin{corollary}\label{cor:lowpowers}
+Let $k$ be a positive integer, with $k\ge3$, let $p$ be prime, and let $a_i$ be positive integers ($1\le i\le k$). Set $s_i=p^{a_i}$, $D=\sum_i a_i$, $a=\min_i a_i$, $d=\lceil\log_p(2k)\rceil$, $M=p^D$ and $s=p^a$. Suppose that one of the following holds:
+\begin{enumerate}[label=(\roman*)]
+ \item $p=2$, $q=2^t$, and
+ \[
+ t\ge\max\{2(D-a),\lceil(3D-2a+d)/2\rceil\};
+ \]
+ \item $p$ is an odd prime, $q=up^t$, where $u\ge1$ is an integer, $\gcd(u,p)=1$, all maximal prime-power factors of $u$ are at least $2k$ (a vacuous condition when $u=1$), and
+ \[
+ t\ge2(D-a),\qquad u^2 p^{2t-2(D-a)-d+1}\ge2M-1,
+ \]
+\end{enumerate}
+then
+\[
+ \mathcal H(m,q^{[k]},qs_1,\ldots,qs_k)\text{ admits a }k\text{-uniform state}
+ \quad\Longleftrightarrow\quad M\le m\le q^2s^2/M.
+\]
+\end{corollary}
+\begin{proof}
+By $s_i=p^{a_i}$ we have $s\mid s_i$, $C_*=1$ and $C(k,M)=p^{d-1}$. Furthermore, $D\ge ka$ and $k\ge3$ imply $2(D-a)\ge D+a$, and
+$2(D-a)\ge2(k-1)\ge d+1$ (by $2^{2k-3}\ge2k$). In both (i) and (ii), $t\ge2(D-a)$; hence $(M/s)^2\mid q$, $p^t\ge2kp$, $q\ge p^{D+a}=sM$ and $qs^2/M^2\ge1$. Thus the divisibility and prime-power factor conditions in case (B) of Theorem~\ref{th:lowcap} and the first two terms of equation~\eqref{eq:lowcap} hold. It remains to verify the last term in equation~\eqref{eq:lowcap}, namely
+\[
+ \frac{q^2s^2}{M^2C(k,M)}\ge2M-1.
+\]
+If $p=2$, the stated conditions give $2t-2(D-a)-d+1\ge D+1$, so the left-hand side is $2^{2t-2(D-a)-d+1}\ge2M$. For odd prime $p$, the left-hand side equals $u^2p^{2t-2(D-a)-d+1}$, which by (ii) is also at least $2M-1$. All conditions of Theorem~\ref{th:lowcap} hold, yielding the required equivalence.
+\end{proof}
+
+We next study the existence of heterogeneous 2-uniform states.
+
+\begin{theorem}\label{thm:main}\label{thm:binarymain}
+Let $n,q,m$ be integers, with $n\ge5$ and $q,m\ge2$.
+\begin{enumerate}[label=(\roman*)]
+\item If $q\ge3$ or $n$ is even, a 2-uniform state on $\mathcal H(m,q^{[n]})$ exists if and only if $2\le m\le q^{n-2}$.
+\item If $q=2$ and $n$ is odd, a 2-uniform state on $\mathcal H(m,2^{[n]})$ exists whenever $2\le m\le L_n$, where
+\[
+ L_n=\begin{cases}6,&n=5,\\24,&n=7,\\100,&n=9,\\13\cdot2^{n-6},&n\ge11.\end{cases}
+\]
+When $n=5$, this condition is also necessary.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First prove (i).
+Equation~\eqref{eq:schmidt} gives $mq\le q^{n-1}$, so $m\le q^{n-2}$.
+
+We prove sufficiency for the whole integer interval. By Lemma~\ref{lem:conditional} it suffices to construct $q^{n-2}$ 2-uniform states on $n$ subsystems of dimension $q$ such that every two distinct states $g,h$ satisfy $(\dy{g}{h})_{\{i\}}=0$ (for every $i$).
+
+If $q$ is odd, use the cycle graph code of Looi et al. \cite[Section IV.C]{Looi08}; if $n$ is even, use the wheel graph code of their work \cite[Sections IV.B, IV.D and Appendix B]{Looi08}. Its code dimension is $q^{n-2}$. By Lemma~\ref{lem:graph} and the second-order submatrix condition in Section A.1 of the supplementary material, the graph-state basis satisfies the required 2-uniformity and single-subsystem partial-trace conditions. If $n$ is odd and $4\mid q$, decompose $q$ as the product of its maximal prime-power factors; use the above cycle graph code for the odd factors, and the cycle graph construction of Section A.1 of the supplementary material for the even-characteristic factor, then combine the vector families using the tensor-product property following Lemma~\ref{lem:conditional}.
+
+It remains to consider odd $n$ and $q\equiv2\pmod4$. First let $q=2p$, where $p$ is an odd prime. Apply Lemma A.1 of the supplementary material when $p=3$ and Lemma A.2 when $p\ge5$, yielding $q^2$ four-party and $q^3$ five-party 2-uniform states satisfying \eqref{eq:cross}. The four-party vector family meets the isometry requirements of Lemma~\ref{thm:three}. Repeatedly applying Lemma~\ref{thm:three} to the five-party family $(n-5)/2$ times gives
+\[
+ q^3(q^2)^{(n-5)/2}=q^{n-2}
+\]
+2-uniform states satisfying equation~\eqref{eq:cross}. In general, write $q$ as $2pb$, where $b$ is odd. If $b=1$, the result is proved; if $b>1$, apply the preceding cycle graph construction to odd $b$ and take tensor products over corresponding subsystems to obtain $(2p)^{n-2}b^{n-2}=q^{n-2}$ states.
+
+Select any $m$ of these vectors and apply Lemma~\ref{lem:conditional} to obtain the desired uniform state.
+
+Next prove (ii).
+By Lemma~\ref{lem:conditional} it suffices to obtain $L_n$ 2-uniform states on $n$ two-dimensional subsystems such that every two distinct states $g,h$ satisfy $(\dy{g}{h})_{\{i\}}=0$ (for every $i$).
+
+When $n=5,7,9$, use respectively the six-dimensional code on the five-vertex cycle graph from Cross et al. \cite{Cross09}, the 24-dimensional graph code in Section B.1 of the supplementary material and the 100-dimensional graph code of Rigby et al. \cite{Rigby19}. The parameters of the seven-qubit distance-two code of dimension 24 are given by Rains \cite{Rains99}. By Lemma~\ref{lem:graph} and verification of the specific graphs in Section B of the supplementary material, all three graph-state bases satisfy the desired conditions.
+
+When $n=11,13,15,17$, Lemma B.1 of the supplementary material gives 416 eleven-party states whose span has orthogonal projection $P$ satisfying $PZ_{10}Z_{11}P=0$. Proposition B.1 of the supplementary material proves that adding two qubit subsystems multiplies the number of vectors by four and preserves both the single-subsystem partial-trace condition and $PZ_iZ_jP=0$. Taking $i=10,j=11$ and applying this proposition $(n-11)/2$ times yields
+\[
+ 416\cdot4^{(n-11)/2}=13\cdot2^{n-6}
+\]
+2-uniform states satisfying \eqref{eq:cross}.
+
+Smolin et al. \cite{Smolin07} already gave odd-length nonadditive codes of distance two. When $n\ge19$ is odd, the wheel-graph realization of Looi et al. \cite[Sections IV.B, IV.D and Appendix C]{Looi08} yields
+\[
+ K_n=2^{n-2}-\frac12\binom{n-1}{(n-1)/2}
+\]
+states with the required properties (see Section A.1 of the supplementary material for the 2-uniformity of graph states). Write $n=2t+1$. Since the ratio of successive terms of $\binom{2t}{t}/4^t$ is $(2t+1)/(2t+2)<1$ and $\binom{18}{9}/4^9<3/16$, we have $K_n>13\cdot2^{n-6}$. Choose any $L_n$ of these. Thus sufficiency when $n\ge19$ follows directly from known constructions. By Lemma~\ref{lem:conditional} sufficiency is proved.
+
+We now prove necessity for $n=5$. If a 2-uniform state exists, write it as $m^{-1/2}\sum_{j=1}^m\ket j\ket{\phi_j}$, with $\phi_j$ orthonormal. By Lemma~\ref{lem:conditional}, for every nonidentity Pauli operator $E$ acting on one subsystem,
+\[
+ \langle\phi_l|E|\phi_j\rangle=0\qquad(1\le j,l\le m).
+\]
+Since Pauli operators on a single subsystem form an orthogonal basis of its matrix space, the error-detection criterion of Definition~\ref{def:qcode} implies that these vectors span a pure five-qubit quantum code of dimension $m$ and distance at least two. The bound of Rains \cite[Theorem 2]{Rains99} gives $m\le6$. This completes the proof.
+\end{proof}
+
+When $m=q$ is a prime power greater than two, the homogeneous subfamily is known from \cite{LiWang19,zang2023}. The seven-party AME states of dimension $q$ ($q\ge3$) constructed by Shi et al. \cite{shiame2026}, and the merging of two of their subsystems, directly give 2-uniform states on $(q,q^{[6]})$ and $(q^2,q^{[5]})$. Grassl and Rötteler \cite[preprint Theorem 12]{Grassl15} proved that when $n$ is even, $q$ is odd or $4\mid q$, a quantum MDS code with parameters $((n,q^{n-2},2))_q$ exists. By purity of quantum MDS codes and the reduced-density-matrix properties of normalized projections \cite[Lemma 3]{Antipin24}, a coherent superposition of a complete orthonormal basis of this code with a first subsystem directly gives the endpoint $m=q^{n-2}$. For smaller $m$, the distance-two condition alone does not guarantee that the pure state obtained by choosing any $m$ code basis vectors is 2-uniform; we use orthonormal bases of individually 2-uniform states.
+
+Jin, Ling, Luo and Xing \cite[Corollary 3.6]{Jin10} constructed quantum MDS codes $[[n,n-4,3]]_q$. When $q\ge3$ is a prime power and $5\le n\le q^2+1$, the pure code has distance three, so every unit vector in any $m$-dimensional subspace ($2\le m\le q^{n-4}$) is 2-uniform. Applying its encoding isometry to one party of a $m\times m$ maximally entangled state, following \cite{Antipin24}, yields a 2-uniform state on $\mathcal H(m,q^{[n]})$. Thus the subfamily $2\le m\le q^{n-4}$ also follows from known results; the upper bound of Theorem~\ref{thm:main} (i) is $q^{n-2}$.
+
+Pang et al. \cite{pang2021} already gave 2-uniform states on $\mathcal H(3,2^{[n]})$ ($n\ge8$), $\mathcal H(7,2^{[n]})$ ($10\le n\le12$) and $\mathcal H(5,2^{[n]})$ ($13\le n\le23$). Shi et al. \cite{shi} gave the general subfamily $m=2$ and 2-uniform states on $\mathcal H(5,3^{[n]})$ ($8\le n\le10$). Their proof of Example 7 in the preprint also yields 2-uniform states on $\mathcal H(4q,q^{[n]})$ ($n\ge6$ and $n\ne4q+1,4q+2$) for prime-power $q$; when $q=3$, all $n\ge6$ are covered. The dimensions of the above five-, seven-, nine- and eleven-qubit codes are known from \cite{Rains99,Cross09,Rigby19}; the sufficient condition for qubit systems with odd $n\ge19$ also follows from the existing wheel graph codes. For $n=11,13,15,17$, changing the basis of the known eleven-qubit code and applying recursion gives vector families of sizes 416, 1664, 6656 and 26624, respectively, exceeding the corresponding wheel-graph constructions of sizes 386, 1586, 6476 and 26333, without claiming optimality of these lower bounds. For $q>2$, $q\equiv2\pmod4$ and odd $n\ge5$, we give a unified construction covering every integer in the complete range.
+
+
+\begin{theorem}\label{th:tight}
+Let $\ell,q$ be positive integers, $a_i\ge2$ ($1\le i\le\ell$) be integers, and set $h=\prod_{i=1}^\ell a_i$. If $q\ge\max_{1\le i\le\ell}a_i^2$, there exists a
+\[
+ \text{2-uniform state on }\mathcal H(a_1,\ldots,a_\ell,q,q,q,qh).
+\]
+\end{theorem}
+\begin{proof}
+By $q\ge\max_i a_i^2\ge4$, take a four-party 2-uniform state of local dimension $q$ (for $q\ne6$, use orthogonal Latin squares \cite{bose,pang2021}; for $q=6$, use the 2-unitary matrix \cite{bruzda}). Denote this state by $\Omega$ with subsystems $B,C,D,E$. Write it as
+\[
+ \ket\Omega=q^{-1/2}\sum_{j=0}^{q-1}\ket j_B\ket{g_j}_{CDE}.
+\]
+By Lemma~\ref{lem:conditional}, for any $U\in\{C,D,E\}$,
+\begin{equation}\label{eq:tightblock}
+ \Tr_{\{C,D,E\}\mathbin{\backslash}\{U\}}(\dy{g_j}{g_{j'}})=\delta_{jj'}I_U/q.
+\end{equation}
+In particular, $g_j$ are orthonormal.
+
+Using the Fourier matrix and roots-of-unity summation formula in Section 2, define on the two $a_i$-dimensional subsystems $A_i,A_i'$
+\[
+ \ket{\beta_{i,j}}=\frac1{a_i}\sum_{u,v=0}^{a_i-1}
+ \omega_{a_i}^{uv}\omega_q^{j(u+a_iv)}\ket{u,v}.
+\]
+Since $a_i^{-1/2}(\omega_{a_i}^{uv})$ is unitary, and $\omega_q^{j(u+a_iv)}=\omega_q^{ju}\omega_q^{ja_iv}$ is a product of two local phases, $\beta_{i,j}$ is a maximally entangled unit vector. By $0\le u+a_iv<a_i^2\le q$ and the roots-of-unity sum,
+\[
+ \frac1q\sum_{j=0}^{q-1}\proj{\beta_{i,j}}
+ =\frac1{a_i^2}\sum_{u,v}\proj{u,v}=\frac{I_{A_i A_i'}}{a_i^2}.
+\]
+Let
+\[
+ f_j=g_j\otimes\bigotimes_{i=1}^\ell\beta_{i,j},
+ \qquad
+ \ket\Psi=\frac1{\sqrt q}\sum_{j=0}^{q-1}\ket j_B\otimes\ket{f_j},
+\]
+and merge $C,A_1',\ldots,A_\ell'$ into a subsystem $C'$ of dimension $qh$. We verify the hypotheses of Lemma~\ref{lem:conditional}.
+
+By equation~\eqref{eq:tightblock} and the orthogonality of $g_j$, for $U\in\{C',D,E,A_1,\ldots,A_\ell\}$,
+\[
+ (\dy{f_j}{f_{j'}})_U=\delta_{jj'}I_U/d_U.
+\]
+Here $d_U$ is the local dimension of subsystem $U$; when $U=A_i$ use $\langle g_{j'}|g_j\rangle=\delta_{jj'}$, and when $U=C'$ use equation~\eqref{eq:tightblock} and the single-subsystem reductions of each $\beta_{i,j}$.
+
+Now consider any two subsystems not including $B$. If both lie in $\{C',D,E\}$, denote their corresponding original subsystems by $U,V$. Averaging first over $j$, using $\frac1q\sum_j(\proj{g_j})_{UV}=(\proj{\Omega})_{UV}$ and the maximally mixed single-subsystem reductions of each $\beta_{i,j}$, gives the maximally mixed two-party reduction (where $C'$ corresponds to $C$ in the original system). If we retain $A_i$ together with $D$, $E$ or another $A_l$ ($l\ne i$), for fixed $j$ the two-party reduction is already a tensor product of two maximally mixed states. Finally, if $A_i,C'$ is retained,
+\[
+ \begin{aligned}
+ \rho_{A_iC'}&=\frac{I_C}{q}\otimes
+ \bigotimes_{l\ne i}\frac{I_{A_l'}}{a_l}\otimes
+ \left(\frac1q\sum_{j=0}^{q-1}\proj{\beta_{i,j}}\right)\\
+ &=\frac{I_{A_iC'}}{a_iqh}.
+ \end{aligned}
+\]
+Thus both conditions of Lemma~\ref{lem:conditional} hold, and $\Psi$ is 2-uniform. Permuting subsystems gives the desired local dimensions.
+\end{proof}
+
+If $q=p^e$, $a_i=p^{r_i}$, $2r_i\le e$ and $p>\binom{\ell+4}{2}$, the theorem also follows from the matrix construction of Feng et al. \cite[preprint Corollary 18]{feng}. In this case the total exponent is $4e+2\sum_i r_i$ and the sum of the two largest exponents is $2e+\sum_i r_i$, exactly satisfying their exponent-sum condition. When sufficiently many places of the required degrees are available, their algebraic-geometric code construction also applies without the above large-characteristic assumption; see Section D of the supplementary material. This theorem does not require $a_i$ to be a prime power or to divide $q$, so the general case still requires the construction above.
+
+
+
+
+Finally we present two recursive constructions increasing the number of subsystems while preserving uniformity.
+\begin{theorem}\label{th:rec}
+Let $N,k,r,q,a,b$ be positive integers, with $N\ge k$, $k\ge2$, $r\ge k-1$, $q\ge2$, $a\ge2$, $b\ge1$; let $d_3,\ldots,d_N\ge2$ be integers. If $q\ge3$ or $r$ is even and there exists a $k$-uniform state on $\mathcal H(a,bq^r,d_3,\ldots,d_N)$, then there also exists a $k$-uniform state on $\mathcal H(aq,bq,q^{[r]},d_3,\ldots,d_N)$.
+\end{theorem}
+\begin{proof}
+Denote the original state by $\phi$ and its first and second subsystems by $A$ and $B=B_0B_1$, respectively, where $\dim A=a$, $\dim B_0=b$ and $\dim B_1=q^r$. Take a pair of $q$-dimensional maximally entangled subsystems in state $\beta=q^{-1/2}\sum_{v=0}^{q-1}\ket{v,v}_{E E'}$. By Lemma~\ref{lem:unitary} choose a unitary $U$ on $B_1E'$ satisfying \eqref{eq:recchannel}, whose output subsystems are denoted by $Y_0,\ldots,Y_r$. Let
+\[
+ \Psi=(I\otimes U)(\phi\otimes\beta),
+\]
+and merge $AE$ into $A'$ and $B_0Y_0$ into $B'$. Since $U$ is unitary, the resulting vector is normalised and has the target local dimensions.
+
+Choose any $k$ new subsystems. If no $Y_j$ is retained, then $B'$ is not retained either. After tracing out all outputs of $U$, the retained old subsystems and $E$ (if $A'$ is retained) are maximally mixed.
+
+If at least one $Y_j$ is retained, at most $k$ old subsystems are involved before applying $U$: the retained $Y_j$ and possibly $B_0$ are counted together as the original second subsystem, while $A'$ is counted as the original first subsystem. By the $k$-uniformity of $\phi$, the joint reduction of these old subsystems is maximally mixed. Thus $B_1$ has reduction $I_{q^r}/q^r$ in the relevant reduction, uncorrelated with the other old factors. If $A'$ is not retained, then the reduction of $E'$ is $I_q/q$ and the output of $U$ is $I_{q^{r+1}}/q^{r+1}$. If $A'$ is retained, at most $k-1$ of the $Y_j$ are retained. Since $r+1\ge k$, at least one output $Y_j$ is traced out. By \eqref{eq:recchannel},
+\[
+ \frac1q\sum_{v,v'=0}^{q-1}\dy{v}{v'}_E\otimes
+ \Tr_{Y_j}\left[U\left(\frac{I_{q^r}}{q^r}\otimes\dy{v}{v'}_{E'}\right)U^\dagger\right]
+ =\frac{I_q}{q}\otimes\frac{I_{q^r}}{q^r}.
+\]
+A further partial trace over unretained outputs leaves a maximally mixed state. Taking the tensor product with the maximally mixed state of the remaining old factors, and merging $A,E$ and $B_0,Y_0$ respectively, gives a maximally mixed reduction on the selected $k$ parties. Hence $\Psi$ is $k$-uniform.
+\end{proof}
+
+\begin{corollary}\label{prop:endpoint}
+Let $N,a,q,d_3,\ldots,d_N$ be integers with $N\ge4$ and $a,q,d_3,\ldots,d_N\ge2$. If there exists a 2-uniform state on $\mathcal H(a,q,d_3,\ldots,d_N)$, then there also exists a 2-uniform state on \[\mathcal H(aq^2,q,q,q,d_3,\ldots,d_N).\]
+\end{corollary}
+\begin{proof}
+We give an isometry valid for every $q\ge2$. Let $\phi=\sum_{\alpha,x,z}c_{\alpha xz}\ket{\alpha,x,z}$, where $x\in\Z_q$ and $z$ is the joint label of the remaining parties. Adjoin two $q$-dimensional maximally entangled pairs and put
+\begin{equation}\label{eq:endpoint}
+ \ket\Psi=\frac1q\sum_{\alpha,x,z,u,v}c_{\alpha xz}
+ \ket{\alpha,u,v}_{A'}\ket{x+u,x+u+v,x+v}_{Y_1Y_2Y_3}\ket z .
+\end{equation}
+Here $u,v\in\Z_q$, with all operations in $\Z_q$; the permutation $U:(x,u,v)\mapsto(y_1,y_2,y_3)=(x+u,x+u+v,x+v)$ has inverse $(y_1-y_2+y_3,y_2-y_3,y_2-y_1)$, so the resulting state is normalized. With $x$ fixed, any two outputs uniquely determine $(u,v)$. With $(u,v)$ fixed, each output runs through $\Z_q$ as $x$ varies. Thus for every $i$,
+\begin{equation}\label{eq:channelunit}
+ \left[U\left(\frac{I_q}{q}\otimes\dy{u,v}{u',v'}\right)U^\dagger\right]_{Y_i}
+ =\delta_{uu'}\delta_{vv'}I_q/q.
+\end{equation}
+By the 2-uniformity of the original state and the partial-trace cases used in the proof of Theorem~\ref{th:rec}, when the two retained subsystems either do not include $A'$ or include no $Y_i$, their reduction is maximally mixed. In the remaining case we only need to retain $A',Y_i$. The reduction of the original first party together with the $x$ party is $I_{aq}/(aq)$. By \eqref{eq:channelunit},
+\[
+ (\proj\Psi)_{A'Y_i}=\frac{I_a}{a}\otimes\frac{I_{q^2}}{q^2}\otimes\frac{I_q}{q}.
+\]
+Hence $\Psi$ is 2-uniform.
+\end{proof}
+
+The recursions above implement the isometry idea in \cite{Lego22,Antipin24} using unitaries acting on specified factors and the corresponding partial-trace conditions to change the number and dimensions of subsystems. Families of 3-uniform states directly obtainable by splitting and isometries from known homogeneous states are not discussed again here; see Section D of the supplementary material.
+
+\medskip
+Let $q$ be a prime power, $k\ge3$, $r\ge k-1$, $q^r\ge2k-1$, and suppose $q\ge3$ or $r$ is even. Then
+\[
+ \mathcal H(q^2,q^{r-1},q^{[r+1]},(q^r)^{[2k-2]})
+\]
+admits a $k$-uniform state.
+
+Since $q^r$ is a prime power and $2k\le q^r+1$, by Shi et al. \cite[preprint Theorem 8]{shili2021} we may take a $k$-uniform state on $2k$ subsystems of dimension $q^r$. Split one party into two subsystems of dimensions $q$ and $q^{r-1}$ using the method of \cite{ShenChen21}. In the resulting state take the subsystem of dimension $q$ as the first subsystem and a different subsystem of dimension $q^r$ as the second; let $a=q,b=1$. By $r\ge k-1$ and either $q\ge3$ or even $r$, all hypotheses of Theorem~\ref{th:rec} hold. After the transformation the first subsystem has dimension $q^2$; the second and the $r$ new parties have dimension $q$; all remaining subsystems are unchanged. This gives the stated dimension tuple.
+
+Some prime-power cases in this example also follow from the matrix constructions of Feng et al. \cite{feng}, including the 3-uniform state with dimensions $(3^{[4]},9^{[5]})$ when $q=3,k=3,r=2$; see Section D of the supplementary material. These parameters are not counted as independent new existence results; the point here is the recursive construction applicable to general original states.
+
+\section{Conclusion and outlook}
+We have investigated the existence of heterogeneous uniform states when all but the first local dimension are fixed. The construction using polynomial residues and complex phases does not require the common local dimension to be divisible by the heterogeneous local dimensions; the rank-one projection method realizes all integers within the Schmidt-rank bound for a class of heterogeneous systems under the stated conditions. The vector-family construction for 2-uniform states and the isometric constructions provide ways to handle non-prime-power dimensions and increase the number of subsystems. These methods use cancellation of partial traces and control of average reduced states to construct general heterogeneous uniform states.
+
+A remaining question is the precise upper bound on the first local dimension for $q=2$ and odd $n\ge7$. Another direction is to weaken the divisibility and coprime-polynomial hypotheses in the general constructions.
+
+\medskip
+\noindent\textbf{Supplementary material, data and code availability.}
+The English supplementary material A--D, construction data, two verification programs, documentation and verification logs are publicly archived at Zenodo (concept DOI: \href{https://doi.org/10.5281/zenodo.25861346}{\nolinkurl{10.5281/zenodo.25861346}}; this paper uses version 1.1.0). Supplementary sections A and B present detailed constructions of 2-uniform states, C gives the projection constructions for Theorem~\ref{th:lowcap}, and D compares known existence results. The theorem and equation numbering in the supplementary material corresponds to the present manuscript. Original graph codes come from the public ancillary files of Rigby et al. \cite{Rigby19}; the two programs exactly verify finite constructions and do not replace general mathematical proofs.
+
+The archive documentation and logs preserve the numbering of earlier versions: original Theorems 4.5, 4.6 and 4.7 correspond to Theorems~\ref{thm:main}, \ref{th:tight} and \ref{th:lowcap} here, respectively. Original Lemma 3.1 corresponds to Lemma~\ref{lem:conditional}; original Lemmas 3.2--3.7 correspond in order to Lemmas 3.1--3.6; original Corollary 4.5 corresponds to the application after Theorem~\ref{th:rec}.
+
+\medskip
+\noindent Before formal submission, the authors will perform the final verification of the mathematical conclusions and references.
+
+\begin{thebibliography}{99}\latinfont\small\linespread{0.93}\selectfont
+\setlength{\itemsep}{0pt}
+\bibitem{bose} R. C. Bose, S. S. Shrikhande, and E. T. Parker. Further results on the construction of mutually orthogonal Latin squares and the falsity of Euler's conjecture. \emph{Canad. J. Math.}, 12 (1960), 189--203. \href{https://doi.org/10.4153/CJM-1960-016-5}{doi:10.4153/CJM-1960-016-5}.
+\bibitem{calderbank96} A. R. Calderbank and P. W. Shor. Good quantum error-correcting codes exist. \emph{Phys. Rev. A}, 54 (1996), 1098--1105. \href{https://doi.org/10.1103/PhysRevA.54.1098}{doi:10.1103/PhysRevA.54.1098}.
+\bibitem{steane96} A. M. Steane. Error correcting quantum codes. \emph{Phys. Rev. Lett.}, 77 (1996), 793--797. \href{https://doi.org/10.1103/PhysRevLett.77.793}{doi:10.1103/PhysRevLett.77.793}.
+\bibitem{LidlNiederreiter} R. Lidl and H. Niederreiter. \emph{Finite Fields}, 2nd ed. Cambridge University Press, Cambridge, 1997.
+\bibitem{Rains99} E. M. Rains. Quantum codes of minimum distance two. \textit{IEEE Trans. Inform. Theory}, 45 (1999), 266--271. arXiv:quant-ph/9704043.
+\bibitem{NielsenChuang} M. A. Nielsen and I. L. Chuang. \emph{Quantum Computation and Quantum Information}. Cambridge University Press, Cambridge, 2000.
+\bibitem{Smolin07} J. A. Smolin, G. Smith, and S. Wehner. Simple family of nonadditive quantum codes. \emph{Phys. Rev. Lett.}, 99 (2007), 130505. \href{https://doi.org/10.1103/PhysRevLett.99.130505}{doi:10.1103/PhysRevLett.99.130505}.
+\bibitem{Chen08} X. Chen, B. Zeng, and I. L. Chuang. Nonbinary codeword-stabilized quantum codes. \textit{Phys. Rev. A}, 78 (2008), 062315. doi:10.1103/PhysRevA.78.062315.
+\bibitem{Looi08} S. Y. Looi, L. Yu, V. Gheorghiu, and R. B. Griffiths. Quantum-error-correcting codes using qudit graph states. \textit{Phys. Rev. A}, 78 (2008), 042303. doi:10.1103/PhysRevA.78.042303.
+\bibitem{Cross09} A. Cross, G. Smith, J. A. Smolin, and B. Zeng. Codeword stabilized quantum codes. \textit{IEEE Trans. Inform. Theory}, 55 (2009), 433--438. doi:10.1109/TIT.2008.2008136.
+\bibitem{Jin10} L. Jin, S. Ling, J. Luo, and C. Xing. Application of classical Hermitian self-orthogonal MDS codes to quantum MDS codes. \emph{IEEE Trans. Inform. Theory}, 56 (2010), 4735--4740. \href{https://doi.org/10.1109/TIT.2010.2054174}{doi:10.1109/TIT.2010.2054174}.
+\bibitem{Helwig2012} W. Helwig, W. Cui, A. Riera, J. I. Latorre, and H.-K. Lo. Absolute maximal entanglement and quantum secret sharing. \emph{Phys. Rev. A}, 86 (2012), 052335. doi:10.1103/PhysRevA.86.052335.
+\bibitem{goy2014} D. Goyeneche and K. Życzkowski. Genuinely multipartite entangled states and orthogonal arrays. \emph{Phys. Rev. A}, 90 (2014), 022316. \href{https://doi.org/10.1103/PhysRevA.90.022316}{doi:10.1103/PhysRevA.90.022316}.
+\bibitem{Grassl15} M. Grassl and M. Rötteler. Quantum MDS codes over small fields. In \emph{2015 IEEE International Symposium on Information Theory (ISIT)}, 2015. \href{https://doi.org/10.1109/ISIT.2015.7282626}{doi:10.1109/ISIT.2015.7282626}; arXiv:1502.05267.
+\bibitem{goy} D. Goyeneche, J. Bielawski, and K. Życzkowski. Multipartite entanglement in heterogeneous systems. \emph{Phys. Rev. A}, 94 (2016), 012346. \href{https://doi.org/10.1103/PhysRevA.94.012346}{doi:10.1103/PhysRevA.94.012346}.
+\bibitem{goy2018} D. Goyeneche, Z. Raissi, S. Di Martino, and K. Życzkowski. Entanglement and quantum combinatorial designs. \emph{Phys. Rev. A}, 97 (2018), 062326. \href{https://doi.org/10.1103/PhysRevA.97.062326}{doi:10.1103/PhysRevA.97.062326}.
+\bibitem{LiWang19} M.-S. Li and Y.-L. Wang. $k$-Uniform quantum states arising from orthogonal arrays. \emph{Phys. Rev. A}, 99 (2019), 042332. \href{https://doi.org/10.1103/PhysRevA.99.042332}{doi:10.1103/PhysRevA.99.042332}.
+\bibitem{Rigby19} A. Rigby, J. C. Olivier, and P. Jarvis. Heuristic construction of codeword stabilized codes. \textit{Phys. Rev. A}, 100 (2019), 062303, including supplementary material. doi:10.1103/PhysRevA.100.062303.
+\bibitem{pang} S. Pang, R. Zhang, and X. Zhang. Quantum frequency arrangements, quantum mixed orthogonal arrays and entangled states. \emph{IEICE Trans. Fundamentals}, E103-A (2020), 1674--1678. \href{https://doi.org/10.1587/transfun.2020EAL2007}{doi:10.1587/transfun.2020EAL2007}.
+\bibitem{pang2021} S. Pang, X. Zhang, S.-M. Fei, and Z.-J. Zheng. Quantum $k$-uniform states for heterogeneous systems from irredundant mixed orthogonal arrays. \emph{Quantum Inf. Process.}, 20 (2021), 156. \href{https://doi.org/10.1007/s11128-021-03040-0}{doi:10.1007/s11128-021-03040-0}.
+\bibitem{ShenChen21} Y. Shen and L. Chen. Absolutely maximally entangled states in tripartite heterogeneous systems. \emph{Quantum Inf. Process.}, 20 (2021), 111. \href{https://doi.org/10.1007/s11128-021-03034-y}{doi:10.1007/s11128-021-03034-y}.
+\bibitem{shili2021} F. Shi, M.-S. Li, L. Chen, and X. Zhang. $k$-Uniform quantum information masking. \emph{Phys. Rev. A}, 104 (2021), 032601. \href{https://doi.org/10.1103/PhysRevA.104.032601}{doi:10.1103/PhysRevA.104.032601}. Preprint: \href{https://arxiv.org/abs/2009.12497v2}{arXiv:2009.12497v2}.
+\bibitem{zang2021} Y. Zang, P. Facchi, and Z. Tian. Quantum combinatorial designs and $k$-uniform states. \emph{J. Phys. A: Math. Theor.}, 54 (2021), 505204. \href{https://doi.org/10.1088/1751-8121/ac3705}{doi:10.1088/1751-8121/ac3705}.
+\bibitem{Lego22} C. Cao and B. Lackey. Quantum Lego: Building quantum error correction codes from tensor networks. \textit{PRX Quantum}, 3 (2022), 020332. doi:10.1103/PRXQuantum.3.020332.
+\bibitem{shi} F. Shi, Y. Shen, L. Chen, and X. Zhang. $k$-Uniform states in heterogeneous systems. \emph{IEEE Trans. Inform. Theory}, 68 (2022), 3115--3129. \href{https://doi.org/10.1109/TIT.2022.3147810}{doi:10.1109/TIT.2022.3147810}. Preprint numbering: \href{https://arxiv.org/abs/2006.04086}{arXiv:2006.04086}.
+\bibitem{feng} K. Feng, L. Jin, C. Xing, and C. Yuan. Constructions of $k$-uniform states in heterogeneous systems. \emph{IEEE Trans. Inform. Theory}, 69 (2023), 5845--5856. \href{https://doi.org/10.1109/TIT.2023.3282221}{doi:10.1109/TIT.2023.3282221}. Author preprint and theorem numbering: \href{https://arxiv.org/abs/2305.12769v1}{arXiv:2305.12769v1}.
+\bibitem{zang2023} Y. Zang, Z. Tian, S.-M. Fei, and H.-J. Zuo. Quantum $k$-uniform states from quantum orthogonal arrays. \emph{Int. J. Theor. Phys.}, 62 (2023), 73. \href{https://doi.org/10.1007/s10773-023-05316-w}{doi:10.1007/s10773-023-05316-w}.
+\bibitem{Antipin24} K. V. Antipin. On generating $r$-uniform subspaces with the isometric mapping method. \textit{Mod. Phys. Lett. A}, 39 (2024), 2350185. doi:10.1142/S0217732323501857; arXiv:2301.03120.
+\bibitem{bruzda} W. Bruzda and K. Życzkowski. Two-unitary complex Hadamard matrices of order 36. \emph{Special Matrices}, 12 (2024), 20240010. \href{https://doi.org/10.1515/spma-2024-0010}{doi:10.1515/spma-2024-0010}.
+\bibitem{pangnear} S. Pang, C. Zhang, M. Chen, and M. Zhang. Near MDS and near quantum MDS codes via orthogonal arrays. \emph{Quantum Sci. Technol.}, 9 (2024), 025018. \href{https://doi.org/10.1088/2058-9565/ad332b}{doi:10.1088/2058-9565/ad332b}. Author version: \href{https://arxiv.org/abs/2308.00406}{arXiv:2308.00406}.
+\bibitem{Rather24} S. A. Rather. Construction of perfect tensors using biunimodular vectors. \textit{Quantum}, 8 (2024), 1528. doi:10.22331/q-2024-11-20-1528.
+\bibitem{shibounds} F. Shi, Y. Ning, Q. Zhao, and X. Zhang. Bounds on $k$-uniform quantum states. \emph{IEEE Trans. Inform. Theory}, 71 (2025), 413--425. \href{https://doi.org/10.1109/TIT.2024.3481042}{doi:10.1109/TIT.2024.3481042}.
+\bibitem{bajalan26} M. Bajalan, P. Boyvalenkov, and F. Özbudak. Some structural properties of mixed orthogonal arrays and their irredundancy. arXiv:2603.18568 (2026). \href{https://arxiv.org/abs/2603.18568}{arXiv:2603.18568}.
+\bibitem{shiame2026} F. Shi, X. Zhang, Q. Zhao, and L. Li. Complete existence classification of seven-partite absolutely maximally entangled states. arXiv:2608.01011 (2026). \href{https://arxiv.org/abs/2608.01011}{arXiv:2608.01011}.
+\bibitem{GonzalezBall26} D. Gonz\'alez-Lociga and S. Ball. Mixed-dimensional quantum MacWilliams identity: Bounds for codes and absolutely maximally entangled states in heterogeneous systems. \emph{Phys. Rev. A}, 114 (2026), 022464. \href{https://doi.org/10.1103/fyq2-mpmm}{doi:10.1103/fyq2-mpmm}. 
+\bibitem{hont} M. Hontarenko and K. Życzkowski. Absolutely maximally entangled states for odd prime power local dimension. 2026. \href{https://arxiv.org/abs/2609.11796v2}{arXiv:2609.11796v2}.
+\bibitem{chen2026} M. Chen, S. Pang, R. Yan, and Y. Zhu. $m$-QMDS codes over mixed alphabets via orthogonal arrays. \emph{AIMS Mathematics}, 11 (2026), 35855--35886. \href{https://doi.org/10.3934/math.20261390}{doi:10.3934/math.20261390}. Earlier preprint (author order: S. Pang, M. Chen, R. Yan, Y. Zhu): \href{https://arxiv.org/abs/2406.10629v1}{arXiv:2406.10629v1} (2024). References to numbered results use the journal version.
+\end{thebibliography}
+\end{document}
